@@ -1,0 +1,15 @@
+.\objects\rtl876x_rcc.o: ..\..\..\src\mcu\peripheral\rtl876x_rcc.c
+.\objects\rtl876x_rcc.o: ..\ttc_ble\TTCGroup\inc\ttc_config.h
+.\objects\rtl876x_rcc.o: ..\ttc_ble\board.h
+.\objects\rtl876x_rcc.o: ..\..\..\inc\platform\rtl876x.h
+.\objects\rtl876x_rcc.o: ..\..\..\inc\platform\cmsis\core_cm4.h
+.\objects\rtl876x_rcc.o: D:\keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\rtl876x_rcc.o: ..\..\..\inc\platform\cmsis_version.h
+.\objects\rtl876x_rcc.o: ..\..\..\inc\platform\cmsis_compiler.h
+.\objects\rtl876x_rcc.o: ..\..\..\inc\platform\cmsis_armcc.h
+.\objects\rtl876x_rcc.o: ..\..\..\inc\platform\mpu_armv7.h
+.\objects\rtl876x_rcc.o: ..\..\..\inc\platform\system_rtl876x.h
+.\objects\rtl876x_rcc.o: D:\keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\rtl876x_rcc.o: ..\..\..\inc\peripheral\rtl876x_bitfields.h
+.\objects\rtl876x_rcc.o: ..\..\..\inc\platform\cmsis\core_cm4.h
+.\objects\rtl876x_rcc.o: ..\..\..\inc\peripheral\rtl876x_rcc.h

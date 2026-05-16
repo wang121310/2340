@@ -1,0 +1,209 @@
+Dependencies for Project 'peripheral', Target 'ble_peripheral': (DO NOT MODIFY !)
+CompilerVersion: 5060750::V5.06 update 6 (build 750)::.\ARMCC
+F (..\..\..\inc\platform\rom_uuid.h)(0x690C863C)()
+F (..\..\..\inc\platform\app_define.h)(0x690C863C)()
+F (..\..\..\bin\ROM.lib)(0x690C863C)()
+F (..\..\..\bin\gap_utils.lib)(0x69537416)()
+F (..\..\..\src\mcu\rtl876x\arm\startup_rtl8762c.s)(0x690C88AA)(--cpu Cortex-M4.fp.sp --li -g --16 --apcs=interwork -I ..\..\..\inc\platform --cpreproc-IC:\Users\PC\software\Keil\Packs\ARM\CMSIS\5.9.0\Device\ARM\ARMCM4\Include--pd "__UVISION_VERSION SETA 538" --pd "ARMCM4_FP SETA 1"--list .\listings\startup_rtl8762c.lst --xref -o .\objects\startup_rtl8762c.o --depend .\objects\startup_rtl8762c.d)
+F (..\..\..\src\mcu\rtl876x\system_rtl8762c.c)(0x690C88AA)(--c99 -c --cpu Cortex-M4.fp.sp --li -g -O2 --apcs=interwork -I ..\..\..\inc\app -I ..\..\..\inc\bluetooth\gap -I ..\..\..\inc\bluetooth\gap\gap_lib -I ..\..\..\inc\bluetooth\profile -I ..\..\..\inc\bluetooth\profile\server -I ..\..\..\inc\bluetooth\profile\client -I ..\..\..\inc\os -I ..\..\..\inc\peripheral -I ..\..\..\inc\platform -I ..\..\..\inc\platform\cmsis -I ..\..\..\src\sample\ble_peripheral -I ..\ble_peripheral --gnu --preinclude app_flags.h --bss_threshold=0-IC:\Users\PC\software\Keil\Packs\ARM\CMSIS\5.9.0\Device\ARM\ARMCM4\Include-D__UVISION_VERSION="538" -DARMCM4_FP-o .\objects\system_rtl8762c.o --omf_browse .\objects\system_rtl8762c.crf --depend .\objects\system_rtl8762c.d)
+I (..\..\..\src\sample\ble_peripheral\app_flags.h)(0x61EE8AAA)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\locale.h)(0x5D9B3482)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\string.h)(0x5D9B3488)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5D9B348A)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x5D9B348A)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5D9B348A)
+I (..\..\..\inc\platform\version.h)(0x69537BB0)
+I (..\..\..\inc\platform\rtl876x.h)(0x690C88AA)
+I (..\..\..\inc\platform\cmsis\core_cm4.h)(0x690C863C)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
+I (..\..\..\inc\platform\cmsis_version.h)(0x690C863C)
+I (..\..\..\inc\platform\cmsis_compiler.h)(0x690C863C)
+I (..\..\..\inc\platform\cmsis_armcc.h)(0x690C863C)
+I (..\..\..\inc\platform\mpu_armv7.h)(0x690C863C)
+I (..\..\..\inc\platform\system_rtl876x.h)(0x690C863C)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5D9B3488)
+I (..\..\..\inc\platform\patch_header_check.h)(0x690C88AA)
+I (..\..\..\inc\platform\flash_device.h)(0x690C863C)
+I (..\..\..\inc\platform\app_section.h)(0x690C863C)
+I (..\..\..\inc\platform\rom_uuid.h)(0x690C863C)
+I (..\..\..\inc\platform\app_define.h)(0x690C863C)
+I (..\..\..\inc\platform\trace.h)(0x690C88AA)
+I (..\..\..\inc\platform\debug_monitor.h)(0x690C863C)
+I (..\ble_peripheral\mem_config.h)(0x61EE8A9E)
+I (..\ble_peripheral\flash_map.h)(0x61EE8A9E)
+I (..\..\..\inc\platform\otp.h)(0x65235C3A)
+I (..\..\..\inc\platform\platform_autoconf.h)(0x690C863C)
+I (..\..\..\inc\peripheral\rtl876x_wdg.h)(0x690C88AA)
+I (..\..\..\inc\peripheral\rtl876x_bitfields.h)(0x61EE8A9A)
+I (..\..\..\inc\platform\overlay_mgr.h)(0x690C863C)
+I (..\..\..\inc\os\os_sched.h)(0x690C863C)
+I (..\ble_peripheral\otp_config.h)(0x61EE8A9E)
+I (..\..\..\inc\platform\test_mode.h)(0x690C863C)
+I (..\..\..\inc\platform\platform_utils.h)(0x690C863C)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5D9B3488)
+I (..\..\..\inc\os\os_mem.h)(0x690C863C)
+I (..\..\..\inc\platform\mem_types.h)(0x61EE8A9C)
+I (..\..\..\inc\platform\crc16btx.h)(0x61EE8A9C)
+I (..\..\..\inc\app\dfu_api.h)(0x690C88AA)
+I (..\..\..\inc\platform\sha256.h)(0x690C863C)
+F (..\..\..\src\mcu\peripheral\rtl876x_io_dlps.c)(0x6953739A)(--c99 -c --cpu Cortex-M4.fp.sp --li -g -O2 --apcs=interwork -I ..\..\..\inc\app -I ..\..\..\inc\bluetooth\gap -I ..\..\..\inc\bluetooth\gap\gap_lib -I ..\..\..\inc\bluetooth\profile -I ..\..\..\inc\bluetooth\profile\server -I ..\..\..\inc\bluetooth\profile\client -I ..\..\..\inc\os -I ..\..\..\inc\peripheral -I ..\..\..\inc\platform -I ..\..\..\inc\platform\cmsis -I ..\..\..\src\sample\ble_peripheral -I ..\ble_peripheral --gnu --preinclude app_flags.h --bss_threshold=0-IC:\Users\PC\software\Keil\Packs\ARM\CMSIS\5.9.0\Device\ARM\ARMCM4\Include-D__UVISION_VERSION="538" -DARMCM4_FP-o .\objects\rtl876x_io_dlps.o --omf_browse .\objects\rtl876x_io_dlps.crf --depend .\objects\rtl876x_io_dlps.d)
+I (..\..\..\src\sample\ble_peripheral\app_flags.h)(0x61EE8AAA)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5D9B3488)
+I (..\..\..\inc\peripheral\rtl876x_pinmux.h)(0x690C863C)
+I (..\..\..\inc\platform\rtl876x.h)(0x690C88AA)
+I (..\..\..\inc\platform\cmsis\core_cm4.h)(0x690C863C)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
+I (..\..\..\inc\platform\cmsis_version.h)(0x690C863C)
+I (..\..\..\inc\platform\cmsis_compiler.h)(0x690C863C)
+I (..\..\..\inc\platform\cmsis_armcc.h)(0x690C863C)
+I (..\..\..\inc\platform\mpu_armv7.h)(0x690C863C)
+I (..\..\..\inc\platform\system_rtl876x.h)(0x690C863C)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5D9B3488)
+I (..\..\..\inc\peripheral\rtl876x_bitfields.h)(0x61EE8A9A)
+I (..\..\..\inc\peripheral\rtl876x_rcc.h)(0x690C863C)
+I (..\..\..\inc\platform\dlps.h)(0x690C88AA)
+I (..\..\..\inc\peripheral\rtl876x_wdg.h)(0x690C88AA)
+I (..\..\..\inc\platform\flash_device.h)(0x690C863C)
+I (..\..\..\inc\platform\trace.h)(0x690C88AA)
+I (..\..\..\inc\peripheral\rtl876x_io_dlps.h)(0x61EE8A9A)
+I (..\ble_peripheral\board.h)(0x694C9ED6)
+I (..\..\..\inc\peripheral\rtl876x_nvic.h)(0x61EE8A9A)
+I (..\..\..\inc\platform\otp.h)(0x65235C3A)
+I (..\..\..\inc\platform\app_section.h)(0x690C863C)
+I (..\..\..\inc\platform\platform_autoconf.h)(0x690C863C)
+F (..\..\..\src\ble\profile\server\simple_ble_service.c)(0x61EE8AA8)(--c99 -c --cpu Cortex-M4.fp.sp --li -g -O2 --apcs=interwork -I ..\..\..\inc\app -I ..\..\..\inc\bluetooth\gap -I ..\..\..\inc\bluetooth\gap\gap_lib -I ..\..\..\inc\bluetooth\profile -I ..\..\..\inc\bluetooth\profile\server -I ..\..\..\inc\bluetooth\profile\client -I ..\..\..\inc\os -I ..\..\..\inc\peripheral -I ..\..\..\inc\platform -I ..\..\..\inc\platform\cmsis -I ..\..\..\src\sample\ble_peripheral -I ..\ble_peripheral --gnu --preinclude app_flags.h --bss_threshold=0-IC:\Users\PC\software\Keil\Packs\ARM\CMSIS\5.9.0\Device\ARM\ARMCM4\Include-D__UVISION_VERSION="538" -DARMCM4_FP-o .\objects\simple_ble_service.o --omf_browse .\objects\simple_ble_service.crf --depend .\objects\simple_ble_service.d)
+I (..\..\..\src\sample\ble_peripheral\app_flags.h)(0x61EE8AAA)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\string.h)(0x5D9B3488)
+I (..\..\..\inc\platform\trace.h)(0x690C88AA)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5D9B3488)
+I (..\..\..\inc\bluetooth\profile\server\simple_ble_service.h)(0x61EE8AA0)
+I (..\..\..\inc\bluetooth\profile\profile_server.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\bt_types.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\profile\gatt.h)(0x61EE8A9A)
+I (..\..\..\inc\bluetooth\gap\gap_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_callback_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_storage_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_le_types.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\profile\server\simple_ble_config.h)(0x61EE8AA0)
+F (..\..\..\src\ble\profile\server\bas.c)(0x663B6424)(--c99 -c --cpu Cortex-M4.fp.sp --li -g -O2 --apcs=interwork -I ..\..\..\inc\app -I ..\..\..\inc\bluetooth\gap -I ..\..\..\inc\bluetooth\gap\gap_lib -I ..\..\..\inc\bluetooth\profile -I ..\..\..\inc\bluetooth\profile\server -I ..\..\..\inc\bluetooth\profile\client -I ..\..\..\inc\os -I ..\..\..\inc\peripheral -I ..\..\..\inc\platform -I ..\..\..\inc\platform\cmsis -I ..\..\..\src\sample\ble_peripheral -I ..\ble_peripheral --gnu --preinclude app_flags.h --bss_threshold=0-IC:\Users\PC\software\Keil\Packs\ARM\CMSIS\5.9.0\Device\ARM\ARMCM4\Include-D__UVISION_VERSION="538" -DARMCM4_FP-o .\objects\bas.o --omf_browse .\objects\bas.crf --depend .\objects\bas.d)
+I (..\..\..\src\sample\ble_peripheral\app_flags.h)(0x61EE8AAA)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\string.h)(0x5D9B3488)
+I (..\..\..\inc\platform\trace.h)(0x690C88AA)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5D9B3488)
+I (..\..\..\inc\bluetooth\profile\profile_server.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\bt_types.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\profile\gatt.h)(0x61EE8A9A)
+I (..\..\..\inc\bluetooth\gap\gap_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_callback_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_storage_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_le_types.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\profile\server\bas.h)(0x61EE8AA0)
+I (..\..\..\inc\bluetooth\profile\server\bas_config.h)(0x61EE8AA0)
+F (..\..\..\src\ble\profile\client\ancs_client.c)(0x663B6424)(--c99 -c --cpu Cortex-M4.fp.sp --li -g -O2 --apcs=interwork -I ..\..\..\inc\app -I ..\..\..\inc\bluetooth\gap -I ..\..\..\inc\bluetooth\gap\gap_lib -I ..\..\..\inc\bluetooth\profile -I ..\..\..\inc\bluetooth\profile\server -I ..\..\..\inc\bluetooth\profile\client -I ..\..\..\inc\os -I ..\..\..\inc\peripheral -I ..\..\..\inc\platform -I ..\..\..\inc\platform\cmsis -I ..\..\..\src\sample\ble_peripheral -I ..\ble_peripheral --gnu --preinclude app_flags.h --bss_threshold=0-IC:\Users\PC\software\Keil\Packs\ARM\CMSIS\5.9.0\Device\ARM\ARMCM4\Include-D__UVISION_VERSION="538" -DARMCM4_FP-o .\objects\ancs_client.o --omf_browse .\objects\ancs_client.crf --depend .\objects\ancs_client.d)
+I (..\..\..\src\sample\ble_peripheral\app_flags.h)(0x61EE8AAA)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\string.h)(0x5D9B3488)
+I (..\..\..\inc\bluetooth\profile\client\ancs_client.h)(0x663B6420)
+I (..\..\..\inc\bluetooth\profile\profile_client.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\profile\gatt.h)(0x61EE8A9A)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
+I (..\..\..\inc\bluetooth\gap\bt_types.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap.h)(0x690C863C)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5D9B3488)
+I (..\..\..\inc\bluetooth\gap\gap_callback_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_storage_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_le_types.h)(0x690C863C)
+I (..\..\..\inc\os\os_mem.h)(0x690C863C)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5D9B3488)
+I (..\..\..\inc\platform\mem_types.h)(0x61EE8A9C)
+I (..\..\..\inc\platform\trace.h)(0x690C88AA)
+F (..\..\..\src\sample\ble_peripheral\ancs.c)(0x61EE8AAA)(--c99 -c --cpu Cortex-M4.fp.sp --li -g -O2 --apcs=interwork -I ..\..\..\inc\app -I ..\..\..\inc\bluetooth\gap -I ..\..\..\inc\bluetooth\gap\gap_lib -I ..\..\..\inc\bluetooth\profile -I ..\..\..\inc\bluetooth\profile\server -I ..\..\..\inc\bluetooth\profile\client -I ..\..\..\inc\os -I ..\..\..\inc\peripheral -I ..\..\..\inc\platform -I ..\..\..\inc\platform\cmsis -I ..\..\..\src\sample\ble_peripheral -I ..\ble_peripheral --gnu --preinclude app_flags.h --bss_threshold=0-IC:\Users\PC\software\Keil\Packs\ARM\CMSIS\5.9.0\Device\ARM\ARMCM4\Include-D__UVISION_VERSION="538" -DARMCM4_FP-o .\objects\ancs.o --omf_browse .\objects\ancs.crf --depend .\objects\ancs.d)
+I (..\..\..\src\sample\ble_peripheral\app_flags.h)(0x61EE8AAA)
+F (..\..\..\src\sample\ble_peripheral\app_task.c)(0x65235C3A)(--c99 -c --cpu Cortex-M4.fp.sp --li -g -O2 --apcs=interwork -I ..\..\..\inc\app -I ..\..\..\inc\bluetooth\gap -I ..\..\..\inc\bluetooth\gap\gap_lib -I ..\..\..\inc\bluetooth\profile -I ..\..\..\inc\bluetooth\profile\server -I ..\..\..\inc\bluetooth\profile\client -I ..\..\..\inc\os -I ..\..\..\inc\peripheral -I ..\..\..\inc\platform -I ..\..\..\inc\platform\cmsis -I ..\..\..\src\sample\ble_peripheral -I ..\ble_peripheral --gnu --preinclude app_flags.h --bss_threshold=0-IC:\Users\PC\software\Keil\Packs\ARM\CMSIS\5.9.0\Device\ARM\ARMCM4\Include-D__UVISION_VERSION="538" -DARMCM4_FP-o .\objects\app_task.o --omf_browse .\objects\app_task.crf --depend .\objects\app_task.d)
+I (..\..\..\src\sample\ble_peripheral\app_flags.h)(0x61EE8AAA)
+I (..\..\..\inc\os\os_msg.h)(0x690C863C)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5D9B3488)
+I (..\..\..\inc\os\os_task.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\bt_types.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_callback_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_storage_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_le_types.h)(0x690C863C)
+I (..\..\..\src\sample\ble_peripheral\app_task.h)(0x61EE8AAA)
+I (..\..\..\inc\app\app_msg.h)(0x690C863C)
+I (..\..\..\src\sample\ble_peripheral\peripheral_app.h)(0x61EE8AAA)
+I (..\..\..\inc\bluetooth\profile\profile_server.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\profile\gatt.h)(0x61EE8A9A)
+F (..\..\..\src\sample\ble_peripheral\main.c)(0x663B6424)(--c99 -c --cpu Cortex-M4.fp.sp --li -g -O2 --apcs=interwork -I ..\..\..\inc\app -I ..\..\..\inc\bluetooth\gap -I ..\..\..\inc\bluetooth\gap\gap_lib -I ..\..\..\inc\bluetooth\profile -I ..\..\..\inc\bluetooth\profile\server -I ..\..\..\inc\bluetooth\profile\client -I ..\..\..\inc\os -I ..\..\..\inc\peripheral -I ..\..\..\inc\platform -I ..\..\..\inc\platform\cmsis -I ..\..\..\src\sample\ble_peripheral -I ..\ble_peripheral --gnu --preinclude app_flags.h --bss_threshold=0-IC:\Users\PC\software\Keil\Packs\ARM\CMSIS\5.9.0\Device\ARM\ARMCM4\Include-D__UVISION_VERSION="538" -DARMCM4_FP-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
+I (..\..\..\src\sample\ble_peripheral\app_flags.h)(0x61EE8AAA)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x5D9B348A)
+I (..\..\..\inc\os\os_sched.h)(0x690C863C)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5D9B3488)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\string.h)(0x5D9B3488)
+I (..\..\..\inc\platform\trace.h)(0x690C88AA)
+I (..\..\..\inc\bluetooth\gap\gap.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\bt_types.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_adv.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_callback_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_storage_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_le_types.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_bond_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\profile\profile_server.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\profile\gatt.h)(0x61EE8A9A)
+I (..\..\..\inc\bluetooth\gap\gap_msg.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\profile\server\simple_ble_service.h)(0x61EE8AA0)
+I (..\..\..\inc\bluetooth\profile\server\simple_ble_config.h)(0x61EE8AA0)
+I (..\..\..\inc\bluetooth\profile\server\bas.h)(0x61EE8AA0)
+I (..\..\..\src\sample\ble_peripheral\app_task.h)(0x61EE8AAA)
+I (..\..\..\src\sample\ble_peripheral\peripheral_app.h)(0x61EE8AAA)
+I (..\..\..\inc\app\app_msg.h)(0x690C863C)
+I (..\..\..\inc\platform\dlps.h)(0x690C88AA)
+I (..\..\..\inc\peripheral\rtl876x_wdg.h)(0x690C88AA)
+I (..\..\..\inc\platform\rtl876x.h)(0x690C88AA)
+I (..\..\..\inc\platform\cmsis\core_cm4.h)(0x690C863C)
+I (..\..\..\inc\platform\cmsis_version.h)(0x690C863C)
+I (..\..\..\inc\platform\cmsis_compiler.h)(0x690C863C)
+I (..\..\..\inc\platform\cmsis_armcc.h)(0x690C863C)
+I (..\..\..\inc\platform\mpu_armv7.h)(0x690C863C)
+I (..\..\..\inc\platform\system_rtl876x.h)(0x690C863C)
+I (..\..\..\inc\peripheral\rtl876x_bitfields.h)(0x61EE8A9A)
+I (..\..\..\inc\platform\flash_device.h)(0x690C863C)
+I (..\..\..\inc\peripheral\rtl876x_io_dlps.h)(0x61EE8A9A)
+I (..\ble_peripheral\board.h)(0x694C9ED6)
+F (..\..\..\src\sample\ble_peripheral\peripheral_app.c)(0x663B6424)(--c99 -c --cpu Cortex-M4.fp.sp --li -g -O2 --apcs=interwork -I ..\..\..\inc\app -I ..\..\..\inc\bluetooth\gap -I ..\..\..\inc\bluetooth\gap\gap_lib -I ..\..\..\inc\bluetooth\profile -I ..\..\..\inc\bluetooth\profile\server -I ..\..\..\inc\bluetooth\profile\client -I ..\..\..\inc\os -I ..\..\..\inc\peripheral -I ..\..\..\inc\platform -I ..\..\..\inc\platform\cmsis -I ..\..\..\src\sample\ble_peripheral -I ..\ble_peripheral --gnu --preinclude app_flags.h --bss_threshold=0-IC:\Users\PC\software\Keil\Packs\ARM\CMSIS\5.9.0\Device\ARM\ARMCM4\Include-D__UVISION_VERSION="538" -DARMCM4_FP-o .\objects\peripheral_app.o --omf_browse .\objects\peripheral_app.crf --depend .\objects\peripheral_app.d)
+I (..\..\..\src\sample\ble_peripheral\app_flags.h)(0x61EE8AAA)
+I (..\..\..\inc\platform\trace.h)(0x690C88AA)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5D9B3488)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\string.h)(0x5D9B3488)
+I (..\..\..\inc\bluetooth\gap\gap.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\bt_types.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_adv.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_callback_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_storage_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_le_types.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\gap\gap_bond_le.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\profile\profile_server.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\profile\gatt.h)(0x61EE8A9A)
+I (..\..\..\inc\bluetooth\gap\gap_msg.h)(0x690C863C)
+I (..\..\..\inc\bluetooth\profile\server\simple_ble_service.h)(0x61EE8AA0)
+I (..\..\..\inc\bluetooth\profile\server\simple_ble_config.h)(0x61EE8AA0)
+I (..\..\..\inc\bluetooth\profile\server\bas.h)(0x61EE8AA0)
+I (..\..\..\inc\app\app_msg.h)(0x690C863C)
+I (..\..\..\src\sample\ble_peripheral\peripheral_app.h)(0x61EE8AAA)
+I (..\..\..\inc\bluetooth\gap\gap_conn_le.h)(0x690C863C)
+F (..\..\..\src\mcu\rtl876x\overlay_mgr.c)(0x61EE8AAA)(--c99 -c --cpu Cortex-M4.fp.sp --li -g -O2 --apcs=interwork -I ..\..\..\inc\app -I ..\..\..\inc\bluetooth\gap -I ..\..\..\inc\bluetooth\gap\gap_lib -I ..\..\..\inc\bluetooth\profile -I ..\..\..\inc\bluetooth\profile\server -I ..\..\..\inc\bluetooth\profile\client -I ..\..\..\inc\os -I ..\..\..\inc\peripheral -I ..\..\..\inc\platform -I ..\..\..\inc\platform\cmsis -I ..\..\..\src\sample\ble_peripheral -I ..\ble_peripheral --gnu --preinclude app_flags.h --bss_threshold=0-IC:\Users\PC\software\Keil\Packs\ARM\CMSIS\5.9.0\Device\ARM\ARMCM4\Include-D__UVISION_VERSION="538" -DARMCM4_FP-o .\objects\overlay_mgr.o --omf_browse .\objects\overlay_mgr.crf --depend .\objects\overlay_mgr.d)
+I (..\..\..\src\sample\ble_peripheral\app_flags.h)(0x61EE8AAA)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\string.h)(0x5D9B3488)
+I (..\..\..\inc\platform\overlay_mgr.h)(0x690C863C)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5D9B3488)
+I (C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5D9B3488)

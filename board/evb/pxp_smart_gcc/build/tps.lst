@@ -1,0 +1,276 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tps.c"
+  16              		.text
+  17              		.section	.text.tps_attr_read_cb,"ax",%progbits
+  18              		.align	1
+  19              		.global	tps_attr_read_cb
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	tps_attr_read_cb:
+  25              		@ args = 8, pretend = 0, frame = 8
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27 0000 70B5     		push	{r4, r5, r6, lr}
+  28 0002 84B0     		sub	sp, sp, #16
+  29 0004 1446     		mov	r4, r2
+  30 0006 089D     		ldr	r5, [sp, #32]
+  31 0008 0022     		movs	r2, #0
+  32 000a 2A80     		strh	r2, [r5]	@ movhi
+  33 000c 022C     		cmp	r4, #2
+  34 000e 1DD1     		bne	.L5
+  35 0010 0346     		mov	r3, r0
+  36 0012 0846     		mov	r0, r1
+  37 0014 8DF80C30 		strb	r3, [sp, #12]
+  38 0018 0223     		movs	r3, #2
+  39 001a 8DF80D30 		strb	r3, [sp, #13]
+  40 001e 0126     		movs	r6, #1
+  41 0020 8DF80E60 		strb	r6, [sp, #14]
+  42 0024 0E4B     		ldr	r3, .L6
+  43 0026 1B68     		ldr	r3, [r3]
+  44 0028 03A9     		add	r1, sp, #12
+  45 002a 9847     		blx	r3
+  46 002c 099B     		ldr	r3, [sp, #36]
+  47 002e 0D4A     		ldr	r2, .L6+4
+  48 0030 1A60     		str	r2, [r3]
+  49 0032 2E80     		strh	r6, [r5]	@ movhi
+  50 0034 0026     		movs	r6, #0
+  51              	.L3:
+  52 0036 2B88     		ldrh	r3, [r5]
+  53 0038 0093     		str	r3, [sp]
+  54 003a 2346     		mov	r3, r4
+  55 003c 0222     		movs	r2, #2
+  56 003e 0A49     		ldr	r1, .L6+8
+  57 0040 0A48     		ldr	r0, .L6+12
+  58 0042 FFF7FEFF 		bl	log_buffer
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s 			page 2
+
+
+  59 0046 3046     		mov	r0, r6
+  60 0048 04B0     		add	sp, sp, #16
+  61              		@ sp needed
+  62 004a 70BD     		pop	{r4, r5, r6, pc}
+  63              	.L5:
+  64 004c 2346     		mov	r3, r4
+  65 004e 0122     		movs	r2, #1
+  66 0050 0749     		ldr	r1, .L6+16
+  67 0052 0848     		ldr	r0, .L6+20
+  68 0054 FFF7FEFF 		bl	log_buffer
+  69 0058 40F20A46 		movw	r6, #1034
+  70 005c EBE7     		b	.L3
+  71              	.L7:
+  72 005e 00BF     		.align	2
+  73              	.L6:
+  74 0060 00000000 		.word	pfn_tps_cb
+  75 0064 00000000 		.word	tx_power_value
+  76 0068 24000000 		.word	format.1
+  77 006c 02331021 		.word	554709762
+  78 0070 5C000000 		.word	format.2
+  79 0074 00331021 		.word	554709760
+  81              		.section	.text.tps_set_parameter,"ax",%progbits
+  82              		.align	1
+  83              		.global	tps_set_parameter
+  84              		.syntax unified
+  85              		.thumb
+  86              		.thumb_func
+  88              	tps_set_parameter:
+  89              		@ args = 0, pretend = 0, frame = 0
+  90              		@ frame_needed = 0, uses_anonymous_args = 0
+  91 0000 08B5     		push	{r3, lr}
+  92 0002 20B9     		cbnz	r0, .L12
+  93 0004 1278     		ldrb	r2, [r2]	@ zero_extendqisi2
+  94 0006 054B     		ldr	r3, .L13
+  95 0008 1A70     		strb	r2, [r3]
+  96 000a 0120     		movs	r0, #1
+  97              	.L10:
+  98 000c 08BD     		pop	{r3, pc}
+  99              	.L12:
+ 100 000e 0022     		movs	r2, #0
+ 101 0010 0349     		ldr	r1, .L13+4
+ 102 0012 0448     		ldr	r0, .L13+8
+ 103 0014 FFF7FEFF 		bl	log_buffer
+ 104 0018 0020     		movs	r0, #0
+ 105 001a F7E7     		b	.L10
+ 106              	.L14:
+ 107              		.align	2
+ 108              	.L13:
+ 109 001c 00000000 		.word	tx_power_value
+ 110 0020 84000000 		.word	format.3
+ 111 0024 00331021 		.word	554709760
+ 113              		.section	.text.tps_add_service,"ax",%progbits
+ 114              		.align	1
+ 115              		.global	tps_add_service
+ 116              		.syntax unified
+ 117              		.thumb
+ 118              		.thumb_func
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s 			page 3
+
+
+ 120              	tps_add_service:
+ 121              		@ args = 0, pretend = 0, frame = 8
+ 122              		@ frame_needed = 0, uses_anonymous_args = 0
+ 123 0000 10B5     		push	{r4, lr}
+ 124 0002 84B0     		sub	sp, sp, #16
+ 125 0004 0446     		mov	r4, r0
+ 126 0006 0F4B     		ldr	r3, .L19
+ 127 0008 1A1D     		adds	r2, r3, #4
+ 128 000a 92E80300 		ldm	r2, {r0, r1}
+ 129 000e 8DE80300 		stm	sp, {r0, r1}
+ 130 0012 1B68     		ldr	r3, [r3]
+ 131 0014 5422     		movs	r2, #84
+ 132 0016 0C49     		ldr	r1, .L19+4
+ 133 0018 0DF10F00 		add	r0, sp, #15
+ 134 001c FFF7FEFF 		bl	server_add_service
+ 135 0020 28B1     		cbz	r0, .L18
+ 136              	.L16:
+ 137 0022 0A4B     		ldr	r3, .L19+8
+ 138 0024 1C60     		str	r4, [r3]
+ 139 0026 9DF80F00 		ldrb	r0, [sp, #15]	@ zero_extendqisi2
+ 140 002a 04B0     		add	sp, sp, #16
+ 141              		@ sp needed
+ 142 002c 10BD     		pop	{r4, pc}
+ 143              	.L18:
+ 144 002e 9DF80F30 		ldrb	r3, [sp, #15]	@ zero_extendqisi2
+ 145 0032 0122     		movs	r2, #1
+ 146 0034 0649     		ldr	r1, .L19+12
+ 147 0036 0748     		ldr	r0, .L19+16
+ 148 0038 FFF7FEFF 		bl	log_buffer
+ 149 003c FF23     		movs	r3, #255
+ 150 003e 8DF80F30 		strb	r3, [sp, #15]
+ 151 0042 EEE7     		b	.L16
+ 152              	.L20:
+ 153              		.align	2
+ 154              	.L19:
+ 155 0044 00000000 		.word	tps_cbs
+ 156 0048 00000000 		.word	tps_attr_tbl
+ 157 004c 00000000 		.word	pfn_tps_cb
+ 158 0050 00000000 		.word	format.0
+ 159 0054 00331021 		.word	554709760
+ 161              		.section	.TRACE,"a"
+ 162              		.align	2
+ 165              	format.0:
+ 166 0000 21212174 		.ascii	"!!!tps_add_service: service_id %d\000"
+ 166      70735F61 
+ 166      64645F73 
+ 166      65727669 
+ 166      63653A20 
+ 167              		.global	tps_cbs
+ 168              		.section	.rodata.tps_cbs,"a"
+ 169              		.align	2
+ 172              	tps_cbs:
+ 173 0000 00000000 		.word	tps_attr_read_cb
+ 174 0004 00000000 		.word	0
+ 175 0008 00000000 		.word	0
+ 176              		.section	.TRACE
+ 177 0022 0000     		.align	2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s 			page 4
+
+
+ 180              	format.1:
+ 181 0024 212A2A74 		.ascii	"!**tps_attr_read_cb: attrib_index %d, *length_ptr %"
+ 181      70735F61 
+ 181      7474725F 
+ 181      72656164 
+ 181      5F63623A 
+ 182 0057 6400     		.ascii	"d\000"
+ 183 0059 000000   		.align	2
+ 186              	format.2:
+ 187 005c 21212174 		.ascii	"!!!tps_attr_read_cb: attrib_index %d\000"
+ 187      70735F61 
+ 187      7474725F 
+ 187      72656164 
+ 187      5F63623A 
+ 188 0081 000000   		.align	2
+ 191              	format.3:
+ 192 0084 21212174 		.ascii	"!!!tps_set_parameter: TPS parameter set failed\000"
+ 192      70735F73 
+ 192      65745F70 
+ 192      6172616D 
+ 192      65746572 
+ 193              		.global	tps_attr_tbl
+ 194              		.section	.rodata.tps_attr_tbl,"a"
+ 195              		.align	2
+ 198              	tps_attr_tbl:
+ 199 0000 0208     		.short	2050
+ 200 0002 00280418 		.ascii	"\000(\004\030\000"
+ 200      00
+ 201 0007 00000000 		.space	11
+ 201      00000000 
+ 201      000000
+ 202 0012 0200     		.short	2
+ 203 0014 00000000 		.word	0
+ 204 0018 01000000 		.word	1
+ 205 001c 0200     		.short	2
+ 206 001e 03280200 		.ascii	"\003(\002\000"
+ 207 0022 00000000 		.space	12
+ 207      00000000 
+ 207      00000000 
+ 208 002e 0100     		.short	1
+ 209 0030 00000000 		.word	0
+ 210 0034 01000000 		.word	1
+ 211 0038 0400     		.short	4
+ 212 003a 072A00   		.ascii	"\007*\000"
+ 213 003d 00000000 		.space	13
+ 213      00000000 
+ 213      00000000 
+ 213      00
+ 214 004a 0000     		.short	0
+ 215 004c 00000000 		.word	0
+ 216 0050 01000000 		.word	1
+ 217              		.section	.bss.pfn_tps_cb,"aw",%nobits
+ 218              		.align	2
+ 221              	pfn_tps_cb:
+ 222 0000 00000000 		.space	4
+ 223              		.section	.bss.tx_power_value,"aw",%nobits
+ 226              	tx_power_value:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s 			page 5
+
+
+ 227 0000 00       		.space	1
+ 228              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tps.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:18     .text.tps_attr_read_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:24     .text.tps_attr_read_cb:00000000 tps_attr_read_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:74     .text.tps_attr_read_cb:00000060 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:221    .bss.pfn_tps_cb:00000000 pfn_tps_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:226    .bss.tx_power_value:00000000 tx_power_value
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:180    .TRACE:00000024 format.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:186    .TRACE:0000005c format.2
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:82     .text.tps_set_parameter:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:88     .text.tps_set_parameter:00000000 tps_set_parameter
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:109    .text.tps_set_parameter:0000001c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:191    .TRACE:00000084 format.3
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:114    .text.tps_add_service:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:120    .text.tps_add_service:00000000 tps_add_service
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:155    .text.tps_add_service:00000044 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:172    .rodata.tps_cbs:00000000 tps_cbs
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:198    .rodata.tps_attr_tbl:00000000 tps_attr_tbl
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:165    .TRACE:00000000 format.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:162    .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:169    .rodata.tps_cbs:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:195    .rodata.tps_attr_tbl:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:218    .bss.pfn_tps_cb:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cciVoaHJ.s:227    .bss.tx_power_value:00000000 $d
+
+UNDEFINED SYMBOLS
+log_buffer
+server_add_service

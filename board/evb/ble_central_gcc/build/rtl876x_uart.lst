@@ -1,0 +1,434 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"rtl876x_uart.c"
+  16              		.text
+  17              		.section	.text.UART_Init,"ax",%progbits
+  18              		.align	1
+  19              		.global	UART_Init
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	UART_Init:
+  25              		@ args = 0, pretend = 0, frame = 0
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27              		@ link register save eliminated.
+  28 0000 C368     		ldr	r3, [r0, #12]
+  29 0002 23F08003 		bic	r3, r3, #128
+  30 0006 C360     		str	r3, [r0, #12]
+  31 0008 0023     		movs	r3, #0
+  32 000a 4360     		str	r3, [r0, #4]
+  33 000c 4369     		ldr	r3, [r0, #20]
+  34 000e 8368     		ldr	r3, [r0, #8]
+  35 0010 43F00603 		orr	r3, r3, #6
+  36 0014 8360     		str	r3, [r0, #8]
+  37 0016 C368     		ldr	r3, [r0, #12]
+  38 0018 43F08003 		orr	r3, r3, #128
+  39 001c C360     		str	r3, [r0, #12]
+  40 001e 036A     		ldr	r3, [r0, #32]
+  41 0020 23F0F003 		bic	r3, r3, #240
+  42 0024 0362     		str	r3, [r0, #32]
+  43 0026 036A     		ldr	r3, [r0, #32]
+  44 0028 8A88     		ldrh	r2, [r1, #4]
+  45 002a 43EA0213 		orr	r3, r3, r2, lsl #4
+  46 002e 0362     		str	r3, [r0, #32]
+  47 0030 C369     		ldr	r3, [r0, #28]
+  48 0032 6FF31A43 		bfc	r3, #16, #11
+  49 0036 C361     		str	r3, [r0, #28]
+  50 0038 C369     		ldr	r3, [r0, #28]
+  51 003a 0A88     		ldrh	r2, [r1]
+  52 003c 43EA0243 		orr	r3, r3, r2, lsl #16
+  53 0040 C361     		str	r3, [r0, #28]
+  54 0042 8B78     		ldrb	r3, [r1, #2]	@ zero_extendqisi2
+  55 0044 0360     		str	r3, [r0]
+  56 0046 4B88     		ldrh	r3, [r1, #2]
+  57 0048 1B0A     		lsrs	r3, r3, #8
+  58 004a 4360     		str	r3, [r0, #4]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s 			page 2
+
+
+  59 004c C368     		ldr	r3, [r0, #12]
+  60 004e 23F08003 		bic	r3, r3, #128
+  61 0052 C360     		str	r3, [r0, #12]
+  62 0054 0B89     		ldrh	r3, [r1, #8]
+  63 0056 4A89     		ldrh	r2, [r1, #10]
+  64 0058 1343     		orrs	r3, r3, r2
+  65 005a CA88     		ldrh	r2, [r1, #6]
+  66 005c 1343     		orrs	r3, r3, r2
+  67 005e 9BB2     		uxth	r3, r3
+  68 0060 C360     		str	r3, [r0, #12]
+  69 0062 CA89     		ldrh	r2, [r1, #14]
+  70 0064 0B8A     		ldrh	r3, [r1, #16]
+  71 0066 43EA0223 		orr	r3, r3, r2, lsl #8
+  72 006a 43F00103 		orr	r3, r3, #1
+  73 006e 8360     		str	r3, [r0, #8]
+  74 0070 0369     		ldr	r3, [r0, #16]
+  75 0072 23F02203 		bic	r3, r3, #34
+  76 0076 0361     		str	r3, [r0, #16]
+  77 0078 0269     		ldr	r2, [r0, #16]
+  78 007a 8B89     		ldrh	r3, [r1, #12]
+  79 007c 1343     		orrs	r3, r3, r2
+  80 007e 0361     		str	r3, [r0, #16]
+  81 0080 4B8A     		ldrh	r3, [r1, #18]
+  82 0082 0364     		str	r3, [r0, #64]
+  83 0084 0B8A     		ldrh	r3, [r1, #16]
+  84 0086 082B     		cmp	r3, #8
+  85 0088 00D0     		beq	.L4
+  86              	.L1:
+  87 008a 7047     		bx	lr
+  88              	.L4:
+  89 008c CB8A     		ldrh	r3, [r1, #22]
+  90 008e 53B1     		cbz	r3, .L3
+  91 0090 836A     		ldr	r3, [r0, #40]
+  92 0092 23F0F803 		bic	r3, r3, #248
+  93 0096 8362     		str	r3, [r0, #40]
+  94 0098 836A     		ldr	r3, [r0, #40]
+  95 009a 0A7D     		ldrb	r2, [r1, #20]	@ zero_extendqisi2
+  96 009c 43EAC203 		orr	r3, r3, r2, lsl #3
+  97 00a0 43F00203 		orr	r3, r3, #2
+  98 00a4 8362     		str	r3, [r0, #40]
+  99              	.L3:
+ 100 00a6 0B8B     		ldrh	r3, [r1, #24]
+ 101 00a8 002B     		cmp	r3, #0
+ 102 00aa EED0     		beq	.L1
+ 103 00ac 836A     		ldr	r3, [r0, #40]
+ 104 00ae 23F47C53 		bic	r3, r3, #16128
+ 105 00b2 8362     		str	r3, [r0, #40]
+ 106 00b4 836A     		ldr	r3, [r0, #40]
+ 107 00b6 4A7D     		ldrb	r2, [r1, #21]	@ zero_extendqisi2
+ 108 00b8 43EA0223 		orr	r3, r3, r2, lsl #8
+ 109 00bc 43F00403 		orr	r3, r3, #4
+ 110 00c0 8362     		str	r3, [r0, #40]
+ 111 00c2 E2E7     		b	.L1
+ 113              		.section	.text.UART_DeInit,"ax",%progbits
+ 114              		.align	1
+ 115              		.global	UART_DeInit
+ 116              		.syntax unified
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s 			page 3
+
+
+ 117              		.thumb
+ 118              		.thumb_func
+ 120              	UART_DeInit:
+ 121              		@ args = 0, pretend = 0, frame = 0
+ 122              		@ frame_needed = 0, uses_anonymous_args = 0
+ 123 0000 08B5     		push	{r3, lr}
+ 124 0002 0E4B     		ldr	r3, .L13
+ 125 0004 9842     		cmp	r0, r3
+ 126 0006 06D0     		beq	.L10
+ 127 0008 0D4B     		ldr	r3, .L13+4
+ 128 000a 9842     		cmp	r0, r3
+ 129 000c 09D0     		beq	.L11
+ 130 000e 0D4B     		ldr	r3, .L13+8
+ 131 0010 9842     		cmp	r0, r3
+ 132 0012 0DD0     		beq	.L12
+ 133              	.L5:
+ 134 0014 08BD     		pop	{r3, pc}
+ 135              	.L10:
+ 136 0016 0022     		movs	r2, #0
+ 137 0018 0B49     		ldr	r1, .L13+12
+ 138 001a 0C48     		ldr	r0, .L13+16
+ 139 001c FFF7FEFF 		bl	RCC_PeriphClockCmd
+ 140 0020 F8E7     		b	.L5
+ 141              	.L11:
+ 142 0022 0022     		movs	r2, #0
+ 143 0024 0A49     		ldr	r1, .L13+20
+ 144 0026 4FF48050 		mov	r0, #4096
+ 145 002a FFF7FEFF 		bl	RCC_PeriphClockCmd
+ 146 002e F1E7     		b	.L5
+ 147              	.L12:
+ 148 0030 0022     		movs	r2, #0
+ 149 0032 0849     		ldr	r1, .L13+24
+ 150 0034 0848     		ldr	r0, .L13+28
+ 151 0036 FFF7FEFF 		bl	RCC_PeriphClockCmd
+ 152 003a EBE7     		b	.L5
+ 153              	.L14:
+ 154              		.align	2
+ 155              	.L13:
+ 156 003c 00200140 		.word	1073815552
+ 157 0040 00100140 		.word	1073811456
+ 158 0044 00400240 		.word	1073889280
+ 159 0048 01000040 		.word	1073741825
+ 160 004c 01000008 		.word	134217729
+ 161 0050 00100020 		.word	536875008
+ 162 0054 00040020 		.word	536871936
+ 163 0058 02000008 		.word	134217730
+ 165              		.section	.text.UART_StructInit,"ax",%progbits
+ 166              		.align	1
+ 167              		.global	UART_StructInit
+ 168              		.syntax unified
+ 169              		.thumb
+ 170              		.thumb_func
+ 172              	UART_StructInit:
+ 173              		@ args = 0, pretend = 0, frame = 0
+ 174              		@ frame_needed = 0, uses_anonymous_args = 0
+ 175              		@ link register save eliminated.
+ 176 0000 1423     		movs	r3, #20
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s 			page 4
+
+
+ 177 0002 4380     		strh	r3, [r0, #2]	@ movhi
+ 178 0004 0C23     		movs	r3, #12
+ 179 0006 8380     		strh	r3, [r0, #4]	@ movhi
+ 180 0008 40F25223 		movw	r3, #594
+ 181 000c 0380     		strh	r3, [r0]	@ movhi
+ 182 000e 0023     		movs	r3, #0
+ 183 0010 0381     		strh	r3, [r0, #8]	@ movhi
+ 184 0012 4381     		strh	r3, [r0, #10]	@ movhi
+ 185 0014 0122     		movs	r2, #1
+ 186 0016 C280     		strh	r2, [r0, #6]	@ movhi
+ 187 0018 0382     		strh	r3, [r0, #16]	@ movhi
+ 188 001a 8381     		strh	r3, [r0, #12]	@ movhi
+ 189 001c 1021     		movs	r1, #16
+ 190 001e C181     		strh	r1, [r0, #14]	@ movhi
+ 191 0020 4282     		strh	r2, [r0, #18]	@ movhi
+ 192 0022 0F21     		movs	r1, #15
+ 193 0024 0175     		strb	r1, [r0, #20]
+ 194 0026 4275     		strb	r2, [r0, #21]
+ 195 0028 C382     		strh	r3, [r0, #22]	@ movhi
+ 196 002a 0383     		strh	r3, [r0, #24]	@ movhi
+ 197 002c 7047     		bx	lr
+ 199              		.section	.text.UART_ReceiveData,"ax",%progbits
+ 200              		.align	1
+ 201              		.global	UART_ReceiveData
+ 202              		.syntax unified
+ 203              		.thumb
+ 204              		.thumb_func
+ 206              	UART_ReceiveData:
+ 207              		@ args = 0, pretend = 0, frame = 0
+ 208              		@ frame_needed = 0, uses_anonymous_args = 0
+ 209              		@ link register save eliminated.
+ 210 0000 531E     		subs	r3, r2, #1
+ 211 0002 9BB2     		uxth	r3, r3
+ 212 0004 32B1     		cbz	r2, .L16
+ 213 0006 0133     		adds	r3, r3, #1
+ 214 0008 CA18     		adds	r2, r1, r3
+ 215              	.L18:
+ 216 000a 436A     		ldr	r3, [r0, #36]
+ 217 000c 01F8013B 		strb	r3, [r1], #1
+ 218 0010 9142     		cmp	r1, r2
+ 219 0012 FAD1     		bne	.L18
+ 220              	.L16:
+ 221 0014 7047     		bx	lr
+ 223              		.section	.text.UART_SendData,"ax",%progbits
+ 224              		.align	1
+ 225              		.global	UART_SendData
+ 226              		.syntax unified
+ 227              		.thumb
+ 228              		.thumb_func
+ 230              	UART_SendData:
+ 231              		@ args = 0, pretend = 0, frame = 0
+ 232              		@ frame_needed = 0, uses_anonymous_args = 0
+ 233              		@ link register save eliminated.
+ 234 0000 531E     		subs	r3, r2, #1
+ 235 0002 9BB2     		uxth	r3, r3
+ 236 0004 32B1     		cbz	r2, .L20
+ 237 0006 0133     		adds	r3, r3, #1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s 			page 5
+
+
+ 238 0008 CA18     		adds	r2, r1, r3
+ 239              	.L22:
+ 240 000a 11F8013B 		ldrb	r3, [r1], #1	@ zero_extendqisi2
+ 241 000e 4362     		str	r3, [r0, #36]
+ 242 0010 9142     		cmp	r1, r2
+ 243 0012 FAD1     		bne	.L22
+ 244              	.L20:
+ 245 0014 7047     		bx	lr
+ 247              		.section	.text.UART_INTConfig,"ax",%progbits
+ 248              		.align	1
+ 249              		.global	UART_INTConfig
+ 250              		.syntax unified
+ 251              		.thumb
+ 252              		.thumb_func
+ 254              	UART_INTConfig:
+ 255              		@ args = 0, pretend = 0, frame = 0
+ 256              		@ frame_needed = 0, uses_anonymous_args = 0
+ 257              		@ link register save eliminated.
+ 258 0000 11F0800F 		tst	r1, #128
+ 259 0004 29D0     		beq	.L25
+ 260 0006 012A     		cmp	r2, #1
+ 261 0008 0FD0     		beq	.L30
+ 262 000a 036C     		ldr	r3, [r0, #64]
+ 263 000c 23F00043 		bic	r3, r3, #-2147483648
+ 264 0010 0364     		str	r3, [r0, #64]
+ 265 0012 436C     		ldr	r3, [r0, #68]
+ 266 0014 43F00103 		orr	r3, r3, #1
+ 267 0018 4364     		str	r3, [r0, #68]
+ 268 001a 836C     		ldr	r3, [r0, #72]
+ 269 001c 23F00103 		bic	r3, r3, #1
+ 270 0020 8364     		str	r3, [r0, #72]
+ 271 0022 11F00F0F 		tst	r1, #15
+ 272 0026 1DD1     		bne	.L29
+ 273 0028 7047     		bx	lr
+ 274              	.L30:
+ 275 002a 036A     		ldr	r3, [r0, #32]
+ 276 002c 43F00803 		orr	r3, r3, #8
+ 277 0030 0362     		str	r3, [r0, #32]
+ 278 0032 036A     		ldr	r3, [r0, #32]
+ 279 0034 23F00803 		bic	r3, r3, #8
+ 280 0038 0362     		str	r3, [r0, #32]
+ 281 003a 836C     		ldr	r3, [r0, #72]
+ 282 003c 43F00103 		orr	r3, r3, #1
+ 283 0040 8364     		str	r3, [r0, #72]
+ 284 0042 036C     		ldr	r3, [r0, #64]
+ 285 0044 43F00043 		orr	r3, r3, #-2147483648
+ 286 0048 0364     		str	r3, [r0, #64]
+ 287 004a 11F00F0F 		tst	r1, #15
+ 288 004e 03D0     		beq	.L31
+ 289              	.L27:
+ 290 0050 4368     		ldr	r3, [r0, #4]
+ 291 0052 0B43     		orrs	r3, r3, r1
+ 292 0054 4360     		str	r3, [r0, #4]
+ 293 0056 7047     		bx	lr
+ 294              	.L31:
+ 295 0058 7047     		bx	lr
+ 296              	.L25:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s 			page 6
+
+
+ 297 005a 11F00F0F 		tst	r1, #15
+ 298 005e 05D0     		beq	.L24
+ 299 0060 012A     		cmp	r2, #1
+ 300 0062 F5D0     		beq	.L27
+ 301              	.L29:
+ 302 0064 4368     		ldr	r3, [r0, #4]
+ 303 0066 23EA0103 		bic	r3, r3, r1
+ 304 006a 4360     		str	r3, [r0, #4]
+ 305              	.L24:
+ 306 006c 7047     		bx	lr
+ 308              		.section	.text.UART_GetFlagState,"ax",%progbits
+ 309              		.align	1
+ 310              		.global	UART_GetFlagState
+ 311              		.syntax unified
+ 312              		.thumb
+ 313              		.thumb_func
+ 315              	UART_GetFlagState:
+ 316              		@ args = 0, pretend = 0, frame = 0
+ 317              		@ frame_needed = 0, uses_anonymous_args = 0
+ 318              		@ link register save eliminated.
+ 319 0000 B1F5807F 		cmp	r1, #256
+ 320 0004 05D0     		beq	.L33
+ 321 0006 4369     		ldr	r3, [r0, #20]
+ 322 0008 0B42     		tst	r3, r1
+ 323 000a 14BF     		ite	ne
+ 324 000c 0120     		movne	r0, #1
+ 325 000e 0020     		moveq	r0, #0
+ 326 0010 7047     		bx	lr
+ 327              	.L33:
+ 328 0012 406C     		ldr	r0, [r0, #68]
+ 329 0014 00F00100 		and	r0, r0, #1
+ 330 0018 7047     		bx	lr
+ 332              		.section	.text.UART_LoopBackCmd,"ax",%progbits
+ 333              		.align	1
+ 334              		.global	UART_LoopBackCmd
+ 335              		.syntax unified
+ 336              		.thumb
+ 337              		.thumb_func
+ 339              	UART_LoopBackCmd:
+ 340              		@ args = 0, pretend = 0, frame = 0
+ 341              		@ frame_needed = 0, uses_anonymous_args = 0
+ 342              		@ link register save eliminated.
+ 343 0000 0129     		cmp	r1, #1
+ 344 0002 0369     		ldr	r3, [r0, #16]
+ 345 0004 0CBF     		ite	eq
+ 346 0006 43F01003 		orreq	r3, r3, #16
+ 347 000a 23F01003 		bicne	r3, r3, #16
+ 348 000e 0361     		str	r3, [r0, #16]
+ 349 0010 7047     		bx	lr
+ 351              		.section	.text.UART_ChangeBaudRate,"ax",%progbits
+ 352              		.align	1
+ 353              		.global	UART_ChangeBaudRate
+ 354              		.syntax unified
+ 355              		.thumb
+ 356              		.thumb_func
+ 358              	UART_ChangeBaudRate:
+ 359              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s 			page 7
+
+
+ 360              		@ frame_needed = 0, uses_anonymous_args = 0
+ 361              		@ link register save eliminated.
+ 362 0000 10B4     		push	{r4}
+ 363 0002 C468     		ldr	r4, [r0, #12]
+ 364 0004 44F08004 		orr	r4, r4, #128
+ 365 0008 C460     		str	r4, [r0, #12]
+ 366 000a 046A     		ldr	r4, [r0, #32]
+ 367 000c 24F0F004 		bic	r4, r4, #240
+ 368 0010 0462     		str	r4, [r0, #32]
+ 369 0012 046A     		ldr	r4, [r0, #32]
+ 370 0014 44EA0214 		orr	r4, r4, r2, lsl #4
+ 371 0018 0462     		str	r4, [r0, #32]
+ 372 001a C269     		ldr	r2, [r0, #28]
+ 373 001c 6FF31A42 		bfc	r2, #16, #11
+ 374 0020 C261     		str	r2, [r0, #28]
+ 375 0022 C269     		ldr	r2, [r0, #28]
+ 376 0024 42EA0342 		orr	r2, r2, r3, lsl #16
+ 377 0028 C261     		str	r2, [r0, #28]
+ 378 002a CBB2     		uxtb	r3, r1
+ 379 002c 0360     		str	r3, [r0]
+ 380 002e 090A     		lsrs	r1, r1, #8
+ 381 0030 4160     		str	r1, [r0, #4]
+ 382 0032 C368     		ldr	r3, [r0, #12]
+ 383 0034 23F08003 		bic	r3, r3, #128
+ 384 0038 C360     		str	r3, [r0, #12]
+ 385 003a 5DF8044B 		ldr	r4, [sp], #4
+ 386 003e 7047     		bx	lr
+ 388              		.section	.text.UART_ChangeParams,"ax",%progbits
+ 389              		.align	1
+ 390              		.global	UART_ChangeParams
+ 391              		.syntax unified
+ 392              		.thumb
+ 393              		.thumb_func
+ 395              	UART_ChangeParams:
+ 396              		@ args = 0, pretend = 0, frame = 0
+ 397              		@ frame_needed = 0, uses_anonymous_args = 0
+ 398              		@ link register save eliminated.
+ 399 0000 1A43     		orrs	r2, r2, r3
+ 400 0002 1143     		orrs	r1, r1, r2
+ 401 0004 C160     		str	r1, [r0, #12]
+ 402 0006 7047     		bx	lr
+ 404              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s 			page 8
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 rtl876x_uart.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:18     .text.UART_Init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:24     .text.UART_Init:00000000 UART_Init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:114    .text.UART_DeInit:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:120    .text.UART_DeInit:00000000 UART_DeInit
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:156    .text.UART_DeInit:0000003c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:166    .text.UART_StructInit:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:172    .text.UART_StructInit:00000000 UART_StructInit
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:200    .text.UART_ReceiveData:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:206    .text.UART_ReceiveData:00000000 UART_ReceiveData
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:224    .text.UART_SendData:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:230    .text.UART_SendData:00000000 UART_SendData
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:248    .text.UART_INTConfig:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:254    .text.UART_INTConfig:00000000 UART_INTConfig
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:309    .text.UART_GetFlagState:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:315    .text.UART_GetFlagState:00000000 UART_GetFlagState
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:333    .text.UART_LoopBackCmd:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:339    .text.UART_LoopBackCmd:00000000 UART_LoopBackCmd
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:352    .text.UART_ChangeBaudRate:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:358    .text.UART_ChangeBaudRate:00000000 UART_ChangeBaudRate
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:389    .text.UART_ChangeParams:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccauzDym.s:395    .text.UART_ChangeParams:00000000 UART_ChangeParams
+
+UNDEFINED SYMBOLS
+RCC_PeriphClockCmd

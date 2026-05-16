@@ -1,0 +1,291 @@
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:44.700 Tool Type: General.
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:44.739 cannot visit register, HKEY_CURRENT_USER.
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:44.739 cannot visit register, HKEY_LOCAL_MACHINE.
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:44.740 cannot visit register, HKEY_CURRENT_USER.
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:44.740 cannot visit register, HKEY_LOCAL_MACHINE.
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:44.740 ReadRegisterKeyIsEnabledOrNot:False
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:45.057 InitUpdateUITimer++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:45.057 InitUpdateUITimer--
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:45.057 Console msg handler set success
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:45.057 ConfigAllSettings++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:45.058 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:45.058 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:45.058 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:45.058 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:45.058 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:45.058 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:45.059 ConfigAllSettings--
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:45.060 UpdateMainDlgItems++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:45.065 UpdateMainDlgItems--
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:51.360 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:51.360 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:51.360 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:51.360 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:59.537 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:59.537 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:59.537 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:12:59.537 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.199 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.199 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.199 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.199 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.200 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.200 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.200 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.200 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.202 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.202 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.202 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.202 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.214 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.214 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.214 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.214 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.215 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.215 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.215 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.215 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.215 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.215 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.215 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:50.215 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:54.548 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:54.548 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:54.548 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:54.548 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:54.548 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:54.548 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:54.550 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:54.550 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:54.550 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:54.550 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:54.550 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:54.550 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:59.818 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:59.818 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:59.818 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:59.818 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:59.818 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:59.818 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:59.818 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:59.818 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:59.818 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:59.818 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:59.818 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:14:59.818 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.318 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.318 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.318 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.318 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.318 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.318 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.318 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.319 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.321 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.321 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.321 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.321 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.333 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.333 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.333 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.333 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.333 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.333 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.333 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.333 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.333 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.333 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.333 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:33.333 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:42.384 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:42.384 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:42.384 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:42.384 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:42.385 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:42.385 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:42.386 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:42.386 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:42.386 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:42.386 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:42.387 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:42.387 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:47.653 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:47.653 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:47.653 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:47.653 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:47.653 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:47.653 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:47.653 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:47.654 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:47.654 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:47.654 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:47.654 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:47.654 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:54.680 MainDlg_FormClosing++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:54.681 ExitAction++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:54.704 MainDlg_FormClosing++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:54.704 ExitAction++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:54.724 MainDlg_FormClosing--
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:15:54.726 MainDlg_FormClosing--
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:56.896 Tool Type: General.
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:56.907 cannot visit register, HKEY_CURRENT_USER.
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:56.907 cannot visit register, HKEY_LOCAL_MACHINE.
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:56.907 cannot visit register, HKEY_CURRENT_USER.
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:56.907 cannot visit register, HKEY_LOCAL_MACHINE.
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:56.907 ReadRegisterKeyIsEnabledOrNot:False
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:57.202 InitUpdateUITimer++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:57.202 InitUpdateUITimer--
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:57.202 Console msg handler set success
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:57.203 ConfigAllSettings++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:57.203 default .ini file exist.
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:57.203 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:57.203 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:57.203 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:57.203 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:57.203 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:57.203 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:57.205 ConfigAllSettings--
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:57.205 UpdateMainDlgItems++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:36:57.211 UpdateMainDlgItems--
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:37:01.660 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:37:01.660 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:37:01.662 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:37:01.662 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:37:04.353 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:37:04.355 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:37:04.355 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:37:04.355 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:38:59.386 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:38:59.386 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:38:59.386 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:38:59.386 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:40:34.761 StartDecode++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:40:34.775 InitUpdateUITimer++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:40:34.775 InitUpdateUITimer--
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:40:34.909 Start DecodeRoutine
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:40:34.909 Start SaveLogRoutine
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:40:34.912 Is Decoding...
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:40:35.263 StartDecode--
+DebugAnalyzer.exe Error: 0 : 2026/05/16-12:41:10.975 System.IO.IOException: 由于线程退出或应用程序请求，已中止 I/O 操作。
+
+   在 System.IO.Ports.InternalResources.WinIOError(Int32 errorCode, String str)
+   在 System.IO.Ports.SerialStream.EndRead(IAsyncResult asyncResult)
+   在 System.IO.Ports.SerialStream.Read(Byte[] array, Int32 offset, Int32 count, Int32 timeout)
+   在 System.IO.Ports.SerialStream.Read(Byte[] array, Int32 offset, Int32 count)
+   在 System.IO.Ports.SerialPort.Read(Byte[] buffer, Int32 offset, Int32 count)
+   在 LogDecodeCoreLib.SerialPortDataReciever.ReadData(Int32 readBlockSize, Byte[]& buffer, Int32& readLength)
+   在 LogDecodeCoreLib.RTLogProcessor.ReadRoutine()
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:10.976 Stop++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:10.976 Stop--
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:10.987 Is continue consume log: False, Is consumed log complete: True
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:10.987 Is continue decode: False, Is decode complete: True
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:10.988 End DecodeRoutine
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:10.990 End ReadRoutine
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:11.018 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:11.019 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:11.019 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:11.019 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:11.019 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:11.019 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:11.019 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:11.019 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:11.021 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:11.021 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:11.021 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:11.021 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:11.240 End SaveLogRoutine
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.088 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.088 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.088 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.088 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.088 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.088 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.090 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.090 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.090 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.090 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.090 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.090 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.148 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.148 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.148 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.148 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.148 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.148 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.148 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.148 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.148 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.148 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.149 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:14.149 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:18.366 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:18.366 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:18.366 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:18.366 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:18.366 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:18.366 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:20.658 StartDecode++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:20.658 InitUpdateUITimer++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:20.658 InitUpdateUITimer--
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:20.721 Start DecodeRoutine
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:20.722 Start SaveLogRoutine
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:20.724 Is Decoding...
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:41:21.065 StartDecode--
+DebugAnalyzer.exe Error: 0 : 2026/05/16-12:55:16.625 System.IO.IOException: 由于线程退出或应用程序请求，已中止 I/O 操作。
+
+   在 System.IO.Ports.InternalResources.WinIOError(Int32 errorCode, String str)
+   在 System.IO.Ports.SerialStream.EndRead(IAsyncResult asyncResult)
+   在 System.IO.Ports.SerialStream.Read(Byte[] array, Int32 offset, Int32 count, Int32 timeout)
+   在 System.IO.Ports.SerialStream.Read(Byte[] array, Int32 offset, Int32 count)
+   在 System.IO.Ports.SerialPort.Read(Byte[] buffer, Int32 offset, Int32 count)
+   在 LogDecodeCoreLib.SerialPortDataReciever.ReadData(Int32 readBlockSize, Byte[]& buffer, Int32& readLength)
+   在 LogDecodeCoreLib.RTLogProcessor.ReadRoutine()
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.625 Stop++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.625 Stop--
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.626 End ReadRoutine
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.631 Is continue consume log: False, Is consumed log complete: True
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.631 Is continue decode: False, Is decode complete: True
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.631 End DecodeRoutine
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.662 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.662 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.662 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.662 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.663 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.663 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.663 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.663 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.664 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.664 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.664 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.664 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.895 End SaveLogRoutine
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.911 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.911 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.911 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.911 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.911 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.911 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.912 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.912 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.912 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.912 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.912 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:16.912 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:20.109 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:20.109 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:20.109 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:20.109 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:20.109 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:20.109 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:20.112 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:20.112 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:20.112 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:20.112 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:20.112 FilterAndGetPortNames: removeCOM5
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:20.112 FilterAndGetPortNames: removeCOM6
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:24.975 MainDlg_FormClosing++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:24.975 ExitAction++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:24.997 MainDlg_FormClosing++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:24.997 ExitAction++
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:25.018 MainDlg_FormClosing--
+DebugAnalyzer.exe Information: 0 : 2026/05/16-12:55:25.020 MainDlg_FormClosing--

@@ -1,0 +1,1125 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"lls_client.c"
+  16              		.text
+  17              		.section	.text.lls_client_write_result_cb,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  23              	lls_client_write_result_cb:
+  24              		@ args = 4, pretend = 0, frame = 24
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+  27 0002 89B0     		sub	sp, sp, #36
+  28 0004 0646     		mov	r6, r0
+  29 0006 1446     		mov	r4, r2
+  30 0008 1D46     		mov	r5, r3
+  31 000a 0F4B     		ldr	r3, .L4
+  32 000c 1F68     		ldr	r7, [r3]
+  33 000e 07EBC007 		add	r7, r7, r0, lsl #3
+  34 0012 0222     		movs	r2, #2
+  35 0014 8DF80C20 		strb	r2, [sp, #12]
+  36 0018 0095     		str	r5, [sp]
+  37 001a 2346     		mov	r3, r4
+  38 001c 0B49     		ldr	r1, .L4+4
+  39 001e 0C48     		ldr	r0, .L4+8
+  40 0020 FFF7FEFF 		bl	log_buffer
+  41 0024 ADF81250 		strh	r5, [sp, #18]	@ movhi
+  42 0028 FB88     		ldrh	r3, [r7, #6]
+  43 002a A342     		cmp	r3, r4
+  44 002c 0AD1     		bne	.L1
+  45 002e 0023     		movs	r3, #0
+  46 0030 8DF81030 		strb	r3, [sp, #16]
+  47 0034 074B     		ldr	r3, .L4+12
+  48 0036 1B68     		ldr	r3, [r3]
+  49 0038 23B1     		cbz	r3, .L1
+  50 003a 03AA     		add	r2, sp, #12
+  51 003c 3146     		mov	r1, r6
+  52 003e 0648     		ldr	r0, .L4+16
+  53 0040 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+  54 0042 9847     		blx	r3
+  55              	.L1:
+  56 0044 09B0     		add	sp, sp, #36
+  57              		@ sp needed
+  58 0046 F0BD     		pop	{r4, r5, r6, r7, pc}
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 2
+
+
+  59              	.L5:
+  60              		.align	2
+  61              	.L4:
+  62 0048 00000000 		.word	lls_table
+  63 004c C0000000 		.word	format.6
+  64 0050 02331021 		.word	554709762
+  65 0054 00000000 		.word	lls_client_cb
+  66 0058 00000000 		.word	lls_client
+  68              		.section	.text.lls_client_read_result_cb,"ax",%progbits
+  69              		.align	1
+  70              		.syntax unified
+  71              		.thumb
+  72              		.thumb_func
+  74              	lls_client_read_result_cb:
+  75              		@ args = 4, pretend = 0, frame = 24
+  76              		@ frame_needed = 0, uses_anonymous_args = 0
+  77 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+  78 0004 88B0     		sub	sp, sp, #32
+  79 0006 0646     		mov	r6, r0
+  80 0008 0C46     		mov	r4, r1
+  81 000a 1546     		mov	r5, r2
+  82 000c 9846     		mov	r8, r3
+  83 000e 144B     		ldr	r3, .L11
+  84 0010 1F68     		ldr	r7, [r3]
+  85 0012 07EBC007 		add	r7, r7, r0, lsl #3
+  86 0016 0123     		movs	r3, #1
+  87 0018 8DF80C30 		strb	r3, [sp, #12]
+  88 001c 0091     		str	r1, [sp]
+  89 001e 1346     		mov	r3, r2
+  90 0020 0222     		movs	r2, #2
+  91 0022 1049     		ldr	r1, .L11+4
+  92 0024 1048     		ldr	r0, .L11+8
+  93 0026 FFF7FEFF 		bl	log_buffer
+  94 002a ADF81C40 		strh	r4, [sp, #28]	@ movhi
+  95 002e FB88     		ldrh	r3, [r7, #6]
+  96 0030 AB42     		cmp	r3, r5
+  97 0032 12D1     		bne	.L6
+  98 0034 0023     		movs	r3, #0
+  99 0036 8DF81030 		strb	r3, [sp, #16]
+ 100 003a 14B9     		cbnz	r4, .L9
+ 101 003c 0E9B     		ldr	r3, [sp, #56]
+ 102 003e 0693     		str	r3, [sp, #24]
+ 103 0040 01E0     		b	.L8
+ 104              	.L9:
+ 105 0042 4FF00008 		mov	r8, #0
+ 106              	.L8:
+ 107 0046 ADF81480 		strh	r8, [sp, #20]	@ movhi
+ 108 004a 084B     		ldr	r3, .L11+12
+ 109 004c 1B68     		ldr	r3, [r3]
+ 110 004e 23B1     		cbz	r3, .L6
+ 111 0050 03AA     		add	r2, sp, #12
+ 112 0052 3146     		mov	r1, r6
+ 113 0054 0648     		ldr	r0, .L11+16
+ 114 0056 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 115 0058 9847     		blx	r3
+ 116              	.L6:
+ 117 005a 08B0     		add	sp, sp, #32
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 3
+
+
+ 118              		@ sp needed
+ 119 005c BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 120              	.L12:
+ 121              		.align	2
+ 122              	.L11:
+ 123 0060 00000000 		.word	lls_table
+ 124 0064 F8000000 		.word	format.7
+ 125 0068 02301021 		.word	554708994
+ 126 006c 00000000 		.word	lls_client_cb
+ 127 0070 00000000 		.word	lls_client
+ 129              		.section	.text.lls_client_discover_result_cb,"ax",%progbits
+ 130              		.align	1
+ 131              		.syntax unified
+ 132              		.thumb
+ 133              		.thumb_func
+ 135              	lls_client_discover_result_cb:
+ 136              		@ args = 0, pretend = 0, frame = 0
+ 137              		@ frame_needed = 0, uses_anonymous_args = 0
+ 138 0000 70B5     		push	{r4, r5, r6, lr}
+ 139 0002 0546     		mov	r5, r0
+ 140 0004 0C46     		mov	r4, r1
+ 141 0006 1646     		mov	r6, r2
+ 142 0008 0B46     		mov	r3, r1
+ 143 000a 0122     		movs	r2, #1
+ 144 000c 1449     		ldr	r1, .L21
+ 145 000e 1548     		ldr	r0, .L21+4
+ 146 0010 FFF7FEFF 		bl	log_buffer
+ 147 0014 144B     		ldr	r3, .L21+8
+ 148 0016 1B68     		ldr	r3, [r3]
+ 149 0018 03EBC502 		add	r2, r3, r5, lsl #3
+ 150 001c 13F83530 		ldrb	r3, [r3, r5, lsl #3]	@ zero_extendqisi2
+ 151 0020 012B     		cmp	r3, #1
+ 152 0022 00D0     		beq	.L20
+ 153              	.L13:
+ 154 0024 70BD     		pop	{r4, r5, r6, pc}
+ 155              	.L20:
+ 156 0026 032C     		cmp	r4, #3
+ 157 0028 11D0     		beq	.L15
+ 158 002a 06D8     		bhi	.L16
+ 159 002c 022C     		cmp	r4, #2
+ 160 002e 08D1     		bne	.L18
+ 161 0030 3388     		ldrh	r3, [r6]
+ 162 0032 5380     		strh	r3, [r2, #2]	@ movhi
+ 163 0034 7388     		ldrh	r3, [r6, #2]
+ 164 0036 9380     		strh	r3, [r2, #4]	@ movhi
+ 165 0038 F4E7     		b	.L13
+ 166              	.L16:
+ 167 003a 043C     		subs	r4, r4, #4
+ 168 003c E4B2     		uxtb	r4, r4
+ 169 003e 012C     		cmp	r4, #1
+ 170 0040 F0D9     		bls	.L13
+ 171              	.L18:
+ 172 0042 0022     		movs	r2, #0
+ 173 0044 0949     		ldr	r1, .L21+12
+ 174 0046 0A48     		ldr	r0, .L21+16
+ 175 0048 FFF7FEFF 		bl	log_buffer
+ 176 004c EAE7     		b	.L13
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 4
+
+
+ 177              	.L15:
+ 178 004e F188     		ldrh	r1, [r6, #6]
+ 179 0050 42F60623 		movw	r3, #10758
+ 180 0054 9942     		cmp	r1, r3
+ 181 0056 E5D1     		bne	.L13
+ 182 0058 B388     		ldrh	r3, [r6, #4]
+ 183 005a D380     		strh	r3, [r2, #6]	@ movhi
+ 184 005c E2E7     		b	.L13
+ 185              	.L22:
+ 186 005e 00BF     		.align	2
+ 187              	.L21:
+ 188 0060 70010000 		.word	format.9
+ 189 0064 02301021 		.word	554708994
+ 190 0068 00000000 		.word	lls_table
+ 191 006c 30010000 		.word	format.8
+ 192 0070 00301021 		.word	554708992
+ 194              		.section	.text.lls_client_disconnect_cb,"ax",%progbits
+ 195              		.align	1
+ 196              		.syntax unified
+ 197              		.thumb
+ 198              		.thumb_func
+ 200              	lls_client_disconnect_cb:
+ 201              		@ args = 0, pretend = 0, frame = 0
+ 202              		@ frame_needed = 0, uses_anonymous_args = 0
+ 203 0000 10B5     		push	{r4, lr}
+ 204 0002 0446     		mov	r4, r0
+ 205 0004 0022     		movs	r2, #0
+ 206 0006 0C49     		ldr	r1, .L28
+ 207 0008 0C48     		ldr	r0, .L28+4
+ 208 000a FFF7FEFF 		bl	log_buffer
+ 209 000e 0C4B     		ldr	r3, .L28+8
+ 210 0010 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 211 0012 A342     		cmp	r3, r4
+ 212 0014 08D9     		bls	.L27
+ 213 0016 0B4B     		ldr	r3, .L28+12
+ 214 0018 1A68     		ldr	r2, [r3]
+ 215 001a 02EBC401 		add	r1, r2, r4, lsl #3
+ 216 001e 0023     		movs	r3, #0
+ 217 0020 42F83430 		str	r3, [r2, r4, lsl #3]	@ unaligned
+ 218 0024 4B60     		str	r3, [r1, #4]	@ unaligned
+ 219              	.L23:
+ 220 0026 10BD     		pop	{r4, pc}
+ 221              	.L27:
+ 222 0028 2346     		mov	r3, r4
+ 223 002a 0122     		movs	r2, #1
+ 224 002c 0649     		ldr	r1, .L28+16
+ 225 002e 0748     		ldr	r0, .L28+20
+ 226 0030 FFF7FEFF 		bl	log_buffer
+ 227 0034 F7E7     		b	.L23
+ 228              	.L29:
+ 229 0036 00BF     		.align	2
+ 230              	.L28:
+ 231 0038 A0000000 		.word	format.5
+ 232 003c 02301021 		.word	554708994
+ 233 0040 00000000 		.word	lls_link_num
+ 234 0044 00000000 		.word	lls_table
+ 235 0048 68000000 		.word	format.4
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 5
+
+
+ 236 004c 00331021 		.word	554709760
+ 238              		.section	.text.lls_client_discover_state_cb,"ax",%progbits
+ 239              		.align	1
+ 240              		.syntax unified
+ 241              		.thumb
+ 242              		.thumb_func
+ 244              	lls_client_discover_state_cb:
+ 245              		@ args = 0, pretend = 0, frame = 24
+ 246              		@ frame_needed = 0, uses_anonymous_args = 0
+ 247 0000 70B5     		push	{r4, r5, r6, lr}
+ 248 0002 86B0     		sub	sp, sp, #24
+ 249 0004 0446     		mov	r4, r0
+ 250 0006 0D46     		mov	r5, r1
+ 251 0008 0023     		movs	r3, #0
+ 252 000a 8DF80430 		strb	r3, [sp, #4]
+ 253 000e 0B46     		mov	r3, r1
+ 254 0010 0122     		movs	r2, #1
+ 255 0012 2849     		ldr	r1, .L40
+ 256 0014 2848     		ldr	r0, .L40+4
+ 257 0016 FFF7FEFF 		bl	log_buffer
+ 258 001a 284B     		ldr	r3, .L40+8
+ 259 001c 1B68     		ldr	r3, [r3]
+ 260 001e 03EBC401 		add	r1, r3, r4, lsl #3
+ 261 0022 13F83420 		ldrb	r2, [r3, r4, lsl #3]	@ zero_extendqisi2
+ 262 0026 012A     		cmp	r2, #1
+ 263 0028 01D0     		beq	.L39
+ 264              	.L30:
+ 265 002a 06B0     		add	sp, sp, #24
+ 266              		@ sp needed
+ 267 002c 70BD     		pop	{r4, r5, r6, pc}
+ 268              	.L39:
+ 269 002e E600     		lsls	r6, r4, #3
+ 270 0030 062D     		cmp	r5, #6
+ 271 0032 22D0     		beq	.L32
+ 272 0034 0B2D     		cmp	r5, #11
+ 273 0036 33D0     		beq	.L33
+ 274 0038 022D     		cmp	r5, #2
+ 275 003a 35D1     		bne	.L34
+ 276 003c 4A88     		ldrh	r2, [r1, #2]
+ 277 003e 0AB9     		cbnz	r2, .L35
+ 278 0040 8A88     		ldrh	r2, [r1, #4]
+ 279 0042 B2B1     		cbz	r2, .L36
+ 280              	.L35:
+ 281 0044 0022     		movs	r2, #0
+ 282 0046 1E49     		ldr	r1, .L40+12
+ 283 0048 1B48     		ldr	r0, .L40+4
+ 284 004a FFF7FEFF 		bl	log_buffer
+ 285 004e 1B4B     		ldr	r3, .L40+8
+ 286 0050 1A68     		ldr	r2, [r3]
+ 287 0052 3244     		add	r2, r2, r6
+ 288 0054 9388     		ldrh	r3, [r2, #4]
+ 289 0056 5288     		ldrh	r2, [r2, #2]
+ 290 0058 1A49     		ldr	r1, .L40+16
+ 291 005a 0978     		ldrb	r1, [r1]	@ zero_extendqisi2
+ 292 005c 2046     		mov	r0, r4
+ 293 005e FFF7FEFF 		bl	client_all_char_discovery
+ 294 0062 0028     		cmp	r0, #0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 6
+
+
+ 295 0064 E1D0     		beq	.L30
+ 296 0066 154B     		ldr	r3, .L40+8
+ 297 0068 1B68     		ldr	r3, [r3]
+ 298 006a 0322     		movs	r2, #3
+ 299 006c 03F83420 		strb	r2, [r3, r4, lsl #3]
+ 300 0070 06E0     		b	.L37
+ 301              	.L36:
+ 302 0072 0322     		movs	r2, #3
+ 303 0074 03F83420 		strb	r2, [r3, r4, lsl #3]
+ 304 0078 02E0     		b	.L37
+ 305              	.L32:
+ 306 007a 0222     		movs	r2, #2
+ 307 007c 03F83420 		strb	r2, [r3, r4, lsl #3]
+ 308              	.L37:
+ 309 0080 114B     		ldr	r3, .L40+20
+ 310 0082 1B68     		ldr	r3, [r3]
+ 311 0084 002B     		cmp	r3, #0
+ 312 0086 D0D0     		beq	.L30
+ 313 0088 0C4A     		ldr	r2, .L40+8
+ 314 008a 1268     		ldr	r2, [r2]
+ 315 008c 12F83420 		ldrb	r2, [r2, r4, lsl #3]	@ zero_extendqisi2
+ 316 0090 8DF80820 		strb	r2, [sp, #8]
+ 317 0094 01AA     		add	r2, sp, #4
+ 318 0096 2146     		mov	r1, r4
+ 319 0098 0A48     		ldr	r0, .L40+16
+ 320 009a 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 321 009c 9847     		blx	r3
+ 322 009e C4E7     		b	.L30
+ 323              	.L33:
+ 324 00a0 0322     		movs	r2, #3
+ 325 00a2 03F83420 		strb	r2, [r3, r4, lsl #3]
+ 326 00a6 EBE7     		b	.L37
+ 327              	.L34:
+ 328 00a8 0022     		movs	r2, #0
+ 329 00aa 0849     		ldr	r1, .L40+24
+ 330 00ac 0848     		ldr	r0, .L40+28
+ 331 00ae FFF7FEFF 		bl	log_buffer
+ 332 00b2 BAE7     		b	.L30
+ 333              	.L41:
+ 334              		.align	2
+ 335              	.L40:
+ 336 00b4 DC010000 		.word	format.11
+ 337 00b8 02301021 		.word	554708994
+ 338 00bc 00000000 		.word	lls_table
+ 339 00c0 10020000 		.word	format.12
+ 340 00c4 00000000 		.word	lls_client
+ 341 00c8 00000000 		.word	lls_client_cb
+ 342 00cc A4010000 		.word	format.10
+ 343 00d0 00301021 		.word	554708992
+ 345              		.section	.text.lls_client_start_discovery,"ax",%progbits
+ 346              		.align	1
+ 347              		.global	lls_client_start_discovery
+ 348              		.syntax unified
+ 349              		.thumb
+ 350              		.thumb_func
+ 352              	lls_client_start_discovery:
+ 353              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 7
+
+
+ 354              		@ frame_needed = 0, uses_anonymous_args = 0
+ 355 0000 10B5     		push	{r4, lr}
+ 356 0002 0446     		mov	r4, r0
+ 357 0004 0022     		movs	r2, #0
+ 358 0006 1349     		ldr	r1, .L47
+ 359 0008 1348     		ldr	r0, .L47+4
+ 360 000a FFF7FEFF 		bl	log_buffer
+ 361 000e 134B     		ldr	r3, .L47+8
+ 362 0010 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 363 0012 A342     		cmp	r3, r4
+ 364 0014 15D9     		bls	.L46
+ 365 0016 124B     		ldr	r3, .L47+12
+ 366 0018 1B68     		ldr	r3, [r3]
+ 367 001a 03EBC402 		add	r2, r3, r4, lsl #3
+ 368 001e 0021     		movs	r1, #0
+ 369 0020 C2F80110 		str	r1, [r2, #1]	@ unaligned
+ 370 0024 5160     		str	r1, [r2, #4]	@ unaligned
+ 371 0026 0122     		movs	r2, #1
+ 372 0028 03F83420 		strb	r2, [r3, r4, lsl #3]
+ 373 002c 41F60302 		movw	r2, #6147
+ 374 0030 0C4B     		ldr	r3, .L47+16
+ 375 0032 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 376 0034 2046     		mov	r0, r4
+ 377 0036 FFF7FEFF 		bl	client_by_uuid_srv_discovery
+ 378 003a B0FA80F0 		clz	r0, r0
+ 379 003e 4009     		lsrs	r0, r0, #5
+ 380              	.L44:
+ 381 0040 10BD     		pop	{r4, pc}
+ 382              	.L46:
+ 383 0042 2346     		mov	r3, r4
+ 384 0044 0122     		movs	r2, #1
+ 385 0046 0849     		ldr	r1, .L47+20
+ 386 0048 0848     		ldr	r0, .L47+24
+ 387 004a FFF7FEFF 		bl	log_buffer
+ 388 004e 0020     		movs	r0, #0
+ 389 0050 F6E7     		b	.L44
+ 390              	.L48:
+ 391 0052 00BF     		.align	2
+ 392              	.L47:
+ 393 0054 D8040000 		.word	format.25
+ 394 0058 02331021 		.word	554709762
+ 395 005c 00000000 		.word	lls_link_num
+ 396 0060 00000000 		.word	lls_table
+ 397 0064 00000000 		.word	lls_client
+ 398 0068 9C040000 		.word	format.24
+ 399 006c 00331021 		.word	554709760
+ 401              		.section	.text.lls_client_read_by_handle,"ax",%progbits
+ 402              		.align	1
+ 403              		.global	lls_client_read_by_handle
+ 404              		.syntax unified
+ 405              		.thumb
+ 406              		.thumb_func
+ 408              	lls_client_read_by_handle:
+ 409              		@ args = 0, pretend = 0, frame = 0
+ 410              		@ frame_needed = 0, uses_anonymous_args = 0
+ 411 0000 08B5     		push	{r3, lr}
+ 412 0002 114B     		ldr	r3, .L57
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 8
+
+
+ 413 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 414 0006 8342     		cmp	r3, r0
+ 415 0008 12D9     		bls	.L56
+ 416 000a C9B9     		cbnz	r1, .L53
+ 417 000c 0F4B     		ldr	r3, .L57+4
+ 418 000e 1B68     		ldr	r3, [r3]
+ 419 0010 03EBC003 		add	r3, r3, r0, lsl #3
+ 420 0014 DA88     		ldrh	r2, [r3, #6]
+ 421 0016 22B1     		cbz	r2, .L52
+ 422 0018 0D4B     		ldr	r3, .L57+8
+ 423 001a 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 424 001c FFF7FEFF 		bl	client_attr_read
+ 425 0020 80B1     		cbz	r0, .L54
+ 426              	.L52:
+ 427 0022 0022     		movs	r2, #0
+ 428 0024 0B49     		ldr	r1, .L57+12
+ 429 0026 0C48     		ldr	r0, .L57+16
+ 430 0028 FFF7FEFF 		bl	log_buffer
+ 431 002c 0020     		movs	r0, #0
+ 432 002e 08E0     		b	.L51
+ 433              	.L56:
+ 434 0030 0346     		mov	r3, r0
+ 435 0032 0122     		movs	r2, #1
+ 436 0034 0949     		ldr	r1, .L57+20
+ 437 0036 0A48     		ldr	r0, .L57+24
+ 438 0038 FFF7FEFF 		bl	log_buffer
+ 439 003c 0020     		movs	r0, #0
+ 440 003e 00E0     		b	.L51
+ 441              	.L53:
+ 442 0040 0020     		movs	r0, #0
+ 443              	.L51:
+ 444 0042 08BD     		pop	{r3, pc}
+ 445              	.L54:
+ 446 0044 0120     		movs	r0, #1
+ 447 0046 FCE7     		b	.L51
+ 448              	.L58:
+ 449              		.align	2
+ 450              	.L57:
+ 451 0048 00000000 		.word	lls_link_num
+ 452 004c 00000000 		.word	lls_table
+ 453 0050 00000000 		.word	lls_client
+ 454 0054 28040000 		.word	format.22
+ 455 0058 01301021 		.word	554708993
+ 456 005c 64040000 		.word	format.23
+ 457 0060 00331021 		.word	554709760
+ 459              		.section	.text.lls_client_read_by_uuid,"ax",%progbits
+ 460              		.align	1
+ 461              		.global	lls_client_read_by_uuid
+ 462              		.syntax unified
+ 463              		.thumb
+ 464              		.thumb_func
+ 466              	lls_client_read_by_uuid:
+ 467              		@ args = 0, pretend = 0, frame = 0
+ 468              		@ frame_needed = 0, uses_anonymous_args = 0
+ 469 0000 00B5     		push	{lr}
+ 470 0002 83B0     		sub	sp, sp, #12
+ 471 0004 114B     		ldr	r3, .L66
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 9
+
+
+ 472 0006 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 473 0008 8342     		cmp	r3, r0
+ 474 000a 04D9     		bls	.L64
+ 475 000c 59B1     		cbz	r1, .L65
+ 476 000e 0020     		movs	r0, #0
+ 477              	.L61:
+ 478 0010 03B0     		add	sp, sp, #12
+ 479              		@ sp needed
+ 480 0012 5DF804FB 		ldr	pc, [sp], #4
+ 481              	.L64:
+ 482 0016 0346     		mov	r3, r0
+ 483 0018 0122     		movs	r2, #1
+ 484 001a 0D49     		ldr	r1, .L66+4
+ 485 001c 0D48     		ldr	r0, .L66+8
+ 486 001e FFF7FEFF 		bl	log_buffer
+ 487 0022 0020     		movs	r0, #0
+ 488 0024 F4E7     		b	.L61
+ 489              	.L65:
+ 490 0026 0C4B     		ldr	r3, .L66+12
+ 491 0028 1A68     		ldr	r2, [r3]
+ 492 002a 02EBC002 		add	r2, r2, r0, lsl #3
+ 493 002e 9388     		ldrh	r3, [r2, #4]
+ 494 0030 5288     		ldrh	r2, [r2, #2]
+ 495 0032 0191     		str	r1, [sp, #4]
+ 496 0034 42F60621 		movw	r1, #10758
+ 497 0038 0091     		str	r1, [sp]
+ 498 003a 0849     		ldr	r1, .L66+16
+ 499 003c 0978     		ldrb	r1, [r1]	@ zero_extendqisi2
+ 500 003e FFF7FEFF 		bl	client_attr_read_using_uuid
+ 501 0042 B0FA80F0 		clz	r0, r0
+ 502 0046 4009     		lsrs	r0, r0, #5
+ 503 0048 E2E7     		b	.L61
+ 504              	.L67:
+ 505 004a 00BF     		.align	2
+ 506              	.L66:
+ 507 004c 00000000 		.word	lls_link_num
+ 508 0050 F0030000 		.word	format.21
+ 509 0054 00331021 		.word	554709760
+ 510 0058 00000000 		.word	lls_table
+ 511 005c 00000000 		.word	lls_client
+ 513              		.section	.text.lls_client_write_char,"ax",%progbits
+ 514              		.align	1
+ 515              		.global	lls_client_write_char
+ 516              		.syntax unified
+ 517              		.thumb
+ 518              		.thumb_func
+ 520              	lls_client_write_char:
+ 521              		@ args = 0, pretend = 0, frame = 0
+ 522              		@ frame_needed = 0, uses_anonymous_args = 0
+ 523 0000 10B5     		push	{r4, lr}
+ 524 0002 82B0     		sub	sp, sp, #8
+ 525 0004 1446     		mov	r4, r2
+ 526 0006 1A46     		mov	r2, r3
+ 527 0008 114B     		ldr	r3, .L75
+ 528 000a 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 529 000c 8342     		cmp	r3, r0
+ 530 000e 14D9     		bls	.L74
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 10
+
+
+ 531 0010 104B     		ldr	r3, .L75+4
+ 532 0012 1B68     		ldr	r3, [r3]
+ 533 0014 03EBC003 		add	r3, r3, r0, lsl #3
+ 534 0018 DB88     		ldrh	r3, [r3, #6]
+ 535 001a 33B1     		cbz	r3, .L71
+ 536 001c 0194     		str	r4, [sp, #4]
+ 537 001e 0091     		str	r1, [sp]
+ 538 0020 0D49     		ldr	r1, .L75+8
+ 539 0022 0978     		ldrb	r1, [r1]	@ zero_extendqisi2
+ 540 0024 FFF7FEFF 		bl	client_attr_write
+ 541 0028 78B1     		cbz	r0, .L72
+ 542              	.L71:
+ 543 002a 0022     		movs	r2, #0
+ 544 002c 0B49     		ldr	r1, .L75+12
+ 545 002e 0C48     		ldr	r0, .L75+16
+ 546 0030 FFF7FEFF 		bl	log_buffer
+ 547 0034 0020     		movs	r0, #0
+ 548              	.L70:
+ 549 0036 02B0     		add	sp, sp, #8
+ 550              		@ sp needed
+ 551 0038 10BD     		pop	{r4, pc}
+ 552              	.L74:
+ 553 003a 0346     		mov	r3, r0
+ 554 003c 0122     		movs	r2, #1
+ 555 003e 0949     		ldr	r1, .L75+20
+ 556 0040 0948     		ldr	r0, .L75+24
+ 557 0042 FFF7FEFF 		bl	log_buffer
+ 558 0046 0020     		movs	r0, #0
+ 559 0048 F5E7     		b	.L70
+ 560              	.L72:
+ 561 004a 0120     		movs	r0, #1
+ 562 004c F3E7     		b	.L70
+ 563              	.L76:
+ 564 004e 00BF     		.align	2
+ 565              	.L75:
+ 566 0050 00000000 		.word	lls_link_num
+ 567 0054 00000000 		.word	lls_table
+ 568 0058 00000000 		.word	lls_client
+ 569 005c 80030000 		.word	format.19
+ 570 0060 01301021 		.word	554708993
+ 571 0064 BC030000 		.word	format.20
+ 572 0068 00331021 		.word	554709760
+ 574              		.section	.text.lls_client_get_hdl_cache,"ax",%progbits
+ 575              		.align	1
+ 576              		.global	lls_client_get_hdl_cache
+ 577              		.syntax unified
+ 578              		.thumb
+ 579              		.thumb_func
+ 581              	lls_client_get_hdl_cache:
+ 582              		@ args = 0, pretend = 0, frame = 0
+ 583              		@ frame_needed = 0, uses_anonymous_args = 0
+ 584 0000 08B5     		push	{r3, lr}
+ 585 0002 164B     		ldr	r3, .L85
+ 586 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 587 0006 8342     		cmp	r3, r0
+ 588 0008 11D9     		bls	.L83
+ 589 000a 154B     		ldr	r3, .L85+4
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 11
+
+
+ 590 000c 1B68     		ldr	r3, [r3]
+ 591 000e 03EBC00C 		add	ip, r3, r0, lsl #3
+ 592 0012 13F83030 		ldrb	r3, [r3, r0, lsl #3]	@ zero_extendqisi2
+ 593 0016 022B     		cmp	r3, #2
+ 594 0018 11D1     		bne	.L84
+ 595 001a 062A     		cmp	r2, #6
+ 596 001c 16D0     		beq	.L81
+ 597 001e 1346     		mov	r3, r2
+ 598 0020 0122     		movs	r2, #1
+ 599 0022 1049     		ldr	r1, .L85+8
+ 600 0024 1048     		ldr	r0, .L85+12
+ 601 0026 FFF7FEFF 		bl	log_buffer
+ 602 002a 0020     		movs	r0, #0
+ 603              	.L79:
+ 604 002c 08BD     		pop	{r3, pc}
+ 605              	.L83:
+ 606 002e 0346     		mov	r3, r0
+ 607 0030 0122     		movs	r2, #1
+ 608 0032 0E49     		ldr	r1, .L85+16
+ 609 0034 0C48     		ldr	r0, .L85+12
+ 610 0036 FFF7FEFF 		bl	log_buffer
+ 611 003a 0020     		movs	r0, #0
+ 612 003c F6E7     		b	.L79
+ 613              	.L84:
+ 614 003e 0122     		movs	r2, #1
+ 615 0040 0B49     		ldr	r1, .L85+20
+ 616 0042 0948     		ldr	r0, .L85+12
+ 617 0044 FFF7FEFF 		bl	log_buffer
+ 618 0048 0020     		movs	r0, #0
+ 619 004a EFE7     		b	.L79
+ 620              	.L81:
+ 621 004c DCF80230 		ldr	r3, [ip, #2]	@ unaligned
+ 622 0050 0B60     		str	r3, [r1]	@ unaligned
+ 623 0052 BCF80630 		ldrh	r3, [ip, #6]	@ unaligned
+ 624 0056 8B80     		strh	r3, [r1, #4]	@ unaligned
+ 625 0058 0120     		movs	r0, #1
+ 626 005a E7E7     		b	.L79
+ 627              	.L86:
+ 628              		.align	2
+ 629              	.L85:
+ 630 005c 00000000 		.word	lls_link_num
+ 631 0060 00000000 		.word	lls_table
+ 632 0064 DC020000 		.word	format.16
+ 633 0068 00331021 		.word	554709760
+ 634 006c 48030000 		.word	format.18
+ 635 0070 10030000 		.word	format.17
+ 637              		.section	.text.lls_client_set_hdl_cache,"ax",%progbits
+ 638              		.align	1
+ 639              		.global	lls_client_set_hdl_cache
+ 640              		.syntax unified
+ 641              		.thumb
+ 642              		.thumb_func
+ 644              	lls_client_set_hdl_cache:
+ 645              		@ args = 0, pretend = 0, frame = 0
+ 646              		@ frame_needed = 0, uses_anonymous_args = 0
+ 647 0000 10B5     		push	{r4, lr}
+ 648 0002 174B     		ldr	r3, .L95
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 12
+
+
+ 649 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 650 0006 8342     		cmp	r3, r0
+ 651 0008 10D9     		bls	.L93
+ 652 000a 164B     		ldr	r3, .L95+4
+ 653 000c 1C68     		ldr	r4, [r3]
+ 654 000e 04EBC00C 		add	ip, r4, r0, lsl #3
+ 655 0012 14F83030 		ldrb	r3, [r4, r0, lsl #3]	@ zero_extendqisi2
+ 656 0016 8BB9     		cbnz	r3, .L94
+ 657 0018 062A     		cmp	r2, #6
+ 658 001a 16D0     		beq	.L91
+ 659 001c 1346     		mov	r3, r2
+ 660 001e 0122     		movs	r2, #1
+ 661 0020 1149     		ldr	r1, .L95+8
+ 662 0022 1248     		ldr	r0, .L95+12
+ 663 0024 FFF7FEFF 		bl	log_buffer
+ 664 0028 0020     		movs	r0, #0
+ 665              	.L89:
+ 666 002a 10BD     		pop	{r4, pc}
+ 667              	.L93:
+ 668 002c 0346     		mov	r3, r0
+ 669 002e 0122     		movs	r2, #1
+ 670 0030 0F49     		ldr	r1, .L95+16
+ 671 0032 0E48     		ldr	r0, .L95+12
+ 672 0034 FFF7FEFF 		bl	log_buffer
+ 673 0038 0020     		movs	r0, #0
+ 674 003a F6E7     		b	.L89
+ 675              	.L94:
+ 676 003c 0122     		movs	r2, #1
+ 677 003e 0D49     		ldr	r1, .L95+20
+ 678 0040 0A48     		ldr	r0, .L95+12
+ 679 0042 FFF7FEFF 		bl	log_buffer
+ 680 0046 0020     		movs	r0, #0
+ 681 0048 EFE7     		b	.L89
+ 682              	.L91:
+ 683 004a 0B68     		ldr	r3, [r1]	@ unaligned
+ 684 004c CCF80230 		str	r3, [ip, #2]	@ unaligned
+ 685 0050 8B88     		ldrh	r3, [r1, #4]	@ unaligned
+ 686 0052 ACF80630 		strh	r3, [ip, #6]	@ unaligned
+ 687 0056 0223     		movs	r3, #2
+ 688 0058 04F83030 		strb	r3, [r4, r0, lsl #3]
+ 689 005c 0120     		movs	r0, #1
+ 690 005e E4E7     		b	.L89
+ 691              	.L96:
+ 692              		.align	2
+ 693              	.L95:
+ 694 0060 00000000 		.word	lls_link_num
+ 695 0064 00000000 		.word	lls_table
+ 696 0068 38020000 		.word	format.13
+ 697 006c 00331021 		.word	554709760
+ 698 0070 A4020000 		.word	format.15
+ 699 0074 6C020000 		.word	format.14
+ 701              		.section	.text.lls_add_client,"ax",%progbits
+ 702              		.align	1
+ 703              		.global	lls_add_client
+ 704              		.syntax unified
+ 705              		.thumb
+ 706              		.thumb_func
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 13
+
+
+ 708              	lls_add_client:
+ 709              		@ args = 0, pretend = 0, frame = 0
+ 710              		@ frame_needed = 0, uses_anonymous_args = 0
+ 711 0000 70B5     		push	{r4, r5, r6, lr}
+ 712 0002 0C46     		mov	r4, r1
+ 713 0004 0229     		cmp	r1, #2
+ 714 0006 1BD8     		bhi	.L102
+ 715 0008 0546     		mov	r5, r0
+ 716 000a 1649     		ldr	r1, .L104
+ 717 000c 1648     		ldr	r0, .L104+4
+ 718 000e FFF7FEFF 		bl	client_register_spec_client_cb
+ 719 0012 E8B1     		cbz	r0, .L103
+ 720 0014 144E     		ldr	r6, .L104+4
+ 721 0016 3378     		ldrb	r3, [r6]	@ zero_extendqisi2
+ 722 0018 0122     		movs	r2, #1
+ 723 001a 1449     		ldr	r1, .L104+8
+ 724 001c 1448     		ldr	r0, .L104+12
+ 725 001e FFF7FEFF 		bl	log_buffer
+ 726 0022 144B     		ldr	r3, .L104+16
+ 727 0024 1D60     		str	r5, [r3]
+ 728 0026 144B     		ldr	r3, .L104+20
+ 729 0028 1C70     		strb	r4, [r3]
+ 730 002a 40F26B23 		movw	r3, #619
+ 731 002e 134A     		ldr	r2, .L104+24
+ 732 0030 E100     		lsls	r1, r4, #3
+ 733 0032 0020     		movs	r0, #0
+ 734 0034 FFF7FEFF 		bl	os_mem_zalloc_intern
+ 735 0038 114B     		ldr	r3, .L104+28
+ 736 003a 1860     		str	r0, [r3]
+ 737 003c 3078     		ldrb	r0, [r6]	@ zero_extendqisi2
+ 738              	.L99:
+ 739 003e 70BD     		pop	{r4, r5, r6, pc}
+ 740              	.L102:
+ 741 0040 0B46     		mov	r3, r1
+ 742 0042 0122     		movs	r2, #1
+ 743 0044 0F49     		ldr	r1, .L104+32
+ 744 0046 1048     		ldr	r0, .L104+36
+ 745 0048 FFF7FEFF 		bl	log_buffer
+ 746 004c FF20     		movs	r0, #255
+ 747 004e F6E7     		b	.L99
+ 748              	.L103:
+ 749 0050 054C     		ldr	r4, .L104+4
+ 750 0052 FF23     		movs	r3, #255
+ 751 0054 2370     		strb	r3, [r4]
+ 752 0056 0022     		movs	r2, #0
+ 753 0058 0C49     		ldr	r1, .L104+40
+ 754 005a 0D48     		ldr	r0, .L104+44
+ 755 005c FFF7FEFF 		bl	log_buffer
+ 756 0060 2078     		ldrb	r0, [r4]	@ zero_extendqisi2
+ 757 0062 ECE7     		b	.L99
+ 758              	.L105:
+ 759              		.align	2
+ 760              	.L104:
+ 761 0064 00000000 		.word	lls_client_cbs
+ 762 0068 00000000 		.word	lls_client
+ 763 006c 00000000 		.word	format.1
+ 764 0070 02301021 		.word	554708994
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 14
+
+
+ 765 0074 00000000 		.word	lls_client_cb
+ 766 0078 00000000 		.word	lls_link_num
+ 767 007c 00000000 		.word	__func__.0
+ 768 0080 00000000 		.word	lls_table
+ 769 0084 40000000 		.word	format.3
+ 770 0088 00331021 		.word	554709760
+ 771 008c 24000000 		.word	format.2
+ 772 0090 00301021 		.word	554708992
+ 774              		.section	.rodata.__func__.0,"a"
+ 775              		.align	2
+ 778              	__func__.0:
+ 779 0000 6C6C735F 		.ascii	"lls_add_client\000"
+ 779      6164645F 
+ 779      636C6965 
+ 779      6E7400
+ 780              		.section	.TRACE,"a"
+ 781              		.align	2
+ 784              	format.1:
+ 785 0000 212A2A6C 		.ascii	"!**lls_add_client: lls_client %d\000"
+ 785      6C735F61 
+ 785      64645F63 
+ 785      6C69656E 
+ 785      743A206C 
+ 786 0021 000000   		.align	2
+ 789              	format.2:
+ 790 0024 2121216C 		.ascii	"!!!lls_add_client failed\000"
+ 790      6C735F61 
+ 790      64645F63 
+ 790      6C69656E 
+ 790      74206661 
+ 791 003d 000000   		.align	2
+ 794              	format.3:
+ 795 0040 2121216C 		.ascii	"!!!lls_add_client: invalid link_num %d\000"
+ 795      6C735F61 
+ 795      64645F63 
+ 795      6C69656E 
+ 795      743A2069 
+ 796              		.global	lls_client_cbs
+ 797              		.section	.rodata.lls_client_cbs,"a"
+ 798              		.align	2
+ 801              	lls_client_cbs:
+ 802 0000 00000000 		.word	lls_client_discover_state_cb
+ 803 0004 00000000 		.word	lls_client_discover_result_cb
+ 804 0008 00000000 		.word	lls_client_read_result_cb
+ 805 000c 00000000 		.word	lls_client_write_result_cb
+ 806 0010 00000000 		.word	0
+ 807 0014 00000000 		.word	lls_client_disconnect_cb
+ 808              		.section	.TRACE
+ 809 0067 00       		.align	2
+ 812              	format.4:
+ 813 0068 2121216C 		.ascii	"!!!lls_client_disconnect_cb: failed invalid conn_id"
+ 813      6C735F63 
+ 813      6C69656E 
+ 813      745F6469 
+ 813      73636F6E 
+ 814 009b 20256400 		.ascii	" %d\000"
+ 815 009f 00       		.align	2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 15
+
+
+ 818              	format.5:
+ 819 00a0 212A2A6C 		.ascii	"!**lls_client_disconnect_cb.\000"
+ 819      6C735F63 
+ 819      6C69656E 
+ 819      745F6469 
+ 819      73636F6E 
+ 820 00bd 000000   		.align	2
+ 823              	format.6:
+ 824 00c0 212A2A6C 		.ascii	"!**lls_client_write_result_cb: handle 0x%x, cause 0"
+ 824      6C735F63 
+ 824      6C69656E 
+ 824      745F7772 
+ 824      6974655F 
+ 825 00f3 78257800 		.ascii	"x%x\000"
+ 826 00f7 00       		.align	2
+ 829              	format.7:
+ 830 00f8 212A2A6C 		.ascii	"!**lls_client_read_result_cb: handle 0x%x, cause 0x"
+ 830      6C735F63 
+ 830      6C69656E 
+ 830      745F7265 
+ 830      61645F72 
+ 831 012b 257800   		.ascii	"%x\000"
+ 832 012e 0000     		.align	2
+ 835              	format.8:
+ 836 0130 2121216C 		.ascii	"!!!lls_handle_discover_result: Invalid Discovery Re"
+ 836      6C735F68 
+ 836      616E646C 
+ 836      655F6469 
+ 836      73636F76 
+ 837 0163 73756C74 		.ascii	"sult Type!\000"
+ 837      20547970 
+ 837      652100
+ 838 016e 0000     		.align	2
+ 841              	format.9:
+ 842 0170 212A2A6C 		.ascii	"!**lls_client_discover_result_cb: result_type %d\000"
+ 842      6C735F63 
+ 842      6C69656E 
+ 842      745F6469 
+ 842      73636F76 
+ 843 01a1 000000   		.align	2
+ 846              	format.10:
+ 847 01a4 2121216C 		.ascii	"!!!lls_handle_discover_state: Invalid Discovery Sta"
+ 847      6C735F68 
+ 847      616E646C 
+ 847      655F6469 
+ 847      73636F76 
+ 848 01d7 74652100 		.ascii	"te!\000"
+ 849 01db 00       		.align	2
+ 852              	format.11:
+ 853 01dc 212A2A6C 		.ascii	"!**lls_client_discover_state_cb: discovery_state %d"
+ 853      6C735F63 
+ 853      6C69656E 
+ 853      745F6469 
+ 853      73636F76 
+ 854 020f 00       		.ascii	"\000"
+ 855              		.align	2
+ 858              	format.12:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 16
+
+
+ 859 0210 212A2A6C 		.ascii	"!**lls_client_start_ias_char_discovery\000"
+ 859      6C735F63 
+ 859      6C69656E 
+ 859      745F7374 
+ 859      6172745F 
+ 860 0237 00       		.align	2
+ 863              	format.13:
+ 864 0238 2121216C 		.ascii	"!!!lls_client_set_hdl_cache: failed invalid len %d\000"
+ 864      6C735F63 
+ 864      6C69656E 
+ 864      745F7365 
+ 864      745F6864 
+ 865 026b 00       		.align	2
+ 868              	format.14:
+ 869 026c 2121216C 		.ascii	"!!!lls_client_set_hdl_cache: failed invalid state %"
+ 869      6C735F63 
+ 869      6C69656E 
+ 869      745F7365 
+ 869      745F6864 
+ 870 029f 6400     		.ascii	"d\000"
+ 871 02a1 000000   		.align	2
+ 874              	format.15:
+ 875 02a4 2121216C 		.ascii	"!!!lls_client_set_hdl_cache: failed invalid conn_id"
+ 875      6C735F63 
+ 875      6C69656E 
+ 875      745F7365 
+ 875      745F6864 
+ 876 02d7 20256400 		.ascii	" %d\000"
+ 877 02db 00       		.align	2
+ 880              	format.16:
+ 881 02dc 2121216C 		.ascii	"!!!lls_client_get_hdl_cache: failed invalid len %d\000"
+ 881      6C735F63 
+ 881      6C69656E 
+ 881      745F6765 
+ 881      745F6864 
+ 882 030f 00       		.align	2
+ 885              	format.17:
+ 886 0310 2121216C 		.ascii	"!!!lls_client_get_hdl_cache: failed invalid state %"
+ 886      6C735F63 
+ 886      6C69656E 
+ 886      745F6765 
+ 886      745F6864 
+ 887 0343 6400     		.ascii	"d\000"
+ 888 0345 000000   		.align	2
+ 891              	format.18:
+ 892 0348 2121216C 		.ascii	"!!!lls_client_get_hdl_cache: failed invalid conn_id"
+ 892      6C735F63 
+ 892      6C69656E 
+ 892      745F6765 
+ 892      745F6864 
+ 893 037b 20256400 		.ascii	" %d\000"
+ 894 037f 00       		.align	2
+ 897              	format.19:
+ 898 0380 21212A6C 		.ascii	"!!*lls_ble_client_write_char: Request fail! Please "
+ 898      6C735F62 
+ 898      6C655F63 
+ 898      6C69656E 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 17
+
+
+ 898      745F7772 
+ 899 03b3 63686563 		.ascii	"check!\000"
+ 899      6B2100
+ 900 03ba 0000     		.align	2
+ 903              	format.20:
+ 904 03bc 2121216C 		.ascii	"!!!lls_client_write_char: failed invalid conn_id %d"
+ 904      6C735F63 
+ 904      6C69656E 
+ 904      745F7772 
+ 904      6974655F 
+ 905 03ef 00       		.ascii	"\000"
+ 906              		.align	2
+ 909              	format.21:
+ 910 03f0 2121216C 		.ascii	"!!!lls_client_read_by_uuid: failed invalid conn_id "
+ 910      6C735F63 
+ 910      6C69656E 
+ 910      745F7265 
+ 910      61645F62 
+ 911 0423 256400   		.ascii	"%d\000"
+ 912 0426 0000     		.align	2
+ 915              	format.22:
+ 916 0428 21212A6C 		.ascii	"!!*lls_client_read_by_handle: Request fail! Please "
+ 916      6C735F63 
+ 916      6C69656E 
+ 916      745F7265 
+ 916      61645F62 
+ 917 045b 63686563 		.ascii	"check!\000"
+ 917      6B2100
+ 918 0462 0000     		.align	2
+ 921              	format.23:
+ 922 0464 2121216C 		.ascii	"!!!lls_client_read_by_handle: failed invalid conn_i"
+ 922      6C735F63 
+ 922      6C69656E 
+ 922      745F7265 
+ 922      61645F62 
+ 923 0497 64202564 		.ascii	"d %d\000"
+ 923      00
+ 924              		.align	2
+ 927              	format.24:
+ 928 049c 2121216C 		.ascii	"!!!lls_client_start_discovery: failed invalid conn_"
+ 928      6C735F63 
+ 928      6C69656E 
+ 928      745F7374 
+ 928      6172745F 
+ 929 04cf 69642025 		.ascii	"id %d\000"
+ 929      6400
+ 930 04d5 000000   		.align	2
+ 933              	format.25:
+ 934 04d8 212A2A6C 		.ascii	"!**lls_client_start_discovery\000"
+ 934      6C735F63 
+ 934      6C69656E 
+ 934      745F7374 
+ 934      6172745F 
+ 935              		.section	.bss.lls_client_cb,"aw",%nobits
+ 936              		.align	2
+ 939              	lls_client_cb:
+ 940 0000 00000000 		.space	4
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 18
+
+
+ 941              		.section	.data.lls_client,"aw"
+ 944              	lls_client:
+ 945 0000 FF       		.byte	-1
+ 946              		.section	.bss.lls_link_num,"aw",%nobits
+ 949              	lls_link_num:
+ 950 0000 00       		.space	1
+ 951              		.section	.bss.lls_table,"aw",%nobits
+ 952              		.align	2
+ 955              	lls_table:
+ 956 0000 00000000 		.space	4
+ 957              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 19
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 lls_client.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:18     .text.lls_client_write_result_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:23     .text.lls_client_write_result_cb:00000000 lls_client_write_result_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:62     .text.lls_client_write_result_cb:00000048 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:955    .bss.lls_table:00000000 lls_table
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:823    .TRACE:000000c0 format.6
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:939    .bss.lls_client_cb:00000000 lls_client_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:944    .data.lls_client:00000000 lls_client
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:69     .text.lls_client_read_result_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:74     .text.lls_client_read_result_cb:00000000 lls_client_read_result_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:123    .text.lls_client_read_result_cb:00000060 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:829    .TRACE:000000f8 format.7
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:130    .text.lls_client_discover_result_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:135    .text.lls_client_discover_result_cb:00000000 lls_client_discover_result_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:188    .text.lls_client_discover_result_cb:00000060 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:841    .TRACE:00000170 format.9
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:835    .TRACE:00000130 format.8
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:195    .text.lls_client_disconnect_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:200    .text.lls_client_disconnect_cb:00000000 lls_client_disconnect_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:231    .text.lls_client_disconnect_cb:00000038 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:818    .TRACE:000000a0 format.5
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:949    .bss.lls_link_num:00000000 lls_link_num
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:812    .TRACE:00000068 format.4
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:239    .text.lls_client_discover_state_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:244    .text.lls_client_discover_state_cb:00000000 lls_client_discover_state_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:336    .text.lls_client_discover_state_cb:000000b4 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:852    .TRACE:000001dc format.11
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:858    .TRACE:00000210 format.12
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:846    .TRACE:000001a4 format.10
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:346    .text.lls_client_start_discovery:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:352    .text.lls_client_start_discovery:00000000 lls_client_start_discovery
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:393    .text.lls_client_start_discovery:00000054 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:933    .TRACE:000004d8 format.25
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:927    .TRACE:0000049c format.24
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:402    .text.lls_client_read_by_handle:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:408    .text.lls_client_read_by_handle:00000000 lls_client_read_by_handle
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:451    .text.lls_client_read_by_handle:00000048 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:915    .TRACE:00000428 format.22
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:921    .TRACE:00000464 format.23
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:460    .text.lls_client_read_by_uuid:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:466    .text.lls_client_read_by_uuid:00000000 lls_client_read_by_uuid
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:507    .text.lls_client_read_by_uuid:0000004c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:909    .TRACE:000003f0 format.21
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:514    .text.lls_client_write_char:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:520    .text.lls_client_write_char:00000000 lls_client_write_char
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:566    .text.lls_client_write_char:00000050 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:897    .TRACE:00000380 format.19
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:903    .TRACE:000003bc format.20
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:575    .text.lls_client_get_hdl_cache:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:581    .text.lls_client_get_hdl_cache:00000000 lls_client_get_hdl_cache
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:630    .text.lls_client_get_hdl_cache:0000005c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:880    .TRACE:000002dc format.16
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:891    .TRACE:00000348 format.18
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:885    .TRACE:00000310 format.17
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:638    .text.lls_client_set_hdl_cache:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:644    .text.lls_client_set_hdl_cache:00000000 lls_client_set_hdl_cache
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s 			page 20
+
+
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:694    .text.lls_client_set_hdl_cache:00000060 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:863    .TRACE:00000238 format.13
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:874    .TRACE:000002a4 format.15
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:868    .TRACE:0000026c format.14
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:702    .text.lls_add_client:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:708    .text.lls_add_client:00000000 lls_add_client
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:761    .text.lls_add_client:00000064 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:801    .rodata.lls_client_cbs:00000000 lls_client_cbs
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:784    .TRACE:00000000 format.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:778    .rodata.__func__.0:00000000 __func__.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:794    .TRACE:00000040 format.3
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:789    .TRACE:00000024 format.2
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:775    .rodata.__func__.0:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:781    .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:798    .rodata.lls_client_cbs:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:936    .bss.lls_client_cb:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:950    .bss.lls_link_num:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfhGgfo.s:952    .bss.lls_table:00000000 $d
+
+UNDEFINED SYMBOLS
+log_buffer
+client_all_char_discovery
+client_by_uuid_srv_discovery
+client_attr_read
+client_attr_read_using_uuid
+client_attr_write
+client_register_spec_client_cb
+os_mem_zalloc_intern

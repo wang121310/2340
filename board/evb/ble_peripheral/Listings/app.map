@@ -1,0 +1,1786 @@
+Component: ARM Compiler 5.06 update 6 (build 750) Tool: armlink [4d35ed]
+
+==============================================================================
+
+Section Cross References
+
+    startup_rtl8762c.o(VECTOR) refers to startup_rtl8762c.o(RESET) for Reset_Handler
+    startup_rtl8762c.o(VECTOR) refers to startup_rtl8762c.o(.text) for NMI_Handler
+    startup_rtl8762c.o(VECTOR) refers to system_rtl8762c.o(.ram.dataon.data) for GPIO_Group3_Handler
+    startup_rtl8762c.o(RESET) refers to system_rtl8762c.o(.app.flash.text) for SystemInit
+    system_rtl8762c.o(.app.flash.text) refers to rand.o(.text) for srand
+    system_rtl8762c.o(.app.flash.text) refers to rand.o(.emb_text) for rand
+    system_rtl8762c.o(.app.flash.text) refers to overlay_mgr.o(.text) for load_overlay
+    system_rtl8762c.o(.app.flash.text) refers to system_rtl8762c.o(.text) for __NVIC_DisableIRQ
+    system_rtl8762c.o(.app.flash.text) refers to system_rtl8762c.o(.bss) for .bss
+    system_rtl8762c.o(.app.flash.text) refers to system_rtl8762c.o(.TRACE) for .TRACE
+    system_rtl8762c.o(.app.flash.text) refers to system_rtl8762c.o(.data) for .data
+    system_rtl8762c.o(.ram.dataon.data) refers to startup_rtl8762c.o(.text) for GPIO3_Handler
+    system_rtl8762c.o(.text) refers to __main.o(!!!main) for __main
+    system_rtl8762c.o(.text) refers to system_rtl8762c.o(.constdata) for .constdata
+    system_rtl8762c.o(.text) refers to system_rtl8762c.o(.data) for .data
+    system_rtl8762c.o(.text) refers to system_rtl8762c.o(.bss) for .bss
+    system_rtl8762c.o(.text) refers to startup_rtl8762c.o(.text) for Default_Handler
+    system_rtl8762c.o(.text) refers to system_rtl8762c.o(.TRACE) for .TRACE
+    system_rtl8762c.o(.app.flash.header) refers to system_rtl8762c.o(.constdata) for app_cb_table
+    system_rtl8762c.o(.constdata) refers to system_rtl8762c.o(.text) for app_cb0_wdg_reset
+    system_rtl8762c.o(.constdata) refers to system_rtl8762c.o(.conststring) for .conststring
+    rtl876x_io_dlps.o(.ram.dataon.data) refers to rtl876x_io_dlps.o(.bss) for .bss
+    rtl876x_io_dlps.o(.ram.dataon.data) refers to rtl876x_io_dlps.o(.TRACE) for .TRACE
+    rtl876x_io_dlps.o(.text) refers to rtl876x_io_dlps.o(.ram.dataon.data) for DLPS_IO_EnterDlpsCb
+    simple_ble_service.o(.text) refers to simple_ble_service.o(.TRACE) for .TRACE
+    simple_ble_service.o(.text) refers to simple_ble_service.o(.bss) for .bss
+    simple_ble_service.o(.text) refers to simple_ble_service.o(.data) for .data
+    simple_ble_service.o(.text) refers to simple_ble_service.o(.constdata) for .constdata
+    simple_ble_service.o(.constdata) refers to simple_ble_service.o(.data) for v1_user_descr
+    simple_ble_service.o(.constdata) refers to simple_ble_service.o(.text) for simp_ble_service_attr_read_cb
+    bas.o(.text) refers to bas.o(.TRACE) for .TRACE
+    bas.o(.text) refers to bas.o(.bss) for .bss
+    bas.o(.text) refers to bas.o(.constdata) for .constdata
+    bas.o(.constdata) refers to bas.o(.text) for bas_attr_read_cb
+    ancs_client.o(.text) refers to ancs_client.o(.bss) for .bss
+    ancs_client.o(.text) refers to ancs_client.o(.TRACE) for .TRACE
+    ancs_client.o(.text) refers to ancs_client.o(.data) for .data
+    ancs_client.o(.text) refers to ancs_client.o(.constdata) for .constdata
+    ancs_client.o(.constdata) refers to ancs_client.o(.text) for ancs_client_discover_state_cb
+    app_task.o(.text) refers to main.o(.text) for driver_init
+    app_task.o(.text) refers to peripheral_app.o(.text) for app_handle_io_msg
+    app_task.o(.text) refers to app_task.o(.constdata) for .constdata
+    app_task.o(.text) refers to app_task.o(.bss) for .bss
+    main.o(.text) refers to simple_ble_service.o(.text) for simp_ble_service_add_service
+    main.o(.text) refers to bas.o(.text) for bas_add_service
+    main.o(.text) refers to rtl876x_io_dlps.o(.text) for DLPS_IORegister
+    main.o(.text) refers to app_task.o(.text) for app_task_init
+    main.o(.text) refers to rand.o(.text) for srand
+    main.o(.text) refers to gap_lib.o(.text) for gap_lib_init
+    main.o(.text) refers to main.o(.constdata) for .constdata
+    main.o(.text) refers to peripheral_app.o(.text) for app_gap_callback
+    main.o(.text) refers to peripheral_app.o(.bss) for simp_srv_id
+    main.o(.text) refers to rtl876x_io_dlps.o(.bss) for User_IO_EnterDlpsCB
+    main.o(.text) refers to system_rtl8762c.o(.bss) for random_seed_value
+    peripheral_app.o(.text) refers to gap_lib_patch.o(.text) for le_bond_just_work_confirm
+    peripheral_app.o(.text) refers to peripheral_app.o(.TRACE) for .TRACE
+    peripheral_app.o(.text) refers to peripheral_app.o(.bss) for .bss
+    peripheral_app.o(.text) refers to simple_ble_service.o(.text) for simp_ble_service_set_parameter
+    peripheral_app.o(.text) refers to bas.o(.text) for bas_set_parameter
+    overlay_mgr.o(.text) refers to overlay_mgr.o(.data) for .data
+    overlay_mgr.o(.text) refers to overlay_mgr.o(.bss) for .bss
+    overlay_mgr.o(.data) refers to overlay_mgr.o(.conststring) for .conststring
+    gap_lib.o(.text) refers to gap_vendor_cmd.o(.text) for le_handle_vendor_cmd_rsp
+    gap_lib.o(.text) refers to gap_lib_patch.o(.text) for le_handle_sw_reset_rsp
+    gap_lib.o(.text) refers to gap_lib.o(.TRACE) for .TRACE
+    gap_lib_patch.o(.text) refers to rand.o(.emb_text) for rand
+    gap_lib_patch.o(.text) refers to gap_lib_patch.o(.TRACE) for .TRACE
+    gap_lib_patch.o(.text) refers to gap_lib_patch.o(.constdata) for .constdata
+    gap_vendor_cmd.o(.text) refers to gap_vendor_cmd.o(.bss) for .bss
+    rand.o(.emb_text) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000000D) for __rt_lib_init_rand_2
+    rand.o(.emb_text) refers to rand.o(.text) for _rand_init
+    rand.o(.emb_text) refers to rand.o(.bss) for _random_number_data
+    rand.o(.text) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000000D) for __rt_lib_init_rand_2
+    rand.o(.text) refers to rand.o(.bss) for .bss
+    rand.o(.bss) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000000D) for __rt_lib_init_rand_2
+    __main.o(!!!main) refers to __rtentry.o(.ARM.Collect$$rtentry$$00000000) for __rt_entry
+    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000A) for __rt_entry_li
+    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000D) for __rt_entry_main
+    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000C) for __rt_entry_postli_1
+    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$00000009) for __rt_entry_postsh_1
+    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$00000002) for __rt_entry_presh_1
+    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry4.o(.ARM.Collect$$rtentry$$00000004) for __rt_entry_sh
+    libinit2.o(.ARM.Collect$$libinit$$00000001) refers to fpinit.o(x$fpl$fpinit) for _fp_init
+    libinit2.o(.ARM.Collect$$libinit$$0000000D) refers (Weak) to rand.o(.text) for _rand_init
+    libinit2.o(.ARM.Collect$$libinit$$00000010) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
+    libinit2.o(.ARM.Collect$$libinit$$00000012) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
+    libinit2.o(.ARM.Collect$$libinit$$00000014) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
+    libinit2.o(.ARM.Collect$$libinit$$00000016) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
+    libinit2.o(.ARM.Collect$$libinit$$00000018) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
+    libinit2.o(.ARM.Collect$$libinit$$00000026) refers to argv_veneer.o(.emb_text) for __ARM_argv_veneer
+    libinit2.o(.ARM.Collect$$libinit$$00000027) refers to argv_veneer.o(.emb_text) for __ARM_argv_veneer
+    __rtentry2.o(.ARM.Collect$$rtentry$$00000008) refers to boardinit2.o(.text) for _platform_post_stackheap_init
+    __rtentry2.o(.ARM.Collect$$rtentry$$0000000A) refers to libinit.o(.ARM.Collect$$libinit$$00000000) for __rt_lib_init
+    __rtentry2.o(.ARM.Collect$$rtentry$$0000000B) refers to boardinit3.o(.text) for _platform_post_lib_init
+    __rtentry2.o(.ARM.Collect$$rtentry$$0000000D) refers to main.o(.text) for main
+    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$00000001) for .ARM.Collect$$rtentry$$00000001
+    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$00000008) for .ARM.Collect$$rtentry$$00000008
+    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$0000000A) for .ARM.Collect$$rtentry$$0000000A
+    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$0000000B) for .ARM.Collect$$rtentry$$0000000B
+    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$0000000D) for .ARM.Collect$$rtentry$$0000000D
+    __rtentry4.o(.ARM.Collect$$rtentry$$00000004) refers to startup_rtl8762c.o(.text) for __user_setup_stackheap
+    __rtentry4.o(.ARM.exidx) refers to __rtentry4.o(.ARM.Collect$$rtentry$$00000004) for .ARM.Collect$$rtentry$$00000004
+    argv_veneer.o(.emb_text) refers to no_argv.o(.text) for __ARM_get_argv
+    _get_argv_nomalloc.o(.text) refers (Special) to hrguard.o(.text) for __heap_region$guard
+    _get_argv_nomalloc.o(.text) refers to defsig_rtmem_outer.o(.text) for __rt_SIGRTMEM
+    _get_argv_nomalloc.o(.text) refers to sys_command.o(.text) for _sys_command_string
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000002E) for __rt_lib_init_alloca_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000002C) for __rt_lib_init_argv_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000001B) for __rt_lib_init_atexit_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000021) for __rt_lib_init_clock_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000032) for __rt_lib_init_cpp_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000030) for __rt_lib_init_exceptions_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000001) for __rt_lib_init_fp_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000001F) for __rt_lib_init_fp_trap_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000023) for __rt_lib_init_getenv_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000000A) for __rt_lib_init_heap_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000011) for __rt_lib_init_lc_collate_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000013) for __rt_lib_init_lc_ctype_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000015) for __rt_lib_init_lc_monetary_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000017) for __rt_lib_init_lc_numeric_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000019) for __rt_lib_init_lc_time_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000004) for __rt_lib_init_preinit_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000000E) for __rt_lib_init_rand_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000033) for __rt_lib_init_return
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000001D) for __rt_lib_init_signal_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000025) for __rt_lib_init_stdio_1
+    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000000C) for __rt_lib_init_user_alloc_1
+    sys_command.o(.text) refers (Special) to use_no_semi.o(.text) for __I$use$semihosting
+    sys_command.o(.text) refers (Special) to indicate_semi.o(.text) for __semihosting_library_function
+    defsig_rtmem_outer.o(.text) refers to defsig_rtmem_inner.o(.text) for __rt_SIGRTMEM_inner
+    defsig_rtmem_outer.o(.text) refers to defsig_exit.o(.text) for __sig_exit
+    defsig_rtmem_formal.o(.text) refers to rt_raise.o(.text) for __rt_raise
+    rt_raise.o(.text) refers to __raise.o(.text) for __raise
+    rt_raise.o(.text) refers to sys_exit.o(.text) for _sys_exit
+    defsig_exit.o(.text) refers to sys_exit.o(.text) for _sys_exit
+    defsig_rtmem_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    sys_exit.o(.text) refers (Special) to use_no_semi.o(.text) for __I$use$semihosting
+    sys_exit.o(.text) refers (Special) to indicate_semi.o(.text) for __semihosting_library_function
+    __raise.o(.text) refers to defsig.o(CL$$defsig) for __default_signal_handler
+    defsig_general.o(.text) refers to sys_wrch.o(.text) for _ttywrch
+    sys_wrch.o(.text) refers (Special) to use_no_semi.o(.text) for __I$use$semihosting
+    sys_wrch.o(.text) refers (Special) to indicate_semi.o(.text) for __semihosting_library_function
+    defsig.o(CL$$defsig) refers to defsig_rtmem_inner.o(.text) for __rt_SIGRTMEM_inner
+    defsig_abrt_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    defsig_fpe_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    defsig_rtred_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    defsig_stak_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    defsig_pvfn_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    defsig_cppl_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    defsig_segv_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    defsig_other.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+
+
+==============================================================================
+
+Removing Unused input sections from the image.
+
+    Removing system_rtl8762c.o(.rev16_text), (4 bytes).
+    Removing system_rtl8762c.o(.revsh_text), (4 bytes).
+    Removing system_rtl8762c.o(.rrx_text), (6 bytes).
+    Removing rtl876x_io_dlps.o(.rev16_text), (4 bytes).
+    Removing rtl876x_io_dlps.o(.revsh_text), (4 bytes).
+    Removing rtl876x_io_dlps.o(.rrx_text), (6 bytes).
+    Removing ancs_client.o(.text), (1640 bytes).
+    Removing ancs_client.o(.bss), (12 bytes).
+    Removing ancs_client.o(.constdata), (106 bytes).
+    Removing ancs_client.o(.data), (17 bytes).
+    Removing main.o(.rev16_text), (4 bytes).
+    Removing main.o(.revsh_text), (4 bytes).
+    Removing main.o(.rrx_text), (6 bytes).
+
+13 unused section(s) (total 1817 bytes) removed from the image.
+
+==============================================================================
+
+Image Symbol Table
+
+    Local Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit2.o ABSOLUTE
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit3.o ABSOLUTE
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit1.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry4.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry2.o ABSOLUTE
+    ../clib/angel/rt.s                       0x00000000   Number         0  rt_raise.o ABSOLUTE
+    ../clib/angel/startup.s                  0x00000000   Number         0  __main.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  indicate_semi.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  use_no_semi.o ABSOLUTE
+    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_command.o ABSOLUTE
+    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_exit.o ABSOLUTE
+    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_wrch.o ABSOLUTE
+    ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
+    ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
+    ../clib/armsys.c                         0x00000000   Number         0  no_argv.o ABSOLUTE
+    ../clib/armsys.c                         0x00000000   Number         0  _get_argv_nomalloc.o ABSOLUTE
+    ../clib/heapalloc.c                      0x00000000   Number         0  hrguard.o ABSOLUTE
+    ../clib/libinit.s                        0x00000000   Number         0  libinit.o ABSOLUTE
+    ../clib/libinit.s                        0x00000000   Number         0  libinit2.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_fpe_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtred_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_stak_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_pvfn_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_cppl_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_exit.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_formal.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_outer.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_other.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_general.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  __raise.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_abrt_inner.o ABSOLUTE
+    ../clib/signal.s                         0x00000000   Number         0  defsig.o ABSOLUTE
+    ../clib/stdlib.c                         0x00000000   Number         0  rand.o ABSOLUTE
+    ../clib/stdlib.c                         0x00000000   Number         0  rand.o ABSOLUTE
+    ../fplib/fpinit.s                        0x00000000   Number         0  fpinit.o ABSOLUTE
+    ..\..\..\src\app\gap_lib\8762\common\gap_lib_patch.c 0x00000000   Number         0  gap_lib_patch.o ABSOLUTE
+    ..\..\..\src\app\gap_lib\extension\gap_vendor_cmd.c 0x00000000   Number         0  gap_vendor_cmd.o ABSOLUTE
+    ..\..\..\src\app\gap_lib\gap_lib\gap_lib.c 0x00000000   Number         0  gap_lib.o ABSOLUTE
+    ..\..\..\src\ble\profile\client\ancs_client.c 0x00000000   Number         0  ancs_client.o ABSOLUTE
+    ..\..\..\src\ble\profile\server\bas.c    0x00000000   Number         0  bas.o ABSOLUTE
+    ..\..\..\src\ble\profile\server\simple_ble_service.c 0x00000000   Number         0  simple_ble_service.o ABSOLUTE
+    ..\..\..\src\mcu\peripheral\rtl876x_io_dlps.c 0x00000000   Number         0  rtl876x_io_dlps.o ABSOLUTE
+    ..\..\..\src\mcu\rtl876x\overlay_mgr.c   0x00000000   Number         0  overlay_mgr.o ABSOLUTE
+    ..\..\..\src\mcu\rtl876x\system_rtl8762c.c 0x00000000   Number         0  system_rtl8762c.o ABSOLUTE
+    ..\..\..\src\sample\ble_peripheral\ancs.c 0x00000000   Number         0  ancs.o ABSOLUTE
+    ..\..\..\src\sample\ble_peripheral\app_task.c 0x00000000   Number         0  app_task.o ABSOLUTE
+    ..\..\..\src\sample\ble_peripheral\main.c 0x00000000   Number         0  main.o ABSOLUTE
+    ..\..\..\src\sample\ble_peripheral\peripheral_app.c 0x00000000   Number         0  peripheral_app.o ABSOLUTE
+    ..\\..\\..\\src\\mcu\\peripheral\\rtl876x_io_dlps.c 0x00000000   Number         0  rtl876x_io_dlps.o ABSOLUTE
+    ..\\..\\..\\src\\mcu\\rtl876x\\arm\\startup_rtl8762c.s 0x00000000   Number         0  startup_rtl8762c.o ABSOLUTE
+    ..\\..\\..\\src\\mcu\\rtl876x\\system_rtl8762c.c 0x00000000   Number         0  system_rtl8762c.o ABSOLUTE
+    ..\\..\\..\\src\\sample\\ble_peripheral\\main.c 0x00000000   Number         0  main.o ABSOLUTE
+    VECTOR                                   0x00200000   Section      244  startup_rtl8762c.o(VECTOR)
+    .ARM.Collect$$libinit$$00000000          0x00207c00   Section        2  libinit.o(.ARM.Collect$$libinit$$00000000)
+    .ARM.Collect$$libinit$$00000001          0x00207c02   Section        4  libinit2.o(.ARM.Collect$$libinit$$00000001)
+    .ARM.Collect$$libinit$$00000004          0x00207c06   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000004)
+    .ARM.Collect$$libinit$$0000000A          0x00207c06   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000000A)
+    .ARM.Collect$$libinit$$0000000C          0x00207c06   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000000C)
+    .ARM.Collect$$libinit$$0000000D          0x00207c06   Section        4  libinit2.o(.ARM.Collect$$libinit$$0000000D)
+    .ARM.Collect$$libinit$$0000000E          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000000E)
+    .ARM.Collect$$libinit$$00000011          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000011)
+    .ARM.Collect$$libinit$$00000013          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000013)
+    .ARM.Collect$$libinit$$00000015          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000015)
+    .ARM.Collect$$libinit$$00000017          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000017)
+    .ARM.Collect$$libinit$$00000019          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000019)
+    .ARM.Collect$$libinit$$0000001B          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000001B)
+    .ARM.Collect$$libinit$$0000001D          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000001D)
+    .ARM.Collect$$libinit$$0000001F          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000001F)
+    .ARM.Collect$$libinit$$00000021          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000021)
+    .ARM.Collect$$libinit$$00000023          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000023)
+    .ARM.Collect$$libinit$$00000025          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000025)
+    .ARM.Collect$$libinit$$0000002C          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000002C)
+    .ARM.Collect$$libinit$$0000002E          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000002E)
+    .ARM.Collect$$libinit$$00000030          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000030)
+    .ARM.Collect$$libinit$$00000032          0x00207c0a   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000032)
+    .ARM.Collect$$libinit$$00000033          0x00207c0a   Section        2  libinit2.o(.ARM.Collect$$libinit$$00000033)
+    .ARM.Collect$$rtentry$$00000000          0x00207c0c   Section        0  __rtentry.o(.ARM.Collect$$rtentry$$00000000)
+    .ARM.Collect$$rtentry$$00000002          0x00207c0c   Section        0  __rtentry2.o(.ARM.Collect$$rtentry$$00000002)
+    .ARM.Collect$$rtentry$$00000004          0x00207c0c   Section        6  __rtentry4.o(.ARM.Collect$$rtentry$$00000004)
+    .ARM.Collect$$rtentry$$00000009          0x00207c12   Section        0  __rtentry2.o(.ARM.Collect$$rtentry$$00000009)
+    .ARM.Collect$$rtentry$$0000000A          0x00207c12   Section        4  __rtentry2.o(.ARM.Collect$$rtentry$$0000000A)
+    .ARM.Collect$$rtentry$$0000000C          0x00207c16   Section        0  __rtentry2.o(.ARM.Collect$$rtentry$$0000000C)
+    .ARM.Collect$$rtentry$$0000000D          0x00207c16   Section        8  __rtentry2.o(.ARM.Collect$$rtentry$$0000000D)
+    .emb_text                                0x00207c20   Section       52  rand.o(.emb_text)
+    .ram.dataon.data                         0x00207c54   Section        0  system_rtl8762c.o(.ram.dataon.data)
+    .ram.dataon.data                         0x00207d78   Section        0  rtl876x_io_dlps.o(.ram.dataon.data)
+    .text                                    0x00207f20   Section       80  startup_rtl8762c.o(.text)
+    $v0                                      0x00207f20   Number         0  startup_rtl8762c.o(.text)
+    DEFAULT_HANDLER_TXT                      0x00207f32   Data           0  startup_rtl8762c.o(.text)
+    .text                                    0x00207f70   Section        0  system_rtl8762c.o(.text)
+    __NVIC_DisableIRQ                        0x002080e9 * Thumb Code    34  system_rtl8762c.o(.text)
+    AppUpdateVectorTable                     0x0020810b * Thumb Code   184  system_rtl8762c.o(.text)
+    .text                                    0x00208230   Section        0  rtl876x_io_dlps.o(.text)
+    .text                                    0x00208250   Section        0  simple_ble_service.o(.text)
+    .text                                    0x00208484   Section        0  bas.o(.text)
+    .text                                    0x002085f0   Section        0  app_task.o(.text)
+    .text                                    0x00208694   Section        0  main.o(.text)
+    .text                                    0x0020887c   Section        0  peripheral_app.o(.text)
+    .text                                    0x00208d9c   Section        0  overlay_mgr.o(.text)
+    .text                                    0x00208e18   Section        0  gap_lib.o(.text)
+    .text                                    0x00208f30   Section        0  gap_lib_patch.o(.text)
+    .text                                    0x002098f8   Section        0  gap_vendor_cmd.o(.text)
+    .text                                    0x00209d20   Section        0  rand.o(.text)
+    x$fpl$fpinit                             0x00209d5c   Section       10  fpinit.o(x$fpl$fpinit)
+    $v0                                      0x00209d5c   Number         0  fpinit.o(x$fpl$fpinit)
+    .constdata                               0x00209d68   Section       36  system_rtl8762c.o(.constdata)
+    .constdata                               0x00209d8c   Section      268  system_rtl8762c.o(.constdata)
+    __func__                                 0x00209d8c   Data           7  system_rtl8762c.o(.constdata)
+    __func__                                 0x00209d93   Data           7  system_rtl8762c.o(.constdata)
+    __func__                                 0x00209d9a   Data           8  system_rtl8762c.o(.constdata)
+    .constdata                               0x00209e98   Section      348  simple_ble_service.o(.constdata)
+    .constdata                               0x00209ff4   Section      124  bas.o(.constdata)
+    bas_attr_tbl                             0x00209ff4   Data         112  bas.o(.constdata)
+    .constdata                               0x0020a070   Section       14  app_task.o(.constdata)
+    __func__                                 0x0020a070   Data          14  app_task.o(.constdata)
+    .constdata                               0x0020a080   Section       68  main.o(.constdata)
+    scan_rsp_data                            0x0020a080   Data           4  main.o(.constdata)
+    adv_data                                 0x0020a084   Data          23  main.o(.constdata)
+    .constdata                               0x0020a0c4   Section       84  gap_lib_patch.o(.constdata)
+    __func__                                 0x0020a0c4   Data          23  gap_lib_patch.o(.constdata)
+    __func__                                 0x0020a0db   Data          32  gap_lib_patch.o(.constdata)
+    __func__                                 0x0020a0fb   Data          29  gap_lib_patch.o(.constdata)
+    .conststring                             0x0020a118   Section      544  system_rtl8762c.o(.conststring)
+    .conststring                             0x0020a338   Section       25  overlay_mgr.o(.conststring)
+    .data                                    0x0020a354   Section        4  system_rtl8762c.o(.data)
+    .data                                    0x0020a358   Section        2  simple_ble_service.o(.data)
+    simple_char_read_len                     0x0020a358   Data           2  simple_ble_service.o(.data)
+    .data                                    0x0020a35a   Section       23  simple_ble_service.o(.data)
+    .data                                    0x0020a374   Section      108  overlay_mgr.o(.data)
+    overlay_sections                         0x0020a374   Data         108  overlay_mgr.o(.data)
+    .bss                                     0x0020a3e0   Section       35  system_rtl8762c.o(.bss)
+    euid                                     0x0020a3f4   Data          15  system_rtl8762c.o(.bss)
+    .bss                                     0x0020a404   Section      184  rtl876x_io_dlps.o(.bss)
+    .bss                                     0x0020a4bc   Section      308  simple_ble_service.o(.bss)
+    pfn_simp_ble_service_cb                  0x0020a4c0   Data           4  simple_ble_service.o(.bss)
+    simple_char_read_value                   0x0020a4c4   Data         300  simple_ble_service.o(.bss)
+    .bss                                     0x0020a5f0   Section        8  bas.o(.bss)
+    battery_level                            0x0020a5f0   Data           1  bas.o(.bss)
+    bas_read_battery_level_pending           0x0020a5f1   Data           1  bas.o(.bss)
+    pfn_bas_cb                               0x0020a5f4   Data           4  bas.o(.bss)
+    .bss                                     0x0020a5f8   Section       12  app_task.o(.bss)
+    .bss                                     0x0020a604   Section        4  peripheral_app.o(.bss)
+    .bss                                     0x0020a608   Section        8  overlay_mgr.o(.bss)
+    .bss                                     0x0020a610   Section        4  gap_vendor_cmd.o(.bss)
+    .bss                                     0x0020a614   Section      228  rand.o(.bss)
+    .app.flash.header                        0x0080e000   Section     1024  system_rtl8762c.o(.app.flash.header)
+    __tagsym$$used                           0x0080e000   Number         0  system_rtl8762c.o(.app.flash.header)
+    __tagsym$$used                           0x0080e1e0   Number         0  system_rtl8762c.o(.app.flash.header)
+    RESET                                    0x0080e400   Section        8  startup_rtl8762c.o(RESET)
+    $v0                                      0x0080e400   Number         0  startup_rtl8762c.o(RESET)
+    !!!main                                  0x0080e408   Section        8  __main.o(!!!main)
+    .app.flash.text                          0x0080e410   Section        0  system_rtl8762c.o(.app.flash.text)
+    .TRACE                                   0x08800000   Section      378  system_rtl8762c.o(.TRACE)
+    __tagsym$$used                           0x08800000   Number         0  system_rtl8762c.o(.TRACE)
+    format                                   0x08800000   Data          57  system_rtl8762c.o(.TRACE)
+    __tagsym$$used                           0x0880003c   Number         0  system_rtl8762c.o(.TRACE)
+    format                                   0x0880003c   Data          51  system_rtl8762c.o(.TRACE)
+    __tagsym$$used                           0x08800070   Number         0  system_rtl8762c.o(.TRACE)
+    format                                   0x08800070   Data          39  system_rtl8762c.o(.TRACE)
+    __tagsym$$used                           0x08800098   Number         0  system_rtl8762c.o(.TRACE)
+    format                                   0x08800098   Data          61  system_rtl8762c.o(.TRACE)
+    __tagsym$$used                           0x088000d8   Number         0  system_rtl8762c.o(.TRACE)
+    format                                   0x088000d8   Data          54  system_rtl8762c.o(.TRACE)
+    __tagsym$$used                           0x08800110   Number         0  system_rtl8762c.o(.TRACE)
+    format                                   0x08800110   Data          31  system_rtl8762c.o(.TRACE)
+    __tagsym$$used                           0x08800130   Number         0  system_rtl8762c.o(.TRACE)
+    format                                   0x08800130   Data          34  system_rtl8762c.o(.TRACE)
+    __tagsym$$used                           0x08800154   Number         0  system_rtl8762c.o(.TRACE)
+    format                                   0x08800154   Data          38  system_rtl8762c.o(.TRACE)
+    .TRACE                                   0x0880017c   Section       42  rtl876x_io_dlps.o(.TRACE)
+    __tagsym$$used                           0x0880017c   Number         0  rtl876x_io_dlps.o(.TRACE)
+    format                                   0x0880017c   Data          42  rtl876x_io_dlps.o(.TRACE)
+    .TRACE                                   0x088001a8   Section      494  simple_ble_service.o(.TRACE)
+    __tagsym$$used                           0x088001a8   Number         0  simple_ble_service.o(.TRACE)
+    format                                   0x088001a8   Data          41  simple_ble_service.o(.TRACE)
+    __tagsym$$used                           0x088001d4   Number         0  simple_ble_service.o(.TRACE)
+    format                                   0x088001d4   Data          59  simple_ble_service.o(.TRACE)
+    __tagsym$$used                           0x08800210   Number         0  simple_ble_service.o(.TRACE)
+    format                                   0x08800210   Data          87  simple_ble_service.o(.TRACE)
+    __tagsym$$used                           0x08800268   Number         0  simple_ble_service.o(.TRACE)
+    format                                   0x08800268   Data          52  simple_ble_service.o(.TRACE)
+    __tagsym$$used                           0x0880029c   Number         0  simple_ble_service.o(.TRACE)
+    format                                   0x0880029c   Data          70  simple_ble_service.o(.TRACE)
+    __tagsym$$used                           0x088002e4   Number         0  simple_ble_service.o(.TRACE)
+    format                                   0x088002e4   Data          35  simple_ble_service.o(.TRACE)
+    __tagsym$$used                           0x08800308   Number         0  simple_ble_service.o(.TRACE)
+    format                                   0x08800308   Data          37  simple_ble_service.o(.TRACE)
+    __tagsym$$used                           0x08800330   Number         0  simple_ble_service.o(.TRACE)
+    format                                   0x08800330   Data          61  simple_ble_service.o(.TRACE)
+    __tagsym$$used                           0x08800370   Number         0  simple_ble_service.o(.TRACE)
+    format                                   0x08800370   Data          38  simple_ble_service.o(.TRACE)
+    .TRACE                                   0x08800398   Section      222  bas.o(.TRACE)
+    __tagsym$$used                           0x08800398   Number         0  bas.o(.TRACE)
+    format                                   0x08800398   Data          48  bas.o(.TRACE)
+    __tagsym$$used                           0x088003c8   Number         0  bas.o(.TRACE)
+    format                                   0x088003c8   Data          47  bas.o(.TRACE)
+    __tagsym$$used                           0x088003f8   Number         0  bas.o(.TRACE)
+    format                                   0x088003f8   Data          42  bas.o(.TRACE)
+    __tagsym$$used                           0x08800424   Number         0  bas.o(.TRACE)
+    format                                   0x08800424   Data          48  bas.o(.TRACE)
+    __tagsym$$used                           0x08800454   Number         0  bas.o(.TRACE)
+    format                                   0x08800454   Data          34  bas.o(.TRACE)
+    .TRACE                                   0x08800478   Section     1201  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x08800478   Number         0  ancs_client.o(.TRACE)
+    format                                   0x08800478   Data          41  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x088004a4   Number         0  ancs_client.o(.TRACE)
+    format                                   0x088004a4   Data          42  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x088004d0   Number         0  ancs_client.o(.TRACE)
+    format                                   0x088004d0   Data          24  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x088004e8   Number         0  ancs_client.o(.TRACE)
+    format                                   0x088004e8   Data          51  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x0880051c   Number         0  ancs_client.o(.TRACE)
+    format                                   0x0880051c   Data          29  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x0880053c   Number         0  ancs_client.o(.TRACE)
+    format                                   0x0880053c   Data          49  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x08800570   Number         0  ancs_client.o(.TRACE)
+    format                                   0x08800570   Data          47  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x088005a0   Number         0  ancs_client.o(.TRACE)
+    format                                   0x088005a0   Data          45  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x088005d0   Number         0  ancs_client.o(.TRACE)
+    format                                   0x088005d0   Data          49  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x08800604   Number         0  ancs_client.o(.TRACE)
+    format                                   0x08800604   Data          47  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x08800634   Number         0  ancs_client.o(.TRACE)
+    format                                   0x08800634   Data          45  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x08800664   Number         0  ancs_client.o(.TRACE)
+    format                                   0x08800664   Data          66  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x088006a8   Number         0  ancs_client.o(.TRACE)
+    format                                   0x088006a8   Data          58  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x088006e4   Number         0  ancs_client.o(.TRACE)
+    format                                   0x088006e4   Data          57  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x08800720   Number         0  ancs_client.o(.TRACE)
+    format                                   0x08800720   Data          48  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x08800750   Number         0  ancs_client.o(.TRACE)
+    format                                   0x08800750   Data          63  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x08800790   Number         0  ancs_client.o(.TRACE)
+    format                                   0x08800790   Data          63  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x088007d0   Number         0  ancs_client.o(.TRACE)
+    format                                   0x088007d0   Data          52  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x08800804   Number         0  ancs_client.o(.TRACE)
+    format                                   0x08800804   Data          28  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x08800820   Number         0  ancs_client.o(.TRACE)
+    format                                   0x08800820   Data          48  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x08800850   Number         0  ancs_client.o(.TRACE)
+    format                                   0x08800850   Data          34  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x08800874   Number         0  ancs_client.o(.TRACE)
+    format                                   0x08800874   Data          56  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x088008ac   Number         0  ancs_client.o(.TRACE)
+    format                                   0x088008ac   Data          23  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x088008c4   Number         0  ancs_client.o(.TRACE)
+    format                                   0x088008c4   Data          40  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x088008ec   Number         0  ancs_client.o(.TRACE)
+    format                                   0x088008ec   Data          28  ancs_client.o(.TRACE)
+    __tagsym$$used                           0x08800908   Number         0  ancs_client.o(.TRACE)
+    format                                   0x08800908   Data          33  ancs_client.o(.TRACE)
+    .TRACE                                   0x0880092c   Section     2100  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x0880092c   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x0880092c   Data          69  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800974   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800974   Data          19  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800988   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800988   Data          46  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x088009b8   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x088009b8   Data          18  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x088009cc   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x088009cc   Data          17  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x088009e0   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x088009e0   Data          84  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800a34   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800a34   Data          57  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800a70   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800a70   Data         132  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800af4   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800af4   Data          54  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800b2c   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800b2c   Data          57  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800b68   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800b68   Data          71  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800bb0   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800bb0   Data          70  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800bf8   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800bf8   Data          52  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800c2c   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800c2c   Data          57  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800c68   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800c68   Data         126  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800ce8   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800ce8   Data          62  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800d28   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800d28   Data          52  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800d5c   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800d5c   Data          31  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800d7c   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800d7c   Data          29  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800d9c   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800d9c   Data          46  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800dcc   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800dcc   Data          49  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800e00   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800e00   Data          45  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800e30   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800e30   Data          29  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800e50   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800e50   Data          42  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800e7c   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800e7c   Data          81  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800ed0   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800ed0   Data          58  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800f0c   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800f0c   Data          44  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800f38   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800f38   Data          43  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800f64   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800f64   Data         102  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800fcc   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800fcc   Data          42  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08800ff8   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08800ff8   Data          41  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08801024   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08801024   Data          34  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08801048   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08801048   Data          35  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x0880106c   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x0880106c   Data          34  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08801090   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08801090   Data          35  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x088010b4   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x088010b4   Data          16  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x088010c4   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x088010c4   Data          40  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x088010ec   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x088010ec   Data          35  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08801110   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08801110   Data          36  peripheral_app.o(.TRACE)
+    __tagsym$$used                           0x08801134   Number         0  peripheral_app.o(.TRACE)
+    format                                   0x08801134   Data          44  peripheral_app.o(.TRACE)
+    .TRACE                                   0x08801160   Section      496  gap_lib.o(.TRACE)
+    __tagsym$$used                           0x08801160   Number         0  gap_lib.o(.TRACE)
+    format                                   0x08801160   Data          21  gap_lib.o(.TRACE)
+    __tagsym$$used                           0x08801178   Number         0  gap_lib.o(.TRACE)
+    format                                   0x08801178   Data         240  gap_lib.o(.TRACE)
+    __tagsym$$used                           0x08801268   Number         0  gap_lib.o(.TRACE)
+    format                                   0x08801268   Data         232  gap_lib.o(.TRACE)
+    .TRACE                                   0x08801350   Section     1123  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x08801350   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x08801350   Data          48  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x08801380   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x08801380   Data          55  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x088013b8   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x088013b8   Data          59  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x088013f4   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x088013f4   Data          48  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x08801424   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x08801424   Data          45  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x08801454   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x08801454   Data          51  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x08801488   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x08801488   Data          29  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x088014a8   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x088014a8   Data          37  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x088014d0   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x088014d0   Data          50  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x08801504   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x08801504   Data          89  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x08801560   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x08801560   Data          51  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x08801594   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x08801594   Data          46  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x088015c4   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x088015c4   Data          62  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x08801604   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x08801604   Data          32  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x08801624   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x08801624   Data         182  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x088016dc   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x088016dc   Data          46  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x0880170c   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x0880170c   Data          27  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x08801728   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x08801728   Data          82  gap_lib_patch.o(.TRACE)
+    __tagsym$$used                           0x0880177c   Number         0  gap_lib_patch.o(.TRACE)
+    format                                   0x0880177c   Data          55  gap_lib_patch.o(.TRACE)
+
+    Global Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    BuildAttributes$$THM_ISAv4$E$P$D$K$B$S$7EM$VFPi3$EXTD16$VFPS$VFMA$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$USESV6$~STKCKD$USESV7$~SHL$OSPACE$ROPI$EBA8$UX$STANDARDLIB$REQ8$PRES8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$CACHE_DATA_ON$$RO$$Length         0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$CACHE_DATA_ON$$RW$$Length         0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$CACHE_DATA_ON$$ZI$$Length         0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_A$$RO$$Length             0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_A$$RW$$Length             0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_A$$ZI$$Length             0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_B$$RO$$Length             0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_B$$RW$$Length             0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_B$$ZI$$Length             0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_C$$RO$$Length             0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_C$$RW$$Length             0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_C$$ZI$$Length             0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    __ARM_use_no_argv                        0x00000000   Number         0  main.o ABSOLUTE
+    __ARM_exceptions_init                     - Undefined Weak Reference
+    __alloca_initialize                       - Undefined Weak Reference
+    __arm_preinit_                            - Undefined Weak Reference
+    __cpp_initialize__aeabi_                  - Undefined Weak Reference
+    __rt_locale                               - Undefined Weak Reference
+    __scatterload                             - Undefined Weak Reference
+    __sigvec_lookup                           - Undefined Weak Reference
+    _atexit_init                              - Undefined Weak Reference
+    _clock_init                               - Undefined Weak Reference
+    _fp_trap_init                             - Undefined Weak Reference
+    _get_lc_collate                           - Undefined Weak Reference
+    _get_lc_ctype                             - Undefined Weak Reference
+    _get_lc_monetary                          - Undefined Weak Reference
+    _get_lc_numeric                           - Undefined Weak Reference
+    _get_lc_time                              - Undefined Weak Reference
+    _getenv_init                              - Undefined Weak Reference
+    _handle_redirection                       - Undefined Weak Reference
+    _init_alloc                               - Undefined Weak Reference
+    _init_user_alloc                          - Undefined Weak Reference
+    _initio                                   - Undefined Weak Reference
+    _signal_init                              - Undefined Weak Reference
+    Image$$RAM_DATA_ON$$RW$$Length           0x0000008c   Number         0  anon$$obj.o ABSOLUTE
+    Image$$RAM_VECTOR_TABLE$$RO$$Length      0x000000f4   Number         0  anon$$obj.o ABSOLUTE
+    __Vectors_Size                           0x000000f4   Number         0  startup_rtl8762c.o ABSOLUTE
+    Image$$RAM_DATA_ON$$ZI$$Length           0x00000318   Number         0  anon$$obj.o ABSOLUTE
+    get_active_ota_bank_addr                 0x000011cd   Thumb Code     0  ROM.lib ABSOLUTE
+    SHA256_Init                              0x00001a17   Thumb Code     0  ROM.lib ABSOLUTE
+    SHA256_Update                            0x00001a33   Thumb Code     0  ROM.lib ABSOLUTE
+    SHA256_Final                             0x00001ab3   Thumb Code     0  ROM.lib ABSOLUTE
+    SHA256_Alloc                             0x00001bf7   Thumb Code     0  ROM.lib ABSOLUTE
+    SHA256_Free                              0x00001c37   Thumb Code     0  ROM.lib ABSOLUTE
+    SHA256                                   0x00001c3b   Thumb Code     0  ROM.lib ABSOLUTE
+    vAssertHandler                           0x0000214d   Thumb Code     0  ROM.lib ABSOLUTE
+    Image$$RAM_DATA_ON$$RO$$Length           0x00002754   Number         0  anon$$obj.o ABSOLUTE
+    RamVectorTableInit                       0x00004ca9   Thumb Code     0  ROM.lib ABSOLUTE
+    RamVectorTableUpdate                     0x00004ccb   Thumb Code     0  ROM.lib ABSOLUTE
+    LOGUARTDriverInit                        0x00005231   Thumb Code     0  ROM.lib ABSOLUTE
+    dump_raw_memory_all                      0x00006df5   Thumb Code     0  ROM.lib ABSOLUTE
+    hardfault_print_buffered_log             0x00006ee5   Thumb Code     0  ROM.lib ABSOLUTE
+    SystemCall                               0x000072a1   Thumb Code     0  ROM.lib ABSOLUTE
+    btxfcs                                   0x000073d5   Thumb Code     0  ROM.lib ABSOLUTE
+    PPB_Write                                0x00007663   Thumb Code     0  ROM.lib ABSOLUTE
+    platform_random                          0x000077b3   Thumb Code     0  ROM.lib ABSOLUTE
+    platform_ramdom_seed_update              0x000077c7   Thumb Code     0  ROM.lib ABSOLUTE
+    LogUartTxChar                            0x00007935   Thumb Code     0  ROM.lib ABSOLUTE
+    log_timestamp_get                        0x00007975   Thumb Code     0  ROM.lib ABSOLUTE
+    log_direct                               0x000079b1   Thumb Code     0  ROM.lib ABSOLUTE
+    log_buffer                               0x00007a5f   Thumb Code     0  ROM.lib ABSOLUTE
+    log_index                                0x00007b97   Thumb Code     0  ROM.lib ABSOLUTE
+    log_snoop                                0x00007c93   Thumb Code     0  ROM.lib ABSOLUTE
+    trace_bdaddr                             0x00007dd9   Thumb Code     0  ROM.lib ABSOLUTE
+    trace_string                             0x00007e6b   Thumb Code     0  ROM.lib ABSOLUTE
+    trace_binary                             0x00007f0b   Thumb Code     0  ROM.lib ABSOLUTE
+    LogBufferLowerStack                      0x00007fa9   Thumb Code     0  ROM.lib ABSOLUTE
+    LogBufferLowerStackData                  0x000080bb   Thumb Code     0  ROM.lib ABSOLUTE
+    log_module_trace_init                    0x000081d5   Thumb Code     0  ROM.lib ABSOLUTE
+    log_module_trace_set                     0x000081fd   Thumb Code     0  ROM.lib ABSOLUTE
+    log_module_bitmap_trace_set              0x00008243   Thumb Code     0  ROM.lib ABSOLUTE
+    dlps_check_cb_reg                        0x000085ff   Thumb Code     0  ROM.lib ABSOLUTE
+    dlps_hw_control_cb_reg                   0x000086ef   Thumb Code     0  ROM.lib ABSOLUTE
+    dlps_hw_control_cb_unreg                 0x00008729   Thumb Code     0  ROM.lib ABSOLUTE
+    lps_mode_pause                           0x00008825   Thumb Code     0  ROM.lib ABSOLUTE
+    lps_mode_resume                          0x00008841   Thumb Code     0  ROM.lib ABSOLUTE
+    lps_mode_set                             0x0000885f   Thumb Code     0  ROM.lib ABSOLUTE
+    lps_mode_get                             0x0000886f   Thumb Code     0  ROM.lib ABSOLUTE
+    lps_mode_stack_get                       0x00008875   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_encrypt128                        0x00008abb   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_decrypt128                        0x00008adf   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_encrypt256                        0x00008aff   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_decrypt256                        0x00008b23   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_encrypt128_use_dma                0x00008b47   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_decrypt128_use_dma                0x00008b77   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_encrypt256_use_dma                0x00008ba7   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_decrypt256_use_dma                0x00008bd7   Thumb Code     0  ROM.lib ABSOLUTE
+    aes128_ecb_encrypt                       0x00008c07   Thumb Code     0  ROM.lib ABSOLUTE
+    aes128_ecb_decrypt                       0x00008c63   Thumb Code     0  ROM.lib ABSOLUTE
+    aes128_ecb_encrypt_msb2lsb               0x00008cbd   Thumb Code     0  ROM.lib ABSOLUTE
+    aes128_ecb_decrypt_msb2lsb               0x00008cd5   Thumb Code     0  ROM.lib ABSOLUTE
+    aes256_ecb_encrypt                       0x00008ced   Thumb Code     0  ROM.lib ABSOLUTE
+    aes256_ecb_decrypt                       0x00008d49   Thumb Code     0  ROM.lib ABSOLUTE
+    aes256_ecb_encrypt_msb2lsb               0x00008da3   Thumb Code     0  ROM.lib ABSOLUTE
+    aes256_ecb_decrypt_msb2lsb               0x00008dbb   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_decrypt_code_init_slim            0x00008de5   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_decrypt_16byte                    0x00008e11   Thumb Code     0  ROM.lib ABSOLUTE
+    BTIF_VendorGetResponse                   0x00008f65   Thumb Code     0  ROM.lib ABSOLUTE
+    spic_wait_busy                           0x00009051   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_cmd_rx                             0x0000929d   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_wait_busy                          0x0000932f   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_cmd_tx                             0x00009369   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_write_enable                       0x00009421   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_get_status_regs                    0x0000956f   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_set_status_regs                    0x000095e5   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_get_rdid                           0x00009905   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_load_query_info                    0x00009d4b   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_erase                              0x00009e01   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_lock                               0x0000a103   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_unlock                             0x0000a1ab   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_set_bit                            0x0000a237   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_get_bit                            0x0000a23f   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_write_internal                     0x0000a24b   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_read                               0x0000a359   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_split_read                         0x0000a39d   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_auto_write                         0x0000a4cd   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_get_block_protect                  0x0000a53b   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_set_block_protect                  0x0000a58f   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_sw_protect_unlock_by_addr          0x0000a637   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_set_top_bottom                     0x0000a803   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_get_query_info                     0x0000a9a9   Thumb Code     0  ROM.lib ABSOLUTE
+    spic_get_dr                              0x0000aad1   Thumb Code     0  ROM.lib ABSOLUTE
+    spic_set_dummy_len                       0x0000aaeb   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_read_internal                      0x0000ab45   Thumb Code     0  ROM.lib ABSOLUTE
+    ftl_page_read                            0x0000abed   Thumb Code     0  ROM.lib ABSOLUTE
+    ftl_key_get_length                       0x0000acd7   Thumb Code     0  ROM.lib ABSOLUTE
+    ftl_check_logical_addr                   0x0000acf7   Thumb Code     0  ROM.lib ABSOLUTE
+    ftl_get_free_page_count                  0x0000ad51   Thumb Code     0  ROM.lib ABSOLUTE
+    ftl_get_page_end_position                0x0000ad87   Thumb Code     0  ROM.lib ABSOLUTE
+    ftl_get_prev_page                        0x0000ada7   Thumb Code     0  ROM.lib ABSOLUTE
+    read_mapping_table                       0x0000ae03   Thumb Code     0  ROM.lib ABSOLUTE
+    ftl_ioctl                                0x0000b3a7   Thumb Code     0  ROM.lib ABSOLUTE
+    ftl_load                                 0x0000b907   Thumb Code     0  ROM.lib ABSOLUTE
+    ftl_save                                 0x0000b919   Thumb Code     0  ROM.lib ABSOLUTE
+    hardfault_dump                           0x0000bb21   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_dump_flash_info                    0x0000beb9   Thumb Code     0  ROM.lib ABSOLUTE
+    crc16                                    0x0000bf13   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_get_flash_exist                    0x0000bf3b   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_get_bank_addr                      0x0000bf41   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_get_bank_size                      0x0000bfb9   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_erase_locked                       0x0000c027   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_ioctl                              0x0000c073   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_write_locked                       0x0000c48b   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_auto_write_locked                  0x0000c4b3   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_auto_write_buffer_locked           0x0000c4d5   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_read_locked                        0x0000c4fb   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_auto_read_locked                   0x0000c523   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_ds_erase                           0x0000c5c7   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_ds_auto_write                      0x0000c5e3   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_ds_auto_read                       0x0000c5fd   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_ds_write                           0x0000c617   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_ds_read                            0x0000c635   Thumb Code     0  ROM.lib ABSOLUTE
+    set_hci_mode_flag                        0x0000c741   Thumb Code     0  ROM.lib ABSOLUTE
+    check_hci_mode_flag                      0x0000c761   Thumb Code     0  ROM.lib ABSOLUTE
+    set_datatrans_patch_flag                 0x0000c76d   Thumb Code     0  ROM.lib ABSOLUTE
+    check_datatrans_patch_flag               0x0000c78d   Thumb Code     0  ROM.lib ABSOLUTE
+    check_image_chksum                       0x0000c79d   Thumb Code     0  ROM.lib ABSOLUTE
+    check_header_valid                       0x0000c7a9   Thumb Code     0  ROM.lib ABSOLUTE
+    get_header_addr_by_img_id                0x0000c7e5   Thumb Code     0  ROM.lib ABSOLUTE
+    is_ota_support_bank_switch               0x0000c843   Thumb Code     0  ROM.lib ABSOLUTE
+    get_temp_ota_bank_addr_by_img_id         0x0000c881   Thumb Code     0  ROM.lib ABSOLUTE
+    vListInitialise                          0x0000c941   Thumb Code     0  ROM.lib ABSOLUTE
+    vListInitialiseItem                      0x0000c957   Thumb Code     0  ROM.lib ABSOLUTE
+    vListInsertEnd                           0x0000c95d   Thumb Code     0  ROM.lib ABSOLUTE
+    vListInsert                              0x0000c975   Thumb Code     0  ROM.lib ABSOLUTE
+    uxListRemove                             0x0000c9a5   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueueGenericReset                       0x0000c9c9   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueueGenericCreate                      0x0000ca41   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueueGenericSend                        0x0000cb85   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueueCreateMutex                        0x0000ccd3   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueueGetMutexHolder                     0x0000cd1f   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueueGiveMutexRecursive                 0x0000cd39   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueueGenericReceive                     0x0000cd97   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueueTakeMutexRecursive                 0x0000cf01   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueueCreateCountingSemaphore            0x0000cf41   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueueGenericSendFromISR                 0x0000cf87   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueueGiveFromISR                        0x0000d041   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueueReceiveFromISR                     0x0000d0e3   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueuePeekFromISR                        0x0000d17b   Thumb Code     0  ROM.lib ABSOLUTE
+    uxQueueMessagesWaiting                   0x0000d209   Thumb Code     0  ROM.lib ABSOLUTE
+    uxQueueSpacesAvailable                   0x0000d227   Thumb Code     0  ROM.lib ABSOLUTE
+    uxQueueMessagesWaitingFromISR            0x0000d24b   Thumb Code     0  ROM.lib ABSOLUTE
+    vQueueDelete                             0x0000d261   Thumb Code     0  ROM.lib ABSOLUTE
+    uxQueueGetQueueNumber                    0x0000d289   Thumb Code     0  ROM.lib ABSOLUTE
+    vQueueSetQueueNumber                     0x0000d28d   Thumb Code     0  ROM.lib ABSOLUTE
+    ucQueueGetQueueType                      0x0000d291   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueueIsQueueEmptyFromISR                0x0000d297   Thumb Code     0  ROM.lib ABSOLUTE
+    xQueueIsQueueFullFromISR                 0x0000d2b5   Thumb Code     0  ROM.lib ABSOLUTE
+    vQueueWaitForMessageRestricted           0x0000d2d7   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskIncrementTick                       0x0000d337   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskResumeAll                           0x0000d3f7   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskSuspendAll                          0x0000d4ad   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskGenericCreate                       0x0000d4f9   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskDelete                              0x0000d747   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskDelayUntil                          0x0000d83b   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskDelay                               0x0000d8d1   Thumb Code     0  ROM.lib ABSOLUTE
+    uxTaskPriorityGet                        0x0000d92b   Thumb Code     0  ROM.lib ABSOLUTE
+    uxTaskPriorityGetFromISR                 0x0000d943   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskPrioritySet                         0x0000d97d   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskSwitchContext                       0x0000da33   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskSuspend                             0x0000dadf   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskResume                              0x0000dbcb   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskResumeFromISR                       0x0000dc43   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskStartScheduler                      0x0000dcd3   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskEndScheduler                        0x0000dd59   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskGetTickCount                        0x0000dd81   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskGetTickCountFromISR                 0x0000dd89   Thumb Code     0  ROM.lib ABSOLUTE
+    uxTaskGetNumberOfTasks                   0x0000dd97   Thumb Code     0  ROM.lib ABSOLUTE
+    uxTaskGetSystemState                     0x0000de1b   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskGetIdleTaskHandle                   0x0000dea9   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskPlaceOnEventList                    0x0000dec3   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskPlaceOnUnorderedEventList           0x0000df1b   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskPlaceOnEventListRestricted          0x0000dfb5   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskRemoveFromEventList                 0x0000e00f   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskRemoveFromUnorderedEventList        0x0000e079   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskSetTimeOutState                     0x0000e0e9   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskCheckForTimeOut                     0x0000e109   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskMissedYield                         0x0000e169   Thumb Code     0  ROM.lib ABSOLUTE
+    uxTaskGetTaskNumber                      0x0000e173   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskSetTaskNumber                       0x0000e17b   Thumb Code     0  ROM.lib ABSOLUTE
+    uxTaskGetStackHighWaterMark              0x0000e183   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskGetCurrentTaskHandle                0x0000e191   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskGetSchedulerState                   0x0000e199   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskPriorityInherit                     0x0000e1b1   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskPriorityDisinherit                  0x0000e231   Thumb Code     0  ROM.lib ABSOLUTE
+    uxTaskResetEventItemValue                0x0000e2bd   Thumb Code     0  ROM.lib ABSOLUTE
+    pvTaskIncrementMutexHeldCount            0x0000e2d3   Thumb Code     0  ROM.lib ABSOLUTE
+    ulTaskNotifyTake                         0x0000e2e7   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskNotifyWait                          0x0000e375   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskGenericNotify                       0x0000e42d   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskGenericNotifyFromISR                0x0000e4e3   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskNotifyGiveFromISR                   0x0000e5cf   Thumb Code     0  ROM.lib ABSOLUTE
+    xTaskNotifyStateClear                    0x0000e67f   Thumb Code     0  ROM.lib ABSOLUTE
+    vTaskStatusDump                          0x0000e6ab   Thumb Code     0  ROM.lib ABSOLUTE
+    os_timer_init                            0x0000e7fd   Thumb Code     0  ROM.lib ABSOLUTE
+    xTimerGenericCommand                     0x0000e9e9   Thumb Code     0  ROM.lib ABSOLUTE
+    xTimerCreateTimerTask                    0x0000ec75   Thumb Code     0  ROM.lib ABSOLUTE
+    xTimerCreate                             0x0000ecbb   Thumb Code     0  ROM.lib ABSOLUTE
+    xTimerGetTimerDaemonTaskHandle           0x0000ed2b   Thumb Code     0  ROM.lib ABSOLUTE
+    pcTimerGetTimerName                      0x0000ed43   Thumb Code     0  ROM.lib ABSOLUTE
+    xTimerIsTimerActive                      0x0000eea3   Thumb Code     0  ROM.lib ABSOLUTE
+    xTimerIsTimerActiveFromISR               0x0000eecb   Thumb Code     0  ROM.lib ABSOLUTE
+    pvTimerGetTimerID                        0x0000ef11   Thumb Code     0  ROM.lib ABSOLUTE
+    vTimerSetTimerID                         0x0000ef31   Thumb Code     0  ROM.lib ABSOLUTE
+    xTimerPendFunctionCallFromISR            0x0000ef53   Thumb Code     0  ROM.lib ABSOLUTE
+    xTimerPendFunctionCall                   0x0000ef75   Thumb Code     0  ROM.lib ABSOLUTE
+    dumpAllUsedTimer                         0x0000efaf   Thumb Code     0  ROM.lib ABSOLUTE
+    pxPortInitialiseStack                    0x0000f1fb   Thumb Code     0  ROM.lib ABSOLUTE
+    xPortStartScheduler                      0x0000f257   Thumb Code     0  ROM.lib ABSOLUTE
+    vPortEndScheduler                        0x0000f31b   Thumb Code     0  ROM.lib ABSOLUTE
+    rtlEnterCritical                         0x0000f421   Thumb Code     0  ROM.lib ABSOLUTE
+    rtlExitCritical                          0x0000f451   Thumb Code     0  ROM.lib ABSOLUTE
+    vTimerCreateFailedHook                   0x0000f553   Thumb Code     0  ROM.lib ABSOLUTE
+    pvPortMalloc                             0x0000f70b   Thumb Code     0  ROM.lib ABSOLUTE
+    vPortFree                                0x0000f817   Thumb Code     0  ROM.lib ABSOLUTE
+    xPortGetFreeHeapSize                     0x0000f88f   Thumb Code     0  ROM.lib ABSOLUTE
+    xPortGetMinimumEverFreeHeapSize          0x0000f8dd   Thumb Code     0  ROM.lib ABSOLUTE
+    vPortInitialiseBlocks                    0x0000f8e7   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_init                              0x00010c21   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_cpu_operate                       0x00010d91   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_set_dma_tx_done                   0x00010d9d   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_set_dma_rx_done                   0x00010da3   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_dma_operate                       0x00010da9   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_is_dma_rx_done                    0x00011005   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_is_dma_tx_done                    0x0001100b   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_dma_done                          0x00011011   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_set_dma_move_src                  0x0001101b   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_set_dma_move_dst                  0x00011021   Thumb Code     0  ROM.lib ABSOLUTE
+    hw_aes_set_dma_carry_size                0x00011027   Thumb Code     0  ROM.lib ABSOLUTE
+    aes_cmac_inverse                         0x0001119b   Thumb Code     0  ROM.lib ABSOLUTE
+    get_secure_reg_cfg_val                   0x00011269   Thumb Code     0  ROM.lib ABSOLUTE
+    NVIC_Init                                0x000112c1   Thumb Code     0  ROM.lib ABSOLUTE
+    Pinmux_Config                            0x00011375   Thumb Code     0  ROM.lib ABSOLUTE
+    Pinmux_Deinit                            0x000113a9   Thumb Code     0  ROM.lib ABSOLUTE
+    Pinmux_Reset                             0x000113c5   Thumb Code     0  ROM.lib ABSOLUTE
+    Pad_Config                               0x000113dd   Thumb Code     0  ROM.lib ABSOLUTE
+    System_WakeUpDebounceTime                0x0001146b   Thumb Code     0  ROM.lib ABSOLUTE
+    Pad_WKDebounceConfig                     0x0001148d   Thumb Code     0  ROM.lib ABSOLUTE
+    Pad_WakeupEnableValue                    0x000114b3   Thumb Code     0  ROM.lib ABSOLUTE
+    Pad_WakeupPolarityValue                  0x000114d9   Thumb Code     0  ROM.lib ABSOLUTE
+    System_WakeUpPinEnable                   0x000114ff   Thumb Code     0  ROM.lib ABSOLUTE
+    System_WakeUpPinDisable                  0x00011531   Thumb Code     0  ROM.lib ABSOLUTE
+    Pad_WakeupInterruptValue                 0x0001154f   Thumb Code     0  ROM.lib ABSOLUTE
+    System_WakeUpInterruptValue              0x00011577   Thumb Code     0  ROM.lib ABSOLUTE
+    Pad_ClearAllWakeupINT                    0x00011597   Thumb Code     0  ROM.lib ABSOLUTE
+    Pad_OutputEnableValue                    0x000115f5   Thumb Code     0  ROM.lib ABSOLUTE
+    Pad_OutputControlValue                   0x0001161b   Thumb Code     0  ROM.lib ABSOLUTE
+    Pad_PullEnableValue                      0x00011641   Thumb Code     0  ROM.lib ABSOLUTE
+    Pad_PullUpOrDownValue                    0x00011667   Thumb Code     0  ROM.lib ABSOLUTE
+    Pad_ControlSelectValue                   0x0001168d   Thumb Code     0  ROM.lib ABSOLUTE
+    Pad_ClearWakeupINTPendingBit             0x000116b3   Thumb Code     0  ROM.lib ABSOLUTE
+    Pad_PowerOrShutDownValue                 0x000116cb   Thumb Code     0  ROM.lib ABSOLUTE
+    Pad_PullConfigValue                      0x000116f1   Thumb Code     0  ROM.lib ABSOLUTE
+    RTC_WriteReg                             0x00011759   Thumb Code     0  ROM.lib ABSOLUTE
+    RTC_DeInit                               0x00011795   Thumb Code     0  ROM.lib ABSOLUTE
+    RTC_SetPrescaler                         0x00011815   Thumb Code     0  ROM.lib ABSOLUTE
+    RTC_SetComp                              0x0001181d   Thumb Code     0  ROM.lib ABSOLUTE
+    RTC_RunCmd                               0x00011827   Thumb Code     0  ROM.lib ABSOLUTE
+    RTC_MaskINTConfig                        0x00011843   Thumb Code     0  ROM.lib ABSOLUTE
+    RTC_CompINTConfig                        0x0001185f   Thumb Code     0  ROM.lib ABSOLUTE
+    RTC_TickINTConfig                        0x0001187b   Thumb Code     0  ROM.lib ABSOLUTE
+    RTC_GetINTStatus                         0x00011897   Thumb Code     0  ROM.lib ABSOLUTE
+    RTC_SystemWakeupConfig                   0x000118ab   Thumb Code     0  ROM.lib ABSOLUTE
+    WDG_ClockEnable                          0x000118d9   Thumb Code     0  ROM.lib ABSOLUTE
+    WDG_Config                               0x00011903   Thumb Code     0  ROM.lib ABSOLUTE
+    WDG_Enable                               0x00011931   Thumb Code     0  ROM.lib ABSOLUTE
+    WDG_Disable                              0x00011943   Thumb Code     0  ROM.lib ABSOLUTE
+    WDG_Restart                              0x00011955   Thumb Code     0  ROM.lib ABSOLUTE
+    AON_WDG_Config                           0x00011a79   Thumb Code     0  ROM.lib ABSOLUTE
+    AON_WDG_ConfigResetLevel                 0x00011acb   Thumb Code     0  ROM.lib ABSOLUTE
+    AON_WDG_ConfigComp                       0x00011b0f   Thumb Code     0  ROM.lib ABSOLUTE
+    AON_WDG_ConfigCntCtl                     0x00011b53   Thumb Code     0  ROM.lib ABSOLUTE
+    AON_WDG_ConfigCntReload                  0x00011b97   Thumb Code     0  ROM.lib ABSOLUTE
+    AON_WDG_Enable                           0x00011bdb   Thumb Code     0  ROM.lib ABSOLUTE
+    AON_WDG_Disable                          0x00011c21   Thumb Code     0  ROM.lib ABSOLUTE
+    AON_WDG_Restart                          0x00011c67   Thumb Code     0  ROM.lib ABSOLUTE
+    AON_WDG_SystemReset                      0x00011c7f   Thumb Code     0  ROM.lib ABSOLUTE
+    SPI_DeInit                               0x00011c95   Thumb Code     0  ROM.lib ABSOLUTE
+    SPI_Init                                 0x00011caf   Thumb Code     0  ROM.lib ABSOLUTE
+    SPI_StructInit                           0x00011da3   Thumb Code     0  ROM.lib ABSOLUTE
+    SPI_Cmd                                  0x00011def   Thumb Code     0  ROM.lib ABSOLUTE
+    SPI_SendBuffer                           0x00011e03   Thumb Code     0  ROM.lib ABSOLUTE
+    SPI_SendWord                             0x00011e1f   Thumb Code     0  ROM.lib ABSOLUTE
+    SPI_SendHalfWord                         0x00011e39   Thumb Code     0  ROM.lib ABSOLUTE
+    SPI_INTConfig                            0x00011e55   Thumb Code     0  ROM.lib ABSOLUTE
+    SPI_ClearINTPendingBit                   0x00011e69   Thumb Code     0  ROM.lib ABSOLUTE
+    hci_if_open                              0x00013cc9   Thumb Code     0  ROM.lib ABSOLUTE
+    hci_if_close                             0x00013ccd   Thumb Code     0  ROM.lib ABSOLUTE
+    hci_if_write                             0x00013cd1   Thumb Code     0  ROM.lib ABSOLUTE
+    hci_if_confirm                           0x00013cff   Thumb Code     0  ROM.lib ABSOLUTE
+    sm_le_sc_local_oob_init                  0x0001808d   Thumb Code     0  ROM.lib ABSOLUTE
+    sm_le_sc_peer_oob_init                   0x000180a1   Thumb Code     0  ROM.lib ABSOLUTE
+    att_send_mtu_req                         0x0001c7ab   Thumb Code     0  ROM.lib ABSOLUTE
+    gatt_find_chann_by_handle                0x0001f3f3   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_send_cmd                            0x000213f3   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_buffer_get                          0x0002148f   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_buffer_put                          0x000214a9   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_vendor_cmd_req                      0x000214ed   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_authen_key_req_cfm                  0x000215e1   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_just_work_req_cfm                   0x0002165b   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_sw_reset_req                        0x000216e3   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_disconn_cfm                      0x00021811   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_credit_based_conn_req            0x00021e61   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_credit_based_conn_cfm            0x00021eaf   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_credit_based_disconn_req         0x00021f05   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_credit_based_disconn_cfm         0x00021f23   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_send_credit_req                  0x00021f41   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_credit_based_data_req            0x00021f63   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_credit_based_data_cfm            0x00021f9d   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_credit_based_security_reg_req    0x00021fbf   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_credit_based_psm_reg_req         0x00021fed   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_gen_rand_addr                    0x000220f3   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_set_adv_set_rand_addr_req        0x00022395   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_modify_adv_set_req               0x000223bf   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_ext_adv_enable_req               0x000223dd   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_ext_adv_param_set_req            0x00022417   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_ext_adv_data_set_req             0x0002248f   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_ext_scan_req                     0x00022503   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_ext_scan_param_set_req           0x00022529   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_set_suppl_test_params_req        0x0002257f   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_set_conn_suppl_params_req        0x000225ab   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_conn_suppl_request_enable_req    0x000225fb   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_conn_suppl_response_enable_req   0x00022627   Thumb Code     0  ROM.lib ABSOLUTE
+    btif_le_read_antenna_info_req            0x00022645   Thumb Code     0  ROM.lib ABSOLUTE
+    os_mem_alloc_intern                      0x00025d61   Thumb Code     0  ROM.lib ABSOLUTE
+    os_mem_zalloc_intern                     0x00025db9   Thumb Code     0  ROM.lib ABSOLUTE
+    os_mem_aligned_alloc_intern              0x00025e17   Thumb Code     0  ROM.lib ABSOLUTE
+    os_mem_free                              0x00025e77   Thumb Code     0  ROM.lib ABSOLUTE
+    os_mem_aligned_free                      0x00025e95   Thumb Code     0  ROM.lib ABSOLUTE
+    os_mem_peek                              0x00025eb3   Thumb Code     0  ROM.lib ABSOLUTE
+    os_msg_queue_create_intern               0x00025ef5   Thumb Code     0  ROM.lib ABSOLUTE
+    os_msg_queue_delete_intern               0x00025f51   Thumb Code     0  ROM.lib ABSOLUTE
+    os_msg_queue_peek_intern                 0x00025f95   Thumb Code     0  ROM.lib ABSOLUTE
+    os_msg_send_intern                       0x00025fe5   Thumb Code     0  ROM.lib ABSOLUTE
+    os_msg_recv_intern                       0x00026045   Thumb Code     0  ROM.lib ABSOLUTE
+    os_msg_peek_intern                       0x000260a3   Thumb Code     0  ROM.lib ABSOLUTE
+    os_pool_create_intern                    0x000261e7   Thumb Code     0  ROM.lib ABSOLUTE
+    os_pool_extend_intern                    0x000262bb   Thumb Code     0  ROM.lib ABSOLUTE
+    os_pool_delete_intern                    0x0002638b   Thumb Code     0  ROM.lib ABSOLUTE
+    os_buffer_get_intern                     0x0002645d   Thumb Code     0  ROM.lib ABSOLUTE
+    os_buffer_put_intern                     0x00026561   Thumb Code     0  ROM.lib ABSOLUTE
+    os_pool_dump                             0x000265e1   Thumb Code     0  ROM.lib ABSOLUTE
+    os_queue_init                            0x0002666d   Thumb Code     0  ROM.lib ABSOLUTE
+    os_queue_in                              0x00026677   Thumb Code     0  ROM.lib ABSOLUTE
+    os_queue_out                             0x000266a3   Thumb Code     0  ROM.lib ABSOLUTE
+    os_queue_peek                            0x000266d1   Thumb Code     0  ROM.lib ABSOLUTE
+    os_queue_insert                          0x000266d5   Thumb Code     0  ROM.lib ABSOLUTE
+    os_queue_delete                          0x0002670f   Thumb Code     0  ROM.lib ABSOLUTE
+    os_delay                                 0x00026771   Thumb Code     0  ROM.lib ABSOLUTE
+    os_sys_time_get                          0x0002678f   Thumb Code     0  ROM.lib ABSOLUTE
+    os_sys_tick_get                          0x000267a9   Thumb Code     0  ROM.lib ABSOLUTE
+    os_sched_start                           0x000267c3   Thumb Code     0  ROM.lib ABSOLUTE
+    os_sched_stop                            0x000267df   Thumb Code     0  ROM.lib ABSOLUTE
+    os_sched_suspend                         0x000267fb   Thumb Code     0  ROM.lib ABSOLUTE
+    os_sched_resume                          0x00026817   Thumb Code     0  ROM.lib ABSOLUTE
+    os_lock                                  0x00026851   Thumb Code     0  ROM.lib ABSOLUTE
+    os_unlock                                0x0002686b   Thumb Code     0  ROM.lib ABSOLUTE
+    os_sem_create                            0x00026889   Thumb Code     0  ROM.lib ABSOLUTE
+    os_sem_delete                            0x000268b3   Thumb Code     0  ROM.lib ABSOLUTE
+    os_sem_take                              0x000268d5   Thumb Code     0  ROM.lib ABSOLUTE
+    os_sem_give                              0x000268fb   Thumb Code     0  ROM.lib ABSOLUTE
+    os_mutex_create                          0x0002691d   Thumb Code     0  ROM.lib ABSOLUTE
+    os_mutex_delete                          0x0002693f   Thumb Code     0  ROM.lib ABSOLUTE
+    os_mutex_take                            0x00026961   Thumb Code     0  ROM.lib ABSOLUTE
+    os_mutex_give                            0x00026987   Thumb Code     0  ROM.lib ABSOLUTE
+    os_task_create                           0x000269d1   Thumb Code     0  ROM.lib ABSOLUTE
+    os_task_delete                           0x00026a17   Thumb Code     0  ROM.lib ABSOLUTE
+    os_task_suspend                          0x00026a39   Thumb Code     0  ROM.lib ABSOLUTE
+    os_task_resume                           0x00026a5b   Thumb Code     0  ROM.lib ABSOLUTE
+    os_task_yield                            0x00026a7d   Thumb Code     0  ROM.lib ABSOLUTE
+    os_task_handle_get                       0x00026a99   Thumb Code     0  ROM.lib ABSOLUTE
+    os_task_priority_get                     0x00026abb   Thumb Code     0  ROM.lib ABSOLUTE
+    os_task_priority_set                     0x00026ae1   Thumb Code     0  ROM.lib ABSOLUTE
+    os_task_signal_send                      0x00026b07   Thumb Code     0  ROM.lib ABSOLUTE
+    os_task_signal_recv                      0x00026b2d   Thumb Code     0  ROM.lib ABSOLUTE
+    os_task_signal_clear                     0x00026b53   Thumb Code     0  ROM.lib ABSOLUTE
+    os_timer_id_get                          0x00026ba1   Thumb Code     0  ROM.lib ABSOLUTE
+    os_timer_create                          0x00026bd7   Thumb Code     0  ROM.lib ABSOLUTE
+    os_timer_start                           0x00026c1d   Thumb Code     0  ROM.lib ABSOLUTE
+    os_timer_restart                         0x00026c3f   Thumb Code     0  ROM.lib ABSOLUTE
+    os_timer_stop                            0x00026c65   Thumb Code     0  ROM.lib ABSOLUTE
+    os_timer_delete                          0x00026c87   Thumb Code     0  ROM.lib ABSOLUTE
+    os_timer_dump                            0x00026ca9   Thumb Code     0  ROM.lib ABSOLUTE
+    os_timer_state_get                       0x00026cc5   Thumb Code     0  ROM.lib ABSOLUTE
+    rtk_write_modem_radio_reg                0x0002b11d   Thumb Code     0  ROM.lib ABSOLUTE
+    rtk_read_modem_radio_reg                 0x0002b183   Thumb Code     0  ROM.lib ABSOLUTE
+    hci_handle_le_receiver_test              0x0002d321   Thumb Code     0  ROM.lib ABSOLUTE
+    btaon_fast_read                          0x0003eded   Thumb Code     0  ROM.lib ABSOLUTE
+    btaon_fast_read_safe                     0x0003ee05   Thumb Code     0  ROM.lib ABSOLUTE
+    btaon_fast_write                         0x0003ee25   Thumb Code     0  ROM.lib ABSOLUTE
+    btaon_fast_write_safe                    0x0003ee47   Thumb Code     0  ROM.lib ABSOLUTE
+    btaon_fast_update                        0x0003ee73   Thumb Code     0  ROM.lib ABSOLUTE
+    dfu_process_crc                          0x0004718f   Thumb Code     0  ROM.lib ABSOLUTE
+    dfu_process_sha256                       0x00047273   Thumb Code     0  ROM.lib ABSOLUTE
+    dfu_report_target_ic_type                0x000474ab   Thumb Code     0  ROM.lib ABSOLUTE
+    dfu_report_target_fw_info                0x000474f5   Thumb Code     0  ROM.lib ABSOLUTE
+    dfu_flash_erase                          0x000475a5   Thumb Code     0  ROM.lib ABSOLUTE
+    dfu_update                               0x000475eb   Thumb Code     0  ROM.lib ABSOLUTE
+    dfu_reset                                0x000476f5   Thumb Code     0  ROM.lib ABSOLUTE
+    dfu_fw_active_reset                      0x00047713   Thumb Code     0  ROM.lib ABSOLUTE
+    dfu_checkbufcrc                          0x0004776b   Thumb Code     0  ROM.lib ABSOLUTE
+    dfu_flash_check_blank                    0x000477cb   Thumb Code     0  ROM.lib ABSOLUTE
+    dfu_check_checksum                       0x00047833   Thumb Code     0  ROM.lib ABSOLUTE
+    dfu_init                                 0x00047a91   Thumb Code     0  ROM.lib ABSOLUTE
+    dfu_switch_to_ota_mode                   0x00047ad7   Thumb Code     0  ROM.lib ABSOLUTE
+    dfu_set_ota_mode_flag                    0x0004820d   Thumb Code     0  ROM.lib ABSOLUTE
+    bt_crypto_f4                             0x00048ac9   Thumb Code     0  ROM.lib ABSOLUTE
+    ecc_make_key                             0x00049969   Thumb Code     0  ROM.lib ABSOLUTE
+    gap_register_extend_cb                   0x0004be11   Thumb Code     0  ROM.lib ABSOLUTE
+    gap_start_bt_stack                       0x0004be6b   Thumb Code     0  ROM.lib ABSOLUTE
+    gap_set_pairable_mode                    0x0004bedb   Thumb Code     0  ROM.lib ABSOLUTE
+    gap_handle_msg                           0x0004bf45   Thumb Code     0  ROM.lib ABSOLUTE
+    gap_register_app_cb                      0x0004bfa5   Thumb Code     0  ROM.lib ABSOLUTE
+    gap_set_param                            0x0004bfab   Thumb Code     0  ROM.lib ABSOLUTE
+    gap_get_param                            0x0004c037   Thumb Code     0  ROM.lib ABSOLUTE
+    gap_write_airplan_mode                   0x0004c0a5   Thumb Code     0  ROM.lib ABSOLUTE
+    gap_read_airplan_mode                    0x0004c0c7   Thumb Code     0  ROM.lib ABSOLUTE
+    gap_buffer_free                          0x0004c0e5   Thumb Code     0  ROM.lib ABSOLUTE
+    le_bond_send_bond_modify_info            0x0004c12d   Thumb Code     0  ROM.lib ABSOLUTE
+    le_bond_clear_all_keys                   0x0004c151   Thumb Code     0  ROM.lib ABSOLUTE
+    le_bond_delete_by_idx                    0x0004c16d   Thumb Code     0  ROM.lib ABSOLUTE
+    le_bond_delete_by_bd                     0x0004c1a7   Thumb Code     0  ROM.lib ABSOLUTE
+    le_bond_set_param                        0x0004c1ef   Thumb Code     0  ROM.lib ABSOLUTE
+    le_bond_get_param                        0x0004c2e1   Thumb Code     0  ROM.lib ABSOLUTE
+    le_bond_pair                             0x0004c353   Thumb Code     0  ROM.lib ABSOLUTE
+    le_bond_passkey_input_confirm            0x0004c383   Thumb Code     0  ROM.lib ABSOLUTE
+    le_bond_oob_input_confirm                0x0004c3b7   Thumb Code     0  ROM.lib ABSOLUTE
+    le_bond_get_display_key                  0x0004c3eb   Thumb Code     0  ROM.lib ABSOLUTE
+    le_bond_user_confirm                     0x0004c415   Thumb Code     0  ROM.lib ABSOLUTE
+    le_bond_passkey_display_confirm          0x0004c475   Thumb Code     0  ROM.lib ABSOLUTE
+    le_bond_keypress_notify                  0x0004c4a5   Thumb Code     0  ROM.lib ABSOLUTE
+    le_bond_cfg_local_key_distribute         0x0004c4d5   Thumb Code     0  ROM.lib ABSOLUTE
+    le_gap_init                              0x0004cbbd   Thumb Code     0  ROM.lib ABSOLUTE
+    le_gap_msg_info_way                      0x0004cc23   Thumb Code     0  ROM.lib ABSOLUTE
+    le_load_upper_stack_efuse                0x0004cc29   Thumb Code     0  ROM.lib ABSOLUTE
+    le_get_max_link_num                      0x0004cc3b   Thumb Code     0  ROM.lib ABSOLUTE
+    le_register_app_cb                       0x0004cc43   Thumb Code     0  ROM.lib ABSOLUTE
+    le_set_gap_param                         0x0004cc49   Thumb Code     0  ROM.lib ABSOLUTE
+    le_get_gap_param                         0x0004cd91   Thumb Code     0  ROM.lib ABSOLUTE
+    le_modify_white_list                     0x0004ce55   Thumb Code     0  ROM.lib ABSOLUTE
+    le_set_rand_addr                         0x0004ce75   Thumb Code     0  ROM.lib ABSOLUTE
+    le_set_host_chann_classif                0x0004ce93   Thumb Code     0  ROM.lib ABSOLUTE
+    le_cfg_local_identity_address            0x0004cea3   Thumb Code     0  ROM.lib ABSOLUTE
+    le_write_default_data_len                0x0004ceb3   Thumb Code     0  ROM.lib ABSOLUTE
+    gap_send_dev_state                       0x0004cec3   Thumb Code     0  ROM.lib ABSOLUTE
+    le_read_rssi                             0x0004cf2f   Thumb Code     0  ROM.lib ABSOLUTE
+    le_read_chann_map                        0x0004cf59   Thumb Code     0  ROM.lib ABSOLUTE
+    le_set_data_len                          0x0004cf83   Thumb Code     0  ROM.lib ABSOLUTE
+    le_disable_slave_latency                 0x0004cfe9   Thumb Code     0  ROM.lib ABSOLUTE
+    le_set_conn_tx_power                     0x0004d03f   Thumb Code     0  ROM.lib ABSOLUTE
+    le_update_passed_chann_map               0x0004d093   Thumb Code     0  ROM.lib ABSOLUTE
+    le_vendor_set_rem_min_sca                0x0004d0b9   Thumb Code     0  ROM.lib ABSOLUTE
+    le_link_release                          0x0004d8d3   Thumb Code     0  ROM.lib ABSOLUTE
+    le_link_find_by_link_id                  0x0004d8f5   Thumb Code     0  ROM.lib ABSOLUTE
+    le_link_find_by_bd_addr                  0x0004d945   Thumb Code     0  ROM.lib ABSOLUTE
+    le_get_conn_id                           0x0004d9bb   Thumb Code     0  ROM.lib ABSOLUTE
+    le_link_check_conn_id_internal           0x0004da19   Thumb Code     0  ROM.lib ABSOLUTE
+    le_get_conn_param                        0x0004da7f   Thumb Code     0  ROM.lib ABSOLUTE
+    le_get_active_link_num                   0x0004db71   Thumb Code     0  ROM.lib ABSOLUTE
+    le_get_idle_link_num                     0x0004db75   Thumb Code     0  ROM.lib ABSOLUTE
+    le_get_conn_info                         0x0004db79   Thumb Code     0  ROM.lib ABSOLUTE
+    le_get_conn_addr                         0x0004dbef   Thumb Code     0  ROM.lib ABSOLUTE
+    le_disconnect                            0x0004dc25   Thumb Code     0  ROM.lib ABSOLUTE
+    le_update_conn_param                     0x0004dc8b   Thumb Code     0  ROM.lib ABSOLUTE
+    le_set_conn_param                        0x0004dccf   Thumb Code     0  ROM.lib ABSOLUTE
+    le_connect                               0x0004dd79   Thumb Code     0  ROM.lib ABSOLUTE
+    le_set_phy                               0x0004de43   Thumb Code     0  ROM.lib ABSOLUTE
+    client_init                              0x0004e341   Thumb Code     0  ROM.lib ABSOLUTE
+    client_register_general_client_cb        0x0004e36f   Thumb Code     0  ROM.lib ABSOLUTE
+    client_register_spec_client_cb           0x0004e375   Thumb Code     0  ROM.lib ABSOLUTE
+    client_all_primary_srv_discovery         0x0004e4f5   Thumb Code     0  ROM.lib ABSOLUTE
+    client_by_uuid_srv_discovery             0x0004e529   Thumb Code     0  ROM.lib ABSOLUTE
+    client_by_uuid128_srv_discovery          0x0004e55f   Thumb Code     0  ROM.lib ABSOLUTE
+    client_relationship_discovery            0x0004e591   Thumb Code     0  ROM.lib ABSOLUTE
+    client_all_char_discovery                0x0004e5bf   Thumb Code     0  ROM.lib ABSOLUTE
+    client_by_uuid_char_discovery            0x0004e5fb   Thumb Code     0  ROM.lib ABSOLUTE
+    client_by_uuid128_char_discovery         0x0004e63d   Thumb Code     0  ROM.lib ABSOLUTE
+    client_all_char_descriptor_discovery     0x0004e685   Thumb Code     0  ROM.lib ABSOLUTE
+    client_attr_read                         0x0004e6b3   Thumb Code     0  ROM.lib ABSOLUTE
+    client_attr_read_using_uuid              0x0004e70d   Thumb Code     0  ROM.lib ABSOLUTE
+    client_attr_write                        0x0004e8a1   Thumb Code     0  ROM.lib ABSOLUTE
+    client_attr_ind_confirm                  0x0004ea1f   Thumb Code     0  ROM.lib ABSOLUTE
+    client_get_notify_data_buffer            0x0004f29d   Thumb Code     0  ROM.lib ABSOLUTE
+    client_handle_btif_msg                   0x0004f445   Thumb Code     0  ROM.lib ABSOLUTE
+    server_builtin_service_reg               0x0004f4f1   Thumb Code     0  ROM.lib ABSOLUTE
+    server_init                              0x0004f505   Thumb Code     0  ROM.lib ABSOLUTE
+    server_register_app_cb                   0x0004f537   Thumb Code     0  ROM.lib ABSOLUTE
+    server_add_service                       0x0004f66f   Thumb Code     0  ROM.lib ABSOLUTE
+    server_add_service_by_start_handle       0x0004f681   Thumb Code     0  ROM.lib ABSOLUTE
+    server_attr_read_confirm                 0x0004f693   Thumb Code     0  ROM.lib ABSOLUTE
+    server_attr_write_confirm                0x0004f731   Thumb Code     0  ROM.lib ABSOLUTE
+    server_exec_write_confirm                0x0004f779   Thumb Code     0  ROM.lib ABSOLUTE
+    server_send_data                         0x0004f7a5   Thumb Code     0  ROM.lib ABSOLUTE
+    server_get_write_cmd_data_buffer         0x0004fc1f   Thumb Code     0  ROM.lib ABSOLUTE
+    le_find_key_entry                        0x0005018f   Thumb Code     0  ROM.lib ABSOLUTE
+    le_find_key_entry_by_idx                 0x000502a1   Thumb Code     0  ROM.lib ABSOLUTE
+    le_allocate_key_entry                    0x000502c1   Thumb Code     0  ROM.lib ABSOLUTE
+    le_get_bond_dev_num                      0x00050323   Thumb Code     0  ROM.lib ABSOLUTE
+    le_set_high_priority_bond                0x00050329   Thumb Code     0  ROM.lib ABSOLUTE
+    le_get_high_priority_bond                0x00050341   Thumb Code     0  ROM.lib ABSOLUTE
+    le_get_key                               0x00050365   Thumb Code     0  ROM.lib ABSOLUTE
+    le_save_key                              0x00050427   Thumb Code     0  ROM.lib ABSOLUTE
+    le_update_remote_bd                      0x000505f3   Thumb Code     0  ROM.lib ABSOLUTE
+    le_delete_bond                           0x00050789   Thumb Code     0  ROM.lib ABSOLUTE
+    le_get_low_priority_bond                 0x000507a1   Thumb Code     0  ROM.lib ABSOLUTE
+    le_get_cccd_data                         0x000507c1   Thumb Code     0  ROM.lib ABSOLUTE
+    le_save_cccd_data                        0x000507df   Thumb Code     0  ROM.lib ABSOLUTE
+    le_find_entry_by_aes                     0x0005084f   Thumb Code     0  ROM.lib ABSOLUTE
+    le_resolve_random_address                0x000509d5   Thumb Code     0  ROM.lib ABSOLUTE
+    le_set_privacy_info                      0x00050b05   Thumb Code     0  ROM.lib ABSOLUTE
+    le_get_privacy_info                      0x00050b7b   Thumb Code     0  ROM.lib ABSOLUTE
+    bond_priority_queue_add                  0x00050e1b   Thumb Code     0  ROM.lib ABSOLUTE
+    imp_flash_save                           0x00050fe9   Thumb Code     0  ROM.lib ABSOLUTE
+    imp_flash_load                           0x00051029   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_save_local_name                    0x00051071   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_load_local_name                    0x0005108f   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_save_local_appearance              0x000510af   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_load_local_appearance              0x000510d1   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_save_local_irk                     0x000510f3   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_load_local_irk                     0x00051115   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_load_le_remote_bd                  0x000511d1   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_load_le_local_ltk                  0x00051255   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_load_le_remote_ltk                 0x000512e7   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_load_le_remote_irk                 0x000513c3   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_load_le_local_csrk                 0x00051555   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_load_le_remote_csrk                0x0005162f   Thumb Code     0  ROM.lib ABSOLUTE
+    flash_read_le_cccd_length                0x00051719   Thumb Code     0  ROM.lib ABSOLUTE
+    gaps_set_parameter                       0x000518a1   Thumb Code     0  ROM.lib ABSOLUTE
+    gaps_set_peripheral_preferred_conn_param 0x0005193d   Thumb Code     0  ROM.lib ABSOLUTE
+    gatts_service_changed_indicate           0x0005195f   Thumb Code     0  ROM.lib ABSOLUTE
+    gatt_register_callback                   0x00051ac3   Thumb Code     0  ROM.lib ABSOLUTE
+    le_privacy_set_param                     0x00051b3d   Thumb Code     0  ROM.lib ABSOLUTE
+    le_privacy_get_param                     0x00051b91   Thumb Code     0  ROM.lib ABSOLUTE
+    le_privacy_register_cb                   0x00051bf1   Thumb Code     0  ROM.lib ABSOLUTE
+    le_privacy_set_addr_resolution           0x00051bf7   Thumb Code     0  ROM.lib ABSOLUTE
+    le_privacy_read_peer_resolv_addr         0x00051c77   Thumb Code     0  ROM.lib ABSOLUTE
+    le_privacy_read_local_resolv_addr        0x00051c87   Thumb Code     0  ROM.lib ABSOLUTE
+    le_privacy_set_resolv_priv_addr_timeout  0x00051c97   Thumb Code     0  ROM.lib ABSOLUTE
+    le_privacy_modify_resolv_list            0x00051cab   Thumb Code     0  ROM.lib ABSOLUTE
+    le_privacy_set_mode                      0x00051d63   Thumb Code     0  ROM.lib ABSOLUTE
+    le_privacy_convert_addr_type             0x00051d73   Thumb Code     0  ROM.lib ABSOLUTE
+    le_adv_set_param                         0x00051e91   Thumb Code     0  ROM.lib ABSOLUTE
+    le_adv_get_param                         0x00051f95   Thumb Code     0  ROM.lib ABSOLUTE
+    le_adv_read_tx_power                     0x0005202b   Thumb Code     0  ROM.lib ABSOLUTE
+    le_adv_start                             0x000520c7   Thumb Code     0  ROM.lib ABSOLUTE
+    le_adv_update_param                      0x0005213d   Thumb Code     0  ROM.lib ABSOLUTE
+    le_adv_stop                              0x0005218b   Thumb Code     0  ROM.lib ABSOLUTE
+    le_adv_set_tx_power                      0x000521d3   Thumb Code     0  ROM.lib ABSOLUTE
+    le_vendor_one_shot_adv                   0x000521f9   Thumb Code     0  ROM.lib ABSOLUTE
+    le_scan_set_param                        0x00052375   Thumb Code     0  ROM.lib ABSOLUTE
+    le_scan_get_param                        0x00052409   Thumb Code     0  ROM.lib ABSOLUTE
+    le_scan_start                            0x00052475   Thumb Code     0  ROM.lib ABSOLUTE
+    le_scan_stop                             0x000524d3   Thumb Code     0  ROM.lib ABSOLUTE
+    gap_send_msg_to_app                      0x00052601   Thumb Code     0  ROM.lib ABSOLUTE
+    gap_send_conn_state_msg                  0x0005269b   Thumb Code     0  ROM.lib ABSOLUTE
+    le_dtm_receiver_test                     0x0005289d   Thumb Code     0  ROM.lib ABSOLUTE
+    le_dtm_transmitter_test                  0x000528ad   Thumb Code     0  ROM.lib ABSOLUTE
+    le_dtm_test_end                          0x000528bd   Thumb Code     0  ROM.lib ABSOLUTE
+    le_dtm_enhanced_receiver_test            0x000528cd   Thumb Code     0  ROM.lib ABSOLUTE
+    le_dtm_enhanced_transmitter_test         0x000528dd   Thumb Code     0  ROM.lib ABSOLUTE
+    vsnprintf                                0x00059911   Thumb Code     0  ROM.lib ABSOLUTE
+    setlocale                                0x00059df5   Thumb Code     0  ROM.lib ABSOLUTE
+    memcmp                                   0x00059e05   Thumb Code     0  ROM.lib ABSOLUTE
+    strlen                                   0x00059e5d   Thumb Code     0  ROM.lib ABSOLUTE
+    __aeabi_memcpy                           0x00059e9b   Thumb Code     0  ROM.lib ABSOLUTE
+    __rt_memcpy                              0x00059e9b   Thumb Code     0  ROM.lib ABSOLUTE
+    __aeabi_memcpy4                          0x00059fa9   Thumb Code     0  ROM.lib ABSOLUTE
+    __aeabi_memcpy8                          0x00059fa9   Thumb Code     0  ROM.lib ABSOLUTE
+    __aeabi_memset                           0x0005a00d   Thumb Code     0  ROM.lib ABSOLUTE
+    __aeabi_memclr                           0x0005a01d   Thumb Code     0  ROM.lib ABSOLUTE
+    __rt_memclr                              0x0005a01d   Thumb Code     0  ROM.lib ABSOLUTE
+    _memset                                  0x0005a021   Thumb Code     0  ROM.lib ABSOLUTE
+    __aeabi_memclr4                          0x0005a061   Thumb Code     0  ROM.lib ABSOLUTE
+    __aeabi_memclr8                          0x0005a061   Thumb Code     0  ROM.lib ABSOLUTE
+    __rt_memclr_w                            0x0005a061   Thumb Code     0  ROM.lib ABSOLUTE
+    _memset_w                                0x0005a065   Thumb Code     0  ROM.lib ABSOLUTE
+    exit                                     0x0005ae25   Thumb Code     0  ROM.lib ABSOLUTE
+    strcmp                                   0x0005ae39   Thumb Code     0  ROM.lib ABSOLUTE
+    __Vectors                                0x00200000   Data           4  startup_rtl8762c.o(VECTOR)
+    SystemCpuClock                           0x002000f4   Data           0  ROM.lib ABSOLUTE
+    __Vectors_End                            0x002000f4   Data           0  startup_rtl8762c.o(VECTOR)
+    platform_delay_us                        0x00200154   Data           0  ROM.lib ABSOLUTE
+    platform_delay_ms                        0x00200158   Data           0  ROM.lib ABSOLUTE
+    otp                                      0x00200164   Data           0  ROM.lib ABSOLUTE
+    pMCU_PPB                                 0x002004d0   Data           0  ROM.lib ABSOLUTE
+    flash_lock_flag                          0x002004f9   Data           0  ROM.lib ABSOLUTE
+    platform_seed                            0x00200504   Data           0  ROM.lib ABSOLUTE
+    platform_poly                            0x00200508   Data           0  ROM.lib ABSOLUTE
+    rand_gen_init                            0x0020050c   Data           0  ROM.lib ABSOLUTE
+    rand_gen_read_random_number              0x00200510   Data           0  ROM.lib ABSOLUTE
+    rand_gen_reset                           0x00200514   Data           0  ROM.lib ABSOLUTE
+    rtk_read_modem_radio_reg_pi              0x002005c0   Data           0  ROM.lib ABSOLUTE
+    rtk_write_modem_radio_reg_pi             0x002005c4   Data           0  ROM.lib ABSOLUTE
+    rtk_update_rfc_reg_pi                    0x002005ec   Data           0  ROM.lib ABSOLUTE
+    phy_auto_gated_on                        0x0020094c   Data           0  ROM.lib ABSOLUTE
+    phy_auto_gated_off                       0x00200950   Data           0  ROM.lib ABSOLUTE
+    app_pre_main                             0x00200c38   Data           0  ROM.lib ABSOLUTE
+    app_main                                 0x00200c3c   Data           0  ROM.lib ABSOLUTE
+    log_seq_num                              0x00200c50   Data           0  ROM.lib ABSOLUTE
+    is_log_init                              0x00200c52   Data           0  ROM.lib ABSOLUTE
+    trace_mask                               0x00200c54   Data           0  ROM.lib ABSOLUTE
+    DlpsErrorCode                            0x00200c7c   Data           0  ROM.lib ABSOLUTE
+    DlpsRefuseReason                         0x00200c80   Data           0  ROM.lib ABSOLUTE
+    g_BasePri                                0x00200cac   Data           0  ROM.lib ABSOLUTE
+    flash_device_info                        0x00200cb0   Data           0  ROM.lib ABSOLUTE
+    flash_erase_enter                        0x00200ce8   Data           0  ROM.lib ABSOLUTE
+    flash_erase_exit                         0x00200cec   Data           0  ROM.lib ABSOLUTE
+    flash_split_read_info                    0x00200d04   Data           0  ROM.lib ABSOLUTE
+    flash_dma_cfg                            0x00200d1c   Data           0  ROM.lib ABSOLUTE
+    g_doingGarbageCollection                 0x00200d2c   Data           0  ROM.lib ABSOLUTE
+    g_PAGE_num                               0x00200d2d   Data           0  ROM.lib ABSOLUTE
+    g_cur_pageID                             0x00200d2e   Data           0  ROM.lib ABSOLUTE
+    g_free_page_count                        0x00200d2f   Data           0  ROM.lib ABSOLUTE
+    g_free_cell_index                        0x00200d30   Data           0  ROM.lib ABSOLUTE
+    g_pPage                                  0x00200d34   Data           0  ROM.lib ABSOLUTE
+    ftl_mapping_table                        0x00200d3c   Data           0  ROM.lib ABSOLUTE
+    flash_sem                                0x00200d40   Data           0  ROM.lib ABSOLUTE
+    pxCurrentTCB                             0x00200d4c   Data           0  ROM.lib ABSOLUTE
+    xTickCount                               0x00200d5c   Data           0  ROM.lib ABSOLUTE
+    pTaskHandleList                          0x00200d80   Data           0  ROM.lib ABSOLUTE
+    xTimerQueue                              0x00200e58   Data           0  ROM.lib ABSOLUTE
+    xFreeBytesRemaining                      0x00200ebc   Data           0  ROM.lib ABSOLUTE
+    xMinimumEverFreeBytesRemaining           0x00200ec4   Data           0  ROM.lib ABSOLUTE
+    xHeapTotalSize                           0x00200ecc   Data           0  ROM.lib ABSOLUTE
+    xStart                                   0x00200ed4   Data           0  ROM.lib ABSOLUTE
+    patch_osif_os_sys_time_get               0x0020110c   Data           0  ROM.lib ABSOLUTE
+    patch_osif_os_task_signal_send           0x00201144   Data           0  ROM.lib ABSOLUTE
+    patch_osif_os_msg_send_intern            0x00201184   Data           0  ROM.lib ABSOLUTE
+    patch_osif_os_timer_create               0x002011d4   Data           0  ROM.lib ABSOLUTE
+    Patch_Dump_CPU_Register_and_Memory       0x00201214   Data           0  ROM.lib ABSOLUTE
+    patch_vTaskSwitchContext                 0x00201238   Data           0  ROM.lib ABSOLUTE
+    patch_traceTaskSwitchIn                  0x0020123c   Data           0  ROM.lib ABSOLUTE
+    patch_dlps_check_cb_reg                  0x0020125c   Data           0  ROM.lib ABSOLUTE
+    patch_ftl_init                           0x002012d4   Data           0  ROM.lib ABSOLUTE
+    patch_HardFaultRecord_TryToSave          0x002013dc   Data           0  ROM.lib ABSOLUTE
+    gap_common_app_cb                        0x00202df4   Data           0  ROM.lib ABSOLUTE
+    gap_device_state                         0x00202e38   Data           0  ROM.lib ABSOLUTE
+    gap_param_ds_pool_id                     0x00202e44   Data           0  ROM.lib ABSOLUTE
+    gap_param_ds_data_offset                 0x00202e46   Data           0  ROM.lib ABSOLUTE
+    gap_app_cb                               0x00202e48   Data           0  ROM.lib ABSOLUTE
+    gap_link_credits                         0x00202e60   Data           0  ROM.lib ABSOLUTE
+    gap_link_table                           0x00202e64   Data           0  ROM.lib ABSOLUTE
+    bond_storage_num                         0x00202ebc   Data           0  ROM.lib ABSOLUTE
+    le_fs_remote_bd_offset                   0x00202ee0   Data           0  ROM.lib ABSOLUTE
+    le_link_block_size                       0x00202eee   Data           0  ROM.lib ABSOLUTE
+    le_fs_start_offset                       0x00202ef0   Data           0  ROM.lib ABSOLUTE
+    Image$$RAM_DATA_ON$$RO$$Base             0x00207c00   Number         0  anon$$obj.o ABSOLUTE
+    __rt_lib_init                            0x00207c01   Thumb Code     0  libinit.o(.ARM.Collect$$libinit$$00000000)
+    __rt_lib_init_fp_1                       0x00207c03   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000001)
+    __rt_lib_init_heap_1                     0x00207c07   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000000A)
+    __rt_lib_init_preinit_1                  0x00207c07   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000004)
+    __rt_lib_init_rand_2                     0x00207c07   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000000D)
+    __rt_lib_init_user_alloc_1               0x00207c07   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000000C)
+    __rt_lib_init_alloca_1                   0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000002E)
+    __rt_lib_init_argv_1                     0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000002C)
+    __rt_lib_init_atexit_1                   0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000001B)
+    __rt_lib_init_clock_1                    0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000021)
+    __rt_lib_init_cpp_1                      0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000032)
+    __rt_lib_init_exceptions_1               0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000030)
+    __rt_lib_init_fp_trap_1                  0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000001F)
+    __rt_lib_init_getenv_1                   0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000023)
+    __rt_lib_init_lc_collate_1               0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000011)
+    __rt_lib_init_lc_ctype_1                 0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000013)
+    __rt_lib_init_lc_monetary_1              0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000015)
+    __rt_lib_init_lc_numeric_1               0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000017)
+    __rt_lib_init_lc_time_1                  0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000019)
+    __rt_lib_init_rand_1                     0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000000E)
+    __rt_lib_init_return                     0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000033)
+    __rt_lib_init_signal_1                   0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000001D)
+    __rt_lib_init_stdio_1                    0x00207c0b   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000025)
+    __rt_entry                               0x00207c0d * Thumb Code     0  __rtentry.o(.ARM.Collect$$rtentry$$00000000)
+    __rt_entry_presh_1                       0x00207c0d   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$00000002)
+    __rt_entry_sh                            0x00207c0d   Thumb Code     0  __rtentry4.o(.ARM.Collect$$rtentry$$00000004)
+    __rt_entry_li                            0x00207c13   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$0000000A)
+    __rt_entry_postsh_1                      0x00207c13   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$00000009)
+    __rt_entry_main                          0x00207c17   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$0000000D)
+    __rt_entry_postli_1                      0x00207c17   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$0000000C)
+    rand                                     0x00207c21 * Thumb Code    48  rand.o(.emb_text)
+    GPIO_Group3_Handler                      0x00207c55 * Thumb Code    76  system_rtl8762c.o(.ram.dataon.data)
+    GPIO_Group2_Handler                      0x00207ca1 * Thumb Code    76  system_rtl8762c.o(.ram.dataon.data)
+    GPIO_Group1_Handler                      0x00207ced * Thumb Code    68  system_rtl8762c.o(.ram.dataon.data)
+    GPIO_Group0_Handler                      0x00207d31 * Thumb Code    68  system_rtl8762c.o(.ram.dataon.data)
+    DLPS_IO_EnterDlpsCb                      0x00207d79   Thumb Code   200  rtl876x_io_dlps.o(.ram.dataon.data)
+    DLPS_IO_ExitDlpsCb                       0x00207e41   Thumb Code   204  rtl876x_io_dlps.o(.ram.dataon.data)
+    ADC_Handler                              0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    BTMAC_Handler                            0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    BusFault_Handler                         0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    DebugMon_Handler                         0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    Default_Handler                          0x00207f21   Thumb Code    16  startup_rtl8762c.o(.text)
+    GDMA0_Channel0_Handler                   0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    GDMA0_Channel1_Handler                   0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    GDMA0_Channel2_Handler                   0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    GDMA0_Channel3_Handler                   0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    GDMA0_Channel4_Handler                   0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    GDMA0_Channel5_Handler                   0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO0_Handler                            0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO10_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO11_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO12_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO13_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO14_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO15_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO16_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO17_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO18_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO19_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO1_Handler                            0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO20_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO21_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO22_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO23_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO24_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO25_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO26_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO27_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO28_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO29_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO2_Handler                            0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO30_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO31_Handler                           0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO3_Handler                            0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO4_Handler                            0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO5_Handler                            0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO6_Handler                            0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO7_Handler                            0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO8_Handler                            0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    GPIO9_Handler                            0x00207f21   Thumb Code     0  startup_rtl8762c.o(.text)
+    HardFault_Handler                        0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    I2C0_Handler                             0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    I2C1_Handler                             0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    I2S0_RX_Handler                          0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    I2S0_TX_Handler                          0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    I2S1_RX_Handler                          0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    I2S1_TX_Handler                          0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    IR_Handler                               0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    Keyscan_Handler                          0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    LCD_Handler                              0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    LPCOMP_Handler                           0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    MemManage_Handler                        0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    NMI_Handler                              0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    PTA_Mailbox_Handler                      0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    PendSV_Handler                           0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    Peripheral_Handler                       0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    Qdecode_Handler                          0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    RTC_Handler                              0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    SPI0_Handler                             0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    SPI1_Handler                             0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    SPI2W_Handler                            0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    SPI_Flash_Handler                        0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    SVC_Handler                              0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    SysTick_Handler                          0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    System_Handler                           0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    Timer2_Handler                           0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    Timer3_Handler                           0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    Timer4_7_Handler                         0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    Timer4_Handler                           0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    Timer5_Handler                           0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    Timer6_Handler                           0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    Timer7_Handler                           0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    UART0_Handler                            0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    UART1_Handler                            0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    UART2_Handler                            0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    UsageFault_Handler                       0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    WDG_Handler                              0x00207f21 * Thumb Code     0  startup_rtl8762c.o(.text)
+    __user_setup_stackheap                   0x00207f31   Thumb Code     2  startup_rtl8762c.o(.text)
+    common_main                              0x00207f71 * Thumb Code    74  system_rtl8762c.o(.text)
+    WDG_SystemReset                          0x00207fbb   Thumb Code    10  system_rtl8762c.o(.text)
+    flash_try_high_speed                     0x00207fc5   Thumb Code    48  system_rtl8762c.o(.text)
+    malloc                                   0x00207ff5   Thumb Code    14  system_rtl8762c.o(.text)
+    calloc                                   0x00208003   Thumb Code    16  system_rtl8762c.o(.text)
+    realloc                                  0x00208013   Thumb Code   136  system_rtl8762c.o(.text)
+    free                                     0x0020809b   Thumb Code     4  system_rtl8762c.o(.text)
+    app_cb0_wdg_reset                        0x0020809f   Thumb Code    16  system_rtl8762c.o(.text)
+    app_cb5_dfu_status                       0x002080af   Thumb Code    12  system_rtl8762c.o(.text)
+    app_cb6_rtc_handler                      0x002080bb   Thumb Code    12  system_rtl8762c.o(.text)
+    get_cpu_clock                            0x002080c7   Thumb Code     6  system_rtl8762c.o(.text)
+    get_ic_euid                              0x002080cd   Thumb Code    20  system_rtl8762c.o(.text)
+    get_ic_type                              0x002080e1   Thumb Code     8  system_rtl8762c.o(.text)
+    DLPS_IORegister                          0x00208231   Thumb Code    22  rtl876x_io_dlps.o(.text)
+    simp_ble_service_set_parameter           0x00208251   Thumb Code    50  simple_ble_service.o(.text)
+    simp_ble_service_attr_read_cb            0x00208283   Thumb Code    78  simple_ble_service.o(.text)
+    simple_write_post_callback               0x002082d1   Thumb Code    24  simple_ble_service.o(.text)
+    simp_ble_service_attr_write_cb           0x002082e9   Thumb Code   128  simple_ble_service.o(.text)
+    simp_ble_service_send_v3_notify          0x00208369   Thumb Code    46  simple_ble_service.o(.text)
+    simp_ble_service_send_v4_indicate        0x00208397   Thumb Code    46  simple_ble_service.o(.text)
+    simp_ble_service_cccd_update_cb          0x002083c5   Thumb Code   106  simple_ble_service.o(.text)
+    simp_ble_service_add_service             0x0020842f   Thumb Code    62  simple_ble_service.o(.text)
+    bas_set_parameter                        0x00208485   Thumb Code    42  bas.o(.text)
+    bas_battery_level_value_notify           0x002084af   Thumb Code    24  bas.o(.text)
+    bas_battery_level_value_read_confirm     0x002084c7   Thumb Code    34  bas.o(.text)
+    bas_attr_read_cb                         0x002084e9   Thumb Code   102  bas.o(.text)
+    bas_cccd_update_cb                       0x0020854f   Thumb Code    86  bas.o(.text)
+    bas_add_service                          0x002085a5   Thumb Code    60  bas.o(.text)
+    app_main_task                            0x002085f1   Thumb Code   122  app_task.o(.text)
+    app_task_init                            0x0020866b   Thumb Code    28  app_task.o(.text)
+    app_le_gap_init                          0x00208695   Thumb Code   330  main.o(.text)
+    app_le_profile_init                      0x002087df   Thumb Code    38  main.o(.text)
+    board_init                               0x00208805   Thumb Code     2  main.o(.text)
+    driver_init                              0x00208807   Thumb Code     2  main.o(.text)
+    io_dlps_enter_cb                         0x00208809   Thumb Code     2  main.o(.text)
+    io_dlps_exit_cb                          0x0020880b   Thumb Code     2  main.o(.text)
+    pwr_mgr_init                             0x0020880d   Thumb Code    32  main.o(.text)
+    task_init                                0x0020882d   Thumb Code     4  main.o(.text)
+    main                                     0x00208831   Thumb Code    44  main.o(.text)
+    app_handle_authen_state_evt              0x0020887d   Thumb Code    80  peripheral_app.o(.text)
+    app_handle_conn_param_update_evt         0x002088cd   Thumb Code   124  peripheral_app.o(.text)
+    app_handle_conn_mtu_info_evt             0x00208949   Thumb Code    20  peripheral_app.o(.text)
+    app_handle_conn_state_evt                0x0020895d   Thumb Code   176  peripheral_app.o(.text)
+    app_handle_dev_state_evt                 0x00208a0d   Thumb Code   130  peripheral_app.o(.text)
+    app_handle_gap_msg                       0x00208a8f   Thumb Code   318  peripheral_app.o(.text)
+    app_handle_io_msg                        0x00208bcd   Thumb Code    18  peripheral_app.o(.text)
+    app_gap_callback                         0x00208bdf   Thumb Code    80  peripheral_app.o(.text)
+    app_profile_callback                     0x00208c2f   Thumb Code   348  peripheral_app.o(.text)
+    load_overlay                             0x00208d9d * Thumb Code    76  overlay_mgr.o(.text)
+    get_current_scenario_index               0x00208de9   Thumb Code    38  overlay_mgr.o(.text)
+    gap_lib_handle_btif_msg                  0x00208e19   Thumb Code   188  gap_lib.o(.text)
+    gap_lib_init                             0x00208ed5   Thumb Code    78  gap_lib.o(.text)
+    gap_sw_reset_req                         0x00208f31   Thumb Code    56  gap_lib_patch.o(.text)
+    le_handle_sw_reset_rsp                   0x00208f69   Thumb Code    42  gap_lib_patch.o(.text)
+    le_check_privacy_bond                    0x00208f93   Thumb Code   106  gap_lib_patch.o(.text)
+    le_bond_just_work_confirm                0x00208ffd   Thumb Code    36  gap_lib_patch.o(.text)
+    le_gen_rand_addr                         0x00209021   Thumb Code   150  gap_lib_patch.o(.text)
+    patch_le_link_disconnected               0x002090b7   Thumb Code   116  gap_lib_patch.o(.text)
+    patch_le_link_handle_disconnect_rsp      0x0020912b   Thumb Code    24  gap_lib_patch.o(.text)
+    patch_le_link_handle_disconnect_ind      0x00209143   Thumb Code    22  gap_lib_patch.o(.text)
+    le_bond_get_sec_level                    0x00209159   Thumb Code    72  gap_lib_patch.o(.text)
+    le_get_dev_bond_info_len                 0x002091a1   Thumb Code     6  gap_lib_patch.o(.text)
+    le_get_dev_bond_info                     0x002091a7   Thumb Code   132  gap_lib_patch.o(.text)
+    le_key_entry_init                        0x0020922b   Thumb Code   330  gap_lib_patch.o(.text)
+    le_set_dev_bond_info                     0x00209375   Thumb Code   214  gap_lib_patch.o(.text)
+    btif_read_remote_version_req             0x0020944b   Thumb Code    28  gap_lib_patch.o(.text)
+    le_read_remote_version                   0x00209467   Thumb Code    46  gap_lib_patch.o(.text)
+    le_handle_read_remote_version_rsp        0x00209495   Thumb Code    66  gap_lib_patch.o(.text)
+    le_handle_read_remote_version_btif_msg   0x002094d7   Thumb Code    28  gap_lib_patch.o(.text)
+    le_write_authen_payload_timeout          0x002094f3   Thumb Code   172  gap_lib_patch.o(.text)
+    client_send_exchange_mtu_req             0x0020959f   Thumb Code    62  gap_lib_patch.o(.text)
+    le_gen_bond_dev                          0x002095dd   Thumb Code   184  gap_lib_patch.o(.text)
+    patch_le_bond_handle_acl_status_info     0x00209695   Thumb Code   184  gap_lib_patch.o(.text)
+    patch_le_bond_handle_auth_key_req_ind    0x0020974d   Thumb Code   174  gap_lib_patch.o(.text)
+    le_get_dev_info                          0x002097fb   Thumb Code    96  gap_lib_patch.o(.text)
+    le_set_local_ltk                         0x0020985b   Thumb Code    70  gap_lib_patch.o(.text)
+    patch_le_link_handle_create_conn_ind     0x002098a1   Thumb Code    70  gap_lib_patch.o(.text)
+    gap_register_vendor_cb                   0x002098f9   Thumb Code     6  gap_vendor_cmd.o(.text)
+    gap_set_lps_bootup_active_time           0x002098ff   Thumb Code    52  gap_vendor_cmd.o(.text)
+    lps_get_wakeup_time                      0x00209933   Thumb Code    22  gap_vendor_cmd.o(.text)
+    le_vendor_trigger_internal_32k_calibration 0x00209949   Thumb Code    30  gap_vendor_cmd.o(.text)
+    le_handle_vendor_cmd_rsp                 0x00209967   Thumb Code   252  gap_vendor_cmd.o(.text)
+    gap_vendor_cmd_req                       0x00209a63   Thumb Code    16  gap_vendor_cmd.o(.text)
+    le_handle_vendor_evt_info                0x00209a73   Thumb Code    22  gap_vendor_cmd.o(.text)
+    le_vendor_modify_bt_le_fw_policy         0x00209a89   Thumb Code    74  gap_vendor_cmd.o(.text)
+    le_vendor_check_priority_level           0x00209ad3   Thumb Code    12  gap_vendor_cmd.o(.text)
+    le_vendor_set_priority                   0x00209adf   Thumb Code   336  gap_vendor_cmd.o(.text)
+    le_vendor_more_precise_32k_option        0x00209c2f   Thumb Code    44  gap_vendor_cmd.o(.text)
+    le_vendor_measure_master_clk_freq_mode   0x00209c5b   Thumb Code    44  gap_vendor_cmd.o(.text)
+    le_vendor_record_ce_info                 0x00209c87   Thumb Code    44  gap_vendor_cmd.o(.text)
+    le_vendor_get_ce_info_addr               0x00209cb3   Thumb Code    30  gap_vendor_cmd.o(.text)
+    le_vendor_shift_frequency_band           0x00209cd1   Thumb Code    78  gap_vendor_cmd.o(.text)
+    srand                                    0x00209d21 * Thumb Code    42  rand.o(.text)
+    _rand_init                               0x00209d4b   Thumb Code     4  rand.o(.text)
+    _fp_init                                 0x00209d5d   Thumb Code    10  fpinit.o(x$fpl$fpinit)
+    __fplib_config_fpu_vfp                   0x00209d65   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    __fplib_config_pureend_doubles           0x00209d65   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    app_cb_table                             0x00209d68   Data          36  system_rtl8762c.o(.constdata)
+    simple_ble_service_tbl                   0x00209e98   Data         336  simple_ble_service.o(.constdata)
+    simp_ble_service_cbs                     0x00209fe8   Data          12  simple_ble_service.o(.constdata)
+    bas_cbs                                  0x0020a064   Data          12  bas.o(.constdata)
+    Image$$RAM_DATA_ON$$RW$$Base             0x0020a354   Number         0  anon$$obj.o ABSOLUTE
+    check_reset_ram                          0x0020a354   Data           4  system_rtl8762c.o(.data)
+    v1_user_descr                            0x0020a35a   Data          23  simple_ble_service.o(.data)
+    Image$$RAM_DATA_ON$$ZI$$Base             0x0020a3e0   Number         0  anon$$obj.o ABSOLUTE
+    user_wdg_cb                              0x0020a3e0   Data           4  system_rtl8762c.o(.bss)
+    user_dfu_status_cb                       0x0020a3e4   Data           4  system_rtl8762c.o(.bss)
+    user_rtc_handler_cb                      0x0020a3e8   Data           4  system_rtl8762c.o(.bss)
+    app_pre_main_cb                          0x0020a3ec   Data           4  system_rtl8762c.o(.bss)
+    random_seed_value                        0x0020a3f0   Data           4  system_rtl8762c.o(.bss)
+    PeriIntStoreReg                          0x0020a404   Data           4  rtl876x_io_dlps.o(.bss)
+    User_IO_ExitDlpsCB                       0x0020a408   Data           4  rtl876x_io_dlps.o(.bss)
+    User_IO_EnterDlpsCB                      0x0020a40c   Data           4  rtl876x_io_dlps.o(.bss)
+    CPU_StoreReg                             0x0020a410   Data         132  rtl876x_io_dlps.o(.bss)
+    Pinmux_StoreReg                          0x0020a494   Data          40  rtl876x_io_dlps.o(.bss)
+    simp_service_id                          0x0020a4bc   Data           1  simple_ble_service.o(.bss)
+    app_task_handle                          0x0020a5f8   Data           4  app_task.o(.bss)
+    evt_queue_handle                         0x0020a5fc   Data           4  app_task.o(.bss)
+    io_queue_handle                          0x0020a600   Data           4  app_task.o(.bss)
+    gap_dev_state                            0x0020a604   Data           1  peripheral_app.o(.bss)
+    gap_conn_state                           0x0020a605   Data           1  peripheral_app.o(.bss)
+    simp_srv_id                              0x0020a606   Data           1  peripheral_app.o(.bss)
+    bas_srv_id                               0x0020a607   Data           1  peripheral_app.o(.bss)
+    scenario_name                            0x0020a608   Data           8  overlay_mgr.o(.bss)
+    gap_common_vendor_cb                     0x0020a610   Data           4  gap_vendor_cmd.o(.bss)
+    _random_number_data                      0x0020a614   Data         228  rand.o(.bss)
+    Image$$OVERLAY_A$$RO$$Base               0x0020a6f8   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_A$$RW$$Base               0x0020a6f8   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_A$$ZI$$Base               0x0020a6f8   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_B$$RO$$Base               0x0020a6f8   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_B$$RW$$Base               0x0020a6f8   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_B$$ZI$$Base               0x0020a6f8   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_C$$RO$$Base               0x0020a6f8   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_C$$RW$$Base               0x0020a6f8   Number         0  anon$$obj.o ABSOLUTE
+    Image$$OVERLAY_C$$ZI$$Base               0x0020a6f8   Number         0  anon$$obj.o ABSOLUTE
+    Image$$CACHE_DATA_ON$$RO$$Base           0x0021c000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$CACHE_DATA_ON$$RW$$Base           0x0021c000   Number         0  anon$$obj.o ABSOLUTE
+    Image$$CACHE_DATA_ON$$ZI$$Base           0x0021c000   Number         0  anon$$obj.o ABSOLUTE
+    img_header                               0x0080e000   Data         480  system_rtl8762c.o(.app.flash.header)
+    auth_header                              0x0080e1e0   Data         544  system_rtl8762c.o(.app.flash.header)
+    Image$$FLASH_START_ADDR$$RO$$Base        0x0080e400   Number         0  anon$$obj.o ABSOLUTE
+    Load$$FLASH_START_ADDR$$RO$$Base         0x0080e400   Number         0  anon$$obj.o ABSOLUTE
+    Reset_Handler                            0x0080e401   Thumb Code     4  startup_rtl8762c.o(RESET)
+    __main                                   0x0080e409   Thumb Code     8  __main.o(!!!main)
+    ram_init                                 0x0080e411   Thumb Code   114  system_rtl8762c.o(.app.flash.text)
+    random_seed_init                         0x0080e483   Thumb Code    92  system_rtl8762c.o(.app.flash.text)
+    print_reset_reason                       0x0080e4df   Thumb Code    96  system_rtl8762c.o(.app.flash.text)
+    pre_main                                 0x0080e53f   Thumb Code   102  system_rtl8762c.o(.app.flash.text)
+    SystemInit                               0x0080e5a5   Thumb Code   174  system_rtl8762c.o(.app.flash.text)
+    Load$$RAM_VECTOR_TABLE$$RO$$Base         0x0080e6ec   Number         0  anon$$obj.o ABSOLUTE
+    Load$$RAM_DATA_ON$$RO$$Base              0x0080e7e0   Number         0  anon$$obj.o ABSOLUTE
+    Load$$RAM_DATA_ON$$RW$$Base              0x00810f34   Number         0  anon$$obj.o ABSOLUTE
+    Load$$CACHE_DATA_ON$$RO$$Base            0x00810fc0   Number         0  anon$$obj.o ABSOLUTE
+    Load$$CACHE_DATA_ON$$RW$$Base            0x00810fc0   Number         0  anon$$obj.o ABSOLUTE
+    Load$$OVERLAY_A$$RO$$Base                0x00810fc0   Number         0  anon$$obj.o ABSOLUTE
+    Load$$OVERLAY_A$$RW$$Base                0x00810fc0   Number         0  anon$$obj.o ABSOLUTE
+    Load$$OVERLAY_B$$RO$$Base                0x00810fc0   Number         0  anon$$obj.o ABSOLUTE
+    Load$$OVERLAY_B$$RW$$Base                0x00810fc0   Number         0  anon$$obj.o ABSOLUTE
+    Load$$OVERLAY_C$$RO$$Base                0x00810fc0   Number         0  anon$$obj.o ABSOLUTE
+    Load$$OVERLAY_C$$RW$$Base                0x00810fc0   Number         0  anon$$obj.o ABSOLUTE
+
+
+
+==============================================================================
+
+Memory Map of the image
+
+  Image Entry point : 0x0080e409
+
+  Load Region LOAD_FLASH (Base: 0x0080e000, Size: 0x00002fc0, Max: 0x00017000, ABSOLUTE)
+
+    Execution Region RAM_VECTOR_TABLE (Exec base: 0x00200000, Load base: 0x0080e6ec, Size: 0x000000f4, Max: 0x000000f4, OVERLAY)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x00200000   0x0080e6ec   0x000000f4   Data   RO            1    VECTOR              startup_rtl8762c.o
+
+
+    Execution Region RAM_DATA_ON (Exec base: 0x00207c00, Load base: 0x0080e7e0, Size: 0x00002af8, Max: 0x00008c00, OVERLAY)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x00207c00   0x0080e7e0   0x00000002   Code   RO          575    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
+    0x00207c02   0x0080e7e2   0x00000004   Code   RO          502    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
+    0x00207c06   0x0080e7e6   0x00000000   Code   RO          505    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
+    0x00207c06   0x0080e7e6   0x00000000   Code   RO          508    .ARM.Collect$$libinit$$0000000A  c_w.l(libinit2.o)
+    0x00207c06   0x0080e7e6   0x00000000   Code   RO          510    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
+    0x00207c06   0x0080e7e6   0x00000004   Code   RO          511    .ARM.Collect$$libinit$$0000000D  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          512    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          515    .ARM.Collect$$libinit$$00000011  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          517    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          519    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          521    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          523    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          525    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          527    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          529    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          531    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          533    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          535    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          539    .ARM.Collect$$libinit$$0000002C  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          541    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          543    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000000   Code   RO          545    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
+    0x00207c0a   0x0080e7ea   0x00000002   Code   RO          546    .ARM.Collect$$libinit$$00000033  c_w.l(libinit2.o)
+    0x00207c0c   0x0080e7ec   0x00000000   Code   RO          501    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
+    0x00207c0c   0x0080e7ec   0x00000000   Code   RO          548    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
+    0x00207c0c   0x0080e7ec   0x00000006   Code   RO          560    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
+    0x00207c12   0x0080e7f2   0x00000000   Code   RO          550    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
+    0x00207c12   0x0080e7f2   0x00000004   Code   RO          551    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
+    0x00207c16   0x0080e7f6   0x00000000   Code   RO          553    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
+    0x00207c16   0x0080e7f6   0x00000008   Code   RO          554    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
+    0x00207c1e   0x0080e7fe   0x00000002   PAD
+    0x00207c20   0x0080e800   0x00000034   Code   RO          494    .emb_text           c_w.l(rand.o)
+    0x00207c54   0x0080e834   0x00000124   Code   RO           16    .ram.dataon.data    system_rtl8762c.o
+    0x00207d78   0x0080e958   0x000001a8   Code   RO          188    .ram.dataon.data    rtl876x_io_dlps.o
+    0x00207f20   0x0080eb00   0x00000050   Code   RO            3    .text               startup_rtl8762c.o
+    0x00207f70   0x0080eb50   0x000002c0   Code   RO           17    .text               system_rtl8762c.o
+    0x00208230   0x0080ee10   0x00000020   Code   RO          189    .text               rtl876x_io_dlps.o
+    0x00208250   0x0080ee30   0x00000234   Code   RO          249    .text               simple_ble_service.o
+    0x00208484   0x0080f064   0x0000016c   Code   RO          299    .text               bas.o
+    0x002085f0   0x0080f1d0   0x000000a4   Code   RO          355    .text               app_task.o
+    0x00208694   0x0080f274   0x000001e8   Code   RO          390    .text               main.o
+    0x0020887c   0x0080f45c   0x00000520   Code   RO          443    .text               peripheral_app.o
+    0x00208d9c   0x0080f97c   0x0000007c   Code   RO          466    .text               overlay_mgr.o
+    0x00208e18   0x0080f9f8   0x00000118   Code   RO          484    .text               gap_utils.lib(gap_lib.o)
+    0x00208f30   0x0080fb10   0x000009c8   Code   RO          487    .text               gap_utils.lib(gap_lib_patch.o)
+    0x002098f8   0x008104d8   0x00000426   Code   RO          491    .text               gap_utils.lib(gap_vendor_cmd.o)
+    0x00209d1e   0x008108fe   0x00000002   PAD
+    0x00209d20   0x00810900   0x0000003c   Code   RO          495    .text               c_w.l(rand.o)
+    0x00209d5c   0x0081093c   0x0000000a   Code   RO          564    x$fpl$fpinit        fz_wm.l(fpinit.o)
+    0x00209d66   0x00810946   0x00000002   PAD
+    0x00209d68   0x00810948   0x00000024   Data   RO           21    .constdata          system_rtl8762c.o
+    0x00209d8c   0x0081096c   0x0000010c   Data   RO           22    .constdata          system_rtl8762c.o
+    0x00209e98   0x00810a78   0x0000015c   Data   RO          252    .constdata          simple_ble_service.o
+    0x00209ff4   0x00810bd4   0x0000007c   Data   RO          302    .constdata          bas.o
+    0x0020a070   0x00810c50   0x0000000e   Data   RO          357    .constdata          app_task.o
+    0x0020a07e   0x00810c5e   0x00000002   PAD
+    0x0020a080   0x00810c60   0x00000044   Data   RO          391    .constdata          main.o
+    0x0020a0c4   0x00810ca4   0x00000054   Data   RO          489    .constdata          gap_utils.lib(gap_lib_patch.o)
+    0x0020a118   0x00810cf8   0x00000220   Data   RO           23    .conststring        system_rtl8762c.o
+    0x0020a338   0x00810f18   0x00000019   Data   RO          468    .conststring        overlay_mgr.o
+    0x0020a351   0x00810f31   0x00000003   PAD
+    0x0020a354   0x00810f34   0x00000004   Data   RW           24    .data               system_rtl8762c.o
+    0x0020a358   0x00810f38   0x00000002   Data   RW          253    .data               simple_ble_service.o
+    0x0020a35a   0x00810f3a   0x00000017   Data   RW          254    .data               simple_ble_service.o
+    0x0020a371   0x00810f51   0x00000003   PAD
+    0x0020a374   0x00810f54   0x0000006c   Data   RW          469    .data               overlay_mgr.o
+    0x0020a3e0        -       0x00000023   Zero   RW           20    .bss                system_rtl8762c.o
+    0x0020a403   0x00810fc0   0x00000001   PAD
+    0x0020a404        -       0x000000b8   Zero   RW          191    .bss                rtl876x_io_dlps.o
+    0x0020a4bc        -       0x00000134   Zero   RW          251    .bss                simple_ble_service.o
+    0x0020a5f0        -       0x00000008   Zero   RW          301    .bss                bas.o
+    0x0020a5f8        -       0x0000000c   Zero   RW          356    .bss                app_task.o
+    0x0020a604        -       0x00000004   Zero   RW          445    .bss                peripheral_app.o
+    0x0020a608        -       0x00000008   Zero   RW          467    .bss                overlay_mgr.o
+    0x0020a610        -       0x00000004   Zero   RW          492    .bss                gap_utils.lib(gap_vendor_cmd.o)
+    0x0020a614        -       0x000000e4   Zero   RW          496    .bss                c_w.l(rand.o)
+
+
+    Execution Region OVERLAY_A (Exec base: 0x0020a6f8, Load base: 0x00810fc0, Size: 0x00000000, Max: 0xffffffff, OVERLAY)
+
+    **** No section assigned to this execution region ****
+
+
+    Execution Region OVERLAY_B (Exec base: 0x0020a6f8, Load base: 0x00810fc0, Size: 0x00000000, Max: 0xffffffff, OVERLAY)
+
+    **** No section assigned to this execution region ****
+
+
+    Execution Region OVERLAY_C (Exec base: 0x0020a6f8, Load base: 0x00810fc0, Size: 0x00000000, Max: 0xffffffff, OVERLAY)
+
+    **** No section assigned to this execution region ****
+
+
+    Execution Region CACHE_DATA_ON (Exec base: 0x0021c000, Load base: 0x00810fc0, Size: 0x00000000, Max: 0x00004000, OVERLAY)
+
+    **** No section assigned to this execution region ****
+
+
+    Execution Region app.bin (Exec base: 0x0080e000, Load base: 0x0080e000, Size: 0x00000400, Max: 0xffffffff, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x0080e000   0x0080e000   0x00000400   Data   RO           19    .app.flash.header   system_rtl8762c.o
+
+
+    Execution Region APP_FLASH_HEADER_EXT (Exec base: 0x0080e400, Load base: 0x0080e400, Size: 0x00000000, Max: 0xffffffff, ABSOLUTE)
+
+    **** No section assigned to this execution region ****
+
+
+    Execution Region FLASH_START_ADDR (Exec base: 0x0080e400, Load base: 0x0080e400, Size: 0x00000008, Max: 0xffffffff, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x0080e400   0x0080e400   0x00000008   Code   RO            2    RESET               startup_rtl8762c.o
+
+
+    Execution Region FLASH_TEXT (Exec base: 0x0080e408, Load base: 0x0080e408, Size: 0x000002e4, Max: 0xffffffff, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x0080e408   0x0080e408   0x00000008   Code   RO          499  * !!!main             c_w.l(__main.o)
+    0x0080e410   0x0080e410   0x000002dc   Code   RO           15    .app.flash.text     system_rtl8762c.o
+    0x0080e6ec   0x0080e6ec   0x00000000   Data   RO          619    Region$$Table       anon$$obj.o
+
+
+
+  Load Region LOAD_APP_TRACE (Base: 0x08800000, Size: 0x000017b4, Max: 0x00400000, ABSOLUTE)
+
+    Execution Region App.trace (Exec base: 0x08800000, Load base: 0x08800000, Size: 0x000017b4, Max: 0x00400000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x08800000   0x08800000   0x0000017a   Data   RO           18    .TRACE              system_rtl8762c.o
+    0x0880017a   0x0880017a   0x00000002   PAD
+    0x0880017c   0x0880017c   0x0000002a   Data   RO          190    .TRACE              rtl876x_io_dlps.o
+    0x088001a6   0x088001a6   0x00000002   PAD
+    0x088001a8   0x088001a8   0x000001ee   Data   RO          250    .TRACE              simple_ble_service.o
+    0x08800396   0x08800396   0x00000002   PAD
+    0x08800398   0x08800398   0x000000de   Data   RO          300    .TRACE              bas.o
+    0x08800476   0x08800476   0x00000002   PAD
+    0x08800478   0x08800478   0x000004b1   Data   RO          323    .TRACE              ancs_client.o
+    0x08800929   0x08800929   0x00000003   PAD
+    0x0880092c   0x0880092c   0x00000834   Data   RO          444    .TRACE              peripheral_app.o
+    0x08801160   0x08801160   0x000001f0   Data   RO          485    .TRACE              gap_utils.lib(gap_lib.o)
+    0x08801350   0x08801350   0x00000463   Data   RO          488    .TRACE              gap_utils.lib(gap_lib_patch.o)
+
+
+==============================================================================
+
+Image component sizes
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+
+         0          0       1201          0          0      14298   ancs_client.o
+       164         14         14          0         12       3837   app_task.o
+       364         16        346          0          8       4870   bas.o
+       488         32         68          0          0       8027   main.o
+       124         10         25        108          8       3588   overlay_mgr.o
+      1312         72       2100          0          4       7970   peripheral_app.o
+       456         30         42          0        184       4509   rtl876x_io_dlps.o
+       564         24        842         25        308      32407   simple_ble_service.o
+        88         66        244          0          0       1020   startup_rtl8762c.o
+      1728        268       2250          4         35      85113   system_rtl8762c.o
+
+    ----------------------------------------------------------------------
+      5288        532       7148        140        560     165639   Object Totals
+         0          0          0          0          0          0   (incl. Generated)
+         0          0         16          3          1          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+         8          0          0          0          0         68   __main.o
+         0          0          0          0          0          0   __rtentry.o
+        12          0          0          0          0          0   __rtentry2.o
+         6          0          0          0          0          0   __rtentry4.o
+         2          0          0          0          0          0   libinit.o
+        10          0          0          0          0          0   libinit2.o
+       112         18          0          0        228        160   rand.o
+        10          0          0          0          0        116   fpinit.o
+       280         14        496          0          0        176   gap_lib.o
+      2504        126       1207          0          0        992   gap_lib_patch.o
+      1062         22          0          0          4        776   gap_vendor_cmd.o
+
+    ----------------------------------------------------------------------
+      4012        180       1704          0        232       2288   Library Totals
+         6          0          1          0          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
+
+       150         18          0          0        228        228   c_w.l
+        10          0          0          0          0        116   fz_wm.l
+      3846        162       1703          0          4       1944   gap_utils.lib
+
+    ----------------------------------------------------------------------
+      4012        180       1704          0        232       2288   Library Totals
+
+    ----------------------------------------------------------------------
+
+==============================================================================
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
+
+      9300        712       8852        140        792     166175   Grand Totals
+      9300        712       8852        140        792     166175   ELF Image Totals
+      9300        712       8852        140          0          0   ROM Totals
+
+==============================================================================
+
+    Total RO  Size (Code + RO Data)                18152 (  17.73kB)
+    Total RW  Size (RW Data + ZI Data)               932 (   0.91kB)
+    Total ROM Size (Code + RO Data + RW Data)      18292 (  17.86kB)
+
+==============================================================================
+

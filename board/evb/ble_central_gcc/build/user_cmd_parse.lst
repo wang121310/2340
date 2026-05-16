@@ -1,0 +1,1141 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"user_cmd_parse.c"
+  16              		.text
+  17              		.section	.rodata.cmd_clear_screen.str1.4,"aMS",%progbits,1
+  18              		.align	2
+  19              	.LC0:
+  20 0000 257300   		.ascii	"%s\000"
+  21 0003 00       		.align	2
+  22              	.LC1:
+  23 0004 08200800 		.ascii	"\010 \010\000"
+  24              		.section	.text.cmd_clear_screen,"ax",%progbits
+  25              		.align	1
+  26              		.syntax unified
+  27              		.thumb
+  28              		.thumb_func
+  30              	cmd_clear_screen:
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33 0000 70B5     		push	{r4, r5, r6, lr}
+  34 0002 0446     		mov	r4, r0
+  35 0004 90F84810 		ldrb	r1, [r0, #72]	@ zero_extendqisi2
+  36 0008 D0F82831 		ldr	r3, [r0, #296]
+  37 000c 9942     		cmp	r1, r3
+  38 000e 13DB     		blt	.L7
+  39              	.L2:
+  40 0010 D4F82831 		ldr	r3, [r4, #296]
+  41 0014 63B1     		cbz	r3, .L3
+  42 0016 0026     		movs	r6, #0
+  43 0018 0A4D     		ldr	r5, .L8
+  44              	.L4:
+  45 001a 013B     		subs	r3, r3, #1
+  46 001c C4F82831 		str	r3, [r4, #296]
+  47 0020 E654     		strb	r6, [r4, r3]
+  48 0022 2846     		mov	r0, r5
+  49 0024 FFF7FEFF 		bl	data_uart_print
+  50 0028 D4F82831 		ldr	r3, [r4, #296]
+  51 002c 002B     		cmp	r3, #0
+  52 002e F4D1     		bne	.L4
+  53              	.L3:
+  54 0030 0023     		movs	r3, #0
+  55 0032 84F84830 		strb	r3, [r4, #72]
+  56 0036 70BD     		pop	{r4, r5, r6, pc}
+  57              	.L7:
+  58 0038 0144     		add	r1, r1, r0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 2
+
+
+  59 003a 0348     		ldr	r0, .L8+4
+  60 003c FFF7FEFF 		bl	data_uart_print
+  61 0040 E6E7     		b	.L2
+  62              	.L9:
+  63 0042 00BF     		.align	2
+  64              	.L8:
+  65 0044 04000000 		.word	.LC1
+  66 0048 00000000 		.word	.LC0
+  68              		.section	.rodata.user_cmd_collect.str1.4,"aMS",%progbits,1
+  69              		.align	2
+  70              	.LC2:
+  71 0000 0D0A00   		.ascii	"\015\012\000"
+  72 0003 00       		.align	2
+  73              	.LC3:
+  74 0004 20202A00 		.ascii	"  *\000"
+  75              		.align	2
+  76              	.LC4:
+  77 0008 2C2E0D0A 		.ascii	",.\015\012  *up down\015\012\000"
+  77      20202A75 
+  77      7020646F 
+  77      776E0D0A 
+  77      00
+  78 0019 000000   		.align	2
+  79              	.LC5:
+  80 001c 5B5D0D0A 		.ascii	"[]\015\012  *left right\015\012\000"
+  80      20202A6C 
+  80      65667420 
+  80      72696768 
+  80      740D0A00 
+  81              		.align	2
+  82              	.LC6:
+  83 0030 2F5C0D0A 		.ascii	"/\\\015\012  *home end\015\012\000"
+  83      20202A68 
+  83      6F6D6520 
+  83      656E640D 
+  83      0A00
+  84 0042 0000     		.align	2
+  85              	.LC7:
+  86 0044 6261636B 		.ascii	"backspace\015\012  *delete\015\012\000"
+  86      73706163 
+  86      650D0A20 
+  86      202A6465 
+  86      6C657465 
+  87 005b 00       		.align	2
+  88              	.LC8:
+  89 005c 434D443A 		.ascii	"CMD:Error\000"
+  89      4572726F 
+  89      7200
+  90 0066 0000     		.align	2
+  91              	.LC9:
+  92 0068 25730D0A 		.ascii	"%s\015\012\000"
+  92      00
+  93 006d 000000   		.align	2
+  94              	.LC10:
+  95 0070 4741505F 		.ascii	"GAP_CAUSE_ALREADY_IN_REQ\000"
+  95      43415553 
+  95      455F414C 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 3
+
+
+  95      52454144 
+  95      595F494E 
+  96 0089 000000   		.align	2
+  97              	.LC11:
+  98 008c 4741505F 		.ascii	"GAP_CAUSE_INVALID_STATE\000"
+  98      43415553 
+  98      455F494E 
+  98      56414C49 
+  98      445F5354 
+  99              		.align	2
+ 100              	.LC12:
+ 101 00a4 4741505F 		.ascii	"GAP_CAUSE_INVALID_PARAM\000"
+ 101      43415553 
+ 101      455F494E 
+ 101      56414C49 
+ 101      445F5041 
+ 102              		.align	2
+ 103              	.LC13:
+ 104 00bc 4741505F 		.ascii	"GAP_CAUSE_NON_CONN\000"
+ 104      43415553 
+ 104      455F4E4F 
+ 104      4E5F434F 
+ 104      4E4E00
+ 105 00cf 00       		.align	2
+ 106              	.LC14:
+ 107 00d0 4741505F 		.ascii	"GAP_CAUSE_NOT_FIND_IRK\000"
+ 107      43415553 
+ 107      455F4E4F 
+ 107      545F4649 
+ 107      4E445F49 
+ 108 00e7 00       		.align	2
+ 109              	.LC15:
+ 110 00e8 4741505F 		.ascii	"GAP_CAUSE_ERROR_CREDITS\000"
+ 110      43415553 
+ 110      455F4552 
+ 110      524F525F 
+ 110      43524544 
+ 111              		.align	2
+ 112              	.LC16:
+ 113 0100 4741505F 		.ascii	"GAP_CAUSE_SEND_REQ_FAILED\000"
+ 113      43415553 
+ 113      455F5345 
+ 113      4E445F52 
+ 113      45515F46 
+ 114 011a 0000     		.align	2
+ 115              	.LC17:
+ 116 011c 4741505F 		.ascii	"GAP_CAUSE_NO_RESOURCE\000"
+ 116      43415553 
+ 116      455F4E4F 
+ 116      5F524553 
+ 116      4F555243 
+ 117 0132 0000     		.align	2
+ 118              	.LC18:
+ 119 0134 4741505F 		.ascii	"GAP_CAUSE_INVALID_PDU_SIZE\000"
+ 119      43415553 
+ 119      455F494E 
+ 119      56414C49 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 4
+
+
+ 119      445F5044 
+ 120 014f 00       		.align	2
+ 121              	.LC19:
+ 122 0150 4741505F 		.ascii	"GAP_CAUSE_NOT_FIND\000"
+ 122      43415553 
+ 122      455F4E4F 
+ 122      545F4649 
+ 122      4E4400
+ 123 0163 00       		.align	2
+ 124              	.LC20:
+ 125 0164 4741505F 		.ascii	"GAP_CAUSE_CONN_LIMIT\000"
+ 125      43415553 
+ 125      455F434F 
+ 125      4E4E5F4C 
+ 125      494D4954 
+ 126 0179 000000   		.align	2
+ 127              	.LC21:
+ 128 017c 434D443A 		.ascii	"CMD:Command not found\000"
+ 128      436F6D6D 
+ 128      616E6420 
+ 128      6E6F7420 
+ 128      666F756E 
+ 129 0192 0000     		.align	2
+ 130              	.LC22:
+ 131 0194 434D443A 		.ascii	"CMD:Wrong number of parameters\000"
+ 131      57726F6E 
+ 131      67206E75 
+ 131      6D626572 
+ 131      206F6620 
+ 132 01b3 00       		.align	2
+ 133              	.LC23:
+ 134 01b4 434D443A 		.ascii	"CMD:Wrong parameter\000"
+ 134      57726F6E 
+ 134      67207061 
+ 134      72616D65 
+ 134      74657200 
+ 135              		.align	2
+ 136              	.LC24:
+ 137 01c8 434D443A 		.ascii	"CMD:Value out of range\000"
+ 137      56616C75 
+ 137      65206F75 
+ 137      74206F66 
+ 137      2072616E 
+ 138 01df 00       		.align	2
+ 139              	.LC25:
+ 140 01e0 434D443A 		.ascii	"CMD:Not support\000"
+ 140      4E6F7420 
+ 140      73757070 
+ 140      6F727400 
+ 141              		.align	2
+ 142              	.LC26:
+ 143 01f0 4741505F 		.ascii	"GAP_CAUSE_ERROR_UNKNOWN\000"
+ 143      43415553 
+ 143      455F4552 
+ 143      524F525F 
+ 143      554E4B4E 
+ 144              		.align	2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 5
+
+
+ 145              	.LC27:
+ 146 0208 08257300 		.ascii	"\010%s\000"
+ 147              		.align	2
+ 148              	.LC28:
+ 149 020c 200800   		.ascii	" \010\000"
+ 150 020f 00       		.align	2
+ 151              	.LC29:
+ 152 0210 0800     		.ascii	"\010\000"
+ 153 0212 0000     		.align	2
+ 154              	.LC30:
+ 155 0214 256300   		.ascii	"%c\000"
+ 156 0217 00       		.align	2
+ 157              	.LC31:
+ 158 0218 3F00     		.ascii	"?\000"
+ 159              		.section	.text.user_cmd_collect,"ax",%progbits
+ 160              		.align	1
+ 161              		.global	user_cmd_collect
+ 162              		.syntax unified
+ 163              		.thumb
+ 164              		.thumb_func
+ 166              	user_cmd_collect:
+ 167              		@ args = 0, pretend = 0, frame = 80
+ 168              		@ frame_needed = 0, uses_anonymous_args = 0
+ 169 0000 002A     		cmp	r2, #0
+ 170 0002 00F09083 		beq	.L113
+ 171 0006 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 172 000a 95B0     		sub	sp, sp, #84
+ 173 000c 0446     		mov	r4, r0
+ 174 000e 1F46     		mov	r7, r3
+ 175 0010 0D46     		mov	r5, r1
+ 176 0012 8E18     		adds	r6, r1, r2
+ 177 0014 9EE1     		b	.L88
+ 178              	.L13:
+ 179 0016 5C2B     		cmp	r3, #92
+ 180 0018 00F02F83 		beq	.L21
+ 181 001c 5D2B     		cmp	r3, #93
+ 182 001e 00F01B83 		beq	.L22
+ 183 0022 5B2B     		cmp	r3, #91
+ 184 0024 40F03983 		bne	.L14
+ 185 0028 94F84830 		ldrb	r3, [r4, #72]	@ zero_extendqisi2
+ 186 002c 002B     		cmp	r3, #0
+ 187 002e 00F08E81 		beq	.L12
+ 188 0032 B148     		ldr	r0, .L129
+ 189 0034 FFF7FEFF 		bl	data_uart_print
+ 190 0038 94F84830 		ldrb	r3, [r4, #72]	@ zero_extendqisi2
+ 191 003c 013B     		subs	r3, r3, #1
+ 192 003e 84F84830 		strb	r3, [r4, #72]
+ 193 0042 84E1     		b	.L12
+ 194              	.L15:
+ 195 0044 94F84830 		ldrb	r3, [r4, #72]	@ zero_extendqisi2
+ 196 0048 002B     		cmp	r3, #0
+ 197 004a 00F08081 		beq	.L12
+ 198 004e DFF8A882 		ldr	r8, .L129
+ 199              	.L24:
+ 200 0052 4046     		mov	r0, r8
+ 201 0054 FFF7FEFF 		bl	data_uart_print
+ 202 0058 94F84830 		ldrb	r3, [r4, #72]	@ zero_extendqisi2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 6
+
+
+ 203 005c 013B     		subs	r3, r3, #1
+ 204 005e DBB2     		uxtb	r3, r3
+ 205 0060 84F84830 		strb	r3, [r4, #72]
+ 206 0064 002B     		cmp	r3, #0
+ 207 0066 F4D1     		bne	.L24
+ 208 0068 71E1     		b	.L12
+ 209              	.L19:
+ 210 006a A448     		ldr	r0, .L129+4
+ 211 006c FFF7FEFF 		bl	data_uart_print
+ 212 0070 0323     		movs	r3, #3
+ 213 0072 84F82631 		strb	r3, [r4, #294]
+ 214 0076 D4F82821 		ldr	r2, [r4, #296]
+ 215 007a 002A     		cmp	r2, #0
+ 216 007c 40F35E81 		ble	.L25
+ 217 0080 94F82401 		ldrb	r0, [r4, #292]	@ zero_extendqisi2
+ 218 0084 9842     		cmp	r0, r3
+ 219 0086 2CD0     		beq	.L116
+ 220 0088 94F82511 		ldrb	r1, [r4, #293]	@ zero_extendqisi2
+ 221 008c 0131     		adds	r1, r1, #1
+ 222 008e 9C4B     		ldr	r3, .L129+8
+ 223 0090 83FB01C3 		smull	ip, r3, r3, r1
+ 224 0094 03EB4303 		add	r3, r3, r3, lsl #1
+ 225 0098 CB1A     		subs	r3, r1, r3
+ 226 009a D9B2     		uxtb	r1, r3
+ 227 009c 84F82511 		strb	r1, [r4, #293]
+ 228 00a0 8842     		cmp	r0, r1
+ 229 00a2 24D0     		beq	.L117
+ 230              	.L27:
+ 231 00a4 94F82531 		ldrb	r3, [r4, #293]	@ zero_extendqisi2
+ 232 00a8 E118     		adds	r1, r4, r3
+ 233 00aa 81F82121 		strb	r2, [r1, #289]
+ 234 00ae 03EBC303 		add	r3, r3, r3, lsl #3
+ 235 00b2 04EBC300 		add	r0, r4, r3, lsl #3
+ 236 00b6 2146     		mov	r1, r4
+ 237 00b8 4930     		adds	r0, r0, #73
+ 238 00ba FFF7FEFF 		bl	memcpy
+ 239 00be D4F82821 		ldr	r2, [r4, #296]
+ 240 00c2 0023     		movs	r3, #0
+ 241 00c4 A354     		strb	r3, [r4, r2]
+ 242 00c6 0293     		str	r3, [sp, #8]
+ 243 00c8 0393     		str	r3, [sp, #12]
+ 244 00ca 0DF10C08 		add	r8, sp, #12
+ 245 00ce 0BA9     		add	r1, sp, #44
+ 246 00d0 4346     		mov	r3, r8
+ 247 00d2 0022     		movs	r2, #0
+ 248              	.L28:
+ 249 00d4 5A62     		str	r2, [r3, #36]
+ 250 00d6 43F8042F 		str	r2, [r3, #4]!
+ 251 00da 8B42     		cmp	r3, r1
+ 252 00dc FAD1     		bne	.L28
+ 253 00de 2246     		mov	r2, r4
+ 254 00e0 12E0     		b	.L29
+ 255              	.L116:
+ 256 00e2 0023     		movs	r3, #0
+ 257 00e4 84F82431 		strb	r3, [r4, #292]
+ 258 00e8 84F82531 		strb	r3, [r4, #293]
+ 259 00ec DAE7     		b	.L27
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 7
+
+
+ 260              	.L117:
+ 261 00ee 0133     		adds	r3, r3, #1
+ 262 00f0 8349     		ldr	r1, .L129+8
+ 263 00f2 81FB0301 		smull	r0, r1, r1, r3
+ 264 00f6 A1EBE371 		sub	r1, r1, r3, asr #31
+ 265 00fa 01EB4101 		add	r1, r1, r1, lsl #1
+ 266 00fe 5B1A     		subs	r3, r3, r1
+ 267 0100 84F82431 		strb	r3, [r4, #292]
+ 268 0104 CEE7     		b	.L27
+ 269              	.L30:
+ 270 0106 0A46     		mov	r2, r1
+ 271              	.L29:
+ 272 0108 9446     		mov	ip, r2
+ 273 010a 1146     		mov	r1, r2
+ 274 010c 11F8010B 		ldrb	r0, [r1], #1	@ zero_extendqisi2
+ 275 0110 A0F10903 		sub	r3, r0, #9
+ 276 0114 DBB2     		uxtb	r3, r3
+ 277 0116 042B     		cmp	r3, #4
+ 278 0118 F5D9     		bls	.L30
+ 279 011a 2028     		cmp	r0, #32
+ 280 011c F3D0     		beq	.L30
+ 281 011e 90BB     		cbnz	r0, .L33
+ 282 0120 2123     		movs	r3, #33
+ 283              	.L31:
+ 284 0122 262B     		cmp	r3, #38
+ 285 0124 00F28B81 		bhi	.L56
+ 286 0128 013B     		subs	r3, r3, #1
+ 287 012a 252B     		cmp	r3, #37
+ 288 012c 00F20681 		bhi	.L25
+ 289 0130 DFE813F0 		tbh	[pc, r3, lsl #1]
+ 290              	.L58:
+ 291 0134 9201     		.2byte	(.L74-.L58)/2
+ 292 0136 9701     		.2byte	(.L73-.L58)/2
+ 293 0138 9C01     		.2byte	(.L72-.L58)/2
+ 294 013a A101     		.2byte	(.L71-.L58)/2
+ 295 013c A601     		.2byte	(.L70-.L58)/2
+ 296 013e AB01     		.2byte	(.L69-.L58)/2
+ 297 0140 B001     		.2byte	(.L68-.L58)/2
+ 298 0142 B501     		.2byte	(.L67-.L58)/2
+ 299 0144 BA01     		.2byte	(.L66-.L58)/2
+ 300 0146 BF01     		.2byte	(.L65-.L58)/2
+ 301 0148 C401     		.2byte	(.L64-.L58)/2
+ 302 014a 0401     		.2byte	(.L25-.L58)/2
+ 303 014c 0401     		.2byte	(.L25-.L58)/2
+ 304 014e 0401     		.2byte	(.L25-.L58)/2
+ 305 0150 0401     		.2byte	(.L25-.L58)/2
+ 306 0152 0401     		.2byte	(.L25-.L58)/2
+ 307 0154 0401     		.2byte	(.L25-.L58)/2
+ 308 0156 0401     		.2byte	(.L25-.L58)/2
+ 309 0158 0401     		.2byte	(.L25-.L58)/2
+ 310 015a 0401     		.2byte	(.L25-.L58)/2
+ 311 015c 0401     		.2byte	(.L25-.L58)/2
+ 312 015e 0401     		.2byte	(.L25-.L58)/2
+ 313 0160 0401     		.2byte	(.L25-.L58)/2
+ 314 0162 0401     		.2byte	(.L25-.L58)/2
+ 315 0164 0401     		.2byte	(.L25-.L58)/2
+ 316 0166 0401     		.2byte	(.L25-.L58)/2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 8
+
+
+ 317 0168 0401     		.2byte	(.L25-.L58)/2
+ 318 016a 0401     		.2byte	(.L25-.L58)/2
+ 319 016c 0401     		.2byte	(.L25-.L58)/2
+ 320 016e 0401     		.2byte	(.L25-.L58)/2
+ 321 0170 0401     		.2byte	(.L25-.L58)/2
+ 322 0172 8D01     		.2byte	(.L63-.L58)/2
+ 323 0174 0401     		.2byte	(.L25-.L58)/2
+ 324 0176 C901     		.2byte	(.L62-.L58)/2
+ 325 0178 D301     		.2byte	(.L61-.L58)/2
+ 326 017a CE01     		.2byte	(.L60-.L58)/2
+ 327 017c D801     		.2byte	(.L59-.L58)/2
+ 328 017e DD01     		.2byte	(.L57-.L58)/2
+ 329              		.p2align 1
+ 330              	.L118:
+ 331 0180 10F0DF0F 		tst	r0, #223
+ 332 0184 07D0     		beq	.L32
+ 333              	.L33:
+ 334 0186 1346     		mov	r3, r2
+ 335 0188 12F8010B 		ldrb	r0, [r2], #1	@ zero_extendqisi2
+ 336 018c A0F10901 		sub	r1, r0, #9
+ 337 0190 C9B2     		uxtb	r1, r1
+ 338 0192 0429     		cmp	r1, #4
+ 339 0194 F4D8     		bhi	.L118
+ 340              	.L32:
+ 341 0196 9C45     		cmp	ip, r3
+ 342 0198 00F04F81 		beq	.L92
+ 343 019c CDF808C0 		str	ip, [sp, #8]
+ 344 01a0 0022     		movs	r2, #0
+ 345 01a2 1A70     		strb	r2, [r3]
+ 346 01a4 5A78     		ldrb	r2, [r3, #1]	@ zero_extendqisi2
+ 347 01a6 002A     		cmp	r2, #0
+ 348 01a8 55D0     		beq	.L34
+ 349 01aa 591C     		adds	r1, r3, #1
+ 350 01ac 4FF00009 		mov	r9, #0
+ 351 01b0 CA46     		mov	r10, r9
+ 352 01b2 4FF0010B 		mov	fp, #1
+ 353 01b6 0195     		str	r5, [sp, #4]
+ 354 01b8 A446     		mov	ip, r4
+ 355 01ba B646     		mov	lr, r6
+ 356 01bc 00E0     		b	.L35
+ 357              	.L36:
+ 358 01be 1146     		mov	r1, r2
+ 359              	.L35:
+ 360 01c0 0E46     		mov	r6, r1
+ 361 01c2 0A46     		mov	r2, r1
+ 362 01c4 12F8010B 		ldrb	r0, [r2], #1	@ zero_extendqisi2
+ 363 01c8 A0F10903 		sub	r3, r0, #9
+ 364 01cc DBB2     		uxtb	r3, r3
+ 365 01ce 042B     		cmp	r3, #4
+ 366 01d0 F5D9     		bls	.L36
+ 367 01d2 2028     		cmp	r0, #32
+ 368 01d4 F3D0     		beq	.L36
+ 369 01d6 7828     		cmp	r0, #120
+ 370 01d8 05D0     		beq	.L119
+ 371 01da 3028     		cmp	r0, #48
+ 372 01dc 06D0     		beq	.L120
+ 373 01de 0846     		mov	r0, r1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 9
+
+
+ 374 01e0 5446     		mov	r4, r10
+ 375              	.L38:
+ 376 01e2 5246     		mov	r2, r10
+ 377 01e4 11E0     		b	.L39
+ 378              	.L119:
+ 379 01e6 1046     		mov	r0, r2
+ 380 01e8 5C46     		mov	r4, fp
+ 381 01ea FAE7     		b	.L38
+ 382              	.L120:
+ 383 01ec 4B78     		ldrb	r3, [r1, #1]	@ zero_extendqisi2
+ 384 01ee 782B     		cmp	r3, #120
+ 385 01f0 02D0     		beq	.L121
+ 386 01f2 0846     		mov	r0, r1
+ 387 01f4 0024     		movs	r4, #0
+ 388 01f6 F4E7     		b	.L38
+ 389              	.L121:
+ 390 01f8 881C     		adds	r0, r1, #2
+ 391 01fa 0124     		movs	r4, #1
+ 392 01fc F1E7     		b	.L38
+ 393              	.L41:
+ 394 01fe 303B     		subs	r3, r3, #48
+ 395 0200 DBB2     		uxtb	r3, r3
+ 396 0202 092B     		cmp	r3, #9
+ 397 0204 19D8     		bhi	.L43
+ 398              	.L42:
+ 399 0206 03EB0212 		add	r2, r3, r2, lsl #4
+ 400              	.L39:
+ 401 020a 10F8013B 		ldrb	r3, [r0], #1	@ zero_extendqisi2
+ 402 020e 43F02003 		orr	r3, r3, #32
+ 403 0212 3CB1     		cbz	r4, .L40
+ 404 0214 A3F16105 		sub	r5, r3, #97
+ 405 0218 EDB2     		uxtb	r5, r5
+ 406 021a 052D     		cmp	r5, #5
+ 407 021c EFD8     		bhi	.L41
+ 408 021e 573B     		subs	r3, r3, #87
+ 409 0220 DBB2     		uxtb	r3, r3
+ 410 0222 F0E7     		b	.L42
+ 411              	.L40:
+ 412 0224 A3F13005 		sub	r5, r3, #48
+ 413 0228 EDB2     		uxtb	r5, r5
+ 414 022a 092D     		cmp	r5, #9
+ 415 022c 05D8     		bhi	.L43
+ 416 022e 02EB8202 		add	r2, r2, r2, lsl #2
+ 417 0232 303B     		subs	r3, r3, #48
+ 418 0234 03EB4202 		add	r2, r3, r2, lsl #1
+ 419 0238 E7E7     		b	.L39
+ 420              	.L43:
+ 421 023a C8F82460 		str	r6, [r8, #36]
+ 422 023e 09F10109 		add	r9, r9, #1
+ 423 0242 48F8042F 		str	r2, [r8, #4]!
+ 424 0246 B9F1080F 		cmp	r9, #8
+ 425 024a 1FD1     		bne	.L47
+ 426              	.L45:
+ 427 024c 019D     		ldr	r5, [sp, #4]
+ 428 024e 6446     		mov	r4, ip
+ 429 0250 7646     		mov	r6, lr
+ 430 0252 CDF80C90 		str	r9, [sp, #12]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 10
+
+
+ 431              	.L34:
+ 432 0256 DDF80890 		ldr	r9, [sp, #8]
+ 433 025a 2A49     		ldr	r1, .L129+12
+ 434 025c 4846     		mov	r0, r9
+ 435 025e FFF7FEFF 		bl	strcmp
+ 436 0262 10B3     		cbz	r0, .L122
+ 437 0264 3868     		ldr	r0, [r7]
+ 438 0266 2223     		movs	r3, #34
+ 439 0268 0028     		cmp	r0, #0
+ 440 026a 3FF45AAF 		beq	.L31
+ 441 026e B846     		mov	r8, r7
+ 442              	.L55:
+ 443 0270 4946     		mov	r1, r9
+ 444 0272 FFF7FEFF 		bl	strcmp
+ 445 0276 0028     		cmp	r0, #0
+ 446 0278 52D0     		beq	.L123
+ 447 027a 58F8100F 		ldr	r0, [r8, #16]!
+ 448 027e 0028     		cmp	r0, #0
+ 449 0280 F6D1     		bne	.L55
+ 450 0282 2223     		movs	r3, #34
+ 451 0284 4DE7     		b	.L31
+ 452              	.L124:
+ 453 0286 12F0DF0F 		tst	r2, #223
+ 454 028a 07D0     		beq	.L46
+ 455              	.L47:
+ 456 028c 0846     		mov	r0, r1
+ 457 028e 11F8012B 		ldrb	r2, [r1], #1	@ zero_extendqisi2
+ 458 0292 A2F10903 		sub	r3, r2, #9
+ 459 0296 DBB2     		uxtb	r3, r3
+ 460 0298 042B     		cmp	r3, #4
+ 461 029a F4D8     		bhi	.L124
+ 462              	.L46:
+ 463 029c 0146     		mov	r1, r0
+ 464 029e 01F801AB 		strb	r10, [r1], #1
+ 465 02a2 4378     		ldrb	r3, [r0, #1]	@ zero_extendqisi2
+ 466 02a4 002B     		cmp	r3, #0
+ 467 02a6 8BD1     		bne	.L35
+ 468 02a8 D0E7     		b	.L45
+ 469              	.L122:
+ 470 02aa 3B68     		ldr	r3, [r7]
+ 471 02ac B3B1     		cbz	r3, .L50
+ 472 02ae B846     		mov	r8, r7
+ 473 02b0 DFF86490 		ldr	r9, .L129+32
+ 474 02b4 DFF864A0 		ldr	r10, .L129+36
+ 475              	.L51:
+ 476 02b8 D8F80410 		ldr	r1, [r8, #4]
+ 477 02bc 4846     		mov	r0, r9
+ 478 02be FFF7FEFF 		bl	data_uart_print
+ 479 02c2 5146     		mov	r1, r10
+ 480 02c4 4846     		mov	r0, r9
+ 481 02c6 FFF7FEFF 		bl	data_uart_print
+ 482 02ca D8F80810 		ldr	r1, [r8, #8]
+ 483 02ce 4846     		mov	r0, r9
+ 484 02d0 FFF7FEFF 		bl	data_uart_print
+ 485 02d4 58F8103F 		ldr	r3, [r8, #16]!
+ 486 02d8 002B     		cmp	r3, #0
+ 487 02da EDD1     		bne	.L51
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 11
+
+
+ 488              	.L50:
+ 489 02dc 0A48     		ldr	r0, .L129+16
+ 490 02de FFF7FEFF 		bl	data_uart_print
+ 491 02e2 0A48     		ldr	r0, .L129+20
+ 492 02e4 FFF7FEFF 		bl	data_uart_print
+ 493 02e8 0948     		ldr	r0, .L129+24
+ 494 02ea FFF7FEFF 		bl	data_uart_print
+ 495 02ee 0948     		ldr	r0, .L129+28
+ 496 02f0 FFF7FEFF 		bl	data_uart_print
+ 497 02f4 22E0     		b	.L25
+ 498              	.L130:
+ 499 02f6 00BF     		.align	2
+ 500              	.L129:
+ 501 02f8 10020000 		.word	.LC29
+ 502 02fc 00000000 		.word	.LC2
+ 503 0300 56555555 		.word	1431655766
+ 504 0304 18020000 		.word	.LC31
+ 505 0308 08000000 		.word	.LC4
+ 506 030c 1C000000 		.word	.LC5
+ 507 0310 30000000 		.word	.LC6
+ 508 0314 44000000 		.word	.LC7
+ 509 0318 00000000 		.word	.LC0
+ 510 031c 04000000 		.word	.LC3
+ 511              	.L123:
+ 512 0320 039B     		ldr	r3, [sp, #12]
+ 513 0322 1BB1     		cbz	r3, .L54
+ 514 0324 0C9B     		ldr	r3, [sp, #48]
+ 515 0326 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 516 0328 3F2B     		cmp	r3, #63
+ 517 032a 75D0     		beq	.L125
+ 518              	.L54:
+ 519 032c D8F80C30 		ldr	r3, [r8, #12]
+ 520 0330 02A8     		add	r0, sp, #8
+ 521 0332 9847     		blx	r3
+ 522 0334 0346     		mov	r3, r0
+ 523 0336 0028     		cmp	r0, #0
+ 524 0338 7FF4F3AE 		bne	.L31
+ 525              	.L25:
+ 526 033c 0021     		movs	r1, #0
+ 527 033e C4F82811 		str	r1, [r4, #296]
+ 528 0342 84F84810 		strb	r1, [r4, #72]
+ 529 0346 4822     		movs	r2, #72
+ 530 0348 2046     		mov	r0, r4
+ 531 034a FFF7FEFF 		bl	memset
+ 532              	.L12:
+ 533 034e B542     		cmp	r5, r6
+ 534 0350 00F0E581 		beq	.L126
+ 535              	.L88:
+ 536 0354 15F8013B 		ldrb	r3, [r5], #1	@ zero_extendqisi2
+ 537 0358 002B     		cmp	r3, #0
+ 538 035a F8D0     		beq	.L12
+ 539 035c 2F2B     		cmp	r3, #47
+ 540 035e 3FF65AAE 		bhi	.L13
+ 541 0362 072B     		cmp	r3, #7
+ 542 0364 40F29981 		bls	.L14
+ 543 0368 A3F10802 		sub	r2, r3, #8
+ 544 036c 272A     		cmp	r2, #39
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 12
+
+
+ 545 036e 00F29481 		bhi	.L14
+ 546 0372 01A1     		adr	r1, .L16
+ 547 0374 51F822F0 		ldr	pc, [r1, r2, lsl #2]
+ 548              		.p2align 2
+ 549              	.L16:
+ 550 0378 F9040000 		.word	.L20+1
+ 551 037c 9B060000 		.word	.L14+1
+ 552 0380 6B000000 		.word	.L19+1
+ 553 0384 9B060000 		.word	.L14+1
+ 554 0388 9B060000 		.word	.L14+1
+ 555 038c 6B000000 		.word	.L19+1
+ 556 0390 9B060000 		.word	.L14+1
+ 557 0394 9B060000 		.word	.L14+1
+ 558 0398 9B060000 		.word	.L14+1
+ 559 039c 9B060000 		.word	.L14+1
+ 560 03a0 9B060000 		.word	.L14+1
+ 561 03a4 9B060000 		.word	.L14+1
+ 562 03a8 9B060000 		.word	.L14+1
+ 563 03ac 9B060000 		.word	.L14+1
+ 564 03b0 9B060000 		.word	.L14+1
+ 565 03b4 9B060000 		.word	.L14+1
+ 566 03b8 9B060000 		.word	.L14+1
+ 567 03bc 9B060000 		.word	.L14+1
+ 568 03c0 9B060000 		.word	.L14+1
+ 569 03c4 9B060000 		.word	.L14+1
+ 570 03c8 9B060000 		.word	.L14+1
+ 571 03cc 9B060000 		.word	.L14+1
+ 572 03d0 9B060000 		.word	.L14+1
+ 573 03d4 9B060000 		.word	.L14+1
+ 574 03d8 9B060000 		.word	.L14+1
+ 575 03dc 9B060000 		.word	.L14+1
+ 576 03e0 9B060000 		.word	.L14+1
+ 577 03e4 9B060000 		.word	.L14+1
+ 578 03e8 9B060000 		.word	.L14+1
+ 579 03ec 9B060000 		.word	.L14+1
+ 580 03f0 9B060000 		.word	.L14+1
+ 581 03f4 9B060000 		.word	.L14+1
+ 582 03f8 9B060000 		.word	.L14+1
+ 583 03fc 9B060000 		.word	.L14+1
+ 584 0400 9B060000 		.word	.L14+1
+ 585 0404 9B060000 		.word	.L14+1
+ 586 0408 85050000 		.word	.L18+1
+ 587 040c 9B060000 		.word	.L14+1
+ 588 0410 EF050000 		.word	.L17+1
+ 589 0414 45000000 		.word	.L15+1
+ 590              		.p2align 1
+ 591              	.L125:
+ 592 0418 DFF86C93 		ldr	r9, .L131+92
+ 593 041c D8F80410 		ldr	r1, [r8, #4]
+ 594 0420 4846     		mov	r0, r9
+ 595 0422 FFF7FEFF 		bl	data_uart_print
+ 596 0426 C149     		ldr	r1, .L131
+ 597 0428 4846     		mov	r0, r9
+ 598 042a FFF7FEFF 		bl	data_uart_print
+ 599 042e D8F80810 		ldr	r1, [r8, #8]
+ 600 0432 4846     		mov	r0, r9
+ 601 0434 FFF7FEFF 		bl	data_uart_print
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 13
+
+
+ 602 0438 80E7     		b	.L25
+ 603              	.L92:
+ 604 043a 2123     		movs	r3, #33
+ 605 043c 71E6     		b	.L31
+ 606              	.L56:
+ 607 043e FF2B     		cmp	r3, #255
+ 608 0440 7FF47CAF 		bne	.L25
+ 609 0444 BA49     		ldr	r1, .L131+4
+ 610 0446 BB48     		ldr	r0, .L131+8
+ 611 0448 FFF7FEFF 		bl	data_uart_print
+ 612 044c 76E7     		b	.L25
+ 613              	.L63:
+ 614 044e BA49     		ldr	r1, .L131+12
+ 615 0450 B848     		ldr	r0, .L131+8
+ 616 0452 FFF7FEFF 		bl	data_uart_print
+ 617 0456 71E7     		b	.L25
+ 618              	.L74:
+ 619 0458 B849     		ldr	r1, .L131+16
+ 620 045a B648     		ldr	r0, .L131+8
+ 621 045c FFF7FEFF 		bl	data_uart_print
+ 622 0460 6CE7     		b	.L25
+ 623              	.L73:
+ 624 0462 B749     		ldr	r1, .L131+20
+ 625 0464 B348     		ldr	r0, .L131+8
+ 626 0466 FFF7FEFF 		bl	data_uart_print
+ 627 046a 67E7     		b	.L25
+ 628              	.L72:
+ 629 046c B549     		ldr	r1, .L131+24
+ 630 046e B148     		ldr	r0, .L131+8
+ 631 0470 FFF7FEFF 		bl	data_uart_print
+ 632 0474 62E7     		b	.L25
+ 633              	.L71:
+ 634 0476 B449     		ldr	r1, .L131+28
+ 635 0478 AE48     		ldr	r0, .L131+8
+ 636 047a FFF7FEFF 		bl	data_uart_print
+ 637 047e 5DE7     		b	.L25
+ 638              	.L70:
+ 639 0480 B249     		ldr	r1, .L131+32
+ 640 0482 AC48     		ldr	r0, .L131+8
+ 641 0484 FFF7FEFF 		bl	data_uart_print
+ 642 0488 58E7     		b	.L25
+ 643              	.L69:
+ 644 048a B149     		ldr	r1, .L131+36
+ 645 048c A948     		ldr	r0, .L131+8
+ 646 048e FFF7FEFF 		bl	data_uart_print
+ 647 0492 53E7     		b	.L25
+ 648              	.L68:
+ 649 0494 AF49     		ldr	r1, .L131+40
+ 650 0496 A748     		ldr	r0, .L131+8
+ 651 0498 FFF7FEFF 		bl	data_uart_print
+ 652 049c 4EE7     		b	.L25
+ 653              	.L67:
+ 654 049e AE49     		ldr	r1, .L131+44
+ 655 04a0 A448     		ldr	r0, .L131+8
+ 656 04a2 FFF7FEFF 		bl	data_uart_print
+ 657 04a6 49E7     		b	.L25
+ 658              	.L66:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 14
+
+
+ 659 04a8 AC49     		ldr	r1, .L131+48
+ 660 04aa A248     		ldr	r0, .L131+8
+ 661 04ac FFF7FEFF 		bl	data_uart_print
+ 662 04b0 44E7     		b	.L25
+ 663              	.L65:
+ 664 04b2 AB49     		ldr	r1, .L131+52
+ 665 04b4 9F48     		ldr	r0, .L131+8
+ 666 04b6 FFF7FEFF 		bl	data_uart_print
+ 667 04ba 3FE7     		b	.L25
+ 668              	.L64:
+ 669 04bc A949     		ldr	r1, .L131+56
+ 670 04be 9D48     		ldr	r0, .L131+8
+ 671 04c0 FFF7FEFF 		bl	data_uart_print
+ 672 04c4 3AE7     		b	.L25
+ 673              	.L62:
+ 674 04c6 A849     		ldr	r1, .L131+60
+ 675 04c8 9A48     		ldr	r0, .L131+8
+ 676 04ca FFF7FEFF 		bl	data_uart_print
+ 677 04ce 35E7     		b	.L25
+ 678              	.L60:
+ 679 04d0 A649     		ldr	r1, .L131+64
+ 680 04d2 9848     		ldr	r0, .L131+8
+ 681 04d4 FFF7FEFF 		bl	data_uart_print
+ 682 04d8 30E7     		b	.L25
+ 683              	.L61:
+ 684 04da A549     		ldr	r1, .L131+68
+ 685 04dc 9548     		ldr	r0, .L131+8
+ 686 04de FFF7FEFF 		bl	data_uart_print
+ 687 04e2 2BE7     		b	.L25
+ 688              	.L59:
+ 689 04e4 A349     		ldr	r1, .L131+72
+ 690 04e6 9348     		ldr	r0, .L131+8
+ 691 04e8 FFF7FEFF 		bl	data_uart_print
+ 692 04ec 26E7     		b	.L25
+ 693              	.L57:
+ 694 04ee A249     		ldr	r1, .L131+76
+ 695 04f0 9048     		ldr	r0, .L131+8
+ 696 04f2 FFF7FEFF 		bl	data_uart_print
+ 697 04f6 21E7     		b	.L25
+ 698              	.L20:
+ 699 04f8 D4F82801 		ldr	r0, [r4, #296]
+ 700 04fc 0028     		cmp	r0, #0
+ 701 04fe 7FF726AF 		ble	.L12
+ 702 0502 94F84810 		ldrb	r1, [r4, #72]	@ zero_extendqisi2
+ 703 0506 0029     		cmp	r1, #0
+ 704 0508 3FF421AF 		beq	.L12
+ 705 050c A0EB010E 		sub	lr, r0, r1
+ 706 0510 BEF1000F 		cmp	lr, #0
+ 707 0514 0CDD     		ble	.L76
+ 708 0516 0022     		movs	r2, #0
+ 709 0518 1346     		mov	r3, r2
+ 710              	.L77:
+ 711 051a 0B44     		add	r3, r3, r1
+ 712 051c 14F803C0 		ldrb	ip, [r4, r3]	@ zero_extendqisi2
+ 713 0520 2344     		add	r3, r3, r4
+ 714 0522 03F801CC 		strb	ip, [r3, #-1]
+ 715 0526 0132     		adds	r2, r2, #1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 15
+
+
+ 716 0528 D2B2     		uxtb	r2, r2
+ 717 052a 1346     		mov	r3, r2
+ 718 052c 9645     		cmp	lr, r2
+ 719 052e F4DC     		bgt	.L77
+ 720              	.L76:
+ 721 0530 0138     		subs	r0, r0, #1
+ 722 0532 C4F82801 		str	r0, [r4, #296]
+ 723 0536 0139     		subs	r1, r1, #1
+ 724 0538 C9B2     		uxtb	r1, r1
+ 725 053a 84F84810 		strb	r1, [r4, #72]
+ 726 053e 0023     		movs	r3, #0
+ 727 0540 2354     		strb	r3, [r4, r0]
+ 728 0542 2144     		add	r1, r1, r4
+ 729 0544 8D48     		ldr	r0, .L131+80
+ 730 0546 FFF7FEFF 		bl	data_uart_print
+ 731 054a 8D48     		ldr	r0, .L131+84
+ 732 054c FFF7FEFF 		bl	data_uart_print
+ 733 0550 94F84830 		ldrb	r3, [r4, #72]	@ zero_extendqisi2
+ 734 0554 D4F82821 		ldr	r2, [r4, #296]
+ 735 0558 9A42     		cmp	r2, r3
+ 736 055a 7FF7F8AE 		ble	.L12
+ 737 055e 4FF00008 		mov	r8, #0
+ 738 0562 DFF82C92 		ldr	r9, .L131+100
+ 739              	.L78:
+ 740 0566 4846     		mov	r0, r9
+ 741 0568 FFF7FEFF 		bl	data_uart_print
+ 742 056c 08F10108 		add	r8, r8, #1
+ 743 0570 5FFA88F8 		uxtb	r8, r8
+ 744 0574 94F84820 		ldrb	r2, [r4, #72]	@ zero_extendqisi2
+ 745 0578 D4F82831 		ldr	r3, [r4, #296]
+ 746 057c 9B1A     		subs	r3, r3, r2
+ 747 057e 9845     		cmp	r8, r3
+ 748 0580 F1DB     		blt	.L78
+ 749 0582 E4E6     		b	.L12
+ 750              	.L18:
+ 751 0584 94F82431 		ldrb	r3, [r4, #292]	@ zero_extendqisi2
+ 752 0588 032B     		cmp	r3, #3
+ 753 058a 3FF4E0AE 		beq	.L12
+ 754 058e 2046     		mov	r0, r4
+ 755 0590 FFF7FEFF 		bl	cmd_clear_screen
+ 756 0594 94F82631 		ldrb	r3, [r4, #294]	@ zero_extendqisi2
+ 757 0598 032B     		cmp	r3, #3
+ 758 059a 21D0     		beq	.L127
+ 759 059c 94F82421 		ldrb	r2, [r4, #292]	@ zero_extendqisi2
+ 760 05a0 9A42     		cmp	r2, r3
+ 761 05a2 20D0     		beq	.L81
+ 762 05a4 0233     		adds	r3, r3, #2
+ 763 05a6 774A     		ldr	r2, .L131+88
+ 764 05a8 82FB0312 		smull	r1, r2, r2, r3
+ 765 05ac 02EB4202 		add	r2, r2, r2, lsl #1
+ 766 05b0 9B1A     		subs	r3, r3, r2
+ 767 05b2 DBB2     		uxtb	r3, r3
+ 768              	.L80:
+ 769 05b4 84F82631 		strb	r3, [r4, #294]
+ 770 05b8 E218     		adds	r2, r4, r3
+ 771 05ba 92F82121 		ldrb	r2, [r2, #289]	@ zero_extendqisi2
+ 772 05be C4F82821 		str	r2, [r4, #296]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 16
+
+
+ 773 05c2 84F84820 		strb	r2, [r4, #72]
+ 774 05c6 03EBC303 		add	r3, r3, r3, lsl #3
+ 775 05ca 04EBC301 		add	r1, r4, r3, lsl #3
+ 776 05ce 4931     		adds	r1, r1, #73
+ 777 05d0 2046     		mov	r0, r4
+ 778 05d2 FFF7FEFF 		bl	memcpy
+ 779 05d6 2146     		mov	r1, r4
+ 780 05d8 6B48     		ldr	r0, .L131+92
+ 781 05da FFF7FEFF 		bl	data_uart_print
+ 782 05de B6E6     		b	.L12
+ 783              	.L127:
+ 784 05e0 94F82531 		ldrb	r3, [r4, #293]	@ zero_extendqisi2
+ 785 05e4 E6E7     		b	.L80
+ 786              	.L81:
+ 787 05e6 0323     		movs	r3, #3
+ 788 05e8 84F82631 		strb	r3, [r4, #294]
+ 789 05ec AFE6     		b	.L12
+ 790              	.L17:
+ 791 05ee 94F82431 		ldrb	r3, [r4, #292]	@ zero_extendqisi2
+ 792 05f2 032B     		cmp	r3, #3
+ 793 05f4 3FF4ABAE 		beq	.L12
+ 794 05f8 2046     		mov	r0, r4
+ 795 05fa FFF7FEFF 		bl	cmd_clear_screen
+ 796 05fe 94F82631 		ldrb	r3, [r4, #294]	@ zero_extendqisi2
+ 797 0602 032B     		cmp	r3, #3
+ 798 0604 21D0     		beq	.L128
+ 799 0606 94F82521 		ldrb	r2, [r4, #293]	@ zero_extendqisi2
+ 800 060a 9A42     		cmp	r2, r3
+ 801 060c 20D0     		beq	.L84
+ 802 060e 0133     		adds	r3, r3, #1
+ 803 0610 5C4A     		ldr	r2, .L131+88
+ 804 0612 82FB0312 		smull	r1, r2, r2, r3
+ 805 0616 02EB4202 		add	r2, r2, r2, lsl #1
+ 806 061a 9B1A     		subs	r3, r3, r2
+ 807 061c DBB2     		uxtb	r3, r3
+ 808              	.L83:
+ 809 061e 84F82631 		strb	r3, [r4, #294]
+ 810 0622 E218     		adds	r2, r4, r3
+ 811 0624 92F82121 		ldrb	r2, [r2, #289]	@ zero_extendqisi2
+ 812 0628 C4F82821 		str	r2, [r4, #296]
+ 813 062c 84F84820 		strb	r2, [r4, #72]
+ 814 0630 03EBC303 		add	r3, r3, r3, lsl #3
+ 815 0634 04EBC301 		add	r1, r4, r3, lsl #3
+ 816 0638 4931     		adds	r1, r1, #73
+ 817 063a 2046     		mov	r0, r4
+ 818 063c FFF7FEFF 		bl	memcpy
+ 819 0640 2146     		mov	r1, r4
+ 820 0642 5148     		ldr	r0, .L131+92
+ 821 0644 FFF7FEFF 		bl	data_uart_print
+ 822 0648 81E6     		b	.L12
+ 823              	.L128:
+ 824 064a 94F82431 		ldrb	r3, [r4, #292]	@ zero_extendqisi2
+ 825 064e E6E7     		b	.L83
+ 826              	.L84:
+ 827 0650 0323     		movs	r3, #3
+ 828 0652 84F82631 		strb	r3, [r4, #294]
+ 829 0656 7AE6     		b	.L12
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 17
+
+
+ 830              	.L22:
+ 831 0658 94F84830 		ldrb	r3, [r4, #72]	@ zero_extendqisi2
+ 832 065c D4F82821 		ldr	r2, [r4, #296]
+ 833 0660 9342     		cmp	r3, r2
+ 834 0662 BFF674AE 		bge	.L12
+ 835 0666 E15C     		ldrb	r1, [r4, r3]	@ zero_extendqisi2
+ 836 0668 4848     		ldr	r0, .L131+96
+ 837 066a FFF7FEFF 		bl	data_uart_print
+ 838 066e 94F84830 		ldrb	r3, [r4, #72]	@ zero_extendqisi2
+ 839 0672 0133     		adds	r3, r3, #1
+ 840 0674 84F84830 		strb	r3, [r4, #72]
+ 841 0678 69E6     		b	.L12
+ 842              	.L21:
+ 843 067a 94F84810 		ldrb	r1, [r4, #72]	@ zero_extendqisi2
+ 844 067e D4F82831 		ldr	r3, [r4, #296]
+ 845 0682 9942     		cmp	r1, r3
+ 846 0684 BFF663AE 		bge	.L12
+ 847 0688 2144     		add	r1, r1, r4
+ 848 068a 3F48     		ldr	r0, .L131+92
+ 849 068c FFF7FEFF 		bl	data_uart_print
+ 850 0690 D4F82831 		ldr	r3, [r4, #296]
+ 851 0694 84F84830 		strb	r3, [r4, #72]
+ 852 0698 59E6     		b	.L12
+ 853              	.L14:
+ 854 069a D4F82811 		ldr	r1, [r4, #296]
+ 855 069e 4529     		cmp	r1, #69
+ 856 06a0 3FF755AE 		bgt	.L12
+ 857 06a4 94F848C0 		ldrb	ip, [r4, #72]	@ zero_extendqisi2
+ 858 06a8 A1EB0C0E 		sub	lr, r1, ip
+ 859 06ac BEF1000F 		cmp	lr, #0
+ 860 06b0 0DDD     		ble	.L85
+ 861 06b2 0022     		movs	r2, #0
+ 862 06b4 1046     		mov	r0, r2
+ 863              	.L86:
+ 864 06b6 081A     		subs	r0, r1, r0
+ 865 06b8 04EB0008 		add	r8, r4, r0
+ 866 06bc 18F8018C 		ldrb	r8, [r8, #-1]	@ zero_extendqisi2
+ 867 06c0 04F80080 		strb	r8, [r4, r0]
+ 868 06c4 0132     		adds	r2, r2, #1
+ 869 06c6 D2B2     		uxtb	r2, r2
+ 870 06c8 1046     		mov	r0, r2
+ 871 06ca 9645     		cmp	lr, r2
+ 872 06cc F3DC     		bgt	.L86
+ 873              	.L85:
+ 874 06ce 04F80C30 		strb	r3, [r4, ip]
+ 875 06d2 04EB0C01 		add	r1, r4, ip
+ 876 06d6 2C48     		ldr	r0, .L131+92
+ 877 06d8 FFF7FEFF 		bl	data_uart_print
+ 878 06dc D4F82821 		ldr	r2, [r4, #296]
+ 879 06e0 0132     		adds	r2, r2, #1
+ 880 06e2 C4F82821 		str	r2, [r4, #296]
+ 881 06e6 94F84830 		ldrb	r3, [r4, #72]	@ zero_extendqisi2
+ 882 06ea 0133     		adds	r3, r3, #1
+ 883 06ec DBB2     		uxtb	r3, r3
+ 884 06ee 84F84830 		strb	r3, [r4, #72]
+ 885 06f2 9A42     		cmp	r2, r3
+ 886 06f4 7FF72BAE 		ble	.L12
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 18
+
+
+ 887 06f8 4FF00008 		mov	r8, #0
+ 888 06fc DFF89090 		ldr	r9, .L131+100
+ 889              	.L87:
+ 890 0700 4846     		mov	r0, r9
+ 891 0702 FFF7FEFF 		bl	data_uart_print
+ 892 0706 08F10108 		add	r8, r8, #1
+ 893 070a 5FFA88F8 		uxtb	r8, r8
+ 894 070e 94F84820 		ldrb	r2, [r4, #72]	@ zero_extendqisi2
+ 895 0712 D4F82831 		ldr	r3, [r4, #296]
+ 896 0716 9B1A     		subs	r3, r3, r2
+ 897 0718 9845     		cmp	r8, r3
+ 898 071a F1DB     		blt	.L87
+ 899 071c 17E6     		b	.L12
+ 900              	.L126:
+ 901 071e 0120     		movs	r0, #1
+ 902 0720 15B0     		add	sp, sp, #84
+ 903              		@ sp needed
+ 904 0722 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 905              	.L113:
+ 906 0726 0120     		movs	r0, #1
+ 907 0728 7047     		bx	lr
+ 908              	.L132:
+ 909 072a 00BF     		.align	2
+ 910              	.L131:
+ 911 072c 04000000 		.word	.LC3
+ 912 0730 F0010000 		.word	.LC26
+ 913 0734 68000000 		.word	.LC9
+ 914 0738 5C000000 		.word	.LC8
+ 915 073c 70000000 		.word	.LC10
+ 916 0740 8C000000 		.word	.LC11
+ 917 0744 A4000000 		.word	.LC12
+ 918 0748 BC000000 		.word	.LC13
+ 919 074c D0000000 		.word	.LC14
+ 920 0750 E8000000 		.word	.LC15
+ 921 0754 00010000 		.word	.LC16
+ 922 0758 1C010000 		.word	.LC17
+ 923 075c 34010000 		.word	.LC18
+ 924 0760 50010000 		.word	.LC19
+ 925 0764 64010000 		.word	.LC20
+ 926 0768 7C010000 		.word	.LC21
+ 927 076c 94010000 		.word	.LC22
+ 928 0770 B4010000 		.word	.LC23
+ 929 0774 C8010000 		.word	.LC24
+ 930 0778 E0010000 		.word	.LC25
+ 931 077c 08020000 		.word	.LC27
+ 932 0780 0C020000 		.word	.LC28
+ 933 0784 56555555 		.word	1431655766
+ 934 0788 00000000 		.word	.LC0
+ 935 078c 14020000 		.word	.LC30
+ 936 0790 10020000 		.word	.LC29
+ 938              		.section	.rodata.user_cmd_init.str1.4,"aMS",%progbits,1
+ 939              		.align	2
+ 940              	.LC32:
+ 941 0000 3E3E2043 		.ascii	">> Command Parse Init (%s) <<\015\012\000"
+ 941      6F6D6D61 
+ 941      6E642050 
+ 941      61727365 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 19
+
+
+ 941      20496E69 
+ 942              		.section	.text.user_cmd_init,"ax",%progbits
+ 943              		.align	1
+ 944              		.global	user_cmd_init
+ 945              		.syntax unified
+ 946              		.thumb
+ 947              		.thumb_func
+ 949              	user_cmd_init:
+ 950              		@ args = 0, pretend = 0, frame = 0
+ 951              		@ frame_needed = 0, uses_anonymous_args = 0
+ 952 0000 38B5     		push	{r3, r4, r5, lr}
+ 953 0002 0446     		mov	r4, r0
+ 954 0004 0D46     		mov	r5, r1
+ 955 0006 4FF49672 		mov	r2, #300
+ 956 000a 0021     		movs	r1, #0
+ 957 000c FFF7FEFF 		bl	memset
+ 958 0010 0323     		movs	r3, #3
+ 959 0012 84F82431 		strb	r3, [r4, #292]
+ 960 0016 84F82531 		strb	r3, [r4, #293]
+ 961 001a 84F82631 		strb	r3, [r4, #294]
+ 962 001e 2946     		mov	r1, r5
+ 963 0020 0148     		ldr	r0, .L135
+ 964 0022 FFF7FEFF 		bl	data_uart_print
+ 965 0026 38BD     		pop	{r3, r4, r5, pc}
+ 966              	.L136:
+ 967              		.align	2
+ 968              	.L135:
+ 969 0028 00000000 		.word	.LC32
+ 971              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s 			page 20
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 user_cmd_parse.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:18     .rodata.cmd_clear_screen.str1.4:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:25     .text.cmd_clear_screen:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:30     .text.cmd_clear_screen:00000000 cmd_clear_screen
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:65     .text.cmd_clear_screen:00000044 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:69     .rodata.user_cmd_collect.str1.4:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:160    .text.user_cmd_collect:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:166    .text.user_cmd_collect:00000000 user_cmd_collect
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:291    .text.user_cmd_collect:00000134 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:329    .text.user_cmd_collect:00000180 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:501    .text.user_cmd_collect:000002f8 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:512    .text.user_cmd_collect:00000320 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:550    .text.user_cmd_collect:00000378 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:590    .text.user_cmd_collect:00000418 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:911    .text.user_cmd_collect:0000072c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:939    .rodata.user_cmd_init.str1.4:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:943    .text.user_cmd_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:949    .text.user_cmd_init:00000000 user_cmd_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc5wzRQI.s:969    .text.user_cmd_init:00000028 $d
+
+UNDEFINED SYMBOLS
+data_uart_print
+memcpy
+strcmp
+memset

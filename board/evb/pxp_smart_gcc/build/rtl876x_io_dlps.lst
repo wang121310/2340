@@ -1,0 +1,807 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"rtl876x_io_dlps.c"
+  16              		.text
+  17              		.section	.text.__NVIC_DisableIRQ,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  23              	__NVIC_DisableIRQ:
+  24              		@ args = 0, pretend = 0, frame = 8
+  25              		@ frame_needed = 1, uses_anonymous_args = 0
+  26              		@ link register save eliminated.
+  27 0000 80B4     		push	{r7}
+  28 0002 83B0     		sub	sp, sp, #12
+  29 0004 00AF     		add	r7, sp, #0
+  30 0006 0346     		mov	r3, r0
+  31 0008 FB71     		strb	r3, [r7, #7]
+  32 000a 97F90730 		ldrsb	r3, [r7, #7]
+  33 000e 002B     		cmp	r3, #0
+  34 0010 12DB     		blt	.L3
+  35 0012 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+  36 0014 03F01F02 		and	r2, r3, #31
+  37 0018 0A49     		ldr	r1, .L4
+  38 001a 97F90730 		ldrsb	r3, [r7, #7]
+  39 001e 5B09     		lsrs	r3, r3, #5
+  40 0020 0120     		movs	r0, #1
+  41 0022 00FA02F2 		lsl	r2, r0, r2
+  42 0026 2033     		adds	r3, r3, #32
+  43 0028 41F82320 		str	r2, [r1, r3, lsl #2]
+  44              		.syntax unified
+  45              	@ 952 "../../../inc/platform/cmsis_gcc.h" 1
+  46 002c BFF34F8F 		dsb 0xF
+  47              	@ 0 "" 2
+  48              		.thumb
+  49              		.syntax unified
+  50 0030 00BF     		nop
+  51              		.syntax unified
+  52              	@ 941 "../../../inc/platform/cmsis_gcc.h" 1
+  53 0032 BFF36F8F 		isb 0xF
+  54              	@ 0 "" 2
+  55              		.thumb
+  56              		.syntax unified
+  57 0036 00BF     		nop
+  58              	.L3:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 2
+
+
+  59 0038 00BF     		nop
+  60 003a 0C37     		adds	r7, r7, #12
+  61 003c BD46     		mov	sp, r7
+  62              		@ sp needed
+  63 003e 5DF8047B 		ldr	r7, [sp], #4
+  64 0042 7047     		bx	lr
+  65              	.L5:
+  66              		.align	2
+  67              	.L4:
+  68 0044 00E100E0 		.word	-536813312
+  70              		.global	CPU_StoreReg
+  71              		.section	.bss.CPU_StoreReg,"aw",%nobits
+  72              		.align	2
+  75              	CPU_StoreReg:
+  76 0000 00000000 		.space	132
+  76      00000000 
+  76      00000000 
+  76      00000000 
+  76      00000000 
+  77              		.global	Pinmux_StoreReg
+  78              		.section	.bss.Pinmux_StoreReg,"aw",%nobits
+  79              		.align	2
+  82              	Pinmux_StoreReg:
+  83 0000 00000000 		.space	40
+  83      00000000 
+  83      00000000 
+  83      00000000 
+  83      00000000 
+  84              		.global	PeriIntStoreReg
+  85              		.section	.bss.PeriIntStoreReg,"aw",%nobits
+  86              		.align	2
+  89              	PeriIntStoreReg:
+  90 0000 00000000 		.space	4
+  91              		.section	.ram.dataon.data,"ax",%progbits
+  92              		.align	1
+  93              		.syntax unified
+  94              		.thumb
+  95              		.thumb_func
+  97              	CPU_DLPS_Enter:
+  98              		@ args = 0, pretend = 0, frame = 8
+  99              		@ frame_needed = 1, uses_anonymous_args = 0
+ 100              		@ link register save eliminated.
+ 101 0000 80B4     		push	{r7}
+ 102 0002 83B0     		sub	sp, sp, #12
+ 103 0004 00AF     		add	r7, sp, #0
+ 104 0006 194B     		ldr	r3, .L10
+ 105 0008 1B68     		ldr	r3, [r3]
+ 106 000a 194A     		ldr	r2, .L10+4
+ 107 000c 1360     		str	r3, [r2]
+ 108 000e 174B     		ldr	r3, .L10
+ 109 0010 D3F80031 		ldr	r3, [r3, #256]
+ 110 0014 164A     		ldr	r2, .L10+4
+ 111 0016 5360     		str	r3, [r2, #4]
+ 112 0018 144B     		ldr	r3, .L10
+ 113 001a D3F80032 		ldr	r3, [r3, #512]
+ 114 001e 144A     		ldr	r2, .L10+4
+ 115 0020 9360     		str	r3, [r2, #8]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 3
+
+
+ 116 0022 0323     		movs	r3, #3
+ 117 0024 7B60     		str	r3, [r7, #4]
+ 118 0026 0EE0     		b	.L7
+ 119              	.L8:
+ 120 0028 104A     		ldr	r2, .L10
+ 121 002a 7B68     		ldr	r3, [r7, #4]
+ 122 002c 1344     		add	r3, r3, r2
+ 123 002e 03F54073 		add	r3, r3, #768
+ 124 0032 1B78     		ldrb	r3, [r3]
+ 125 0034 DBB2     		uxtb	r3, r3
+ 126 0036 1946     		mov	r1, r3
+ 127 0038 0D4A     		ldr	r2, .L10+4
+ 128 003a 7B68     		ldr	r3, [r7, #4]
+ 129 003c 42F82310 		str	r1, [r2, r3, lsl #2]
+ 130 0040 7B68     		ldr	r3, [r7, #4]
+ 131 0042 0133     		adds	r3, r3, #1
+ 132 0044 7B60     		str	r3, [r7, #4]
+ 133              	.L7:
+ 134 0046 7B68     		ldr	r3, [r7, #4]
+ 135 0048 1F2B     		cmp	r3, #31
+ 136 004a EDD9     		bls	.L8
+ 137 004c 094B     		ldr	r3, .L10+8
+ 138 004e 9B68     		ldr	r3, [r3, #8]
+ 139 0050 074A     		ldr	r2, .L10+4
+ 140 0052 C2F88030 		str	r3, [r2, #128]
+ 141 0056 084B     		ldr	r3, .L10+12
+ 142 0058 DB68     		ldr	r3, [r3, #12]
+ 143 005a 084A     		ldr	r2, .L10+16
+ 144 005c 1360     		str	r3, [r2]
+ 145 005e 00BF     		nop
+ 146 0060 0C37     		adds	r7, r7, #12
+ 147 0062 BD46     		mov	sp, r7
+ 148              		@ sp needed
+ 149 0064 5DF8047B 		ldr	r7, [sp], #4
+ 150 0068 7047     		bx	lr
+ 151              	.L11:
+ 152 006a 00BF     		.align	2
+ 153              	.L10:
+ 154 006c 00E100E0 		.word	-536813312
+ 155 0070 00000000 		.word	CPU_StoreReg
+ 156 0074 00ED00E0 		.word	-536810240
+ 157 0078 00600040 		.word	1073766400
+ 158 007c 00000000 		.word	PeriIntStoreReg
+ 160              		.align	1
+ 161              		.syntax unified
+ 162              		.thumb
+ 163              		.thumb_func
+ 165              	CPU_DLPS_Exit:
+ 166              		@ args = 0, pretend = 0, frame = 8
+ 167              		@ frame_needed = 1, uses_anonymous_args = 0
+ 168 0080 80B5     		push	{r7, lr}
+ 169 0082 82B0     		sub	sp, sp, #8
+ 170 0084 00AF     		add	r7, sp, #0
+ 171 0086 1A4B     		ldr	r3, .L17
+ 172 0088 1A68     		ldr	r2, [r3]
+ 173 008a 194B     		ldr	r3, .L17
+ 174 008c 5B68     		ldr	r3, [r3, #4]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 4
+
+
+ 175 008e 1340     		ands	r3, r3, r2
+ 176 0090 002B     		cmp	r3, #0
+ 177 0092 06D0     		beq	.L13
+ 178 0094 1749     		ldr	r1, .L17+4
+ 179 0096 164B     		ldr	r3, .L17
+ 180 0098 5B68     		ldr	r3, [r3, #4]
+ 181 009a 0122     		movs	r2, #1
+ 182 009c 1648     		ldr	r0, .L17+8
+ 183 009e FFF7FEFF 		bl	log_buffer
+ 184              	.L13:
+ 185 00a2 0323     		movs	r3, #3
+ 186 00a4 7B60     		str	r3, [r7, #4]
+ 187 00a6 0EE0     		b	.L14
+ 188              	.L15:
+ 189 00a8 114A     		ldr	r2, .L17
+ 190 00aa 7B68     		ldr	r3, [r7, #4]
+ 191 00ac 52F82330 		ldr	r3, [r2, r3, lsl #2]
+ 192 00b0 124A     		ldr	r2, .L17+12
+ 193 00b2 D9B2     		uxtb	r1, r3
+ 194 00b4 7B68     		ldr	r3, [r7, #4]
+ 195 00b6 1344     		add	r3, r3, r2
+ 196 00b8 03F54073 		add	r3, r3, #768
+ 197 00bc 0A46     		mov	r2, r1
+ 198 00be 1A70     		strb	r2, [r3]
+ 199 00c0 7B68     		ldr	r3, [r7, #4]
+ 200 00c2 0133     		adds	r3, r3, #1
+ 201 00c4 7B60     		str	r3, [r7, #4]
+ 202              	.L14:
+ 203 00c6 7B68     		ldr	r3, [r7, #4]
+ 204 00c8 1F2B     		cmp	r3, #31
+ 205 00ca EDD9     		bls	.L15
+ 206 00cc 0C4A     		ldr	r2, .L17+16
+ 207 00ce 084B     		ldr	r3, .L17
+ 208 00d0 D3F88030 		ldr	r3, [r3, #128]
+ 209 00d4 9360     		str	r3, [r2, #8]
+ 210 00d6 0B4A     		ldr	r2, .L17+20
+ 211 00d8 0B4B     		ldr	r3, .L17+24
+ 212 00da 1B68     		ldr	r3, [r3]
+ 213 00dc D360     		str	r3, [r2, #12]
+ 214 00de 074A     		ldr	r2, .L17+12
+ 215 00e0 034B     		ldr	r3, .L17
+ 216 00e2 1B68     		ldr	r3, [r3]
+ 217 00e4 1360     		str	r3, [r2]
+ 218 00e6 00BF     		nop
+ 219 00e8 0837     		adds	r7, r7, #8
+ 220 00ea BD46     		mov	sp, r7
+ 221              		@ sp needed
+ 222 00ec 80BD     		pop	{r7, pc}
+ 223              	.L18:
+ 224 00ee 00BF     		.align	2
+ 225              	.L17:
+ 226 00f0 00000000 		.word	CPU_StoreReg
+ 227 00f4 00000000 		.word	format.0
+ 228 00f8 01041021 		.word	554697729
+ 229 00fc 00E100E0 		.word	-536813312
+ 230 0100 00ED00E0 		.word	-536810240
+ 231 0104 00600040 		.word	1073766400
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 5
+
+
+ 232 0108 00000000 		.word	PeriIntStoreReg
+ 234              		.section	.TRACE,"a"
+ 235              		.align	2
+ 238              	format.0:
+ 239 0000 21212A6D 		.ascii	"!!*miss interrupt: pending register: 0x%x\000"
+ 239      69737320 
+ 239      696E7465 
+ 239      72727570 
+ 239      743A2070 
+ 240              		.section	.ram.dataon.data
+ 241              		.align	1
+ 242              		.syntax unified
+ 243              		.thumb
+ 244              		.thumb_func
+ 246              	Pinmux_DLPS_Enter:
+ 247              		@ args = 0, pretend = 0, frame = 8
+ 248              		@ frame_needed = 1, uses_anonymous_args = 0
+ 249              		@ link register save eliminated.
+ 250 010c 80B4     		push	{r7}
+ 251 010e 83B0     		sub	sp, sp, #12
+ 252 0110 00AF     		add	r7, sp, #0
+ 253 0112 0023     		movs	r3, #0
+ 254 0114 FB71     		strb	r3, [r7, #7]
+ 255 0116 0023     		movs	r3, #0
+ 256 0118 FB71     		strb	r3, [r7, #7]
+ 257 011a 0AE0     		b	.L20
+ 258              	.L21:
+ 259 011c 0949     		ldr	r1, .L23
+ 260 011e FA79     		ldrb	r2, [r7, #7]	@ zero_extendqisi2
+ 261 0120 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 262 0122 51F82220 		ldr	r2, [r1, r2, lsl #2]
+ 263 0126 0849     		ldr	r1, .L23+4
+ 264 0128 41F82320 		str	r2, [r1, r3, lsl #2]
+ 265 012c FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 266 012e 0133     		adds	r3, r3, #1
+ 267 0130 FB71     		strb	r3, [r7, #7]
+ 268              	.L20:
+ 269 0132 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 270 0134 092B     		cmp	r3, #9
+ 271 0136 F1D9     		bls	.L21
+ 272 0138 00BF     		nop
+ 273 013a 0C37     		adds	r7, r7, #12
+ 274 013c BD46     		mov	sp, r7
+ 275              		@ sp needed
+ 276 013e 5DF8047B 		ldr	r7, [sp], #4
+ 277 0142 7047     		bx	lr
+ 278              	.L24:
+ 279              		.align	2
+ 280              	.L23:
+ 281 0144 80020040 		.word	1073742464
+ 282 0148 00000000 		.word	Pinmux_StoreReg
+ 284              		.align	1
+ 285              		.syntax unified
+ 286              		.thumb
+ 287              		.thumb_func
+ 289              	Pinmux_DLPS_Exit:
+ 290              		@ args = 0, pretend = 0, frame = 8
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 6
+
+
+ 291              		@ frame_needed = 1, uses_anonymous_args = 0
+ 292              		@ link register save eliminated.
+ 293 014c 80B4     		push	{r7}
+ 294 014e 83B0     		sub	sp, sp, #12
+ 295 0150 00AF     		add	r7, sp, #0
+ 296 0152 0023     		movs	r3, #0
+ 297 0154 FB71     		strb	r3, [r7, #7]
+ 298 0156 0AE0     		b	.L26
+ 299              	.L27:
+ 300 0158 FA79     		ldrb	r2, [r7, #7]	@ zero_extendqisi2
+ 301 015a 0949     		ldr	r1, .L29
+ 302 015c FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 303 015e 0948     		ldr	r0, .L29+4
+ 304 0160 50F82220 		ldr	r2, [r0, r2, lsl #2]
+ 305 0164 41F82320 		str	r2, [r1, r3, lsl #2]
+ 306 0168 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 307 016a 0133     		adds	r3, r3, #1
+ 308 016c FB71     		strb	r3, [r7, #7]
+ 309              	.L26:
+ 310 016e FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 311 0170 092B     		cmp	r3, #9
+ 312 0172 F1D9     		bls	.L27
+ 313 0174 00BF     		nop
+ 314 0176 0C37     		adds	r7, r7, #12
+ 315 0178 BD46     		mov	sp, r7
+ 316              		@ sp needed
+ 317 017a 5DF8047B 		ldr	r7, [sp], #4
+ 318 017e 7047     		bx	lr
+ 319              	.L30:
+ 320              		.align	2
+ 321              	.L29:
+ 322 0180 80020040 		.word	1073742464
+ 323 0184 00000000 		.word	Pinmux_StoreReg
+ 325              		.global	GPIO_StoreReg
+ 326              		.section	.bss.GPIO_StoreReg,"aw",%nobits
+ 327              		.align	2
+ 330              	GPIO_StoreReg:
+ 331 0000 00000000 		.space	40
+ 331      00000000 
+ 331      00000000 
+ 331      00000000 
+ 331      00000000 
+ 332              		.section	.ram.dataon.data
+ 333              		.align	1
+ 334              		.syntax unified
+ 335              		.thumb
+ 336              		.thumb_func
+ 338              	GPIO_DLPS_Enter:
+ 339              		@ args = 0, pretend = 0, frame = 0
+ 340              		@ frame_needed = 1, uses_anonymous_args = 0
+ 341              		@ link register save eliminated.
+ 342 0188 80B4     		push	{r7}
+ 343 018a 00AF     		add	r7, sp, #0
+ 344 018c 4FF08043 		mov	r3, #1073741824
+ 345 0190 D3F81C32 		ldr	r3, [r3, #540]
+ 346 0194 4FF08042 		mov	r2, #1073741824
+ 347 0198 43F48073 		orr	r3, r3, #256
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 7
+
+
+ 348 019c C2F81C32 		str	r3, [r2, #540]
+ 349 01a0 4FF08043 		mov	r3, #1073741824
+ 350 01a4 D3F83032 		ldr	r3, [r3, #560]
+ 351 01a8 4FF08042 		mov	r2, #1073741824
+ 352 01ac 43F04073 		orr	r3, r3, #50331648
+ 353 01b0 C2F83032 		str	r3, [r2, #560]
+ 354 01b4 164B     		ldr	r3, .L33
+ 355 01b6 1B68     		ldr	r3, [r3]
+ 356 01b8 164A     		ldr	r2, .L33+4
+ 357 01ba 1360     		str	r3, [r2]
+ 358 01bc 144B     		ldr	r3, .L33
+ 359 01be 5B68     		ldr	r3, [r3, #4]
+ 360 01c0 144A     		ldr	r2, .L33+4
+ 361 01c2 5360     		str	r3, [r2, #4]
+ 362 01c4 124B     		ldr	r3, .L33
+ 363 01c6 9B68     		ldr	r3, [r3, #8]
+ 364 01c8 124A     		ldr	r2, .L33+4
+ 365 01ca 9360     		str	r3, [r2, #8]
+ 366 01cc 104B     		ldr	r3, .L33
+ 367 01ce 1B6B     		ldr	r3, [r3, #48]
+ 368 01d0 104A     		ldr	r2, .L33+4
+ 369 01d2 D360     		str	r3, [r2, #12]
+ 370 01d4 0E4B     		ldr	r3, .L33
+ 371 01d6 5B6B     		ldr	r3, [r3, #52]
+ 372 01d8 0E4A     		ldr	r2, .L33+4
+ 373 01da 1361     		str	r3, [r2, #16]
+ 374 01dc 0C4B     		ldr	r3, .L33
+ 375 01de 9B6B     		ldr	r3, [r3, #56]
+ 376 01e0 0C4A     		ldr	r2, .L33+4
+ 377 01e2 5361     		str	r3, [r2, #20]
+ 378 01e4 0A4B     		ldr	r3, .L33
+ 379 01e6 DB6B     		ldr	r3, [r3, #60]
+ 380 01e8 0A4A     		ldr	r2, .L33+4
+ 381 01ea 9361     		str	r3, [r2, #24]
+ 382 01ec 084B     		ldr	r3, .L33
+ 383 01ee 9B6C     		ldr	r3, [r3, #72]
+ 384 01f0 084A     		ldr	r2, .L33+4
+ 385 01f2 D361     		str	r3, [r2, #28]
+ 386 01f4 084B     		ldr	r3, .L33+8
+ 387 01f6 1B68     		ldr	r3, [r3]
+ 388 01f8 064A     		ldr	r2, .L33+4
+ 389 01fa 1362     		str	r3, [r2, #32]
+ 390 01fc 044B     		ldr	r3, .L33
+ 391 01fe 9B6E     		ldr	r3, [r3, #104]
+ 392 0200 044A     		ldr	r2, .L33+4
+ 393 0202 5362     		str	r3, [r2, #36]
+ 394 0204 00BF     		nop
+ 395 0206 BD46     		mov	sp, r7
+ 396              		@ sp needed
+ 397 0208 5DF8047B 		ldr	r7, [sp], #4
+ 398 020c 7047     		bx	lr
+ 399              	.L34:
+ 400 020e 00BF     		.align	2
+ 401              	.L33:
+ 402 0210 00100040 		.word	1073745920
+ 403 0214 00000000 		.word	GPIO_StoreReg
+ 404 0218 44030040 		.word	1073742660
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 8
+
+
+ 406              		.align	1
+ 407              		.syntax unified
+ 408              		.thumb
+ 409              		.thumb_func
+ 411              	GPIO_DLPS_Exit:
+ 412              		@ args = 0, pretend = 0, frame = 0
+ 413              		@ frame_needed = 1, uses_anonymous_args = 0
+ 414              		@ link register save eliminated.
+ 415 021c 80B4     		push	{r7}
+ 416 021e 00AF     		add	r7, sp, #0
+ 417 0220 4FF08043 		mov	r3, #1073741824
+ 418 0224 D3F81C32 		ldr	r3, [r3, #540]
+ 419 0228 4FF08042 		mov	r2, #1073741824
+ 420 022c 43F48073 		orr	r3, r3, #256
+ 421 0230 C2F81C32 		str	r3, [r2, #540]
+ 422 0234 4FF08043 		mov	r3, #1073741824
+ 423 0238 D3F83032 		ldr	r3, [r3, #560]
+ 424 023c 4FF08042 		mov	r2, #1073741824
+ 425 0240 43F04073 		orr	r3, r3, #50331648
+ 426 0244 C2F83032 		str	r3, [r2, #560]
+ 427 0248 184A     		ldr	r2, .L37
+ 428 024a 194B     		ldr	r3, .L37+4
+ 429 024c 5B68     		ldr	r3, [r3, #4]
+ 430 024e 5360     		str	r3, [r2, #4]
+ 431 0250 164A     		ldr	r2, .L37
+ 432 0252 174B     		ldr	r3, .L37+4
+ 433 0254 9B68     		ldr	r3, [r3, #8]
+ 434 0256 9360     		str	r3, [r2, #8]
+ 435 0258 144A     		ldr	r2, .L37
+ 436 025a 154B     		ldr	r3, .L37+4
+ 437 025c 1B69     		ldr	r3, [r3, #16]
+ 438 025e 5363     		str	r3, [r2, #52]
+ 439 0260 124A     		ldr	r2, .L37
+ 440 0262 134B     		ldr	r3, .L37+4
+ 441 0264 5B69     		ldr	r3, [r3, #20]
+ 442 0266 9363     		str	r3, [r2, #56]
+ 443 0268 104A     		ldr	r2, .L37
+ 444 026a 114B     		ldr	r3, .L37+4
+ 445 026c 9B69     		ldr	r3, [r3, #24]
+ 446 026e D363     		str	r3, [r2, #60]
+ 447 0270 0E4A     		ldr	r2, .L37
+ 448 0272 0F4B     		ldr	r3, .L37+4
+ 449 0274 DB69     		ldr	r3, [r3, #28]
+ 450 0276 9364     		str	r3, [r2, #72]
+ 451 0278 0C4A     		ldr	r2, .L37
+ 452 027a 0D4B     		ldr	r3, .L37+4
+ 453 027c 1B68     		ldr	r3, [r3]
+ 454 027e 1360     		str	r3, [r2]
+ 455 0280 0B4B     		ldr	r3, .L37+4
+ 456 0282 5B68     		ldr	r3, [r3, #4]
+ 457 0284 094A     		ldr	r2, .L37
+ 458 0286 DB43     		mvns	r3, r3
+ 459 0288 D364     		str	r3, [r2, #76]
+ 460 028a 084A     		ldr	r2, .L37
+ 461 028c 084B     		ldr	r3, .L37+4
+ 462 028e DB68     		ldr	r3, [r3, #12]
+ 463 0290 1363     		str	r3, [r2, #48]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 9
+
+
+ 464 0292 084A     		ldr	r2, .L37+8
+ 465 0294 064B     		ldr	r3, .L37+4
+ 466 0296 1B6A     		ldr	r3, [r3, #32]
+ 467 0298 1360     		str	r3, [r2]
+ 468 029a 044A     		ldr	r2, .L37
+ 469 029c 044B     		ldr	r3, .L37+4
+ 470 029e 5B6A     		ldr	r3, [r3, #36]
+ 471 02a0 9366     		str	r3, [r2, #104]
+ 472 02a2 00BF     		nop
+ 473 02a4 BD46     		mov	sp, r7
+ 474              		@ sp needed
+ 475 02a6 5DF8047B 		ldr	r7, [sp], #4
+ 476 02aa 7047     		bx	lr
+ 477              	.L38:
+ 478              		.align	2
+ 479              	.L37:
+ 480 02ac 00100040 		.word	1073745920
+ 481 02b0 00000000 		.word	GPIO_StoreReg
+ 482 02b4 44030040 		.word	1073742660
+ 484              		.align	1
+ 485              		.syntax unified
+ 486              		.thumb
+ 487              		.thumb_func
+ 489              	Log_SWD_DLPS_Enter:
+ 490              		@ args = 0, pretend = 0, frame = 0
+ 491              		@ frame_needed = 1, uses_anonymous_args = 0
+ 492 02b8 80B5     		push	{r7, lr}
+ 493 02ba 82B0     		sub	sp, sp, #8
+ 494 02bc 02AF     		add	r7, sp, #8
+ 495 02be 174B     		ldr	r3, .L41
+ 496 02c0 93F8D031 		ldrb	r3, [r3, #464]	@ zero_extendqisi2
+ 497 02c4 03F00103 		and	r3, r3, #1
+ 498 02c8 DBB2     		uxtb	r3, r3
+ 499 02ca 002B     		cmp	r3, #0
+ 500 02cc 13D0     		beq	.L40
+ 501 02ce 0023     		movs	r3, #0
+ 502 02d0 0193     		str	r3, [sp, #4]
+ 503 02d2 0023     		movs	r3, #0
+ 504 02d4 0093     		str	r3, [sp]
+ 505 02d6 0223     		movs	r3, #2
+ 506 02d8 0122     		movs	r2, #1
+ 507 02da 0021     		movs	r1, #0
+ 508 02dc 0820     		movs	r0, #8
+ 509 02de FFF7FEFF 		bl	Pad_Config
+ 510 02e2 0023     		movs	r3, #0
+ 511 02e4 0193     		str	r3, [sp, #4]
+ 512 02e6 0023     		movs	r3, #0
+ 513 02e8 0093     		str	r3, [sp]
+ 514 02ea 0223     		movs	r3, #2
+ 515 02ec 0122     		movs	r2, #1
+ 516 02ee 0021     		movs	r1, #0
+ 517 02f0 0920     		movs	r0, #9
+ 518 02f2 FFF7FEFF 		bl	Pad_Config
+ 519              	.L40:
+ 520 02f6 094B     		ldr	r3, .L41
+ 521 02f8 93F83432 		ldrb	r3, [r3, #564]
+ 522 02fc C3F30503 		ubfx	r3, r3, #0, #6
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 10
+
+
+ 523 0300 DBB2     		uxtb	r3, r3
+ 524 0302 1846     		mov	r0, r3
+ 525 0304 0023     		movs	r3, #0
+ 526 0306 0193     		str	r3, [sp, #4]
+ 527 0308 0023     		movs	r3, #0
+ 528 030a 0093     		str	r3, [sp]
+ 529 030c 0123     		movs	r3, #1
+ 530 030e 0122     		movs	r2, #1
+ 531 0310 0021     		movs	r1, #0
+ 532 0312 FFF7FEFF 		bl	Pad_Config
+ 533 0316 00BF     		nop
+ 534 0318 BD46     		mov	sp, r7
+ 535              		@ sp needed
+ 536 031a 80BD     		pop	{r7, pc}
+ 537              	.L42:
+ 538              		.align	2
+ 539              	.L41:
+ 540 031c 64012000 		.word	2097508
+ 542              		.align	1
+ 543              		.syntax unified
+ 544              		.thumb
+ 545              		.thumb_func
+ 547              	Log_SWD_DLPS_Exit:
+ 548              		@ args = 0, pretend = 0, frame = 0
+ 549              		@ frame_needed = 1, uses_anonymous_args = 0
+ 550 0320 80B5     		push	{r7, lr}
+ 551 0322 82B0     		sub	sp, sp, #8
+ 552 0324 02AF     		add	r7, sp, #8
+ 553 0326 174B     		ldr	r3, .L46
+ 554 0328 93F83432 		ldrb	r3, [r3, #564]
+ 555 032c C3F30503 		ubfx	r3, r3, #0, #6
+ 556 0330 DBB2     		uxtb	r3, r3
+ 557 0332 1846     		mov	r0, r3
+ 558 0334 0023     		movs	r3, #0
+ 559 0336 0193     		str	r3, [sp, #4]
+ 560 0338 0023     		movs	r3, #0
+ 561 033a 0093     		str	r3, [sp]
+ 562 033c 0023     		movs	r3, #0
+ 563 033e 0122     		movs	r2, #1
+ 564 0340 0121     		movs	r1, #1
+ 565 0342 FFF7FEFF 		bl	Pad_Config
+ 566 0346 0F4B     		ldr	r3, .L46
+ 567 0348 93F8D031 		ldrb	r3, [r3, #464]	@ zero_extendqisi2
+ 568 034c 03F00103 		and	r3, r3, #1
+ 569 0350 DBB2     		uxtb	r3, r3
+ 570 0352 002B     		cmp	r3, #0
+ 571 0354 13D0     		beq	.L45
+ 572 0356 0023     		movs	r3, #0
+ 573 0358 0193     		str	r3, [sp, #4]
+ 574 035a 0023     		movs	r3, #0
+ 575 035c 0093     		str	r3, [sp]
+ 576 035e 0123     		movs	r3, #1
+ 577 0360 0122     		movs	r2, #1
+ 578 0362 0121     		movs	r1, #1
+ 579 0364 0820     		movs	r0, #8
+ 580 0366 FFF7FEFF 		bl	Pad_Config
+ 581 036a 0023     		movs	r3, #0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 11
+
+
+ 582 036c 0193     		str	r3, [sp, #4]
+ 583 036e 0023     		movs	r3, #0
+ 584 0370 0093     		str	r3, [sp]
+ 585 0372 0123     		movs	r3, #1
+ 586 0374 0122     		movs	r2, #1
+ 587 0376 0121     		movs	r1, #1
+ 588 0378 0920     		movs	r0, #9
+ 589 037a FFF7FEFF 		bl	Pad_Config
+ 590              	.L45:
+ 591 037e 00BF     		nop
+ 592 0380 BD46     		mov	sp, r7
+ 593              		@ sp needed
+ 594 0382 80BD     		pop	{r7, pc}
+ 595              	.L47:
+ 596              		.align	2
+ 597              	.L46:
+ 598 0384 64012000 		.word	2097508
+ 600              		.global	User_IO_ExitDlpsCB
+ 601              		.section	.bss.User_IO_ExitDlpsCB,"aw",%nobits
+ 602              		.align	2
+ 605              	User_IO_ExitDlpsCB:
+ 606 0000 00000000 		.space	4
+ 607              		.global	User_IO_EnterDlpsCB
+ 608              		.section	.bss.User_IO_EnterDlpsCB,"aw",%nobits
+ 609              		.align	2
+ 612              	User_IO_EnterDlpsCB:
+ 613 0000 00000000 		.space	4
+ 614              		.section	.ram.dataon.data
+ 615              		.align	1
+ 616              		.global	DLPS_IO_EnterDlpsCb
+ 617              		.syntax unified
+ 618              		.thumb
+ 619              		.thumb_func
+ 621              	DLPS_IO_EnterDlpsCb:
+ 622              		@ args = 0, pretend = 0, frame = 0
+ 623              		@ frame_needed = 1, uses_anonymous_args = 0
+ 624 0388 80B5     		push	{r7, lr}
+ 625 038a 00AF     		add	r7, sp, #0
+ 626 038c FFF7FEFF 		bl	lps_mode_get
+ 627 0390 0346     		mov	r3, r0
+ 628 0392 002B     		cmp	r3, #0
+ 629 0394 03D1     		bne	.L49
+ 630 0396 CF21     		movs	r1, #207
+ 631 0398 1520     		movs	r0, #21
+ 632 039a FFF7FEFF 		bl	btaon_fast_write_safe
+ 633              	.L49:
+ 634 039e 0020     		movs	r0, #0
+ 635 03a0 FFF7FEFF 		bl	__NVIC_DisableIRQ
+ 636 03a4 FFF72CFE 		bl	CPU_DLPS_Enter
+ 637 03a8 FFF7B0FE 		bl	Pinmux_DLPS_Enter
+ 638 03ac 064B     		ldr	r3, .L51
+ 639 03ae 1B68     		ldr	r3, [r3]
+ 640 03b0 002B     		cmp	r3, #0
+ 641 03b2 02D0     		beq	.L50
+ 642 03b4 044B     		ldr	r3, .L51
+ 643 03b6 1B68     		ldr	r3, [r3]
+ 644 03b8 9847     		blx	r3
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 12
+
+
+ 645              	.L50:
+ 646 03ba FFF7E5FE 		bl	GPIO_DLPS_Enter
+ 647 03be FFF77BFF 		bl	Log_SWD_DLPS_Enter
+ 648 03c2 00BF     		nop
+ 649 03c4 80BD     		pop	{r7, pc}
+ 650              	.L52:
+ 651 03c6 00BF     		.align	2
+ 652              	.L51:
+ 653 03c8 00000000 		.word	User_IO_EnterDlpsCB
+ 655              		.align	1
+ 656              		.global	DLPS_IO_ExitDlpsCb
+ 657              		.syntax unified
+ 658              		.thumb
+ 659              		.thumb_func
+ 661              	DLPS_IO_ExitDlpsCb:
+ 662              		@ args = 0, pretend = 0, frame = 16
+ 663              		@ frame_needed = 1, uses_anonymous_args = 0
+ 664 03cc 80B5     		push	{r7, lr}
+ 665 03ce 84B0     		sub	sp, sp, #16
+ 666 03d0 00AF     		add	r7, sp, #0
+ 667 03d2 FFF7BBFE 		bl	Pinmux_DLPS_Exit
+ 668 03d6 FFF7A3FF 		bl	Log_SWD_DLPS_Exit
+ 669 03da FFF71FFF 		bl	GPIO_DLPS_Exit
+ 670 03de 0B4B     		ldr	r3, .L55
+ 671 03e0 1B68     		ldr	r3, [r3]
+ 672 03e2 002B     		cmp	r3, #0
+ 673 03e4 02D0     		beq	.L54
+ 674 03e6 094B     		ldr	r3, .L55
+ 675 03e8 1B68     		ldr	r3, [r3]
+ 676 03ea 9847     		blx	r3
+ 677              	.L54:
+ 678 03ec 0023     		movs	r3, #0
+ 679 03ee 3B71     		strb	r3, [r7, #4]
+ 680 03f0 0123     		movs	r3, #1
+ 681 03f2 3B73     		strb	r3, [r7, #12]
+ 682 03f4 0323     		movs	r3, #3
+ 683 03f6 BB60     		str	r3, [r7, #8]
+ 684 03f8 3B1D     		adds	r3, r7, #4
+ 685 03fa 1846     		mov	r0, r3
+ 686 03fc FFF7FEFF 		bl	NVIC_Init
+ 687 0400 FFF73EFE 		bl	CPU_DLPS_Exit
+ 688 0404 00BF     		nop
+ 689 0406 1037     		adds	r7, r7, #16
+ 690 0408 BD46     		mov	sp, r7
+ 691              		@ sp needed
+ 692 040a 80BD     		pop	{r7, pc}
+ 693              	.L56:
+ 694              		.align	2
+ 695              	.L55:
+ 696 040c 00000000 		.word	User_IO_ExitDlpsCB
+ 698              		.section	.text.DLPS_IORegister,"ax",%progbits
+ 699              		.align	1
+ 700              		.global	DLPS_IORegister
+ 701              		.syntax unified
+ 702              		.thumb
+ 703              		.thumb_func
+ 705              	DLPS_IORegister:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 13
+
+
+ 706              		@ args = 0, pretend = 0, frame = 0
+ 707              		@ frame_needed = 1, uses_anonymous_args = 0
+ 708 0000 80B5     		push	{r7, lr}
+ 709 0002 00AF     		add	r7, sp, #0
+ 710 0004 0021     		movs	r1, #0
+ 711 0006 0448     		ldr	r0, .L59
+ 712 0008 FFF7FEFF 		bl	dlps_hw_control_cb_reg
+ 713 000c 0421     		movs	r1, #4
+ 714 000e 0348     		ldr	r0, .L59+4
+ 715 0010 FFF7FEFF 		bl	dlps_hw_control_cb_reg
+ 716 0014 00BF     		nop
+ 717 0016 80BD     		pop	{r7, pc}
+ 718              	.L60:
+ 719              		.align	2
+ 720              	.L59:
+ 721 0018 00000000 		.word	DLPS_IO_EnterDlpsCb
+ 722 001c 00000000 		.word	DLPS_IO_ExitDlpsCb
+ 724              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 14
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 rtl876x_io_dlps.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:18     .text.__NVIC_DisableIRQ:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:23     .text.__NVIC_DisableIRQ:00000000 __NVIC_DisableIRQ
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:68     .text.__NVIC_DisableIRQ:00000044 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:75     .bss.CPU_StoreReg:00000000 CPU_StoreReg
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:72     .bss.CPU_StoreReg:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:82     .bss.Pinmux_StoreReg:00000000 Pinmux_StoreReg
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:79     .bss.Pinmux_StoreReg:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:89     .bss.PeriIntStoreReg:00000000 PeriIntStoreReg
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:86     .bss.PeriIntStoreReg:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:92     .ram.dataon.data:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:97     .ram.dataon.data:00000000 CPU_DLPS_Enter
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:154    .ram.dataon.data:0000006c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:160    .ram.dataon.data:00000080 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:165    .ram.dataon.data:00000080 CPU_DLPS_Exit
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:226    .ram.dataon.data:000000f0 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:238    .TRACE:00000000 format.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:235    .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:241    .ram.dataon.data:0000010c $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:246    .ram.dataon.data:0000010c Pinmux_DLPS_Enter
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:281    .ram.dataon.data:00000144 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:284    .ram.dataon.data:0000014c $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:289    .ram.dataon.data:0000014c Pinmux_DLPS_Exit
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:322    .ram.dataon.data:00000180 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:330    .bss.GPIO_StoreReg:00000000 GPIO_StoreReg
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:327    .bss.GPIO_StoreReg:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:333    .ram.dataon.data:00000188 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:338    .ram.dataon.data:00000188 GPIO_DLPS_Enter
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:402    .ram.dataon.data:00000210 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:406    .ram.dataon.data:0000021c $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:411    .ram.dataon.data:0000021c GPIO_DLPS_Exit
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:480    .ram.dataon.data:000002ac $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:484    .ram.dataon.data:000002b8 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:489    .ram.dataon.data:000002b8 Log_SWD_DLPS_Enter
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:540    .ram.dataon.data:0000031c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:542    .ram.dataon.data:00000320 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:547    .ram.dataon.data:00000320 Log_SWD_DLPS_Exit
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:598    .ram.dataon.data:00000384 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:605    .bss.User_IO_ExitDlpsCB:00000000 User_IO_ExitDlpsCB
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:602    .bss.User_IO_ExitDlpsCB:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:612    .bss.User_IO_EnterDlpsCB:00000000 User_IO_EnterDlpsCB
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:609    .bss.User_IO_EnterDlpsCB:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:615    .ram.dataon.data:00000388 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:621    .ram.dataon.data:00000388 DLPS_IO_EnterDlpsCb
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:653    .ram.dataon.data:000003c8 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:655    .ram.dataon.data:000003cc $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:661    .ram.dataon.data:000003cc DLPS_IO_ExitDlpsCb
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:696    .ram.dataon.data:0000040c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:699    .text.DLPS_IORegister:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:705    .text.DLPS_IORegister:00000000 DLPS_IORegister
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s:721    .text.DLPS_IORegister:00000018 $d
+
+UNDEFINED SYMBOLS
+log_buffer
+Pad_Config
+lps_mode_get
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc50tKdd.s 			page 15
+
+
+btaon_fast_write_safe
+NVIC_Init
+dlps_hw_control_cb_reg

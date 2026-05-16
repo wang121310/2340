@@ -1,0 +1,2111 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"iohandle.c"
+  16              		.text
+  17              		.section	.text.vTimerMkLongPressCallback,"ax",%progbits
+  18              		.align	1
+  19              		.global	vTimerMkLongPressCallback
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	vTimerMkLongPressCallback:
+  25              		@ args = 0, pretend = 0, frame = 8
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27 0000 00B5     		push	{lr}
+  28 0002 83B0     		sub	sp, sp, #12
+  29 0004 0E4B     		ldr	r3, .L5
+  30 0006 0222     		movs	r2, #2
+  31 0008 1A70     		strb	r2, [r3]
+  32 000a 1320     		movs	r0, #19
+  33 000c FFF7FEFF 		bl	GPIO_GetPin
+  34 0010 0C4B     		ldr	r3, .L5+4
+  35 0012 1B6D     		ldr	r3, [r3, #80]
+  36 0014 1840     		ands	r0, r0, r3
+  37 0016 0028     		cmp	r0, #0
+  38 0018 14BF     		ite	ne
+  39 001a 0122     		movne	r2, #1
+  40 001c 0022     		moveq	r2, #0
+  41 001e 0A4B     		ldr	r3, .L5+8
+  42 0020 1A70     		strb	r2, [r3]
+  43 0022 02D0     		beq	.L4
+  44              	.L1:
+  45 0024 03B0     		add	sp, sp, #12
+  46              		@ sp needed
+  47 0026 5DF804FB 		ldr	pc, [sp], #4
+  48              	.L4:
+  49 002a 0B23     		movs	r3, #11
+  50 002c ADF80030 		strh	r3, [sp]	@ movhi
+  51 0030 0723     		movs	r3, #7
+  52 0032 ADF80230 		strh	r3, [sp, #2]	@ movhi
+  53 0036 6846     		mov	r0, sp
+  54 0038 FFF7FEFF 		bl	app_send_msg_to_apptask
+  55 003c F2E7     		b	.L1
+  56              	.L6:
+  57 003e 00BF     		.align	2
+  58              	.L5:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 2
+
+
+  59 0040 00000000 		.word	gKeyMStatus
+  60 0044 00100040 		.word	1073745920
+  61 0048 00000000 		.word	keyMstatus
+  63              		.section	.text.vTimerSkLongPressCallback,"ax",%progbits
+  64              		.align	1
+  65              		.global	vTimerSkLongPressCallback
+  66              		.syntax unified
+  67              		.thumb
+  68              		.thumb_func
+  70              	vTimerSkLongPressCallback:
+  71              		@ args = 0, pretend = 0, frame = 8
+  72              		@ frame_needed = 0, uses_anonymous_args = 0
+  73 0000 00B5     		push	{lr}
+  74 0002 83B0     		sub	sp, sp, #12
+  75 0004 0E4B     		ldr	r3, .L11
+  76 0006 0222     		movs	r2, #2
+  77 0008 1A70     		strb	r2, [r3]
+  78 000a 1420     		movs	r0, #20
+  79 000c FFF7FEFF 		bl	GPIO_GetPin
+  80 0010 0C4B     		ldr	r3, .L11+4
+  81 0012 1B6D     		ldr	r3, [r3, #80]
+  82 0014 1840     		ands	r0, r0, r3
+  83 0016 0028     		cmp	r0, #0
+  84 0018 14BF     		ite	ne
+  85 001a 0122     		movne	r2, #1
+  86 001c 0022     		moveq	r2, #0
+  87 001e 0A4B     		ldr	r3, .L11+8
+  88 0020 1A70     		strb	r2, [r3]
+  89 0022 02D0     		beq	.L10
+  90              	.L7:
+  91 0024 03B0     		add	sp, sp, #12
+  92              		@ sp needed
+  93 0026 5DF804FB 		ldr	pc, [sp], #4
+  94              	.L10:
+  95 002a 0B23     		movs	r3, #11
+  96 002c ADF80030 		strh	r3, [sp]	@ movhi
+  97 0030 0323     		movs	r3, #3
+  98 0032 ADF80230 		strh	r3, [sp, #2]	@ movhi
+  99 0036 6846     		mov	r0, sp
+ 100 0038 FFF7FEFF 		bl	app_send_msg_to_apptask
+ 101 003c F2E7     		b	.L7
+ 102              	.L12:
+ 103 003e 00BF     		.align	2
+ 104              	.L11:
+ 105 0040 00000000 		.word	gKeySStatus
+ 106 0044 00100040 		.word	1073745920
+ 107 0048 00000000 		.word	keySstatus
+ 109              		.section	.text.PINMUX_Configuration,"ax",%progbits
+ 110              		.align	1
+ 111              		.global	PINMUX_Configuration
+ 112              		.syntax unified
+ 113              		.thumb
+ 114              		.thumb_func
+ 116              	PINMUX_Configuration:
+ 117              		@ args = 0, pretend = 0, frame = 0
+ 118              		@ frame_needed = 0, uses_anonymous_args = 0
+ 119 0000 08B5     		push	{r3, lr}
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 3
+
+
+ 120 0002 5A21     		movs	r1, #90
+ 121 0004 0220     		movs	r0, #2
+ 122 0006 FFF7FEFF 		bl	Pinmux_Config
+ 123 000a 5A21     		movs	r1, #90
+ 124 000c 0120     		movs	r0, #1
+ 125 000e FFF7FEFF 		bl	Pinmux_Config
+ 126 0012 5A21     		movs	r1, #90
+ 127 0014 1C20     		movs	r0, #28
+ 128 0016 FFF7FEFF 		bl	Pinmux_Config
+ 129 001a 5A21     		movs	r1, #90
+ 130 001c 1320     		movs	r0, #19
+ 131 001e FFF7FEFF 		bl	Pinmux_Config
+ 132 0022 5A21     		movs	r1, #90
+ 133 0024 1420     		movs	r0, #20
+ 134 0026 FFF7FEFF 		bl	Pinmux_Config
+ 135 002a 08BD     		pop	{r3, pc}
+ 137              		.section	.text.PAD_Configuration,"ax",%progbits
+ 138              		.align	1
+ 139              		.global	PAD_Configuration
+ 140              		.syntax unified
+ 141              		.thumb
+ 142              		.thumb_func
+ 144              	PAD_Configuration:
+ 145              		@ args = 0, pretend = 0, frame = 0
+ 146              		@ frame_needed = 0, uses_anonymous_args = 0
+ 147 0000 30B5     		push	{r4, r5, lr}
+ 148 0002 83B0     		sub	sp, sp, #12
+ 149 0004 0025     		movs	r5, #0
+ 150 0006 0195     		str	r5, [sp, #4]
+ 151 0008 0124     		movs	r4, #1
+ 152 000a 0094     		str	r4, [sp]
+ 153 000c 2B46     		mov	r3, r5
+ 154 000e 2246     		mov	r2, r4
+ 155 0010 2146     		mov	r1, r4
+ 156 0012 0220     		movs	r0, #2
+ 157 0014 FFF7FEFF 		bl	Pad_Config
+ 158 0018 0195     		str	r5, [sp, #4]
+ 159 001a 0094     		str	r4, [sp]
+ 160 001c 2B46     		mov	r3, r5
+ 161 001e 2246     		mov	r2, r4
+ 162 0020 2146     		mov	r1, r4
+ 163 0022 2046     		mov	r0, r4
+ 164 0024 FFF7FEFF 		bl	Pad_Config
+ 165 0028 0195     		str	r5, [sp, #4]
+ 166 002a 0094     		str	r4, [sp]
+ 167 002c 2B46     		mov	r3, r5
+ 168 002e 2246     		mov	r2, r4
+ 169 0030 2146     		mov	r1, r4
+ 170 0032 1C20     		movs	r0, #28
+ 171 0034 FFF7FEFF 		bl	Pad_Config
+ 172 0038 0195     		str	r5, [sp, #4]
+ 173 003a 0095     		str	r5, [sp]
+ 174 003c 2346     		mov	r3, r4
+ 175 003e 2246     		mov	r2, r4
+ 176 0040 2146     		mov	r1, r4
+ 177 0042 1320     		movs	r0, #19
+ 178 0044 FFF7FEFF 		bl	Pad_Config
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 4
+
+
+ 179 0048 0195     		str	r5, [sp, #4]
+ 180 004a 0095     		str	r5, [sp]
+ 181 004c 2346     		mov	r3, r4
+ 182 004e 2246     		mov	r2, r4
+ 183 0050 2146     		mov	r1, r4
+ 184 0052 1420     		movs	r0, #20
+ 185 0054 FFF7FEFF 		bl	Pad_Config
+ 186 0058 03B0     		add	sp, sp, #12
+ 187              		@ sp needed
+ 188 005a 30BD     		pop	{r4, r5, pc}
+ 190              		.section	.text.RCC_Configuration,"ax",%progbits
+ 191              		.align	1
+ 192              		.global	RCC_Configuration
+ 193              		.syntax unified
+ 194              		.thumb
+ 195              		.thumb_func
+ 197              	RCC_Configuration:
+ 198              		@ args = 0, pretend = 0, frame = 0
+ 199              		@ frame_needed = 0, uses_anonymous_args = 0
+ 200 0000 08B5     		push	{r3, lr}
+ 201 0002 0122     		movs	r2, #1
+ 202 0004 4FF00451 		mov	r1, #553648128
+ 203 0008 0148     		ldr	r0, .L19
+ 204 000a FFF7FEFF 		bl	RCC_PeriphClockCmd
+ 205 000e 08BD     		pop	{r3, pc}
+ 206              	.L20:
+ 207              		.align	2
+ 208              	.L19:
+ 209 0010 0001000C 		.word	201326848
+ 211              		.section	.text.driver_init,"ax",%progbits
+ 212              		.align	1
+ 213              		.global	driver_init
+ 214              		.syntax unified
+ 215              		.thumb
+ 216              		.thumb_func
+ 218              	driver_init:
+ 219              		@ args = 0, pretend = 0, frame = 32
+ 220              		@ frame_needed = 0, uses_anonymous_args = 0
+ 221 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 222 0002 89B0     		sub	sp, sp, #36
+ 223 0004 04A8     		add	r0, sp, #16
+ 224 0006 FFF7FEFF 		bl	GPIO_StructInit
+ 225 000a 0220     		movs	r0, #2
+ 226 000c FFF7FEFF 		bl	GPIO_GetPin
+ 227 0010 0446     		mov	r4, r0
+ 228 0012 0120     		movs	r0, #1
+ 229 0014 FFF7FEFF 		bl	GPIO_GetPin
+ 230 0018 0443     		orrs	r4, r4, r0
+ 231 001a 1C20     		movs	r0, #28
+ 232 001c FFF7FEFF 		bl	GPIO_GetPin
+ 233 0020 0443     		orrs	r4, r4, r0
+ 234 0022 0494     		str	r4, [sp, #16]
+ 235 0024 0124     		movs	r4, #1
+ 236 0026 8DF81440 		strb	r4, [sp, #20]
+ 237 002a 04A8     		add	r0, sp, #16
+ 238 002c FFF7FEFF 		bl	GPIO_Init
+ 239 0030 0220     		movs	r0, #2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 5
+
+
+ 240 0032 FFF7FEFF 		bl	GPIO_GetPin
+ 241 0036 0546     		mov	r5, r0
+ 242 0038 2046     		mov	r0, r4
+ 243 003a FFF7FEFF 		bl	GPIO_GetPin
+ 244 003e 0543     		orrs	r5, r5, r0
+ 245 0040 1C20     		movs	r0, #28
+ 246 0042 FFF7FEFF 		bl	GPIO_GetPin
+ 247 0046 2F4E     		ldr	r6, .L23
+ 248 0048 3368     		ldr	r3, [r6]
+ 249 004a 0543     		orrs	r5, r5, r0
+ 250 004c 23EA0503 		bic	r3, r3, r5
+ 251 0050 3360     		str	r3, [r6]
+ 252 0052 1320     		movs	r0, #19
+ 253 0054 FFF7FEFF 		bl	GPIO_GetPin
+ 254 0058 0546     		mov	r5, r0
+ 255 005a 1420     		movs	r0, #20
+ 256 005c FFF7FEFF 		bl	GPIO_GetPin
+ 257 0060 0543     		orrs	r5, r5, r0
+ 258 0062 0495     		str	r5, [sp, #16]
+ 259 0064 0027     		movs	r7, #0
+ 260 0066 8DF81470 		strb	r7, [sp, #20]
+ 261 006a 8DF81540 		strb	r4, [sp, #21]
+ 262 006e 8DF81640 		strb	r4, [sp, #22]
+ 263 0072 8DF81770 		strb	r7, [sp, #23]
+ 264 0076 8DF81840 		strb	r4, [sp, #24]
+ 265 007a 1425     		movs	r5, #20
+ 266 007c 0795     		str	r5, [sp, #28]
+ 267 007e 04A8     		add	r0, sp, #16
+ 268 0080 FFF7FEFF 		bl	GPIO_Init
+ 269 0084 2846     		mov	r0, r5
+ 270 0086 FFF7FEFF 		bl	GPIO_GetPin
+ 271 008a 336D     		ldr	r3, [r6, #80]
+ 272 008c 1842     		tst	r0, r3
+ 273 008e 14BF     		ite	ne
+ 274 0090 2246     		movne	r2, r4
+ 275 0092 3A46     		moveq	r2, r7
+ 276 0094 1C4B     		ldr	r3, .L23+4
+ 277 0096 1A70     		strb	r2, [r3]
+ 278 0098 1320     		movs	r0, #19
+ 279 009a FFF7FEFF 		bl	GPIO_GetPin
+ 280 009e 336D     		ldr	r3, [r6, #80]
+ 281 00a0 1842     		tst	r0, r3
+ 282 00a2 14BF     		ite	ne
+ 283 00a4 2246     		movne	r2, r4
+ 284 00a6 3A46     		moveq	r2, r7
+ 285 00a8 184B     		ldr	r3, .L23+8
+ 286 00aa 1A70     		strb	r2, [r3]
+ 287 00ac 1320     		movs	r0, #19
+ 288 00ae FFF7FEFF 		bl	GPIO_GetPin
+ 289 00b2 0646     		mov	r6, r0
+ 290 00b4 2846     		mov	r0, r5
+ 291 00b6 FFF7FEFF 		bl	GPIO_GetPin
+ 292 00ba 3946     		mov	r1, r7
+ 293 00bc 3043     		orrs	r0, r0, r6
+ 294 00be FFF7FEFF 		bl	GPIO_MaskINTConfig
+ 295 00c2 1320     		movs	r0, #19
+ 296 00c4 FFF7FEFF 		bl	GPIO_GetPin
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 6
+
+
+ 297 00c8 0646     		mov	r6, r0
+ 298 00ca 2846     		mov	r0, r5
+ 299 00cc FFF7FEFF 		bl	GPIO_GetPin
+ 300 00d0 2146     		mov	r1, r4
+ 301 00d2 3043     		orrs	r0, r0, r6
+ 302 00d4 FFF7FEFF 		bl	GPIO_INTConfig
+ 303 00d8 1E23     		movs	r3, #30
+ 304 00da 8DF80430 		strb	r3, [sp, #4]
+ 305 00de 0325     		movs	r5, #3
+ 306 00e0 0295     		str	r5, [sp, #8]
+ 307 00e2 8DF80C40 		strb	r4, [sp, #12]
+ 308 00e6 01A8     		add	r0, sp, #4
+ 309 00e8 FFF7FEFF 		bl	NVIC_Init
+ 310 00ec 1A23     		movs	r3, #26
+ 311 00ee 8DF80430 		strb	r3, [sp, #4]
+ 312 00f2 0295     		str	r5, [sp, #8]
+ 313 00f4 8DF80C40 		strb	r4, [sp, #12]
+ 314 00f8 01A8     		add	r0, sp, #4
+ 315 00fa FFF7FEFF 		bl	NVIC_Init
+ 316 00fe 09B0     		add	sp, sp, #36
+ 317              		@ sp needed
+ 318 0100 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 319              	.L24:
+ 320 0102 00BF     		.align	2
+ 321              	.L23:
+ 322 0104 00100040 		.word	1073745920
+ 323 0108 00000000 		.word	keySstatus
+ 324 010c 00000000 		.word	keyMstatus
+ 326              		.section	.text.GPIO19_Handler,"ax",%progbits
+ 327              		.align	1
+ 328              		.global	GPIO19_Handler
+ 329              		.syntax unified
+ 330              		.thumb
+ 331              		.thumb_func
+ 333              	GPIO19_Handler:
+ 334              		@ args = 0, pretend = 0, frame = 8
+ 335              		@ frame_needed = 0, uses_anonymous_args = 0
+ 336 0000 00B5     		push	{lr}
+ 337 0002 83B0     		sub	sp, sp, #12
+ 338 0004 0022     		movs	r2, #0
+ 339 0006 2749     		ldr	r1, .L31
+ 340 0008 2748     		ldr	r0, .L31+4
+ 341 000a FFF7FEFF 		bl	log_buffer
+ 342 000e 1320     		movs	r0, #19
+ 343 0010 FFF7FEFF 		bl	GPIO_GetPin
+ 344 0014 0121     		movs	r1, #1
+ 345 0016 FFF7FEFF 		bl	GPIO_MaskINTConfig
+ 346 001a 1320     		movs	r0, #19
+ 347 001c FFF7FEFF 		bl	GPIO_GetPin
+ 348 0020 224B     		ldr	r3, .L31+8
+ 349 0022 1B6D     		ldr	r3, [r3, #80]
+ 350 0024 1840     		ands	r0, r0, r3
+ 351 0026 0028     		cmp	r0, #0
+ 352 0028 14BF     		ite	ne
+ 353 002a 0122     		movne	r2, #1
+ 354 002c 0022     		moveq	r2, #0
+ 355 002e 204B     		ldr	r3, .L31+12
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 7
+
+
+ 356 0030 1A70     		strb	r2, [r3]
+ 357 0032 1AD1     		bne	.L26
+ 358 0034 1F4B     		ldr	r3, .L31+16
+ 359 0036 0122     		movs	r2, #1
+ 360 0038 1A70     		strb	r2, [r3]
+ 361 003a 1320     		movs	r0, #19
+ 362 003c FFF7FEFF 		bl	GPIO_GetPin
+ 363 0040 1A4A     		ldr	r2, .L31+8
+ 364 0042 D36B     		ldr	r3, [r2, #60]
+ 365 0044 0343     		orrs	r3, r3, r0
+ 366 0046 D363     		str	r3, [r2, #60]
+ 367 0048 1B48     		ldr	r0, .L31+20
+ 368 004a FFF7FEFF 		bl	os_timer_start
+ 369              	.L27:
+ 370 004e 1320     		movs	r0, #19
+ 371 0050 FFF7FEFF 		bl	GPIO_GetPin
+ 372 0054 FFF7FEFF 		bl	GPIO_ClearINTPendingBit
+ 373 0058 1320     		movs	r0, #19
+ 374 005a FFF7FEFF 		bl	GPIO_GetPin
+ 375 005e 0021     		movs	r1, #0
+ 376 0060 FFF7FEFF 		bl	GPIO_MaskINTConfig
+ 377 0064 03B0     		add	sp, sp, #12
+ 378              		@ sp needed
+ 379 0066 5DF804FB 		ldr	pc, [sp], #4
+ 380              	.L26:
+ 381 006a 1320     		movs	r0, #19
+ 382 006c FFF7FEFF 		bl	GPIO_GetPin
+ 383 0070 0E4A     		ldr	r2, .L31+8
+ 384 0072 D36B     		ldr	r3, [r2, #60]
+ 385 0074 23EA0003 		bic	r3, r3, r0
+ 386 0078 D363     		str	r3, [r2, #60]
+ 387 007a 0E4B     		ldr	r3, .L31+16
+ 388 007c 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 389 007e 012B     		cmp	r3, #1
+ 390 0080 03D0     		beq	.L30
+ 391              	.L28:
+ 392 0082 0C4B     		ldr	r3, .L31+16
+ 393 0084 0022     		movs	r2, #0
+ 394 0086 1A70     		strb	r2, [r3]
+ 395 0088 E1E7     		b	.L27
+ 396              	.L30:
+ 397 008a 0B48     		ldr	r0, .L31+20
+ 398 008c FFF7FEFF 		bl	os_timer_stop
+ 399 0090 0B23     		movs	r3, #11
+ 400 0092 ADF80030 		strh	r3, [sp]	@ movhi
+ 401 0096 0523     		movs	r3, #5
+ 402 0098 ADF80230 		strh	r3, [sp, #2]	@ movhi
+ 403 009c 6846     		mov	r0, sp
+ 404 009e FFF7FEFF 		bl	app_send_msg_to_apptask
+ 405 00a2 EEE7     		b	.L28
+ 406              	.L32:
+ 407              		.align	2
+ 408              	.L31:
+ 409 00a4 70010000 		.word	format.14
+ 410 00a8 02301021 		.word	554708994
+ 411 00ac 00100040 		.word	1073745920
+ 412 00b0 00000000 		.word	keyMstatus
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 8
+
+
+ 413 00b4 00000000 		.word	gKeyMStatus
+ 414 00b8 00000000 		.word	xTimerMkLongPress
+ 416              		.section	.text.GPIO20_Handler,"ax",%progbits
+ 417              		.align	1
+ 418              		.global	GPIO20_Handler
+ 419              		.syntax unified
+ 420              		.thumb
+ 421              		.thumb_func
+ 423              	GPIO20_Handler:
+ 424              		@ args = 0, pretend = 0, frame = 8
+ 425              		@ frame_needed = 0, uses_anonymous_args = 0
+ 426 0000 00B5     		push	{lr}
+ 427 0002 83B0     		sub	sp, sp, #12
+ 428 0004 0022     		movs	r2, #0
+ 429 0006 2749     		ldr	r1, .L39
+ 430 0008 2748     		ldr	r0, .L39+4
+ 431 000a FFF7FEFF 		bl	log_buffer
+ 432 000e 1420     		movs	r0, #20
+ 433 0010 FFF7FEFF 		bl	GPIO_GetPin
+ 434 0014 0121     		movs	r1, #1
+ 435 0016 FFF7FEFF 		bl	GPIO_MaskINTConfig
+ 436 001a 1420     		movs	r0, #20
+ 437 001c FFF7FEFF 		bl	GPIO_GetPin
+ 438 0020 224B     		ldr	r3, .L39+8
+ 439 0022 1B6D     		ldr	r3, [r3, #80]
+ 440 0024 1840     		ands	r0, r0, r3
+ 441 0026 0028     		cmp	r0, #0
+ 442 0028 14BF     		ite	ne
+ 443 002a 0122     		movne	r2, #1
+ 444 002c 0022     		moveq	r2, #0
+ 445 002e 204B     		ldr	r3, .L39+12
+ 446 0030 1A70     		strb	r2, [r3]
+ 447 0032 1AD1     		bne	.L34
+ 448 0034 1F4B     		ldr	r3, .L39+16
+ 449 0036 0122     		movs	r2, #1
+ 450 0038 1A70     		strb	r2, [r3]
+ 451 003a 1420     		movs	r0, #20
+ 452 003c FFF7FEFF 		bl	GPIO_GetPin
+ 453 0040 1A4A     		ldr	r2, .L39+8
+ 454 0042 D36B     		ldr	r3, [r2, #60]
+ 455 0044 0343     		orrs	r3, r3, r0
+ 456 0046 D363     		str	r3, [r2, #60]
+ 457 0048 1B48     		ldr	r0, .L39+20
+ 458 004a FFF7FEFF 		bl	os_timer_start
+ 459              	.L35:
+ 460 004e 1420     		movs	r0, #20
+ 461 0050 FFF7FEFF 		bl	GPIO_GetPin
+ 462 0054 FFF7FEFF 		bl	GPIO_ClearINTPendingBit
+ 463 0058 1420     		movs	r0, #20
+ 464 005a FFF7FEFF 		bl	GPIO_GetPin
+ 465 005e 0021     		movs	r1, #0
+ 466 0060 FFF7FEFF 		bl	GPIO_MaskINTConfig
+ 467 0064 03B0     		add	sp, sp, #12
+ 468              		@ sp needed
+ 469 0066 5DF804FB 		ldr	pc, [sp], #4
+ 470              	.L34:
+ 471 006a 1420     		movs	r0, #20
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 9
+
+
+ 472 006c FFF7FEFF 		bl	GPIO_GetPin
+ 473 0070 0E4A     		ldr	r2, .L39+8
+ 474 0072 D36B     		ldr	r3, [r2, #60]
+ 475 0074 23EA0003 		bic	r3, r3, r0
+ 476 0078 D363     		str	r3, [r2, #60]
+ 477 007a 0E4B     		ldr	r3, .L39+16
+ 478 007c 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 479 007e 012B     		cmp	r3, #1
+ 480 0080 03D0     		beq	.L38
+ 481              	.L36:
+ 482 0082 0C4B     		ldr	r3, .L39+16
+ 483 0084 0022     		movs	r2, #0
+ 484 0086 1A70     		strb	r2, [r3]
+ 485 0088 E1E7     		b	.L35
+ 486              	.L38:
+ 487 008a 0B48     		ldr	r0, .L39+20
+ 488 008c FFF7FEFF 		bl	os_timer_stop
+ 489 0090 0B23     		movs	r3, #11
+ 490 0092 ADF80030 		strh	r3, [sp]	@ movhi
+ 491 0096 0123     		movs	r3, #1
+ 492 0098 ADF80230 		strh	r3, [sp, #2]	@ movhi
+ 493 009c 6846     		mov	r0, sp
+ 494 009e FFF7FEFF 		bl	app_send_msg_to_apptask
+ 495 00a2 EEE7     		b	.L36
+ 496              	.L40:
+ 497              		.align	2
+ 498              	.L39:
+ 499 00a4 54010000 		.word	format.13
+ 500 00a8 00301021 		.word	554708992
+ 501 00ac 00100040 		.word	1073745920
+ 502 00b0 00000000 		.word	keySstatus
+ 503 00b4 00000000 		.word	gKeySStatus
+ 504 00b8 00000000 		.word	xTimerSkLongPress
+ 506              		.section	.text.StartPxpMIO,"ax",%progbits
+ 507              		.align	1
+ 508              		.global	StartPxpMIO
+ 509              		.syntax unified
+ 510              		.thumb
+ 511              		.thumb_func
+ 513              	StartPxpMIO:
+ 514              		@ args = 0, pretend = 0, frame = 0
+ 515              		@ frame_needed = 0, uses_anonymous_args = 0
+ 516 0000 10B5     		push	{r4, lr}
+ 517 0002 0C46     		mov	r4, r1
+ 518 0004 1749     		ldr	r1, .L48
+ 519 0006 0860     		str	r0, [r1]
+ 520 0008 1749     		ldr	r1, .L48+4
+ 521 000a 0C60     		str	r4, [r1]
+ 522 000c 1749     		ldr	r1, .L48+8
+ 523 000e 0A70     		strb	r2, [r1]
+ 524 0010 1749     		ldr	r1, .L48+12
+ 525 0012 0B60     		str	r3, [r1]
+ 526 0014 8AB1     		cbz	r2, .L41
+ 527 0016 12F0010F 		tst	r2, #1
+ 528 001a 0FD1     		bne	.L46
+ 529              	.L43:
+ 530 001c 134B     		ldr	r3, .L48+8
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 10
+
+
+ 531 001e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 532 0020 13F0020F 		tst	r3, #2
+ 533 0024 02D0     		beq	.L44
+ 534 0026 134B     		ldr	r3, .L48+16
+ 535 0028 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 536 002a 7BB1     		cbz	r3, .L47
+ 537              	.L44:
+ 538 002c 124B     		ldr	r3, .L48+20
+ 539 002e 0022     		movs	r2, #0
+ 540 0030 1A70     		strb	r2, [r3]
+ 541 0032 2146     		mov	r1, r4
+ 542 0034 1148     		ldr	r0, .L48+24
+ 543 0036 FFF7FEFF 		bl	os_timer_restart
+ 544              	.L41:
+ 545 003a 10BD     		pop	{r4, pc}
+ 546              	.L46:
+ 547 003c 0220     		movs	r0, #2
+ 548 003e FFF7FEFF 		bl	GPIO_GetPin
+ 549 0042 0F4B     		ldr	r3, .L48+28
+ 550 0044 1A68     		ldr	r2, [r3]
+ 551 0046 1043     		orrs	r0, r0, r2
+ 552 0048 1860     		str	r0, [r3]
+ 553 004a E7E7     		b	.L43
+ 554              	.L47:
+ 555 004c 0D4B     		ldr	r3, .L48+32
+ 556 004e 0122     		movs	r2, #1
+ 557 0050 1A70     		strb	r2, [r3]
+ 558 0052 1C20     		movs	r0, #28
+ 559 0054 FFF7FEFF 		bl	GPIO_GetPin
+ 560 0058 094B     		ldr	r3, .L48+28
+ 561 005a 1A68     		ldr	r2, [r3]
+ 562 005c 1043     		orrs	r0, r0, r2
+ 563 005e 1860     		str	r0, [r3]
+ 564 0060 E4E7     		b	.L44
+ 565              	.L49:
+ 566 0062 00BF     		.align	2
+ 567              	.L48:
+ 568 0064 00000000 		.word	xMPeriodLow
+ 569 0068 00000000 		.word	xMPeriodHigh
+ 570 006c 00000000 		.word	gMIoMode
+ 571 0070 00000000 		.word	gMActCnt
+ 572 0074 00000000 		.word	gSBeepflg
+ 573 0078 00000000 		.word	allowedPxpEnterDlps
+ 574 007c 00000000 		.word	xTimerPxpMIO
+ 575 0080 00100040 		.word	1073745920
+ 576 0084 00000000 		.word	gMBeepflg
+ 578              		.section	.text.vTimerPxpMIOCallback,"ax",%progbits
+ 579              		.align	1
+ 580              		.global	vTimerPxpMIOCallback
+ 581              		.syntax unified
+ 582              		.thumb
+ 583              		.thumb_func
+ 585              	vTimerPxpMIOCallback:
+ 586              		@ args = 0, pretend = 0, frame = 0
+ 587              		@ frame_needed = 0, uses_anonymous_args = 0
+ 588 0000 10B5     		push	{r4, lr}
+ 589 0002 4E4B     		ldr	r3, .L68
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 11
+
+
+ 590 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 591 0006 13F0010F 		tst	r3, #1
+ 592 000a 2FD1     		bne	.L64
+ 593 000c 13F0020F 		tst	r3, #2
+ 594 0010 69D0     		beq	.L54
+ 595 0012 4B4B     		ldr	r3, .L68+4
+ 596 0014 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 597 0016 002B     		cmp	r3, #0
+ 598 0018 49D0     		beq	.L65
+ 599 001a 4A4B     		ldr	r3, .L68+8
+ 600 001c 1C68     		ldr	r4, [r3]
+ 601              	.L60:
+ 602 001e 474B     		ldr	r3, .L68
+ 603 0020 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 604 0022 13F0020F 		tst	r3, #2
+ 605 0026 03D0     		beq	.L59
+ 606 0028 454B     		ldr	r3, .L68+4
+ 607 002a 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 608 002c 002B     		cmp	r3, #0
+ 609 002e 69D0     		beq	.L66
+ 610              	.L59:
+ 611 0030 454B     		ldr	r3, .L68+12
+ 612 0032 1B68     		ldr	r3, [r3]
+ 613 0034 002B     		cmp	r3, #0
+ 614 0036 70D1     		bne	.L58
+ 615 0038 444B     		ldr	r3, .L68+16
+ 616 003a 0022     		movs	r2, #0
+ 617 003c 1A70     		strb	r2, [r3]
+ 618 003e 444B     		ldr	r3, .L68+20
+ 619 0040 1A78     		ldrb	r2, [r3]	@ zero_extendqisi2
+ 620 0042 082A     		cmp	r2, #8
+ 621 0044 6DD8     		bhi	.L50
+ 622 0046 0123     		movs	r3, #1
+ 623 0048 9340     		lsls	r3, r3, r2
+ 624 004a 13F4A87F 		tst	r3, #336
+ 625 004e 69D1     		bne	.L62
+ 626 0050 13F08C0F 		tst	r3, #140
+ 627 0054 65D0     		beq	.L50
+ 628 0056 0122     		movs	r2, #1
+ 629 0058 3E4B     		ldr	r3, .L68+24
+ 630 005a 1A70     		strb	r2, [r3]
+ 631 005c 4FF0FF33 		mov	r3, #-1
+ 632 0060 6421     		movs	r1, #100
+ 633 0062 4FF4E160 		mov	r0, #1800
+ 634 0066 FFF7FEFF 		bl	StartPxpMIO
+ 635 006a 5AE0     		b	.L50
+ 636              	.L64:
+ 637 006c 0220     		movs	r0, #2
+ 638 006e FFF7FEFF 		bl	GPIO_GetPin
+ 639 0072 394B     		ldr	r3, .L68+28
+ 640 0074 1B68     		ldr	r3, [r3]
+ 641 0076 1842     		tst	r0, r3
+ 642 0078 23D0     		beq	.L53
+ 643              	.L52:
+ 644 007a 384B     		ldr	r3, .L68+32
+ 645 007c 1C68     		ldr	r4, [r3]
+ 646 007e 0220     		movs	r0, #2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 12
+
+
+ 647 0080 FFF7FEFF 		bl	GPIO_GetPin
+ 648 0084 344A     		ldr	r2, .L68+28
+ 649 0086 1368     		ldr	r3, [r2]
+ 650 0088 23EA0003 		bic	r3, r3, r0
+ 651 008c 1360     		str	r3, [r2]
+ 652 008e 2C4B     		ldr	r3, .L68+4
+ 653 0090 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 654 0092 002B     		cmp	r3, #0
+ 655 0094 2DD0     		beq	.L67
+ 656              	.L57:
+ 657 0096 324B     		ldr	r3, .L68+36
+ 658 0098 0122     		movs	r2, #1
+ 659 009a 1A70     		strb	r2, [r3]
+ 660 009c 2A4B     		ldr	r3, .L68+12
+ 661 009e 1B68     		ldr	r3, [r3]
+ 662 00a0 B3F1FF3F 		cmp	r3, #-1
+ 663 00a4 39D0     		beq	.L58
+ 664 00a6 013B     		subs	r3, r3, #1
+ 665 00a8 274A     		ldr	r2, .L68+12
+ 666 00aa 1360     		str	r3, [r2]
+ 667 00ac C0E7     		b	.L59
+ 668              	.L65:
+ 669 00ae 274B     		ldr	r3, .L68+16
+ 670 00b0 0122     		movs	r2, #1
+ 671 00b2 1A70     		strb	r2, [r3]
+ 672 00b4 1C20     		movs	r0, #28
+ 673 00b6 FFF7FEFF 		bl	GPIO_GetPin
+ 674 00ba 274B     		ldr	r3, .L68+28
+ 675 00bc 1B68     		ldr	r3, [r3]
+ 676 00be 1842     		tst	r0, r3
+ 677 00c0 DBD1     		bne	.L52
+ 678              	.L53:
+ 679 00c2 204B     		ldr	r3, .L68+8
+ 680 00c4 1C68     		ldr	r4, [r3]
+ 681 00c6 1D4B     		ldr	r3, .L68
+ 682 00c8 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 683 00ca 13F0010F 		tst	r3, #1
+ 684 00ce A6D0     		beq	.L60
+ 685 00d0 0220     		movs	r0, #2
+ 686 00d2 FFF7FEFF 		bl	GPIO_GetPin
+ 687 00d6 204B     		ldr	r3, .L68+28
+ 688 00d8 1A68     		ldr	r2, [r3]
+ 689 00da 1043     		orrs	r0, r0, r2
+ 690 00dc 1860     		str	r0, [r3]
+ 691 00de 204B     		ldr	r3, .L68+36
+ 692 00e0 0022     		movs	r2, #0
+ 693 00e2 1A70     		strb	r2, [r3]
+ 694 00e4 9BE7     		b	.L60
+ 695              	.L54:
+ 696 00e6 0022     		movs	r2, #0
+ 697 00e8 1E49     		ldr	r1, .L68+40
+ 698 00ea 1F48     		ldr	r0, .L68+44
+ 699 00ec FFF7FEFF 		bl	log_buffer
+ 700 00f0 17E0     		b	.L50
+ 701              	.L67:
+ 702 00f2 1C20     		movs	r0, #28
+ 703 00f4 FFF7FEFF 		bl	GPIO_GetPin
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 13
+
+
+ 704 00f8 174A     		ldr	r2, .L68+28
+ 705 00fa 1368     		ldr	r3, [r2]
+ 706 00fc 23EA0003 		bic	r3, r3, r0
+ 707 0100 1360     		str	r3, [r2]
+ 708 0102 C8E7     		b	.L57
+ 709              	.L66:
+ 710 0104 1C20     		movs	r0, #28
+ 711 0106 FFF7FEFF 		bl	GPIO_GetPin
+ 712 010a 134B     		ldr	r3, .L68+28
+ 713 010c 1A68     		ldr	r2, [r3]
+ 714 010e 1043     		orrs	r0, r0, r2
+ 715 0110 1860     		str	r0, [r3]
+ 716 0112 134B     		ldr	r3, .L68+36
+ 717 0114 0022     		movs	r2, #0
+ 718 0116 1A70     		strb	r2, [r3]
+ 719 0118 8AE7     		b	.L59
+ 720              	.L58:
+ 721 011a 2146     		mov	r1, r4
+ 722 011c 1348     		ldr	r0, .L68+48
+ 723 011e FFF7FEFF 		bl	os_timer_restart
+ 724              	.L50:
+ 725 0122 10BD     		pop	{r4, pc}
+ 726              	.L62:
+ 727 0124 0B4B     		ldr	r3, .L68+24
+ 728 0126 0222     		movs	r2, #2
+ 729 0128 1A70     		strb	r2, [r3]
+ 730 012a 4FF0FF33 		mov	r3, #-1
+ 731 012e 0122     		movs	r2, #1
+ 732 0130 6421     		movs	r1, #100
+ 733 0132 4FF46160 		mov	r0, #3600
+ 734 0136 FFF7FEFF 		bl	StartPxpMIO
+ 735 013a F2E7     		b	.L50
+ 736              	.L69:
+ 737              		.align	2
+ 738              	.L68:
+ 739 013c 00000000 		.word	gMIoMode
+ 740 0140 00000000 		.word	gSBeepflg
+ 741 0144 00000000 		.word	xMPeriodHigh
+ 742 0148 00000000 		.word	gMActCnt
+ 743 014c 00000000 		.word	gMBeepflg
+ 744 0150 00000000 		.word	gPxpState
+ 745 0154 00000000 		.word	gMIoState
+ 746 0158 00100040 		.word	1073745920
+ 747 015c 00000000 		.word	xMPeriodLow
+ 748 0160 00000000 		.word	allowedPxpEnterDlps
+ 749 0164 B0000000 		.word	format.6
+ 750 0168 00301021 		.word	554708992
+ 751 016c 00000000 		.word	xTimerPxpMIO
+ 753              		.section	.text.StopPxpMIO,"ax",%progbits
+ 754              		.align	1
+ 755              		.global	StopPxpMIO
+ 756              		.syntax unified
+ 757              		.thumb
+ 758              		.thumb_func
+ 760              	StopPxpMIO:
+ 761              		@ args = 0, pretend = 0, frame = 0
+ 762              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 14
+
+
+ 763 0000 08B5     		push	{r3, lr}
+ 764 0002 114B     		ldr	r3, .L74
+ 765 0004 0122     		movs	r2, #1
+ 766 0006 1A70     		strb	r2, [r3]
+ 767 0008 0023     		movs	r3, #0
+ 768 000a 104A     		ldr	r2, .L74+4
+ 769 000c 1360     		str	r3, [r2]
+ 770 000e 104A     		ldr	r2, .L74+8
+ 771 0010 1370     		strb	r3, [r2]
+ 772 0012 104B     		ldr	r3, .L74+12
+ 773 0014 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 774 0016 033B     		subs	r3, r3, #3
+ 775 0018 DBB2     		uxtb	r3, r3
+ 776 001a 012B     		cmp	r3, #1
+ 777 001c 0BD8     		bhi	.L73
+ 778              	.L71:
+ 779 001e 0220     		movs	r0, #2
+ 780 0020 FFF7FEFF 		bl	GPIO_GetPin
+ 781 0024 0C4A     		ldr	r2, .L74+16
+ 782 0026 1368     		ldr	r3, [r2]
+ 783 0028 23EA0003 		bic	r3, r3, r0
+ 784 002c 1360     		str	r3, [r2]
+ 785 002e 0B48     		ldr	r0, .L74+20
+ 786 0030 FFF7FEFF 		bl	os_timer_stop
+ 787 0034 08BD     		pop	{r3, pc}
+ 788              	.L73:
+ 789 0036 1C20     		movs	r0, #28
+ 790 0038 FFF7FEFF 		bl	GPIO_GetPin
+ 791 003c 064A     		ldr	r2, .L74+16
+ 792 003e 1368     		ldr	r3, [r2]
+ 793 0040 23EA0003 		bic	r3, r3, r0
+ 794 0044 1360     		str	r3, [r2]
+ 795 0046 EAE7     		b	.L71
+ 796              	.L75:
+ 797              		.align	2
+ 798              	.L74:
+ 799 0048 00000000 		.word	allowedPxpEnterDlps
+ 800 004c 00000000 		.word	gMActCnt
+ 801 0050 00000000 		.word	gMIoMode
+ 802 0054 00000000 		.word	gSIoState
+ 803 0058 00100040 		.word	1073745920
+ 804 005c 00000000 		.word	xTimerPxpMIO
+ 806              		.section	.text.StartPxpSIO,"ax",%progbits
+ 807              		.align	1
+ 808              		.global	StartPxpSIO
+ 809              		.syntax unified
+ 810              		.thumb
+ 811              		.thumb_func
+ 813              	StartPxpSIO:
+ 814              		@ args = 0, pretend = 0, frame = 0
+ 815              		@ frame_needed = 0, uses_anonymous_args = 0
+ 816 0000 10B5     		push	{r4, lr}
+ 817 0002 0C46     		mov	r4, r1
+ 818 0004 1749     		ldr	r1, .L83
+ 819 0006 0860     		str	r0, [r1]
+ 820 0008 1749     		ldr	r1, .L83+4
+ 821 000a 0C60     		str	r4, [r1]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 15
+
+
+ 822 000c 1749     		ldr	r1, .L83+8
+ 823 000e 0A70     		strb	r2, [r1]
+ 824 0010 1749     		ldr	r1, .L83+12
+ 825 0012 0B60     		str	r3, [r1]
+ 826 0014 8AB1     		cbz	r2, .L76
+ 827 0016 12F0010F 		tst	r2, #1
+ 828 001a 0FD1     		bne	.L81
+ 829              	.L78:
+ 830 001c 134B     		ldr	r3, .L83+8
+ 831 001e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 832 0020 13F0020F 		tst	r3, #2
+ 833 0024 02D0     		beq	.L79
+ 834 0026 134B     		ldr	r3, .L83+16
+ 835 0028 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 836 002a 7BB1     		cbz	r3, .L82
+ 837              	.L79:
+ 838 002c 124B     		ldr	r3, .L83+20
+ 839 002e 0022     		movs	r2, #0
+ 840 0030 1A70     		strb	r2, [r3]
+ 841 0032 2146     		mov	r1, r4
+ 842 0034 1148     		ldr	r0, .L83+24
+ 843 0036 FFF7FEFF 		bl	os_timer_restart
+ 844              	.L76:
+ 845 003a 10BD     		pop	{r4, pc}
+ 846              	.L81:
+ 847 003c 0120     		movs	r0, #1
+ 848 003e FFF7FEFF 		bl	GPIO_GetPin
+ 849 0042 0F4B     		ldr	r3, .L83+28
+ 850 0044 1A68     		ldr	r2, [r3]
+ 851 0046 1043     		orrs	r0, r0, r2
+ 852 0048 1860     		str	r0, [r3]
+ 853 004a E7E7     		b	.L78
+ 854              	.L82:
+ 855 004c 0D4B     		ldr	r3, .L83+32
+ 856 004e 0122     		movs	r2, #1
+ 857 0050 1A70     		strb	r2, [r3]
+ 858 0052 1C20     		movs	r0, #28
+ 859 0054 FFF7FEFF 		bl	GPIO_GetPin
+ 860 0058 094B     		ldr	r3, .L83+28
+ 861 005a 1A68     		ldr	r2, [r3]
+ 862 005c 1043     		orrs	r0, r0, r2
+ 863 005e 1860     		str	r0, [r3]
+ 864 0060 E4E7     		b	.L79
+ 865              	.L84:
+ 866 0062 00BF     		.align	2
+ 867              	.L83:
+ 868 0064 00000000 		.word	xSPeriodLow
+ 869 0068 00000000 		.word	xSPeriodHigh
+ 870 006c 00000000 		.word	gSIoMode
+ 871 0070 00000000 		.word	gSActCnt
+ 872 0074 00000000 		.word	gMBeepflg
+ 873 0078 00000000 		.word	allowedPxpEnterDlps
+ 874 007c 00000000 		.word	xTimerPxpSIO
+ 875 0080 00100040 		.word	1073745920
+ 876 0084 00000000 		.word	gSBeepflg
+ 878              		.section	.text.vTimerPxpSIOCallback,"ax",%progbits
+ 879              		.align	1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 16
+
+
+ 880              		.global	vTimerPxpSIOCallback
+ 881              		.syntax unified
+ 882              		.thumb
+ 883              		.thumb_func
+ 885              	vTimerPxpSIOCallback:
+ 886              		@ args = 0, pretend = 0, frame = 0
+ 887              		@ frame_needed = 0, uses_anonymous_args = 0
+ 888 0000 10B5     		push	{r4, lr}
+ 889 0002 494C     		ldr	r4, .L103
+ 890 0004 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 891 0006 0122     		movs	r2, #1
+ 892 0008 4849     		ldr	r1, .L103+4
+ 893 000a 4948     		ldr	r0, .L103+8
+ 894 000c FFF7FEFF 		bl	log_buffer
+ 895 0010 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 896 0012 13F0010F 		tst	r3, #1
+ 897 0016 2BD1     		bne	.L99
+ 898 0018 13F0020F 		tst	r3, #2
+ 899 001c 65D0     		beq	.L89
+ 900 001e 454B     		ldr	r3, .L103+12
+ 901 0020 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 902 0022 002B     		cmp	r3, #0
+ 903 0024 45D0     		beq	.L100
+ 904 0026 444B     		ldr	r3, .L103+16
+ 905 0028 1C68     		ldr	r4, [r3]
+ 906              	.L95:
+ 907 002a 3F4B     		ldr	r3, .L103
+ 908 002c 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 909 002e 13F0020F 		tst	r3, #2
+ 910 0032 03D0     		beq	.L94
+ 911 0034 3F4B     		ldr	r3, .L103+12
+ 912 0036 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 913 0038 002B     		cmp	r3, #0
+ 914 003a 65D0     		beq	.L101
+ 915              	.L94:
+ 916 003c 3F4B     		ldr	r3, .L103+20
+ 917 003e 1B68     		ldr	r3, [r3]
+ 918 0040 002B     		cmp	r3, #0
+ 919 0042 6CD1     		bne	.L93
+ 920 0044 3E4B     		ldr	r3, .L103+24
+ 921 0046 0022     		movs	r2, #0
+ 922 0048 1A70     		strb	r2, [r3]
+ 923 004a 3E4B     		ldr	r3, .L103+28
+ 924 004c 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 925 004e 052B     		cmp	r3, #5
+ 926 0050 03D0     		beq	.L97
+ 927 0052 073B     		subs	r3, r3, #7
+ 928 0054 DBB2     		uxtb	r3, r3
+ 929 0056 012B     		cmp	r3, #1
+ 930 0058 09D8     		bhi	.L85
+ 931              	.L97:
+ 932 005a 0122     		movs	r2, #1
+ 933 005c 3A4B     		ldr	r3, .L103+32
+ 934 005e 1A70     		strb	r2, [r3]
+ 935 0060 4FF0FF33 		mov	r3, #-1
+ 936 0064 6421     		movs	r1, #100
+ 937 0066 4FF46160 		mov	r0, #3600
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 17
+
+
+ 938 006a FFF7FEFF 		bl	StartPxpSIO
+ 939              	.L85:
+ 940 006e 10BD     		pop	{r4, pc}
+ 941              	.L99:
+ 942 0070 0120     		movs	r0, #1
+ 943 0072 FFF7FEFF 		bl	GPIO_GetPin
+ 944 0076 354B     		ldr	r3, .L103+36
+ 945 0078 1B68     		ldr	r3, [r3]
+ 946 007a 1842     		tst	r0, r3
+ 947 007c 23D0     		beq	.L88
+ 948              	.L87:
+ 949 007e 344B     		ldr	r3, .L103+40
+ 950 0080 1C68     		ldr	r4, [r3]
+ 951 0082 0120     		movs	r0, #1
+ 952 0084 FFF7FEFF 		bl	GPIO_GetPin
+ 953 0088 304A     		ldr	r2, .L103+36
+ 954 008a 1368     		ldr	r3, [r2]
+ 955 008c 23EA0003 		bic	r3, r3, r0
+ 956 0090 1360     		str	r3, [r2]
+ 957 0092 284B     		ldr	r3, .L103+12
+ 958 0094 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 959 0096 002B     		cmp	r3, #0
+ 960 0098 2DD0     		beq	.L102
+ 961              	.L92:
+ 962 009a 2E4B     		ldr	r3, .L103+44
+ 963 009c 0122     		movs	r2, #1
+ 964 009e 1A70     		strb	r2, [r3]
+ 965 00a0 264B     		ldr	r3, .L103+20
+ 966 00a2 1B68     		ldr	r3, [r3]
+ 967 00a4 B3F1FF3F 		cmp	r3, #-1
+ 968 00a8 39D0     		beq	.L93
+ 969 00aa 013B     		subs	r3, r3, #1
+ 970 00ac 234A     		ldr	r2, .L103+20
+ 971 00ae 1360     		str	r3, [r2]
+ 972 00b0 C4E7     		b	.L94
+ 973              	.L100:
+ 974 00b2 234B     		ldr	r3, .L103+24
+ 975 00b4 0122     		movs	r2, #1
+ 976 00b6 1A70     		strb	r2, [r3]
+ 977 00b8 1C20     		movs	r0, #28
+ 978 00ba FFF7FEFF 		bl	GPIO_GetPin
+ 979 00be 234B     		ldr	r3, .L103+36
+ 980 00c0 1B68     		ldr	r3, [r3]
+ 981 00c2 1842     		tst	r0, r3
+ 982 00c4 DBD1     		bne	.L87
+ 983              	.L88:
+ 984 00c6 1C4B     		ldr	r3, .L103+16
+ 985 00c8 1C68     		ldr	r4, [r3]
+ 986 00ca 174B     		ldr	r3, .L103
+ 987 00cc 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 988 00ce 13F0010F 		tst	r3, #1
+ 989 00d2 AAD0     		beq	.L95
+ 990 00d4 0120     		movs	r0, #1
+ 991 00d6 FFF7FEFF 		bl	GPIO_GetPin
+ 992 00da 1C4B     		ldr	r3, .L103+36
+ 993 00dc 1A68     		ldr	r2, [r3]
+ 994 00de 1043     		orrs	r0, r0, r2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 18
+
+
+ 995 00e0 1860     		str	r0, [r3]
+ 996 00e2 1C4B     		ldr	r3, .L103+44
+ 997 00e4 0022     		movs	r2, #0
+ 998 00e6 1A70     		strb	r2, [r3]
+ 999 00e8 9FE7     		b	.L95
+ 1000              	.L89:
+ 1001 00ea 0022     		movs	r2, #0
+ 1002 00ec 1A49     		ldr	r1, .L103+48
+ 1003 00ee 1B48     		ldr	r0, .L103+52
+ 1004 00f0 FFF7FEFF 		bl	log_buffer
+ 1005 00f4 BBE7     		b	.L85
+ 1006              	.L102:
+ 1007 00f6 1C20     		movs	r0, #28
+ 1008 00f8 FFF7FEFF 		bl	GPIO_GetPin
+ 1009 00fc 134A     		ldr	r2, .L103+36
+ 1010 00fe 1368     		ldr	r3, [r2]
+ 1011 0100 23EA0003 		bic	r3, r3, r0
+ 1012 0104 1360     		str	r3, [r2]
+ 1013 0106 C8E7     		b	.L92
+ 1014              	.L101:
+ 1015 0108 1C20     		movs	r0, #28
+ 1016 010a FFF7FEFF 		bl	GPIO_GetPin
+ 1017 010e 0F4B     		ldr	r3, .L103+36
+ 1018 0110 1A68     		ldr	r2, [r3]
+ 1019 0112 1043     		orrs	r0, r0, r2
+ 1020 0114 1860     		str	r0, [r3]
+ 1021 0116 0F4B     		ldr	r3, .L103+44
+ 1022 0118 0022     		movs	r2, #0
+ 1023 011a 1A70     		strb	r2, [r3]
+ 1024 011c 8EE7     		b	.L94
+ 1025              	.L93:
+ 1026 011e 2146     		mov	r1, r4
+ 1027 0120 0F48     		ldr	r0, .L103+56
+ 1028 0122 FFF7FEFF 		bl	os_timer_restart
+ 1029 0126 A2E7     		b	.L85
+ 1030              	.L104:
+ 1031              		.align	2
+ 1032              	.L103:
+ 1033 0128 00000000 		.word	gSIoMode
+ 1034 012c 9C000000 		.word	format.5
+ 1035 0130 02301021 		.word	554708994
+ 1036 0134 00000000 		.word	gMBeepflg
+ 1037 0138 00000000 		.word	xSPeriodHigh
+ 1038 013c 00000000 		.word	gSActCnt
+ 1039 0140 00000000 		.word	gSBeepflg
+ 1040 0144 00000000 		.word	gPxpState
+ 1041 0148 00000000 		.word	gSIoState
+ 1042 014c 00100040 		.word	1073745920
+ 1043 0150 00000000 		.word	xSPeriodLow
+ 1044 0154 00000000 		.word	allowedPxpEnterDlps
+ 1045 0158 88000000 		.word	format.4
+ 1046 015c 00301021 		.word	554708992
+ 1047 0160 00000000 		.word	xTimerPxpSIO
+ 1049              		.section	.text.StopPxpSIO,"ax",%progbits
+ 1050              		.align	1
+ 1051              		.global	StopPxpSIO
+ 1052              		.syntax unified
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 19
+
+
+ 1053              		.thumb
+ 1054              		.thumb_func
+ 1056              	StopPxpSIO:
+ 1057              		@ args = 0, pretend = 0, frame = 0
+ 1058              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1059 0000 08B5     		push	{r3, lr}
+ 1060 0002 114B     		ldr	r3, .L109
+ 1061 0004 0122     		movs	r2, #1
+ 1062 0006 1A70     		strb	r2, [r3]
+ 1063 0008 0023     		movs	r3, #0
+ 1064 000a 104A     		ldr	r2, .L109+4
+ 1065 000c 1360     		str	r3, [r2]
+ 1066 000e 104A     		ldr	r2, .L109+8
+ 1067 0010 1370     		strb	r3, [r2]
+ 1068 0012 104B     		ldr	r3, .L109+12
+ 1069 0014 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1070 0016 033B     		subs	r3, r3, #3
+ 1071 0018 DBB2     		uxtb	r3, r3
+ 1072 001a 012B     		cmp	r3, #1
+ 1073 001c 0BD8     		bhi	.L108
+ 1074              	.L106:
+ 1075 001e 0120     		movs	r0, #1
+ 1076 0020 FFF7FEFF 		bl	GPIO_GetPin
+ 1077 0024 0C4A     		ldr	r2, .L109+16
+ 1078 0026 1368     		ldr	r3, [r2]
+ 1079 0028 23EA0003 		bic	r3, r3, r0
+ 1080 002c 1360     		str	r3, [r2]
+ 1081 002e 0B48     		ldr	r0, .L109+20
+ 1082 0030 FFF7FEFF 		bl	os_timer_stop
+ 1083 0034 08BD     		pop	{r3, pc}
+ 1084              	.L108:
+ 1085 0036 1C20     		movs	r0, #28
+ 1086 0038 FFF7FEFF 		bl	GPIO_GetPin
+ 1087 003c 064A     		ldr	r2, .L109+16
+ 1088 003e 1368     		ldr	r3, [r2]
+ 1089 0040 23EA0003 		bic	r3, r3, r0
+ 1090 0044 1360     		str	r3, [r2]
+ 1091 0046 EAE7     		b	.L106
+ 1092              	.L110:
+ 1093              		.align	2
+ 1094              	.L109:
+ 1095 0048 00000000 		.word	allowedPxpEnterDlps
+ 1096 004c 00000000 		.word	gSActCnt
+ 1097 0050 00000000 		.word	gSIoMode
+ 1098 0054 00000000 		.word	gMIoState
+ 1099 0058 00100040 		.word	1073745920
+ 1100 005c 00000000 		.word	xTimerPxpSIO
+ 1102              		.section	.text.Pxp_HandleButtonEvent,"ax",%progbits
+ 1103              		.align	1
+ 1104              		.global	Pxp_HandleButtonEvent
+ 1105              		.syntax unified
+ 1106              		.thumb
+ 1107              		.thumb_func
+ 1109              	Pxp_HandleButtonEvent:
+ 1110              		@ args = 0, pretend = 0, frame = 16
+ 1111              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1112 0000 00B5     		push	{lr}
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 20
+
+
+ 1113 0002 87B0     		sub	sp, sp, #28
+ 1114 0004 02AB     		add	r3, sp, #8
+ 1115 0006 83E80300 		stm	r3, {r0, r1}
+ 1116 000a 9DF80A00 		ldrb	r0, [sp, #10]	@ zero_extendqisi2
+ 1117 000e 431E     		subs	r3, r0, #1
+ 1118 0010 062B     		cmp	r3, #6
+ 1119 0012 22D8     		bhi	.L111
+ 1120 0014 DFE813F0 		tbh	[pc, r3, lsl #1]
+ 1121              	.L114:
+ 1122 0018 0700     		.2byte	(.L117-.L114)/2
+ 1123 001a 2100     		.2byte	(.L111-.L114)/2
+ 1124 001c 5B00     		.2byte	(.L116-.L114)/2
+ 1125 001e 2100     		.2byte	(.L111-.L114)/2
+ 1126 0020 B400     		.2byte	(.L115-.L114)/2
+ 1127 0022 2100     		.2byte	(.L111-.L114)/2
+ 1128 0024 1401     		.2byte	(.L113-.L114)/2
+ 1129              		.p2align 1
+ 1130              	.L117:
+ 1131 0026 9E4B     		ldr	r3, .L174
+ 1132 0028 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1133 002a 082B     		cmp	r3, #8
+ 1134 002c 15D8     		bhi	.L111
+ 1135 002e DFE803F0 		tbb	[pc, r3]
+ 1136              	.L119:
+ 1137 0032 05       		.byte	(.L121-.L119)/2
+ 1138 0033 10       		.byte	(.L120-.L119)/2
+ 1139 0034 14       		.byte	(.L111-.L119)/2
+ 1140 0035 14       		.byte	(.L111-.L119)/2
+ 1141 0036 14       		.byte	(.L111-.L119)/2
+ 1142 0037 24       		.byte	(.L118-.L119)/2
+ 1143 0038 14       		.byte	(.L111-.L119)/2
+ 1144 0039 24       		.byte	(.L118-.L119)/2
+ 1145 003a 24       		.byte	(.L118-.L119)/2
+ 1146 003b 00       		.p2align 1
+ 1147              	.L121:
+ 1148 003c 994B     		ldr	r3, .L174+4
+ 1149 003e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1150 0040 5BB9     		cbnz	r3, .L111
+ 1151 0042 0123     		movs	r3, #1
+ 1152 0044 1A46     		mov	r2, r3
+ 1153 0046 6421     		movs	r1, #100
+ 1154 0048 4FF46170 		mov	r0, #900
+ 1155 004c FFF7FEFF 		bl	StartPxpSIO
+ 1156 0050 03E0     		b	.L111
+ 1157              	.L120:
+ 1158 0052 944B     		ldr	r3, .L174+4
+ 1159 0054 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1160 0056 042B     		cmp	r3, #4
+ 1161 0058 02D0     		beq	.L171
+ 1162              	.L111:
+ 1163 005a 07B0     		add	sp, sp, #28
+ 1164              		@ sp needed
+ 1165 005c 5DF804FB 		ldr	pc, [sp], #4
+ 1166              	.L171:
+ 1167 0060 FFF7FEFF 		bl	StopPxpSIO
+ 1168 0064 0122     		movs	r2, #1
+ 1169 0066 8F4B     		ldr	r3, .L174+4
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 21
+
+
+ 1170 0068 1A70     		strb	r2, [r3]
+ 1171 006a 4FF0FF33 		mov	r3, #-1
+ 1172 006e 6421     		movs	r1, #100
+ 1173 0070 4FF46160 		mov	r0, #3600
+ 1174 0074 FFF7FEFF 		bl	StartPxpSIO
+ 1175 0078 EFE7     		b	.L111
+ 1176              	.L118:
+ 1177 007a 8A4B     		ldr	r3, .L174+4
+ 1178 007c 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1179 007e 032B     		cmp	r3, #3
+ 1180 0080 0BD0     		beq	.L172
+ 1181 0082 0123     		movs	r3, #1
+ 1182 0084 8DF81730 		strb	r3, [sp, #23]
+ 1183 0088 874B     		ldr	r3, .L174+8
+ 1184 008a 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1185 008c 022B     		cmp	r3, #2
+ 1186 008e 12D0     		beq	.L159
+ 1187 0090 854B     		ldr	r3, .L174+8
+ 1188 0092 5B78     		ldrb	r3, [r3, #1]	@ zero_extendqisi2
+ 1189 0094 022B     		cmp	r3, #2
+ 1190 0096 E0D1     		bne	.L111
+ 1191 0098 0EE0     		b	.L123
+ 1192              	.L172:
+ 1193 009a FFF7FEFF 		bl	StopPxpSIO
+ 1194 009e 814B     		ldr	r3, .L174+4
+ 1195 00a0 0222     		movs	r2, #2
+ 1196 00a2 1A70     		strb	r2, [r3]
+ 1197 00a4 4FF0FF33 		mov	r3, #-1
+ 1198 00a8 0122     		movs	r2, #1
+ 1199 00aa 6421     		movs	r1, #100
+ 1200 00ac 4FF46160 		mov	r0, #3600
+ 1201 00b0 FFF7FEFF 		bl	StartPxpSIO
+ 1202 00b4 D1E7     		b	.L111
+ 1203              	.L159:
+ 1204 00b6 0020     		movs	r0, #0
+ 1205              	.L123:
+ 1206 00b8 0123     		movs	r3, #1
+ 1207 00ba 0193     		str	r3, [sp, #4]
+ 1208 00bc 0093     		str	r3, [sp]
+ 1209 00be 0DF11703 		add	r3, sp, #23
+ 1210 00c2 0422     		movs	r2, #4
+ 1211 00c4 7949     		ldr	r1, .L174+12
+ 1212 00c6 0978     		ldrb	r1, [r1]	@ zero_extendqisi2
+ 1213 00c8 FFF7FEFF 		bl	server_send_data
+ 1214 00cc C5E7     		b	.L111
+ 1215              	.L116:
+ 1216 00ce 744B     		ldr	r3, .L174
+ 1217 00d0 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1218 00d2 082B     		cmp	r3, #8
+ 1219 00d4 C1D8     		bhi	.L111
+ 1220 00d6 DFE803F0 		tbb	[pc, r3]
+ 1221              	.L125:
+ 1222 00da 05       		.byte	(.L132-.L125)/2
+ 1223 00db 14       		.byte	(.L131-.L125)/2
+ 1224 00dc 23       		.byte	(.L130-.L125)/2
+ 1225 00dd 26       		.byte	(.L129-.L125)/2
+ 1226 00de 29       		.byte	(.L128-.L125)/2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 22
+
+
+ 1227 00df 2C       		.byte	(.L127-.L125)/2
+ 1228 00e0 47       		.byte	(.L126-.L125)/2
+ 1229 00e1 4A       		.byte	(.L124-.L125)/2
+ 1230 00e2 4A       		.byte	(.L124-.L125)/2
+ 1231 00e3 00       		.p2align 1
+ 1232              	.L132:
+ 1233 00e4 724B     		ldr	r3, .L174+16
+ 1234 00e6 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1235 00e8 2BB9     		cbnz	r3, .L133
+ 1236 00ea 714B     		ldr	r3, .L174+16
+ 1237 00ec 0122     		movs	r2, #1
+ 1238 00ee 1A70     		strb	r2, [r3]
+ 1239 00f0 FFF7FEFF 		bl	le_adv_start
+ 1240 00f4 B1E7     		b	.L111
+ 1241              	.L133:
+ 1242 00f6 0022     		movs	r2, #0
+ 1243 00f8 6E49     		ldr	r1, .L174+20
+ 1244 00fa 6F48     		ldr	r0, .L174+24
+ 1245 00fc FFF7FEFF 		bl	log_buffer
+ 1246 0100 ABE7     		b	.L111
+ 1247              	.L131:
+ 1248 0102 6B4B     		ldr	r3, .L174+16
+ 1249 0104 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1250 0106 2BB1     		cbz	r3, .L134
+ 1251 0108 694B     		ldr	r3, .L174+16
+ 1252 010a 0022     		movs	r2, #0
+ 1253 010c 1A70     		strb	r2, [r3]
+ 1254 010e FFF7FEFF 		bl	le_adv_stop
+ 1255 0112 A2E7     		b	.L111
+ 1256              	.L134:
+ 1257 0114 0022     		movs	r2, #0
+ 1258 0116 6949     		ldr	r1, .L174+28
+ 1259 0118 6748     		ldr	r0, .L174+24
+ 1260 011a FFF7FEFF 		bl	log_buffer
+ 1261 011e 9CE7     		b	.L111
+ 1262              	.L130:
+ 1263 0120 FFF7FEFF 		bl	le_adv_start
+ 1264 0124 99E7     		b	.L111
+ 1265              	.L129:
+ 1266 0126 FFF7FEFF 		bl	le_adv_stop
+ 1267 012a 96E7     		b	.L111
+ 1268              	.L128:
+ 1269 012c FFF7FEFF 		bl	le_adv_start
+ 1270 0130 93E7     		b	.L111
+ 1271              	.L127:
+ 1272 0132 5F4B     		ldr	r3, .L174+16
+ 1273 0134 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1274 0136 8BB1     		cbz	r3, .L135
+ 1275 0138 5D4B     		ldr	r3, .L174+16
+ 1276 013a 0022     		movs	r2, #0
+ 1277 013c 1A70     		strb	r2, [r3]
+ 1278 013e 5A4B     		ldr	r3, .L174+8
+ 1279 0140 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1280 0142 022B     		cmp	r3, #2
+ 1281 0144 06D0     		beq	.L160
+ 1282 0146 584B     		ldr	r3, .L174+8
+ 1283 0148 5B78     		ldrb	r3, [r3, #1]	@ zero_extendqisi2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 23
+
+
+ 1284 014a 022B     		cmp	r3, #2
+ 1285 014c 08BF     		it	eq
+ 1286 014e 0120     		moveq	r0, #1
+ 1287 0150 83D1     		bne	.L111
+ 1288 0152 00E0     		b	.L136
+ 1289              	.L160:
+ 1290 0154 0020     		movs	r0, #0
+ 1291              	.L136:
+ 1292 0156 FFF7FEFF 		bl	le_disconnect
+ 1293 015a 7EE7     		b	.L111
+ 1294              	.L135:
+ 1295 015c 0022     		movs	r2, #0
+ 1296 015e 5849     		ldr	r1, .L174+32
+ 1297 0160 5548     		ldr	r0, .L174+24
+ 1298 0162 FFF7FEFF 		bl	log_buffer
+ 1299 0166 78E7     		b	.L111
+ 1300              	.L126:
+ 1301 0168 FFF7FEFF 		bl	le_adv_stop
+ 1302 016c 75E7     		b	.L111
+ 1303              	.L124:
+ 1304 016e 4E4B     		ldr	r3, .L174+8
+ 1305 0170 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1306 0172 022B     		cmp	r3, #2
+ 1307 0174 7FF471AF 		bne	.L111
+ 1308 0178 0020     		movs	r0, #0
+ 1309 017a FFF7FEFF 		bl	le_disconnect
+ 1310 017e 6CE7     		b	.L111
+ 1311              	.L115:
+ 1312 0180 474B     		ldr	r3, .L174
+ 1313 0182 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1314 0184 082B     		cmp	r3, #8
+ 1315 0186 3FF668AF 		bhi	.L111
+ 1316 018a 01A2     		adr	r2, .L138
+ 1317 018c 52F823F0 		ldr	pc, [r2, r3, lsl #2]
+ 1318              		.p2align 2
+ 1319              	.L138:
+ 1320 0190 B5010000 		.word	.L140+1
+ 1321 0194 5B000000 		.word	.L111+1
+ 1322 0198 CF010000 		.word	.L139+1
+ 1323 019c 5B000000 		.word	.L111+1
+ 1324 01a0 F3010000 		.word	.L137+1
+ 1325 01a4 5B000000 		.word	.L111+1
+ 1326 01a8 F3010000 		.word	.L137+1
+ 1327 01ac 5B000000 		.word	.L111+1
+ 1328 01b0 F3010000 		.word	.L137+1
+ 1329              		.p2align 1
+ 1330              	.L140:
+ 1331 01b4 434B     		ldr	r3, .L174+36
+ 1332 01b6 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1333 01b8 002B     		cmp	r3, #0
+ 1334 01ba 7FF44EAF 		bne	.L111
+ 1335 01be 0123     		movs	r3, #1
+ 1336 01c0 1A46     		mov	r2, r3
+ 1337 01c2 6421     		movs	r1, #100
+ 1338 01c4 4FF46170 		mov	r0, #900
+ 1339 01c8 FFF7FEFF 		bl	StartPxpMIO
+ 1340 01cc 45E7     		b	.L111
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 24
+
+
+ 1341              	.L139:
+ 1342 01ce 3D4B     		ldr	r3, .L174+36
+ 1343 01d0 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1344 01d2 042B     		cmp	r3, #4
+ 1345 01d4 7FF441AF 		bne	.L111
+ 1346 01d8 FFF7FEFF 		bl	StopPxpMIO
+ 1347 01dc 0122     		movs	r2, #1
+ 1348 01de 394B     		ldr	r3, .L174+36
+ 1349 01e0 1A70     		strb	r2, [r3]
+ 1350 01e2 4FF0FF33 		mov	r3, #-1
+ 1351 01e6 6421     		movs	r1, #100
+ 1352 01e8 4FF4E160 		mov	r0, #1800
+ 1353 01ec FFF7FEFF 		bl	StartPxpMIO
+ 1354 01f0 33E7     		b	.L111
+ 1355              	.L137:
+ 1356 01f2 344B     		ldr	r3, .L174+36
+ 1357 01f4 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1358 01f6 032B     		cmp	r3, #3
+ 1359 01f8 0CD0     		beq	.L173
+ 1360 01fa 0223     		movs	r3, #2
+ 1361 01fc 8DF81630 		strb	r3, [sp, #22]
+ 1362 0200 294B     		ldr	r3, .L174+8
+ 1363 0202 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1364 0204 012B     		cmp	r3, #1
+ 1365 0206 13D0     		beq	.L161
+ 1366 0208 274B     		ldr	r3, .L174+8
+ 1367 020a 5878     		ldrb	r0, [r3, #1]	@ zero_extendqisi2
+ 1368 020c 0128     		cmp	r0, #1
+ 1369 020e 7FF424AF 		bne	.L111
+ 1370 0212 0EE0     		b	.L142
+ 1371              	.L173:
+ 1372 0214 FFF7FEFF 		bl	StopPxpMIO
+ 1373 0218 2A4B     		ldr	r3, .L174+36
+ 1374 021a 0222     		movs	r2, #2
+ 1375 021c 1A70     		strb	r2, [r3]
+ 1376 021e 4FF0FF33 		mov	r3, #-1
+ 1377 0222 0122     		movs	r2, #1
+ 1378 0224 6421     		movs	r1, #100
+ 1379 0226 4FF46160 		mov	r0, #3600
+ 1380 022a FFF7FEFF 		bl	StartPxpMIO
+ 1381 022e 14E7     		b	.L111
+ 1382              	.L161:
+ 1383 0230 0020     		movs	r0, #0
+ 1384              	.L142:
+ 1385 0232 0223     		movs	r3, #2
+ 1386 0234 0DF11602 		add	r2, sp, #22
+ 1387 0238 0121     		movs	r1, #1
+ 1388 023a FFF7FEFF 		bl	ias_client_write_char
+ 1389 023e 0CE7     		b	.L111
+ 1390              	.L113:
+ 1391 0240 174B     		ldr	r3, .L174
+ 1392 0242 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1393 0244 082B     		cmp	r3, #8
+ 1394 0246 3FF608AF 		bhi	.L111
+ 1395 024a DFE803F0 		tbb	[pc, r3]
+ 1396              	.L145:
+ 1397 024e 05       		.byte	(.L152-.L145)/2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 25
+
+
+ 1398 024f 16       		.byte	(.L148-.L145)/2
+ 1399 0250 19       		.byte	(.L151-.L145)/2
+ 1400 0251 41       		.byte	(.L150-.L145)/2
+ 1401 0252 47       		.byte	(.L149-.L145)/2
+ 1402 0253 16       		.byte	(.L148-.L145)/2
+ 1403 0254 61       		.byte	(.L147-.L145)/2
+ 1404 0255 44       		.byte	(.L146-.L145)/2
+ 1405 0256 6F       		.byte	(.L144-.L145)/2
+ 1406 0257 00       		.p2align 1
+ 1407              	.L152:
+ 1408 0258 154B     		ldr	r3, .L174+16
+ 1409 025a 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1410 025c 3BB9     		cbnz	r3, .L153
+ 1411 025e 144B     		ldr	r3, .L174+16
+ 1412 0260 0122     		movs	r2, #1
+ 1413 0262 1A70     		strb	r2, [r3]
+ 1414 0264 FFF7FEFF 		bl	link_mgr_clear_device_list
+ 1415 0268 FFF7FEFF 		bl	le_scan_start
+ 1416 026c F5E6     		b	.L111
+ 1417              	.L153:
+ 1418 026e 0022     		movs	r2, #0
+ 1419 0270 1549     		ldr	r1, .L174+40
+ 1420 0272 1148     		ldr	r0, .L174+24
+ 1421 0274 FFF7FEFF 		bl	log_buffer
+ 1422 0278 EFE6     		b	.L111
+ 1423              	.L148:
+ 1424 027a FFF7FEFF 		bl	le_scan_start
+ 1425 027e ECE6     		b	.L111
+ 1426              	.L151:
+ 1427 0280 0B4B     		ldr	r3, .L174+16
+ 1428 0282 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1429 0284 2BB1     		cbz	r3, .L154
+ 1430 0286 0A4B     		ldr	r3, .L174+16
+ 1431 0288 0022     		movs	r2, #0
+ 1432 028a 1A70     		strb	r2, [r3]
+ 1433 028c FFF7FEFF 		bl	le_scan_stop
+ 1434 0290 E3E6     		b	.L111
+ 1435              	.L154:
+ 1436 0292 0022     		movs	r2, #0
+ 1437 0294 0D49     		ldr	r1, .L174+44
+ 1438 0296 0848     		ldr	r0, .L174+24
+ 1439 0298 FFF7FEFF 		bl	log_buffer
+ 1440 029c DDE6     		b	.L111
+ 1441              	.L175:
+ 1442 029e 00BF     		.align	2
+ 1443              	.L174:
+ 1444 02a0 00000000 		.word	gPxpState
+ 1445 02a4 00000000 		.word	gSIoState
+ 1446 02a8 00000000 		.word	PXPLINK
+ 1447 02ac 00000000 		.word	kns_srv_id
+ 1448 02b0 00000000 		.word	gPowerFlg
+ 1449 02b4 3C010000 		.word	format.12
+ 1450 02b8 00301021 		.word	554708992
+ 1451 02bc 24010000 		.word	format.11
+ 1452 02c0 0C010000 		.word	format.10
+ 1453 02c4 00000000 		.word	gMIoState
+ 1454 02c8 F4000000 		.word	format.9
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 26
+
+
+ 1455 02cc DC000000 		.word	format.8
+ 1456              	.L150:
+ 1457 02d0 FFF7FEFF 		bl	le_scan_stop
+ 1458 02d4 C1E6     		b	.L111
+ 1459              	.L146:
+ 1460 02d6 FFF7FEFF 		bl	le_scan_stop
+ 1461 02da BEE6     		b	.L111
+ 1462              	.L149:
+ 1463 02dc 1A4B     		ldr	r3, .L176
+ 1464 02de 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1465 02e0 83B1     		cbz	r3, .L155
+ 1466 02e2 194B     		ldr	r3, .L176
+ 1467 02e4 0022     		movs	r2, #0
+ 1468 02e6 1A70     		strb	r2, [r3]
+ 1469 02e8 184B     		ldr	r3, .L176+4
+ 1470 02ea 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1471 02ec 012B     		cmp	r3, #1
+ 1472 02ee 05D0     		beq	.L162
+ 1473 02f0 164B     		ldr	r3, .L176+4
+ 1474 02f2 5878     		ldrb	r0, [r3, #1]	@ zero_extendqisi2
+ 1475 02f4 0128     		cmp	r0, #1
+ 1476 02f6 7FF4B0AE 		bne	.L111
+ 1477 02fa 00E0     		b	.L156
+ 1478              	.L162:
+ 1479 02fc 0020     		movs	r0, #0
+ 1480              	.L156:
+ 1481 02fe FFF7FEFF 		bl	le_disconnect
+ 1482 0302 AAE6     		b	.L111
+ 1483              	.L155:
+ 1484 0304 0022     		movs	r2, #0
+ 1485 0306 1249     		ldr	r1, .L176+8
+ 1486 0308 1248     		ldr	r0, .L176+12
+ 1487 030a FFF7FEFF 		bl	log_buffer
+ 1488 030e A4E6     		b	.L111
+ 1489              	.L147:
+ 1490 0310 0E4B     		ldr	r3, .L176+4
+ 1491 0312 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1492 0314 012B     		cmp	r3, #1
+ 1493 0316 05D0     		beq	.L163
+ 1494 0318 0C4B     		ldr	r3, .L176+4
+ 1495 031a 5878     		ldrb	r0, [r3, #1]	@ zero_extendqisi2
+ 1496 031c 0128     		cmp	r0, #1
+ 1497 031e 7FF49CAE 		bne	.L111
+ 1498 0322 00E0     		b	.L157
+ 1499              	.L163:
+ 1500 0324 0020     		movs	r0, #0
+ 1501              	.L157:
+ 1502 0326 FFF7FEFF 		bl	le_disconnect
+ 1503 032a 96E6     		b	.L111
+ 1504              	.L144:
+ 1505 032c 074B     		ldr	r3, .L176+4
+ 1506 032e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1507 0330 012B     		cmp	r3, #1
+ 1508 0332 05D0     		beq	.L164
+ 1509 0334 054B     		ldr	r3, .L176+4
+ 1510 0336 5878     		ldrb	r0, [r3, #1]	@ zero_extendqisi2
+ 1511 0338 0128     		cmp	r0, #1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 27
+
+
+ 1512 033a 7FF48EAE 		bne	.L111
+ 1513 033e 00E0     		b	.L158
+ 1514              	.L164:
+ 1515 0340 0020     		movs	r0, #0
+ 1516              	.L158:
+ 1517 0342 FFF7FEFF 		bl	le_disconnect
+ 1518 0346 88E6     		b	.L111
+ 1519              	.L177:
+ 1520              		.align	2
+ 1521              	.L176:
+ 1522 0348 00000000 		.word	gPowerFlg
+ 1523 034c 00000000 		.word	PXPLINK
+ 1524 0350 C4000000 		.word	format.7
+ 1525 0354 00301021 		.word	554708992
+ 1527              		.section	.rodata.swTimerInit.str1.4,"aMS",%progbits,1
+ 1528              		.align	2
+ 1529              	.LC0:
+ 1530 0000 7854696D 		.ascii	"xTimerPxpMIO\000"
+ 1530      65725078 
+ 1530      704D494F 
+ 1530      00
+ 1531 000d 000000   		.align	2
+ 1532              	.LC1:
+ 1533 0010 7854696D 		.ascii	"xTimerPxpSIO\000"
+ 1533      65725078 
+ 1533      7053494F 
+ 1533      00
+ 1534 001d 000000   		.align	2
+ 1535              	.LC2:
+ 1536 0020 7854696D 		.ascii	"xTimerMkLongPress\000"
+ 1536      65724D6B 
+ 1536      4C6F6E67 
+ 1536      50726573 
+ 1536      7300
+ 1537 0032 0000     		.align	2
+ 1538              	.LC3:
+ 1539 0034 7854696D 		.ascii	"xTimerSkLongPress\000"
+ 1539      6572536B 
+ 1539      4C6F6E67 
+ 1539      50726573 
+ 1539      7300
+ 1540              		.section	.text.swTimerInit,"ax",%progbits
+ 1541              		.align	1
+ 1542              		.global	swTimerInit
+ 1543              		.syntax unified
+ 1544              		.thumb
+ 1545              		.thumb_func
+ 1547              	swTimerInit:
+ 1548              		@ args = 0, pretend = 0, frame = 0
+ 1549              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1550 0000 00B5     		push	{lr}
+ 1551 0002 83B0     		sub	sp, sp, #12
+ 1552 0004 264B     		ldr	r3, .L188
+ 1553 0006 0193     		str	r3, [sp, #4]
+ 1554 0008 0023     		movs	r3, #0
+ 1555 000a 0093     		str	r3, [sp]
+ 1556 000c 6423     		movs	r3, #100
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 28
+
+
+ 1557 000e 0122     		movs	r2, #1
+ 1558 0010 2449     		ldr	r1, .L188+4
+ 1559 0012 2548     		ldr	r0, .L188+8
+ 1560 0014 FFF7FEFF 		bl	os_timer_create
+ 1561 0018 28B3     		cbz	r0, .L184
+ 1562              	.L179:
+ 1563 001a 244B     		ldr	r3, .L188+12
+ 1564 001c 0193     		str	r3, [sp, #4]
+ 1565 001e 0023     		movs	r3, #0
+ 1566 0020 0093     		str	r3, [sp]
+ 1567 0022 6423     		movs	r3, #100
+ 1568 0024 0122     		movs	r2, #1
+ 1569 0026 2249     		ldr	r1, .L188+16
+ 1570 0028 2248     		ldr	r0, .L188+20
+ 1571 002a FFF7FEFF 		bl	os_timer_create
+ 1572 002e 08B3     		cbz	r0, .L185
+ 1573              	.L180:
+ 1574 0030 214B     		ldr	r3, .L188+24
+ 1575 0032 0193     		str	r3, [sp, #4]
+ 1576 0034 0023     		movs	r3, #0
+ 1577 0036 0093     		str	r3, [sp]
+ 1578 0038 4FF47A63 		mov	r3, #4000
+ 1579 003c 0122     		movs	r2, #1
+ 1580 003e 1F49     		ldr	r1, .L188+28
+ 1581 0040 1F48     		ldr	r0, .L188+32
+ 1582 0042 FFF7FEFF 		bl	os_timer_create
+ 1583 0046 E0B1     		cbz	r0, .L186
+ 1584              	.L181:
+ 1585 0048 1E4B     		ldr	r3, .L188+36
+ 1586 004a 0193     		str	r3, [sp, #4]
+ 1587 004c 0023     		movs	r3, #0
+ 1588 004e 0093     		str	r3, [sp]
+ 1589 0050 4FF47A63 		mov	r3, #4000
+ 1590 0054 0122     		movs	r2, #1
+ 1591 0056 1C49     		ldr	r1, .L188+40
+ 1592 0058 1C48     		ldr	r0, .L188+44
+ 1593 005a FFF7FEFF 		bl	os_timer_create
+ 1594 005e B8B1     		cbz	r0, .L187
+ 1595              	.L178:
+ 1596 0060 03B0     		add	sp, sp, #12
+ 1597              		@ sp needed
+ 1598 0062 5DF804FB 		ldr	pc, [sp], #4
+ 1599              	.L184:
+ 1600 0066 0023     		movs	r3, #0
+ 1601 0068 0122     		movs	r2, #1
+ 1602 006a 1949     		ldr	r1, .L188+48
+ 1603 006c 1948     		ldr	r0, .L188+52
+ 1604 006e FFF7FEFF 		bl	log_buffer
+ 1605 0072 D2E7     		b	.L179
+ 1606              	.L185:
+ 1607 0074 0023     		movs	r3, #0
+ 1608 0076 0122     		movs	r2, #1
+ 1609 0078 1749     		ldr	r1, .L188+56
+ 1610 007a 1648     		ldr	r0, .L188+52
+ 1611 007c FFF7FEFF 		bl	log_buffer
+ 1612 0080 D6E7     		b	.L180
+ 1613              	.L186:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 29
+
+
+ 1614 0082 0023     		movs	r3, #0
+ 1615 0084 0122     		movs	r2, #1
+ 1616 0086 1549     		ldr	r1, .L188+60
+ 1617 0088 1248     		ldr	r0, .L188+52
+ 1618 008a FFF7FEFF 		bl	log_buffer
+ 1619 008e DBE7     		b	.L181
+ 1620              	.L187:
+ 1621 0090 0023     		movs	r3, #0
+ 1622 0092 0122     		movs	r2, #1
+ 1623 0094 1249     		ldr	r1, .L188+64
+ 1624 0096 0F48     		ldr	r0, .L188+52
+ 1625 0098 FFF7FEFF 		bl	log_buffer
+ 1626 009c E0E7     		b	.L178
+ 1627              	.L189:
+ 1628 009e 00BF     		.align	2
+ 1629              	.L188:
+ 1630 00a0 00000000 		.word	vTimerPxpMIOCallback
+ 1631 00a4 00000000 		.word	.LC0
+ 1632 00a8 00000000 		.word	xTimerPxpMIO
+ 1633 00ac 00000000 		.word	vTimerPxpSIOCallback
+ 1634 00b0 10000000 		.word	.LC1
+ 1635 00b4 00000000 		.word	xTimerPxpSIO
+ 1636 00b8 00000000 		.word	vTimerMkLongPressCallback
+ 1637 00bc 20000000 		.word	.LC2
+ 1638 00c0 00000000 		.word	xTimerMkLongPress
+ 1639 00c4 00000000 		.word	vTimerSkLongPressCallback
+ 1640 00c8 34000000 		.word	.LC3
+ 1641 00cc 00000000 		.word	xTimerSkLongPress
+ 1642 00d0 68000000 		.word	format.3
+ 1643 00d4 02301021 		.word	554708994
+ 1644 00d8 48000000 		.word	format.2
+ 1645 00dc 24000000 		.word	format.1
+ 1646 00e0 00000000 		.word	format.0
+ 1648              		.section	.text.ChangeConnectionParameter,"ax",%progbits
+ 1649              		.align	1
+ 1650              		.global	ChangeConnectionParameter
+ 1651              		.syntax unified
+ 1652              		.thumb
+ 1653              		.thumb_func
+ 1655              	ChangeConnectionParameter:
+ 1656              		@ args = 0, pretend = 0, frame = 0
+ 1657              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1658 0000 10B5     		push	{r4, lr}
+ 1659 0002 84B0     		sub	sp, sp, #16
+ 1660 0004 0B46     		mov	r3, r1
+ 1661 0006 441E     		subs	r4, r0, #1
+ 1662 0008 6400     		lsls	r4, r4, #1
+ 1663 000a A4B2     		uxth	r4, r4
+ 1664 000c 0294     		str	r4, [sp, #8]
+ 1665 000e 0194     		str	r4, [sp, #4]
+ 1666 0010 054C     		ldr	r4, .L192
+ 1667 0012 A4FB0224 		umull	r2, r4, r4, r2
+ 1668 0016 E408     		lsrs	r4, r4, #3
+ 1669 0018 0094     		str	r4, [sp]
+ 1670 001a 0246     		mov	r2, r0
+ 1671 001c 0146     		mov	r1, r0
+ 1672 001e 0020     		movs	r0, #0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 30
+
+
+ 1673 0020 FFF7FEFF 		bl	le_update_conn_param
+ 1674 0024 04B0     		add	sp, sp, #16
+ 1675              		@ sp needed
+ 1676 0026 10BD     		pop	{r4, pc}
+ 1677              	.L193:
+ 1678              		.align	2
+ 1679              	.L192:
+ 1680 0028 CDCCCCCC 		.word	-858993459
+ 1682              		.section	.TRACE,"a"
+ 1683              		.align	2
+ 1686              	format.0:
+ 1687 0000 212A2A78 		.ascii	"!**xTimerSkLongPress retval is %d\000"
+ 1687      54696D65 
+ 1687      72536B4C 
+ 1687      6F6E6750 
+ 1687      72657373 
+ 1688 0022 0000     		.align	2
+ 1691              	format.1:
+ 1692 0024 212A2A78 		.ascii	"!**xTimerMkLongPress retval is %d\000"
+ 1692      54696D65 
+ 1692      724D6B4C 
+ 1692      6F6E6750 
+ 1692      72657373 
+ 1693 0046 0000     		.align	2
+ 1696              	format.2:
+ 1697 0048 212A2A78 		.ascii	"!**xTimerPxpSIO retval is %d\000"
+ 1697      54696D65 
+ 1697      72507870 
+ 1697      53494F20 
+ 1697      72657476 
+ 1698 0065 000000   		.align	2
+ 1701              	format.3:
+ 1702 0068 212A2A78 		.ascii	"!**xTimerPxpMIO retval is %d\000"
+ 1702      54696D65 
+ 1702      72507870 
+ 1702      4D494F20 
+ 1702      72657476 
+ 1703 0085 000000   		.align	2
+ 1706              	format.4:
+ 1707 0088 21212145 		.ascii	"!!!ERROR IO MODE\000"
+ 1707      52524F52 
+ 1707      20494F20 
+ 1707      4D4F4445 
+ 1707      00
+ 1708 0099 000000   		.align	2
+ 1711              	format.5:
+ 1712 009c 212A2A53 		.ascii	"!**SIoMode is %x\000"
+ 1712      496F4D6F 
+ 1712      64652069 
+ 1712      73202578 
+ 1712      00
+ 1713 00ad 000000   		.align	2
+ 1716              	format.6:
+ 1717 00b0 21212145 		.ascii	"!!!ERROR IO MODE\000"
+ 1717      52524F52 
+ 1717      20494F20 
+ 1717      4D4F4445 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 31
+
+
+ 1717      00
+ 1718 00c1 000000   		.align	2
+ 1721              	format.7:
+ 1722 00c4 21212145 		.ascii	"!!!ERROR POWER STATUS\000"
+ 1722      52524F52 
+ 1722      20504F57 
+ 1722      45522053 
+ 1722      54415455 
+ 1723 00da 0000     		.align	2
+ 1726              	format.8:
+ 1727 00dc 21212145 		.ascii	"!!!ERROR POWER STATUS\000"
+ 1727      52524F52 
+ 1727      20504F57 
+ 1727      45522053 
+ 1727      54415455 
+ 1728 00f2 0000     		.align	2
+ 1731              	format.9:
+ 1732 00f4 21212145 		.ascii	"!!!ERROR POWER STATUS\000"
+ 1732      52524F52 
+ 1732      20504F57 
+ 1732      45522053 
+ 1732      54415455 
+ 1733 010a 0000     		.align	2
+ 1736              	format.10:
+ 1737 010c 21212145 		.ascii	"!!!ERROR POWER STATUS\000"
+ 1737      52524F52 
+ 1737      20504F57 
+ 1737      45522053 
+ 1737      54415455 
+ 1738 0122 0000     		.align	2
+ 1741              	format.11:
+ 1742 0124 21212145 		.ascii	"!!!ERROR POWER STATUS\000"
+ 1742      52524F52 
+ 1742      20504F57 
+ 1742      45522053 
+ 1742      54415455 
+ 1743 013a 0000     		.align	2
+ 1746              	format.12:
+ 1747 013c 21212145 		.ascii	"!!!ERROR POWER STATUS\000"
+ 1747      52524F52 
+ 1747      20504F57 
+ 1747      45522053 
+ 1747      54415455 
+ 1748 0152 0000     		.align	2
+ 1751              	format.13:
+ 1752 0154 21212145 		.ascii	"!!!Enter GPIO20_Handler!\000"
+ 1752      6E746572 
+ 1752      20475049 
+ 1752      4F32305F 
+ 1752      48616E64 
+ 1753 016d 000000   		.align	2
+ 1756              	format.14:
+ 1757 0170 212A2A45 		.ascii	"!**Enter GPIO19_Handler!\000"
+ 1757      6E746572 
+ 1757      20475049 
+ 1757      4F31395F 
+ 1757      48616E64 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 32
+
+
+ 1758              		.global	gKeyMStatus
+ 1759              		.section	.bss.gKeyMStatus,"aw",%nobits
+ 1762              	gKeyMStatus:
+ 1763 0000 00       		.space	1
+ 1764              		.global	gKeySStatus
+ 1765              		.section	.bss.gKeySStatus,"aw",%nobits
+ 1768              	gKeySStatus:
+ 1769 0000 00       		.space	1
+ 1770              		.global	gSBeepflg
+ 1771              		.section	.bss.gSBeepflg,"aw",%nobits
+ 1774              	gSBeepflg:
+ 1775 0000 00       		.space	1
+ 1776              		.global	gMBeepflg
+ 1777              		.section	.bss.gMBeepflg,"aw",%nobits
+ 1780              	gMBeepflg:
+ 1781 0000 00       		.space	1
+ 1782              		.global	keySstatus
+ 1783              		.section	.bss.keySstatus,"aw",%nobits
+ 1786              	keySstatus:
+ 1787 0000 00       		.space	1
+ 1788              		.global	keyMstatus
+ 1789              		.section	.bss.keyMstatus,"aw",%nobits
+ 1792              	keyMstatus:
+ 1793 0000 00       		.space	1
+ 1794              		.global	gSActCnt
+ 1795              		.section	.bss.gSActCnt,"aw",%nobits
+ 1796              		.align	2
+ 1799              	gSActCnt:
+ 1800 0000 00000000 		.space	4
+ 1801              		.global	gSIoMode
+ 1802              		.section	.bss.gSIoMode,"aw",%nobits
+ 1805              	gSIoMode:
+ 1806 0000 00       		.space	1
+ 1807              		.global	xSPeriodHigh
+ 1808              		.section	.bss.xSPeriodHigh,"aw",%nobits
+ 1809              		.align	2
+ 1812              	xSPeriodHigh:
+ 1813 0000 00000000 		.space	4
+ 1814              		.global	xSPeriodLow
+ 1815              		.section	.bss.xSPeriodLow,"aw",%nobits
+ 1816              		.align	2
+ 1819              	xSPeriodLow:
+ 1820 0000 00000000 		.space	4
+ 1821              		.global	gMActCnt
+ 1822              		.section	.bss.gMActCnt,"aw",%nobits
+ 1823              		.align	2
+ 1826              	gMActCnt:
+ 1827 0000 00000000 		.space	4
+ 1828              		.global	gMIoMode
+ 1829              		.section	.bss.gMIoMode,"aw",%nobits
+ 1832              	gMIoMode:
+ 1833 0000 00       		.space	1
+ 1834              		.global	xMPeriodHigh
+ 1835              		.section	.bss.xMPeriodHigh,"aw",%nobits
+ 1836              		.align	2
+ 1839              	xMPeriodHigh:
+ 1840 0000 00000000 		.space	4
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 33
+
+
+ 1841              		.global	xMPeriodLow
+ 1842              		.section	.bss.xMPeriodLow,"aw",%nobits
+ 1843              		.align	2
+ 1846              	xMPeriodLow:
+ 1847 0000 00000000 		.space	4
+ 1848              		.global	xTimerSkLongPress
+ 1849              		.section	.bss.xTimerSkLongPress,"aw",%nobits
+ 1850              		.align	2
+ 1853              	xTimerSkLongPress:
+ 1854 0000 00000000 		.space	4
+ 1855              		.global	xTimerMkLongPress
+ 1856              		.section	.bss.xTimerMkLongPress,"aw",%nobits
+ 1857              		.align	2
+ 1860              	xTimerMkLongPress:
+ 1861 0000 00000000 		.space	4
+ 1862              		.global	xTimerPxpSIO
+ 1863              		.section	.bss.xTimerPxpSIO,"aw",%nobits
+ 1864              		.align	2
+ 1867              	xTimerPxpSIO:
+ 1868 0000 00000000 		.space	4
+ 1869              		.global	xTimerPxpMIO
+ 1870              		.section	.bss.xTimerPxpMIO,"aw",%nobits
+ 1871              		.align	2
+ 1874              	xTimerPxpMIO:
+ 1875 0000 00000000 		.space	4
+ 1876              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 34
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 iohandle.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:18     .text.vTimerMkLongPressCallback:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:24     .text.vTimerMkLongPressCallback:00000000 vTimerMkLongPressCallback
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:59     .text.vTimerMkLongPressCallback:00000040 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1762   .bss.gKeyMStatus:00000000 gKeyMStatus
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1792   .bss.keyMstatus:00000000 keyMstatus
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:64     .text.vTimerSkLongPressCallback:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:70     .text.vTimerSkLongPressCallback:00000000 vTimerSkLongPressCallback
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:105    .text.vTimerSkLongPressCallback:00000040 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1768   .bss.gKeySStatus:00000000 gKeySStatus
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1786   .bss.keySstatus:00000000 keySstatus
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:110    .text.PINMUX_Configuration:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:116    .text.PINMUX_Configuration:00000000 PINMUX_Configuration
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:138    .text.PAD_Configuration:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:144    .text.PAD_Configuration:00000000 PAD_Configuration
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:191    .text.RCC_Configuration:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:197    .text.RCC_Configuration:00000000 RCC_Configuration
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:209    .text.RCC_Configuration:00000010 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:212    .text.driver_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:218    .text.driver_init:00000000 driver_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:322    .text.driver_init:00000104 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:327    .text.GPIO19_Handler:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:333    .text.GPIO19_Handler:00000000 GPIO19_Handler
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:409    .text.GPIO19_Handler:000000a4 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1756   .TRACE:00000170 format.14
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1860   .bss.xTimerMkLongPress:00000000 xTimerMkLongPress
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:417    .text.GPIO20_Handler:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:423    .text.GPIO20_Handler:00000000 GPIO20_Handler
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:499    .text.GPIO20_Handler:000000a4 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1751   .TRACE:00000154 format.13
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1853   .bss.xTimerSkLongPress:00000000 xTimerSkLongPress
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:507    .text.StartPxpMIO:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:513    .text.StartPxpMIO:00000000 StartPxpMIO
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:568    .text.StartPxpMIO:00000064 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1846   .bss.xMPeriodLow:00000000 xMPeriodLow
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1839   .bss.xMPeriodHigh:00000000 xMPeriodHigh
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1832   .bss.gMIoMode:00000000 gMIoMode
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1826   .bss.gMActCnt:00000000 gMActCnt
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1774   .bss.gSBeepflg:00000000 gSBeepflg
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1874   .bss.xTimerPxpMIO:00000000 xTimerPxpMIO
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1780   .bss.gMBeepflg:00000000 gMBeepflg
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:579    .text.vTimerPxpMIOCallback:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:585    .text.vTimerPxpMIOCallback:00000000 vTimerPxpMIOCallback
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:739    .text.vTimerPxpMIOCallback:0000013c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1716   .TRACE:000000b0 format.6
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:754    .text.StopPxpMIO:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:760    .text.StopPxpMIO:00000000 StopPxpMIO
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:799    .text.StopPxpMIO:00000048 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:807    .text.StartPxpSIO:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:813    .text.StartPxpSIO:00000000 StartPxpSIO
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:868    .text.StartPxpSIO:00000064 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1819   .bss.xSPeriodLow:00000000 xSPeriodLow
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1812   .bss.xSPeriodHigh:00000000 xSPeriodHigh
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1805   .bss.gSIoMode:00000000 gSIoMode
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1799   .bss.gSActCnt:00000000 gSActCnt
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1867   .bss.xTimerPxpSIO:00000000 xTimerPxpSIO
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 35
+
+
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:879    .text.vTimerPxpSIOCallback:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:885    .text.vTimerPxpSIOCallback:00000000 vTimerPxpSIOCallback
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1033   .text.vTimerPxpSIOCallback:00000128 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1711   .TRACE:0000009c format.5
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1706   .TRACE:00000088 format.4
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1050   .text.StopPxpSIO:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1056   .text.StopPxpSIO:00000000 StopPxpSIO
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1095   .text.StopPxpSIO:00000048 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1103   .text.Pxp_HandleButtonEvent:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1109   .text.Pxp_HandleButtonEvent:00000000 Pxp_HandleButtonEvent
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1122   .text.Pxp_HandleButtonEvent:00000018 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1129   .text.Pxp_HandleButtonEvent:00000026 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1137   .text.Pxp_HandleButtonEvent:00000032 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1222   .text.Pxp_HandleButtonEvent:000000da $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1320   .text.Pxp_HandleButtonEvent:00000190 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1329   .text.Pxp_HandleButtonEvent:000001b4 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1397   .text.Pxp_HandleButtonEvent:0000024e $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1444   .text.Pxp_HandleButtonEvent:000002a0 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1746   .TRACE:0000013c format.12
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1741   .TRACE:00000124 format.11
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1736   .TRACE:0000010c format.10
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1731   .TRACE:000000f4 format.9
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1726   .TRACE:000000dc format.8
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1457   .text.Pxp_HandleButtonEvent:000002d0 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1522   .text.Pxp_HandleButtonEvent:00000348 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1721   .TRACE:000000c4 format.7
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1528   .rodata.swTimerInit.str1.4:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1541   .text.swTimerInit:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1547   .text.swTimerInit:00000000 swTimerInit
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1630   .text.swTimerInit:000000a0 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1701   .TRACE:00000068 format.3
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1696   .TRACE:00000048 format.2
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1691   .TRACE:00000024 format.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1686   .TRACE:00000000 format.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1649   .text.ChangeConnectionParameter:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1655   .text.ChangeConnectionParameter:00000000 ChangeConnectionParameter
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1680   .text.ChangeConnectionParameter:00000028 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1683   .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1763   .bss.gKeyMStatus:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1769   .bss.gKeySStatus:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1775   .bss.gSBeepflg:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1781   .bss.gMBeepflg:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1787   .bss.keySstatus:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1793   .bss.keyMstatus:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1796   .bss.gSActCnt:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1806   .bss.gSIoMode:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1809   .bss.xSPeriodHigh:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1816   .bss.xSPeriodLow:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1823   .bss.gMActCnt:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1833   .bss.gMIoMode:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1836   .bss.xMPeriodHigh:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1843   .bss.xMPeriodLow:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1850   .bss.xTimerSkLongPress:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1857   .bss.xTimerMkLongPress:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1864   .bss.xTimerPxpSIO:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1871   .bss.xTimerPxpMIO:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1146   .text.Pxp_HandleButtonEvent:0000003b $d
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s 			page 36
+
+
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1146   .text.Pxp_HandleButtonEvent:0000003c $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1231   .text.Pxp_HandleButtonEvent:000000e3 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1231   .text.Pxp_HandleButtonEvent:000000e4 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1406   .text.Pxp_HandleButtonEvent:00000257 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccuPPAME.s:1406   .text.Pxp_HandleButtonEvent:00000258 $t
+
+UNDEFINED SYMBOLS
+GPIO_GetPin
+app_send_msg_to_apptask
+Pinmux_Config
+Pad_Config
+RCC_PeriphClockCmd
+GPIO_StructInit
+GPIO_Init
+GPIO_MaskINTConfig
+GPIO_INTConfig
+NVIC_Init
+log_buffer
+os_timer_start
+GPIO_ClearINTPendingBit
+os_timer_stop
+os_timer_restart
+allowedPxpEnterDlps
+gPxpState
+gMIoState
+gSIoState
+server_send_data
+le_adv_start
+le_adv_stop
+le_disconnect
+ias_client_write_char
+link_mgr_clear_device_list
+le_scan_start
+le_scan_stop
+PXPLINK
+kns_srv_id
+gPowerFlg
+os_timer_create
+le_update_conn_param

@@ -1,0 +1,1131 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"gaps_client.c"
+  16              		.text
+  17              		.section	.text.gaps_client_read_result_cb,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  23              	gaps_client_read_result_cb:
+  24              		@ args = 4, pretend = 0, frame = 24
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+  27 0004 88B0     		sub	sp, sp, #32
+  28 0006 0646     		mov	r6, r0
+  29 0008 0D46     		mov	r5, r1
+  30 000a 1446     		mov	r4, r2
+  31 000c 9846     		mov	r8, r3
+  32 000e C0EBC003 		rsb	r3, r0, r0, lsl #3
+  33 0012 264A     		ldr	r2, .L11
+  34 0014 1768     		ldr	r7, [r2]
+  35 0016 07EB4307 		add	r7, r7, r3, lsl #1
+  36 001a 0123     		movs	r3, #1
+  37 001c 8DF80C30 		strb	r3, [sp, #12]
+  38 0020 ADF81C10 		strh	r1, [sp, #28]	@ movhi
+  39 0024 0091     		str	r1, [sp]
+  40 0026 2346     		mov	r3, r4
+  41 0028 0222     		movs	r2, #2
+  42 002a 2149     		ldr	r1, .L11+4
+  43 002c 2148     		ldr	r0, .L11+8
+  44 002e FFF7FEFF 		bl	log_buffer
+  45 0032 3B89     		ldrh	r3, [r7, #8]
+  46 0034 A342     		cmp	r3, r4
+  47 0036 0ED0     		beq	.L8
+  48 0038 FB88     		ldrh	r3, [r7, #6]
+  49 003a A342     		cmp	r3, r4
+  50 003c 2BD0     		beq	.L9
+  51 003e 7B89     		ldrh	r3, [r7, #10]
+  52 0040 A342     		cmp	r3, r4
+  53 0042 1ED1     		bne	.L1
+  54 0044 0223     		movs	r3, #2
+  55 0046 8DF81030 		strb	r3, [sp, #16]
+  56 004a 95B9     		cbnz	r5, .L3
+  57 004c 0E9B     		ldr	r3, [sp, #56]
+  58 004e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 2
+
+
+  59 0050 8DF81430 		strb	r3, [sp, #20]
+  60 0054 0DE0     		b	.L3
+  61              	.L8:
+  62 0056 0123     		movs	r3, #1
+  63 0058 8DF81030 		strb	r3, [sp, #16]
+  64 005c 4DB9     		cbnz	r5, .L3
+  65 005e B8F1020F 		cmp	r8, #2
+  66 0062 11D1     		bne	.L10
+  67 0064 0E9B     		ldr	r3, [sp, #56]
+  68 0066 5A78     		ldrb	r2, [r3, #1]	@ zero_extendqisi2
+  69 0068 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+  70 006a 03EB0223 		add	r3, r3, r2, lsl #8
+  71 006e ADF81430 		strh	r3, [sp, #20]	@ movhi
+  72              	.L3:
+  73 0072 114B     		ldr	r3, .L11+12
+  74 0074 1B68     		ldr	r3, [r3]
+  75 0076 23B1     		cbz	r3, .L1
+  76 0078 03AA     		add	r2, sp, #12
+  77 007a 3146     		mov	r1, r6
+  78 007c 0F48     		ldr	r0, .L11+16
+  79 007e 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+  80 0080 9847     		blx	r3
+  81              	.L1:
+  82 0082 08B0     		add	sp, sp, #32
+  83              		@ sp needed
+  84 0084 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+  85              	.L10:
+  86 0088 4346     		mov	r3, r8
+  87 008a 0122     		movs	r2, #1
+  88 008c 0C49     		ldr	r1, .L11+20
+  89 008e 0D48     		ldr	r0, .L11+24
+  90 0090 FFF7FEFF 		bl	log_buffer
+  91 0094 F5E7     		b	.L1
+  92              	.L9:
+  93 0096 0023     		movs	r3, #0
+  94 0098 8DF81030 		strb	r3, [sp, #16]
+  95 009c 002D     		cmp	r5, #0
+  96 009e E8D1     		bne	.L3
+  97 00a0 ADF81480 		strh	r8, [sp, #20]	@ movhi
+  98 00a4 0E9B     		ldr	r3, [sp, #56]
+  99 00a6 0693     		str	r3, [sp, #24]
+ 100 00a8 E3E7     		b	.L3
+ 101              	.L12:
+ 102 00aa 00BF     		.align	2
+ 103              	.L11:
+ 104 00ac 00000000 		.word	gaps_table
+ 105 00b0 E8000000 		.word	format.7
+ 106 00b4 02331021 		.word	554709762
+ 107 00b8 00000000 		.word	gaps_client_cb
+ 108 00bc 00000000 		.word	gaps_client
+ 109 00c0 B4000000 		.word	format.6
+ 110 00c4 00331021 		.word	554709760
+ 112              		.section	.text.gaps_client_discover_result_cb,"ax",%progbits
+ 113              		.align	1
+ 114              		.syntax unified
+ 115              		.thumb
+ 116              		.thumb_func
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 3
+
+
+ 118              	gaps_client_discover_result_cb:
+ 119              		@ args = 0, pretend = 0, frame = 0
+ 120              		@ frame_needed = 0, uses_anonymous_args = 0
+ 121 0000 70B5     		push	{r4, r5, r6, lr}
+ 122 0002 0546     		mov	r5, r0
+ 123 0004 0C46     		mov	r4, r1
+ 124 0006 1646     		mov	r6, r2
+ 125 0008 0B46     		mov	r3, r1
+ 126 000a 0122     		movs	r2, #1
+ 127 000c 2A49     		ldr	r1, .L25
+ 128 000e 2B48     		ldr	r0, .L25+4
+ 129 0010 FFF7FEFF 		bl	log_buffer
+ 130 0014 022C     		cmp	r4, #2
+ 131 0016 07D0     		beq	.L14
+ 132 0018 032C     		cmp	r4, #3
+ 133 001a 10D0     		beq	.L15
+ 134 001c 0022     		movs	r2, #0
+ 135 001e 2849     		ldr	r1, .L25+8
+ 136 0020 2848     		ldr	r0, .L25+12
+ 137 0022 FFF7FEFF 		bl	log_buffer
+ 138 0026 09E0     		b	.L13
+ 139              	.L14:
+ 140 0028 C5EBC505 		rsb	r5, r5, r5, lsl #3
+ 141 002c 264B     		ldr	r3, .L25+16
+ 142 002e 1B68     		ldr	r3, [r3]
+ 143 0030 03EB4505 		add	r5, r3, r5, lsl #1
+ 144 0034 3388     		ldrh	r3, [r6]
+ 145 0036 6B80     		strh	r3, [r5, #2]	@ movhi
+ 146 0038 7388     		ldrh	r3, [r6, #2]
+ 147 003a AB80     		strh	r3, [r5, #4]	@ movhi
+ 148              	.L13:
+ 149 003c 70BD     		pop	{r4, r5, r6, pc}
+ 150              	.L15:
+ 151 003e B188     		ldrh	r1, [r6, #4]
+ 152 0040 F388     		ldrh	r3, [r6, #6]
+ 153 0042 42F6A622 		movw	r2, #10918
+ 154 0046 9342     		cmp	r3, r2
+ 155 0048 28D0     		beq	.L18
+ 156 004a 0ED8     		bhi	.L19
+ 157 004c B3F5285F 		cmp	r3, #10752
+ 158 0050 1CD0     		beq	.L20
+ 159 0052 42F60122 		movw	r2, #10753
+ 160 0056 9342     		cmp	r3, r2
+ 161 0058 F0D1     		bne	.L13
+ 162 005a 1B4B     		ldr	r3, .L25+16
+ 163 005c 1B68     		ldr	r3, [r3]
+ 164 005e C5EBC505 		rsb	r5, r5, r5, lsl #3
+ 165 0062 03EB4503 		add	r3, r3, r5, lsl #1
+ 166 0066 1981     		strh	r1, [r3, #8]	@ movhi
+ 167 0068 E8E7     		b	.L13
+ 168              	.L19:
+ 169 006a 42F6C922 		movw	r2, #10953
+ 170 006e 9342     		cmp	r3, r2
+ 171 0070 E4D1     		bne	.L13
+ 172 0072 154B     		ldr	r3, .L25+16
+ 173 0074 1B68     		ldr	r3, [r3]
+ 174 0076 C5EBC505 		rsb	r5, r5, r5, lsl #3
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 4
+
+
+ 175 007a 03EB4503 		add	r3, r3, r5, lsl #1
+ 176 007e 9981     		strh	r1, [r3, #12]	@ movhi
+ 177 0080 0022     		movs	r2, #0
+ 178 0082 1249     		ldr	r1, .L25+20
+ 179 0084 0D48     		ldr	r0, .L25+4
+ 180 0086 FFF7FEFF 		bl	log_buffer
+ 181 008a D7E7     		b	.L13
+ 182              	.L20:
+ 183 008c 0E4B     		ldr	r3, .L25+16
+ 184 008e 1B68     		ldr	r3, [r3]
+ 185 0090 C5EBC505 		rsb	r5, r5, r5, lsl #3
+ 186 0094 03EB4503 		add	r3, r3, r5, lsl #1
+ 187 0098 D980     		strh	r1, [r3, #6]	@ movhi
+ 188 009a CFE7     		b	.L13
+ 189              	.L18:
+ 190 009c 0A4B     		ldr	r3, .L25+16
+ 191 009e 1B68     		ldr	r3, [r3]
+ 192 00a0 C5EBC505 		rsb	r5, r5, r5, lsl #3
+ 193 00a4 03EB4503 		add	r3, r3, r5, lsl #1
+ 194 00a8 5981     		strh	r1, [r3, #10]	@ movhi
+ 195 00aa 0022     		movs	r2, #0
+ 196 00ac 0849     		ldr	r1, .L25+24
+ 197 00ae 0348     		ldr	r0, .L25+4
+ 198 00b0 FFF7FEFF 		bl	log_buffer
+ 199 00b4 C2E7     		b	.L13
+ 200              	.L26:
+ 201 00b6 00BF     		.align	2
+ 202              	.L25:
+ 203 00b8 B0010000 		.word	format.11
+ 204 00bc 02331021 		.word	554709762
+ 205 00c0 20010000 		.word	format.8
+ 206 00c4 00331021 		.word	554709760
+ 207 00c8 00000000 		.word	gaps_table
+ 208 00cc 44010000 		.word	format.9
+ 209 00d0 7C010000 		.word	format.10
+ 211              		.section	.text.gaps_client_disc_cb,"ax",%progbits
+ 212              		.align	1
+ 213              		.syntax unified
+ 214              		.thumb
+ 215              		.thumb_func
+ 217              	gaps_client_disc_cb:
+ 218              		@ args = 0, pretend = 0, frame = 0
+ 219              		@ frame_needed = 0, uses_anonymous_args = 0
+ 220 0000 10B5     		push	{r4, lr}
+ 221 0002 0446     		mov	r4, r0
+ 222 0004 0022     		movs	r2, #0
+ 223 0006 0E49     		ldr	r1, .L32
+ 224 0008 0E48     		ldr	r0, .L32+4
+ 225 000a FFF7FEFF 		bl	log_buffer
+ 226 000e 0E4B     		ldr	r3, .L32+8
+ 227 0010 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 228 0012 A342     		cmp	r3, r4
+ 229 0014 0CD9     		bls	.L31
+ 230 0016 C4EBC404 		rsb	r4, r4, r4, lsl #3
+ 231 001a 0C4B     		ldr	r3, .L32+12
+ 232 001c 1968     		ldr	r1, [r3]
+ 233 001e 01EB4402 		add	r2, r1, r4, lsl #1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 5
+
+
+ 234 0022 0023     		movs	r3, #0
+ 235 0024 41F81430 		str	r3, [r1, r4, lsl #1]	@ unaligned
+ 236 0028 5360     		str	r3, [r2, #4]	@ unaligned
+ 237 002a 9360     		str	r3, [r2, #8]	@ unaligned
+ 238 002c 9381     		strh	r3, [r2, #12]	@ unaligned
+ 239              	.L27:
+ 240 002e 10BD     		pop	{r4, pc}
+ 241              	.L31:
+ 242 0030 2346     		mov	r3, r4
+ 243 0032 0122     		movs	r2, #1
+ 244 0034 0649     		ldr	r1, .L32+16
+ 245 0036 0748     		ldr	r0, .L32+20
+ 246 0038 FFF7FEFF 		bl	log_buffer
+ 247 003c F7E7     		b	.L27
+ 248              	.L33:
+ 249 003e 00BF     		.align	2
+ 250              	.L32:
+ 251 0040 9C000000 		.word	format.5
+ 252 0044 02331021 		.word	554709762
+ 253 0048 00000000 		.word	gaps_link_num
+ 254 004c 00000000 		.word	gaps_table
+ 255 0050 68000000 		.word	format.4
+ 256 0054 00331021 		.word	554709760
+ 258              		.section	.text.gaps_client_discover_state_cb,"ax",%progbits
+ 259              		.align	1
+ 260              		.syntax unified
+ 261              		.thumb
+ 262              		.thumb_func
+ 264              	gaps_client_discover_state_cb:
+ 265              		@ args = 0, pretend = 0, frame = 24
+ 266              		@ frame_needed = 0, uses_anonymous_args = 0
+ 267 0000 30B5     		push	{r4, r5, lr}
+ 268 0002 87B0     		sub	sp, sp, #28
+ 269 0004 0546     		mov	r5, r0
+ 270 0006 0C46     		mov	r4, r1
+ 271 0008 0023     		movs	r3, #0
+ 272 000a 8DF80430 		strb	r3, [sp, #4]
+ 273 000e 0B46     		mov	r3, r1
+ 274 0010 0122     		movs	r2, #1
+ 275 0012 2C49     		ldr	r1, .L43
+ 276 0014 2C48     		ldr	r0, .L43+4
+ 277 0016 FFF7FEFF 		bl	log_buffer
+ 278 001a 062C     		cmp	r4, #6
+ 279 001c 26D0     		beq	.L35
+ 280 001e 0B2C     		cmp	r4, #11
+ 281 0020 3DD0     		beq	.L36
+ 282 0022 022C     		cmp	r4, #2
+ 283 0024 48D1     		bne	.L37
+ 284 0026 C5EBC503 		rsb	r3, r5, r5, lsl #3
+ 285 002a 5C00     		lsls	r4, r3, #1
+ 286 002c 274A     		ldr	r2, .L43+8
+ 287 002e 1268     		ldr	r2, [r2]
+ 288 0030 02EB4303 		add	r3, r2, r3, lsl #1
+ 289 0034 5988     		ldrh	r1, [r3, #2]
+ 290 0036 09B9     		cbnz	r1, .L38
+ 291 0038 9B88     		ldrh	r3, [r3, #4]
+ 292 003a A3B1     		cbz	r3, .L39
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 6
+
+
+ 293              	.L38:
+ 294 003c 0022     		movs	r2, #0
+ 295 003e 2449     		ldr	r1, .L43+12
+ 296 0040 2148     		ldr	r0, .L43+4
+ 297 0042 FFF7FEFF 		bl	log_buffer
+ 298 0046 214B     		ldr	r3, .L43+8
+ 299 0048 1A68     		ldr	r2, [r3]
+ 300 004a 2244     		add	r2, r2, r4
+ 301 004c 9388     		ldrh	r3, [r2, #4]
+ 302 004e 5288     		ldrh	r2, [r2, #2]
+ 303 0050 2049     		ldr	r1, .L43+16
+ 304 0052 0978     		ldrb	r1, [r1]	@ zero_extendqisi2
+ 305 0054 2846     		mov	r0, r5
+ 306 0056 FFF7FEFF 		bl	client_all_char_discovery
+ 307 005a F0B1     		cbz	r0, .L34
+ 308 005c 1B4B     		ldr	r3, .L43+8
+ 309 005e 1B68     		ldr	r3, [r3]
+ 310 0060 0322     		movs	r2, #3
+ 311 0062 1A55     		strb	r2, [r3, r4]
+ 312 0064 09E0     		b	.L41
+ 313              	.L39:
+ 314 0066 0323     		movs	r3, #3
+ 315 0068 1355     		strb	r3, [r2, r4]
+ 316 006a 06E0     		b	.L41
+ 317              	.L35:
+ 318 006c 174B     		ldr	r3, .L43+8
+ 319 006e 1A68     		ldr	r2, [r3]
+ 320 0070 C5EBC503 		rsb	r3, r5, r5, lsl #3
+ 321 0074 0221     		movs	r1, #2
+ 322 0076 02F81310 		strb	r1, [r2, r3, lsl #1]
+ 323              	.L41:
+ 324 007a 174B     		ldr	r3, .L43+20
+ 325 007c 1B68     		ldr	r3, [r3]
+ 326 007e 63B1     		cbz	r3, .L34
+ 327 0080 124A     		ldr	r2, .L43+8
+ 328 0082 1268     		ldr	r2, [r2]
+ 329 0084 C5EBC501 		rsb	r1, r5, r5, lsl #3
+ 330 0088 12F81120 		ldrb	r2, [r2, r1, lsl #1]	@ zero_extendqisi2
+ 331 008c 8DF80820 		strb	r2, [sp, #8]
+ 332 0090 01AA     		add	r2, sp, #4
+ 333 0092 2946     		mov	r1, r5
+ 334 0094 0F48     		ldr	r0, .L43+16
+ 335 0096 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 336 0098 9847     		blx	r3
+ 337              	.L34:
+ 338 009a 07B0     		add	sp, sp, #28
+ 339              		@ sp needed
+ 340 009c 30BD     		pop	{r4, r5, pc}
+ 341              	.L36:
+ 342 009e 0022     		movs	r2, #0
+ 343 00a0 0E49     		ldr	r1, .L43+24
+ 344 00a2 0F48     		ldr	r0, .L43+28
+ 345 00a4 FFF7FEFF 		bl	log_buffer
+ 346 00a8 084B     		ldr	r3, .L43+8
+ 347 00aa 1A68     		ldr	r2, [r3]
+ 348 00ac C5EBC503 		rsb	r3, r5, r5, lsl #3
+ 349 00b0 0321     		movs	r1, #3
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 7
+
+
+ 350 00b2 02F81310 		strb	r1, [r2, r3, lsl #1]
+ 351 00b6 E0E7     		b	.L41
+ 352              	.L37:
+ 353 00b8 0022     		movs	r2, #0
+ 354 00ba 0A49     		ldr	r1, .L43+32
+ 355 00bc 0848     		ldr	r0, .L43+28
+ 356 00be FFF7FEFF 		bl	log_buffer
+ 357 00c2 EAE7     		b	.L34
+ 358              	.L44:
+ 359              		.align	2
+ 360              	.L43:
+ 361 00c4 18020000 		.word	format.14
+ 362 00c8 02331021 		.word	554709762
+ 363 00cc 00000000 		.word	gaps_table
+ 364 00d0 50020000 		.word	format.15
+ 365 00d4 00000000 		.word	gaps_client
+ 366 00d8 00000000 		.word	gaps_client_cb
+ 367 00dc 00020000 		.word	format.13
+ 368 00e0 00331021 		.word	554709760
+ 369 00e4 E4010000 		.word	format.12
+ 371              		.section	.text.gaps_start_discovery,"ax",%progbits
+ 372              		.align	1
+ 373              		.global	gaps_start_discovery
+ 374              		.syntax unified
+ 375              		.thumb
+ 376              		.thumb_func
+ 378              	gaps_start_discovery:
+ 379              		@ args = 0, pretend = 0, frame = 0
+ 380              		@ frame_needed = 0, uses_anonymous_args = 0
+ 381 0000 10B5     		push	{r4, lr}
+ 382 0002 0446     		mov	r4, r0
+ 383 0004 0022     		movs	r2, #0
+ 384 0006 1649     		ldr	r1, .L50
+ 385 0008 1648     		ldr	r0, .L50+4
+ 386 000a FFF7FEFF 		bl	log_buffer
+ 387 000e 164B     		ldr	r3, .L50+8
+ 388 0010 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 389 0012 A342     		cmp	r3, r4
+ 390 0014 1BD9     		bls	.L49
+ 391 0016 C4EBC400 		rsb	r0, r4, r4, lsl #3
+ 392 001a 144B     		ldr	r3, .L50+12
+ 393 001c 1968     		ldr	r1, [r3]
+ 394 001e 01EB4002 		add	r2, r1, r0, lsl #1
+ 395 0022 0023     		movs	r3, #0
+ 396 0024 C2F80130 		str	r3, [r2, #1]	@ unaligned
+ 397 0028 C2F80530 		str	r3, [r2, #5]	@ unaligned
+ 398 002c C2F80930 		str	r3, [r2, #9]	@ unaligned
+ 399 0030 5373     		strb	r3, [r2, #13]
+ 400 0032 0123     		movs	r3, #1
+ 401 0034 01F81030 		strb	r3, [r1, r0, lsl #1]
+ 402 0038 4FF4C052 		mov	r2, #6144
+ 403 003c 0C4B     		ldr	r3, .L50+16
+ 404 003e 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 405 0040 2046     		mov	r0, r4
+ 406 0042 FFF7FEFF 		bl	client_by_uuid_srv_discovery
+ 407 0046 B0FA80F0 		clz	r0, r0
+ 408 004a 4009     		lsrs	r0, r0, #5
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 8
+
+
+ 409              	.L47:
+ 410 004c 10BD     		pop	{r4, pc}
+ 411              	.L49:
+ 412 004e 2346     		mov	r3, r4
+ 413 0050 0122     		movs	r2, #1
+ 414 0052 0849     		ldr	r1, .L50+20
+ 415 0054 0848     		ldr	r0, .L50+24
+ 416 0056 FFF7FEFF 		bl	log_buffer
+ 417 005a 0020     		movs	r0, #0
+ 418 005c F6E7     		b	.L47
+ 419              	.L51:
+ 420 005e 00BF     		.align	2
+ 421              	.L50:
+ 422 0060 A8040000 		.word	format.28
+ 423 0064 02331021 		.word	554709762
+ 424 0068 00000000 		.word	gaps_link_num
+ 425 006c 00000000 		.word	gaps_table
+ 426 0070 00000000 		.word	gaps_client
+ 427 0074 74040000 		.word	format.27
+ 428 0078 00331021 		.word	554709760
+ 430              		.section	.text.gaps_read,"ax",%progbits
+ 431              		.align	1
+ 432              		.global	gaps_read
+ 433              		.syntax unified
+ 434              		.thumb
+ 435              		.thumb_func
+ 437              	gaps_read:
+ 438              		@ args = 0, pretend = 0, frame = 0
+ 439              		@ frame_needed = 0, uses_anonymous_args = 0
+ 440 0000 70B5     		push	{r4, r5, r6, lr}
+ 441 0002 0446     		mov	r4, r0
+ 442 0004 1C4B     		ldr	r3, .L63
+ 443 0006 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 444 0008 8342     		cmp	r3, r0
+ 445 000a 20D9     		bls	.L62
+ 446 000c 0D46     		mov	r5, r1
+ 447 000e C0EBC003 		rsb	r3, r0, r0, lsl #3
+ 448 0012 1A4A     		ldr	r2, .L63+4
+ 449 0014 1668     		ldr	r6, [r2]
+ 450 0016 06EB4306 		add	r6, r6, r3, lsl #1
+ 451 001a 0B46     		mov	r3, r1
+ 452 001c 0122     		movs	r2, #1
+ 453 001e 1849     		ldr	r1, .L63+8
+ 454 0020 1848     		ldr	r0, .L63+12
+ 455 0022 FFF7FEFF 		bl	log_buffer
+ 456 0026 012D     		cmp	r5, #1
+ 457 0028 19D0     		beq	.L55
+ 458 002a 022D     		cmp	r5, #2
+ 459 002c 1BD0     		beq	.L56
+ 460 002e F5B9     		cbnz	r5, .L59
+ 461 0030 F288     		ldrh	r2, [r6, #6]
+ 462 0032 2AB1     		cbz	r2, .L58
+ 463              	.L57:
+ 464 0034 144B     		ldr	r3, .L63+16
+ 465 0036 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 466 0038 2046     		mov	r0, r4
+ 467 003a FFF7FEFF 		bl	client_attr_read
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 9
+
+
+ 468 003e C0B1     		cbz	r0, .L60
+ 469              	.L58:
+ 470 0040 0022     		movs	r2, #0
+ 471 0042 1249     		ldr	r1, .L63+20
+ 472 0044 1248     		ldr	r0, .L63+24
+ 473 0046 FFF7FEFF 		bl	log_buffer
+ 474 004a 0020     		movs	r0, #0
+ 475              	.L54:
+ 476 004c 70BD     		pop	{r4, r5, r6, pc}
+ 477              	.L62:
+ 478 004e 0346     		mov	r3, r0
+ 479 0050 0122     		movs	r2, #1
+ 480 0052 1049     		ldr	r1, .L63+28
+ 481 0054 1048     		ldr	r0, .L63+32
+ 482 0056 FFF7FEFF 		bl	log_buffer
+ 483 005a 0020     		movs	r0, #0
+ 484 005c F6E7     		b	.L54
+ 485              	.L55:
+ 486 005e 3289     		ldrh	r2, [r6, #8]
+ 487 0060 002A     		cmp	r2, #0
+ 488 0062 E7D1     		bne	.L57
+ 489 0064 ECE7     		b	.L58
+ 490              	.L56:
+ 491 0066 7289     		ldrh	r2, [r6, #10]
+ 492 0068 002A     		cmp	r2, #0
+ 493 006a E9D0     		beq	.L58
+ 494 006c E2E7     		b	.L57
+ 495              	.L59:
+ 496 006e 0020     		movs	r0, #0
+ 497 0070 ECE7     		b	.L54
+ 498              	.L60:
+ 499 0072 0120     		movs	r0, #1
+ 500 0074 EAE7     		b	.L54
+ 501              	.L64:
+ 502 0076 00BF     		.align	2
+ 503              	.L63:
+ 504 0078 00000000 		.word	gaps_link_num
+ 505 007c 00000000 		.word	gaps_table
+ 506 0080 30040000 		.word	format.25
+ 507 0084 02331021 		.word	554709762
+ 508 0088 00000000 		.word	gaps_client
+ 509 008c 04040000 		.word	format.24
+ 510 0090 01331021 		.word	554709761
+ 511 0094 4C040000 		.word	format.26
+ 512 0098 00331021 		.word	554709760
+ 514              		.section	.text.gaps_get_hdl_cache,"ax",%progbits
+ 515              		.align	1
+ 516              		.global	gaps_get_hdl_cache
+ 517              		.syntax unified
+ 518              		.thumb
+ 519              		.thumb_func
+ 521              	gaps_get_hdl_cache:
+ 522              		@ args = 0, pretend = 0, frame = 0
+ 523              		@ frame_needed = 0, uses_anonymous_args = 0
+ 524 0000 08B5     		push	{r3, lr}
+ 525 0002 194B     		ldr	r3, .L73
+ 526 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 10
+
+
+ 527 0006 8342     		cmp	r3, r0
+ 528 0008 13D9     		bls	.L71
+ 529 000a C0EBC000 		rsb	r0, r0, r0, lsl #3
+ 530 000e 174B     		ldr	r3, .L73+4
+ 531 0010 1B68     		ldr	r3, [r3]
+ 532 0012 03EB400C 		add	ip, r3, r0, lsl #1
+ 533 0016 13F81030 		ldrb	r3, [r3, r0, lsl #1]	@ zero_extendqisi2
+ 534 001a 022B     		cmp	r3, #2
+ 535 001c 11D1     		bne	.L72
+ 536 001e 0C2A     		cmp	r2, #12
+ 537 0020 16D0     		beq	.L69
+ 538 0022 1346     		mov	r3, r2
+ 539 0024 0122     		movs	r2, #1
+ 540 0026 1249     		ldr	r1, .L73+8
+ 541 0028 1248     		ldr	r0, .L73+12
+ 542 002a FFF7FEFF 		bl	log_buffer
+ 543 002e 0020     		movs	r0, #0
+ 544              	.L67:
+ 545 0030 08BD     		pop	{r3, pc}
+ 546              	.L71:
+ 547 0032 0346     		mov	r3, r0
+ 548 0034 0122     		movs	r2, #1
+ 549 0036 1049     		ldr	r1, .L73+16
+ 550 0038 0E48     		ldr	r0, .L73+12
+ 551 003a FFF7FEFF 		bl	log_buffer
+ 552 003e 0020     		movs	r0, #0
+ 553 0040 F6E7     		b	.L67
+ 554              	.L72:
+ 555 0042 0122     		movs	r2, #1
+ 556 0044 0D49     		ldr	r1, .L73+20
+ 557 0046 0B48     		ldr	r0, .L73+12
+ 558 0048 FFF7FEFF 		bl	log_buffer
+ 559 004c 0020     		movs	r0, #0
+ 560 004e EFE7     		b	.L67
+ 561              	.L69:
+ 562 0050 DCF80200 		ldr	r0, [ip, #2]	@ unaligned
+ 563 0054 DCF80620 		ldr	r2, [ip, #6]	@ unaligned
+ 564 0058 DCF80A30 		ldr	r3, [ip, #10]	@ unaligned
+ 565 005c 0860     		str	r0, [r1]	@ unaligned
+ 566 005e 4A60     		str	r2, [r1, #4]	@ unaligned
+ 567 0060 8B60     		str	r3, [r1, #8]	@ unaligned
+ 568 0062 0120     		movs	r0, #1
+ 569 0064 E4E7     		b	.L67
+ 570              	.L74:
+ 571 0066 00BF     		.align	2
+ 572              	.L73:
+ 573 0068 00000000 		.word	gaps_link_num
+ 574 006c 00000000 		.word	gaps_table
+ 575 0070 70030000 		.word	format.21
+ 576 0074 00331021 		.word	554709760
+ 577 0078 D0030000 		.word	format.23
+ 578 007c A0030000 		.word	format.22
+ 580              		.section	.text.gaps_set_hdl_cache,"ax",%progbits
+ 581              		.align	1
+ 582              		.global	gaps_set_hdl_cache
+ 583              		.syntax unified
+ 584              		.thumb
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 11
+
+
+ 585              		.thumb_func
+ 587              	gaps_set_hdl_cache:
+ 588              		@ args = 0, pretend = 0, frame = 0
+ 589              		@ frame_needed = 0, uses_anonymous_args = 0
+ 590 0000 10B5     		push	{r4, lr}
+ 591 0002 1B4B     		ldr	r3, .L83
+ 592 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 593 0006 8342     		cmp	r3, r0
+ 594 0008 14D9     		bls	.L81
+ 595 000a C0EBC000 		rsb	r0, r0, r0, lsl #3
+ 596 000e 4FEA400E 		lsl	lr, r0, #1
+ 597 0012 184B     		ldr	r3, .L83+4
+ 598 0014 1C68     		ldr	r4, [r3]
+ 599 0016 04EB400C 		add	ip, r4, r0, lsl #1
+ 600 001a 14F81030 		ldrb	r3, [r4, r0, lsl #1]	@ zero_extendqisi2
+ 601 001e 8BB9     		cbnz	r3, .L82
+ 602 0020 0C2A     		cmp	r2, #12
+ 603 0022 16D0     		beq	.L79
+ 604 0024 1346     		mov	r3, r2
+ 605 0026 0122     		movs	r2, #1
+ 606 0028 1349     		ldr	r1, .L83+8
+ 607 002a 1448     		ldr	r0, .L83+12
+ 608 002c FFF7FEFF 		bl	log_buffer
+ 609 0030 0020     		movs	r0, #0
+ 610              	.L77:
+ 611 0032 10BD     		pop	{r4, pc}
+ 612              	.L81:
+ 613 0034 0346     		mov	r3, r0
+ 614 0036 0122     		movs	r2, #1
+ 615 0038 1149     		ldr	r1, .L83+16
+ 616 003a 1048     		ldr	r0, .L83+12
+ 617 003c FFF7FEFF 		bl	log_buffer
+ 618 0040 0020     		movs	r0, #0
+ 619 0042 F6E7     		b	.L77
+ 620              	.L82:
+ 621 0044 0122     		movs	r2, #1
+ 622 0046 0F49     		ldr	r1, .L83+20
+ 623 0048 0C48     		ldr	r0, .L83+12
+ 624 004a FFF7FEFF 		bl	log_buffer
+ 625 004e 0020     		movs	r0, #0
+ 626 0050 EFE7     		b	.L77
+ 627              	.L79:
+ 628 0052 0868     		ldr	r0, [r1]	@ unaligned
+ 629 0054 4A68     		ldr	r2, [r1, #4]	@ unaligned
+ 630 0056 8B68     		ldr	r3, [r1, #8]	@ unaligned
+ 631 0058 CCF80200 		str	r0, [ip, #2]	@ unaligned
+ 632 005c CCF80620 		str	r2, [ip, #6]	@ unaligned
+ 633 0060 CCF80A30 		str	r3, [ip, #10]	@ unaligned
+ 634 0064 0223     		movs	r3, #2
+ 635 0066 04F80E30 		strb	r3, [r4, lr]
+ 636 006a 0120     		movs	r0, #1
+ 637 006c E1E7     		b	.L77
+ 638              	.L84:
+ 639 006e 00BF     		.align	2
+ 640              	.L83:
+ 641 0070 00000000 		.word	gaps_link_num
+ 642 0074 00000000 		.word	gaps_table
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 12
+
+
+ 643 0078 DC020000 		.word	format.18
+ 644 007c 00331021 		.word	554709760
+ 645 0080 3C030000 		.word	format.20
+ 646 0084 0C030000 		.word	format.19
+ 648              		.section	.text.gaps_check_resolvable_private_addr_only_char,"ax",%progbits
+ 649              		.align	1
+ 650              		.global	gaps_check_resolvable_private_addr_only_char
+ 651              		.syntax unified
+ 652              		.thumb
+ 653              		.thumb_func
+ 655              	gaps_check_resolvable_private_addr_only_char:
+ 656              		@ args = 0, pretend = 0, frame = 0
+ 657              		@ frame_needed = 0, uses_anonymous_args = 0
+ 658 0000 08B5     		push	{r3, lr}
+ 659 0002 124B     		ldr	r3, .L93
+ 660 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 661 0006 8342     		cmp	r3, r0
+ 662 0008 0ED9     		bls	.L91
+ 663 000a C0EBC000 		rsb	r0, r0, r0, lsl #3
+ 664 000e 104B     		ldr	r3, .L93+4
+ 665 0010 1B68     		ldr	r3, [r3]
+ 666 0012 03EB4002 		add	r2, r3, r0, lsl #1
+ 667 0016 13F81030 		ldrb	r3, [r3, r0, lsl #1]	@ zero_extendqisi2
+ 668 001a 022B     		cmp	r3, #2
+ 669 001c 0CD1     		bne	.L92
+ 670 001e 9389     		ldrh	r3, [r2, #12]
+ 671 0020 8BB9     		cbnz	r3, .L89
+ 672 0022 0B70     		strb	r3, [r1]
+ 673 0024 0120     		movs	r0, #1
+ 674              	.L87:
+ 675 0026 08BD     		pop	{r3, pc}
+ 676              	.L91:
+ 677 0028 0346     		mov	r3, r0
+ 678 002a 0122     		movs	r2, #1
+ 679 002c 0949     		ldr	r1, .L93+8
+ 680 002e 0A48     		ldr	r0, .L93+12
+ 681 0030 FFF7FEFF 		bl	log_buffer
+ 682 0034 0020     		movs	r0, #0
+ 683 0036 F6E7     		b	.L87
+ 684              	.L92:
+ 685 0038 0122     		movs	r2, #1
+ 686 003a 0849     		ldr	r1, .L93+16
+ 687 003c 0648     		ldr	r0, .L93+12
+ 688 003e FFF7FEFF 		bl	log_buffer
+ 689 0042 0020     		movs	r0, #0
+ 690 0044 EFE7     		b	.L87
+ 691              	.L89:
+ 692 0046 0120     		movs	r0, #1
+ 693 0048 0870     		strb	r0, [r1]
+ 694 004a ECE7     		b	.L87
+ 695              	.L94:
+ 696              		.align	2
+ 697              	.L93:
+ 698 004c 00000000 		.word	gaps_link_num
+ 699 0050 00000000 		.word	gaps_table
+ 700 0054 A8020000 		.word	format.17
+ 701 0058 00331021 		.word	554709760
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 13
+
+
+ 702 005c 78020000 		.word	format.16
+ 704              		.section	.text.gaps_add_client,"ax",%progbits
+ 705              		.align	1
+ 706              		.global	gaps_add_client
+ 707              		.syntax unified
+ 708              		.thumb
+ 709              		.thumb_func
+ 711              	gaps_add_client:
+ 712              		@ args = 0, pretend = 0, frame = 0
+ 713              		@ frame_needed = 0, uses_anonymous_args = 0
+ 714 0000 70B5     		push	{r4, r5, r6, lr}
+ 715 0002 0C46     		mov	r4, r1
+ 716 0004 0429     		cmp	r1, #4
+ 717 0006 1ED8     		bhi	.L100
+ 718 0008 0546     		mov	r5, r0
+ 719 000a 1849     		ldr	r1, .L102
+ 720 000c 1848     		ldr	r0, .L102+4
+ 721 000e FFF7FEFF 		bl	client_register_spec_client_cb
+ 722 0012 00B3     		cbz	r0, .L101
+ 723 0014 164E     		ldr	r6, .L102+4
+ 724 0016 3378     		ldrb	r3, [r6]	@ zero_extendqisi2
+ 725 0018 0122     		movs	r2, #1
+ 726 001a 1649     		ldr	r1, .L102+8
+ 727 001c 1648     		ldr	r0, .L102+12
+ 728 001e FFF7FEFF 		bl	log_buffer
+ 729 0022 164B     		ldr	r3, .L102+16
+ 730 0024 1D60     		str	r5, [r3]
+ 731 0026 164B     		ldr	r3, .L102+20
+ 732 0028 1C70     		strb	r4, [r3]
+ 733 002a C4EBC401 		rsb	r1, r4, r4, lsl #3
+ 734 002e 4900     		lsls	r1, r1, #1
+ 735 0030 89B2     		uxth	r1, r1
+ 736 0032 4FF4F873 		mov	r3, #496
+ 737 0036 134A     		ldr	r2, .L102+24
+ 738 0038 0020     		movs	r0, #0
+ 739 003a FFF7FEFF 		bl	os_mem_zalloc_intern
+ 740 003e 124B     		ldr	r3, .L102+28
+ 741 0040 1860     		str	r0, [r3]
+ 742 0042 3078     		ldrb	r0, [r6]	@ zero_extendqisi2
+ 743              	.L97:
+ 744 0044 70BD     		pop	{r4, r5, r6, pc}
+ 745              	.L100:
+ 746 0046 0B46     		mov	r3, r1
+ 747 0048 0122     		movs	r2, #1
+ 748 004a 1049     		ldr	r1, .L102+32
+ 749 004c 1048     		ldr	r0, .L102+36
+ 750 004e FFF7FEFF 		bl	log_buffer
+ 751 0052 FF20     		movs	r0, #255
+ 752 0054 F6E7     		b	.L97
+ 753              	.L101:
+ 754 0056 064C     		ldr	r4, .L102+4
+ 755 0058 FF23     		movs	r3, #255
+ 756 005a 2370     		strb	r3, [r4]
+ 757 005c 0022     		movs	r2, #0
+ 758 005e 0D49     		ldr	r1, .L102+40
+ 759 0060 0B48     		ldr	r0, .L102+36
+ 760 0062 FFF7FEFF 		bl	log_buffer
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 14
+
+
+ 761 0066 2078     		ldrb	r0, [r4]	@ zero_extendqisi2
+ 762 0068 ECE7     		b	.L97
+ 763              	.L103:
+ 764 006a 00BF     		.align	2
+ 765              	.L102:
+ 766 006c 00000000 		.word	gaps_client_cbs
+ 767 0070 00000000 		.word	gaps_client
+ 768 0074 00000000 		.word	format.1
+ 769 0078 02331021 		.word	554709762
+ 770 007c 00000000 		.word	gaps_client_cb
+ 771 0080 00000000 		.word	gaps_link_num
+ 772 0084 00000000 		.word	__func__.0
+ 773 0088 00000000 		.word	gaps_table
+ 774 008c 40000000 		.word	format.3
+ 775 0090 00331021 		.word	554709760
+ 776 0094 24000000 		.word	format.2
+ 778              		.section	.rodata.__func__.0,"a"
+ 779              		.align	2
+ 782              	__func__.0:
+ 783 0000 67617073 		.ascii	"gaps_add_client\000"
+ 783      5F616464 
+ 783      5F636C69 
+ 783      656E7400 
+ 784              		.section	.TRACE,"a"
+ 785              		.align	2
+ 788              	format.1:
+ 789 0000 212A2A67 		.ascii	"!**gaps_add_client: client ID = %d\000"
+ 789      6170735F 
+ 789      6164645F 
+ 789      636C6965 
+ 789      6E743A20 
+ 790 0023 00       		.align	2
+ 793              	format.2:
+ 794 0024 21212167 		.ascii	"!!!gaps_add_client Fail !!!\000"
+ 794      6170735F 
+ 794      6164645F 
+ 794      636C6965 
+ 794      6E742046 
+ 795              		.align	2
+ 798              	format.3:
+ 799 0040 21212167 		.ascii	"!!!gaps_add_client: invalid link_num %d\000"
+ 799      6170735F 
+ 799      6164645F 
+ 799      636C6965 
+ 799      6E743A20 
+ 800              		.global	gaps_client_cbs
+ 801              		.section	.rodata.gaps_client_cbs,"a"
+ 802              		.align	2
+ 805              	gaps_client_cbs:
+ 806 0000 00000000 		.word	gaps_client_discover_state_cb
+ 807 0004 00000000 		.word	gaps_client_discover_result_cb
+ 808 0008 00000000 		.word	gaps_client_read_result_cb
+ 809 000c 00000000 		.word	0
+ 810 0010 00000000 		.word	0
+ 811 0014 00000000 		.word	gaps_client_disc_cb
+ 812              		.section	.TRACE
+ 813              		.align	2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 15
+
+
+ 816              	format.4:
+ 817 0068 21212167 		.ascii	"!!!gaps_client_disc_cb: failed invalid conn_id %d\000"
+ 817      6170735F 
+ 817      636C6965 
+ 817      6E745F64 
+ 817      6973635F 
+ 818 009a 0000     		.align	2
+ 821              	format.5:
+ 822 009c 212A2A67 		.ascii	"!**gap_client_disc_cb.\000"
+ 822      61705F63 
+ 822      6C69656E 
+ 822      745F6469 
+ 822      73635F63 
+ 823 00b3 00       		.align	2
+ 826              	format.6:
+ 827 00b4 21212167 		.ascii	"!!!gaps_client_read_result_cb: invalid cccd len %d\000"
+ 827      6170735F 
+ 827      636C6965 
+ 827      6E745F72 
+ 827      6561645F 
+ 828 00e7 00       		.align	2
+ 831              	format.7:
+ 832 00e8 212A2A67 		.ascii	"!**gap_client_read_result_cb: handle 0x%x, cause 0x"
+ 832      61705F63 
+ 832      6C69656E 
+ 832      745F7265 
+ 832      61645F72 
+ 833 011b 257800   		.ascii	"%x\000"
+ 834 011e 0000     		.align	2
+ 837              	format.8:
+ 838 0120 21212149 		.ascii	"!!!Invalid Discovery Result Type!\000"
+ 838      6E76616C 
+ 838      69642044 
+ 838      6973636F 
+ 838      76657279 
+ 839 0142 0000     		.align	2
+ 842              	format.9:
+ 843 0144 212A2A47 		.ascii	"!**GATT_UUID_CHAR_RESOLVABLE_PRIVATE_ADDRESS_ONLY f"
+ 843      4154545F 
+ 843      55554944 
+ 843      5F434841 
+ 843      525F5245 
+ 844 0177 6F756E64 		.ascii	"ound\000"
+ 844      00
+ 845              		.align	2
+ 848              	format.10:
+ 849 017c 212A2A47 		.ascii	"!**GATT_UUID_CHAR_CENTRAL_ADDRESS_RESOLUTION found\000"
+ 849      4154545F 
+ 849      55554944 
+ 849      5F434841 
+ 849      525F4345 
+ 850 01af 00       		.align	2
+ 853              	format.11:
+ 854 01b0 212A2A67 		.ascii	"!**gap_client_discover_result_cb: result_type = %d\000"
+ 854      61705F63 
+ 854      6C69656E 
+ 854      745F6469 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 16
+
+
+ 854      73636F76 
+ 855 01e3 00       		.align	2
+ 858              	format.12:
+ 859 01e4 21212149 		.ascii	"!!!Invalid Discovery State!\000"
+ 859      6E76616C 
+ 859      69642044 
+ 859      6973636F 
+ 859      76657279 
+ 860              		.align	2
+ 863              	format.13:
+ 864 0200 21212144 		.ascii	"!!!DISC_STATE_FAILED\000"
+ 864      4953435F 
+ 864      53544154 
+ 864      455F4641 
+ 864      494C4544 
+ 865 0215 000000   		.align	2
+ 868              	format.14:
+ 869 0218 212A2A67 		.ascii	"!**gaps_client_discover_state_cb: discovery_state %"
+ 869      6170735F 
+ 869      636C6965 
+ 869      6E745F64 
+ 869      6973636F 
+ 870 024b 6400     		.ascii	"d\000"
+ 871 024d 000000   		.align	2
+ 874              	format.15:
+ 875 0250 212A2A67 		.ascii	"!**gap_client_start_gap_char_discovery\000"
+ 875      61705F63 
+ 875      6C69656E 
+ 875      745F7374 
+ 875      6172745F 
+ 876 0277 00       		.align	2
+ 879              	format.16:
+ 880 0278 21212167 		.ascii	"!!!gaps_get_hdl_cache: failed invalid state %d\000"
+ 880      6170735F 
+ 880      6765745F 
+ 880      68646C5F 
+ 880      63616368 
+ 881 02a7 00       		.align	2
+ 884              	format.17:
+ 885 02a8 21212167 		.ascii	"!!!gaps_get_hdl_cache: failed invalid conn_id %d\000"
+ 885      6170735F 
+ 885      6765745F 
+ 885      68646C5F 
+ 885      63616368 
+ 886 02d9 000000   		.align	2
+ 889              	format.18:
+ 890 02dc 21212167 		.ascii	"!!!gaps_set_hdl_cache: failed invalid len %d\000"
+ 890      6170735F 
+ 890      7365745F 
+ 890      68646C5F 
+ 890      63616368 
+ 891 0309 000000   		.align	2
+ 894              	format.19:
+ 895 030c 21212167 		.ascii	"!!!gaps_set_hdl_cache: failed invalid state %d\000"
+ 895      6170735F 
+ 895      7365745F 
+ 895      68646C5F 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 17
+
+
+ 895      63616368 
+ 896 033b 00       		.align	2
+ 899              	format.20:
+ 900 033c 21212167 		.ascii	"!!!gaps_set_hdl_cache: failed invalid conn_id %d\000"
+ 900      6170735F 
+ 900      7365745F 
+ 900      68646C5F 
+ 900      63616368 
+ 901 036d 000000   		.align	2
+ 904              	format.21:
+ 905 0370 21212167 		.ascii	"!!!gaps_get_hdl_cache: failed invalid len %d\000"
+ 905      6170735F 
+ 905      6765745F 
+ 905      68646C5F 
+ 905      63616368 
+ 906 039d 000000   		.align	2
+ 909              	format.22:
+ 910 03a0 21212167 		.ascii	"!!!gaps_get_hdl_cache: failed invalid state %d\000"
+ 910      6170735F 
+ 910      6765745F 
+ 910      68646C5F 
+ 910      63616368 
+ 911 03cf 00       		.align	2
+ 914              	format.23:
+ 915 03d0 21212167 		.ascii	"!!!gaps_get_hdl_cache: failed invalid conn_id %d\000"
+ 915      6170735F 
+ 915      6765745F 
+ 915      68646C5F 
+ 915      63616368 
+ 916 0401 000000   		.align	2
+ 919              	format.24:
+ 920 0404 21212A67 		.ascii	"!!*gaps_read: Request fail! Please check!\000"
+ 920      6170735F 
+ 920      72656164 
+ 920      3A205265 
+ 920      71756573 
+ 921 042e 0000     		.align	2
+ 924              	format.25:
+ 925 0430 212A2A67 		.ascii	"!**gaps_read: charType = %d\000"
+ 925      6170735F 
+ 925      72656164 
+ 925      3A206368 
+ 925      61725479 
+ 926              		.align	2
+ 929              	format.26:
+ 930 044c 21212167 		.ascii	"!!!gaps_read: failed invalid conn_id %d\000"
+ 930      6170735F 
+ 930      72656164 
+ 930      3A206661 
+ 930      696C6564 
+ 931              		.align	2
+ 934              	format.27:
+ 935 0474 21212167 		.ascii	"!!!gaps_start_discovery: failed invalid conn_id %d\000"
+ 935      6170735F 
+ 935      73746172 
+ 935      745F6469 
+ 935      73636F76 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 18
+
+
+ 936 04a7 00       		.align	2
+ 939              	format.28:
+ 940 04a8 212A2A67 		.ascii	"!**gaps_start_discovery\000"
+ 940      6170735F 
+ 940      73746172 
+ 940      745F6469 
+ 940      73636F76 
+ 941              		.section	.bss.gaps_client_cb,"aw",%nobits
+ 942              		.align	2
+ 945              	gaps_client_cb:
+ 946 0000 00000000 		.space	4
+ 947              		.section	.data.gaps_client,"aw"
+ 950              	gaps_client:
+ 951 0000 FF       		.byte	-1
+ 952              		.section	.bss.gaps_link_num,"aw",%nobits
+ 955              	gaps_link_num:
+ 956 0000 00       		.space	1
+ 957              		.section	.bss.gaps_table,"aw",%nobits
+ 958              		.align	2
+ 961              	gaps_table:
+ 962 0000 00000000 		.space	4
+ 963              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 19
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 gaps_client.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:18     .text.gaps_client_read_result_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:23     .text.gaps_client_read_result_cb:00000000 gaps_client_read_result_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:104    .text.gaps_client_read_result_cb:000000ac $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:961    .bss.gaps_table:00000000 gaps_table
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:831    .TRACE:000000e8 format.7
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:945    .bss.gaps_client_cb:00000000 gaps_client_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:950    .data.gaps_client:00000000 gaps_client
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:826    .TRACE:000000b4 format.6
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:113    .text.gaps_client_discover_result_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:118    .text.gaps_client_discover_result_cb:00000000 gaps_client_discover_result_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:203    .text.gaps_client_discover_result_cb:000000b8 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:853    .TRACE:000001b0 format.11
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:837    .TRACE:00000120 format.8
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:842    .TRACE:00000144 format.9
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:848    .TRACE:0000017c format.10
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:212    .text.gaps_client_disc_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:217    .text.gaps_client_disc_cb:00000000 gaps_client_disc_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:251    .text.gaps_client_disc_cb:00000040 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:821    .TRACE:0000009c format.5
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:955    .bss.gaps_link_num:00000000 gaps_link_num
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:816    .TRACE:00000068 format.4
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:259    .text.gaps_client_discover_state_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:264    .text.gaps_client_discover_state_cb:00000000 gaps_client_discover_state_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:361    .text.gaps_client_discover_state_cb:000000c4 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:868    .TRACE:00000218 format.14
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:874    .TRACE:00000250 format.15
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:863    .TRACE:00000200 format.13
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:858    .TRACE:000001e4 format.12
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:372    .text.gaps_start_discovery:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:378    .text.gaps_start_discovery:00000000 gaps_start_discovery
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:422    .text.gaps_start_discovery:00000060 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:939    .TRACE:000004a8 format.28
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:934    .TRACE:00000474 format.27
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:431    .text.gaps_read:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:437    .text.gaps_read:00000000 gaps_read
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:504    .text.gaps_read:00000078 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:924    .TRACE:00000430 format.25
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:919    .TRACE:00000404 format.24
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:929    .TRACE:0000044c format.26
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:515    .text.gaps_get_hdl_cache:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:521    .text.gaps_get_hdl_cache:00000000 gaps_get_hdl_cache
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:573    .text.gaps_get_hdl_cache:00000068 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:904    .TRACE:00000370 format.21
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:914    .TRACE:000003d0 format.23
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:909    .TRACE:000003a0 format.22
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:581    .text.gaps_set_hdl_cache:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:587    .text.gaps_set_hdl_cache:00000000 gaps_set_hdl_cache
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:641    .text.gaps_set_hdl_cache:00000070 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:889    .TRACE:000002dc format.18
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:899    .TRACE:0000033c format.20
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:894    .TRACE:0000030c format.19
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:649    .text.gaps_check_resolvable_private_addr_only_char:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:655    .text.gaps_check_resolvable_private_addr_only_char:00000000 gaps_check_resolvable_private_addr_only_char
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:698    .text.gaps_check_resolvable_private_addr_only_char:0000004c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:884    .TRACE:000002a8 format.17
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s 			page 20
+
+
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:879    .TRACE:00000278 format.16
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:705    .text.gaps_add_client:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:711    .text.gaps_add_client:00000000 gaps_add_client
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:766    .text.gaps_add_client:0000006c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:805    .rodata.gaps_client_cbs:00000000 gaps_client_cbs
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:788    .TRACE:00000000 format.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:782    .rodata.__func__.0:00000000 __func__.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:798    .TRACE:00000040 format.3
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:793    .TRACE:00000024 format.2
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:779    .rodata.__func__.0:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:785    .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:802    .rodata.gaps_client_cbs:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:942    .bss.gaps_client_cb:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:956    .bss.gaps_link_num:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccsherZn.s:958    .bss.gaps_table:00000000 $d
+
+UNDEFINED SYMBOLS
+log_buffer
+client_all_char_discovery
+client_by_uuid_srv_discovery
+client_attr_read
+client_register_spec_client_cb
+os_mem_zalloc_intern

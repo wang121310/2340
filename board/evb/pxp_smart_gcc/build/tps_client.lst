@@ -1,0 +1,914 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"tps_client.c"
+  16              		.text
+  17              		.section	.text.tps_client_read_result_cb,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  23              	tps_client_read_result_cb:
+  24              		@ args = 4, pretend = 0, frame = 8
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+  27 0004 84B0     		sub	sp, sp, #16
+  28 0006 0646     		mov	r6, r0
+  29 0008 0C46     		mov	r4, r1
+  30 000a 1546     		mov	r5, r2
+  31 000c 9846     		mov	r8, r3
+  32 000e 184B     		ldr	r3, .L7
+  33 0010 1F68     		ldr	r7, [r3]
+  34 0012 07EBC007 		add	r7, r7, r0, lsl #3
+  35 0016 0123     		movs	r3, #1
+  36 0018 8DF80830 		strb	r3, [sp, #8]
+  37 001c 0091     		str	r1, [sp]
+  38 001e 1346     		mov	r3, r2
+  39 0020 0222     		movs	r2, #2
+  40 0022 1449     		ldr	r1, .L7+4
+  41 0024 1448     		ldr	r0, .L7+8
+  42 0026 FFF7FEFF 		bl	log_buffer
+  43 002a ADF80C40 		strh	r4, [sp, #12]	@ movhi
+  44 002e FB88     		ldrh	r3, [r7, #6]
+  45 0030 AB42     		cmp	r3, r5
+  46 0032 12D1     		bne	.L1
+  47 0034 0023     		movs	r3, #0
+  48 0036 8DF80A30 		strb	r3, [sp, #10]
+  49 003a 34B9     		cbnz	r4, .L3
+  50 003c B8F1010F 		cmp	r8, #1
+  51 0040 0ED1     		bne	.L6
+  52 0042 0A9B     		ldr	r3, [sp, #40]
+  53 0044 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+  54 0046 8DF80B30 		strb	r3, [sp, #11]
+  55              	.L3:
+  56 004a 0C4B     		ldr	r3, .L7+12
+  57 004c 1B68     		ldr	r3, [r3]
+  58 004e 23B1     		cbz	r3, .L1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 2
+
+
+  59 0050 02AA     		add	r2, sp, #8
+  60 0052 3146     		mov	r1, r6
+  61 0054 0A48     		ldr	r0, .L7+16
+  62 0056 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+  63 0058 9847     		blx	r3
+  64              	.L1:
+  65 005a 04B0     		add	sp, sp, #16
+  66              		@ sp needed
+  67 005c BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+  68              	.L6:
+  69 0060 4346     		mov	r3, r8
+  70 0062 0122     		movs	r2, #1
+  71 0064 0749     		ldr	r1, .L7+20
+  72 0066 0848     		ldr	r0, .L7+24
+  73 0068 FFF7FEFF 		bl	log_buffer
+  74 006c F5E7     		b	.L1
+  75              	.L8:
+  76 006e 00BF     		.align	2
+  77              	.L7:
+  78 0070 00000000 		.word	tps_table
+  79 0074 F0000000 		.word	format.7
+  80 0078 02331021 		.word	554709762
+  81 007c 00000000 		.word	tps_client_cb
+  82 0080 00000000 		.word	tps_client
+  83 0084 B4000000 		.word	format.6
+  84 0088 00331021 		.word	554709760
+  86              		.section	.text.tps_client_discover_result_cb,"ax",%progbits
+  87              		.align	1
+  88              		.syntax unified
+  89              		.thumb
+  90              		.thumb_func
+  92              	tps_client_discover_result_cb:
+  93              		@ args = 0, pretend = 0, frame = 0
+  94              		@ frame_needed = 0, uses_anonymous_args = 0
+  95 0000 70B5     		push	{r4, r5, r6, lr}
+  96 0002 0446     		mov	r4, r0
+  97 0004 0D46     		mov	r5, r1
+  98 0006 1646     		mov	r6, r2
+  99 0008 0B46     		mov	r3, r1
+ 100 000a 0122     		movs	r2, #1
+ 101 000c 1249     		ldr	r1, .L15
+ 102 000e 1348     		ldr	r0, .L15+4
+ 103 0010 FFF7FEFF 		bl	log_buffer
+ 104 0014 124B     		ldr	r3, .L15+8
+ 105 0016 1B68     		ldr	r3, [r3]
+ 106 0018 03EBC402 		add	r2, r3, r4, lsl #3
+ 107 001c 13F83430 		ldrb	r3, [r3, r4, lsl #3]	@ zero_extendqisi2
+ 108 0020 012B     		cmp	r3, #1
+ 109 0022 00D0     		beq	.L14
+ 110              	.L9:
+ 111 0024 70BD     		pop	{r4, r5, r6, pc}
+ 112              	.L14:
+ 113 0026 032D     		cmp	r5, #3
+ 114 0028 08D0     		beq	.L11
+ 115 002a 052D     		cmp	r5, #5
+ 116 002c FAD0     		beq	.L9
+ 117 002e 022D     		cmp	r5, #2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 3
+
+
+ 118 0030 0CD1     		bne	.L12
+ 119 0032 3388     		ldrh	r3, [r6]
+ 120 0034 5380     		strh	r3, [r2, #2]	@ movhi
+ 121 0036 7388     		ldrh	r3, [r6, #2]
+ 122 0038 9380     		strh	r3, [r2, #4]	@ movhi
+ 123 003a F3E7     		b	.L9
+ 124              	.L11:
+ 125 003c F188     		ldrh	r1, [r6, #6]
+ 126 003e 42F60723 		movw	r3, #10759
+ 127 0042 9942     		cmp	r1, r3
+ 128 0044 EED1     		bne	.L9
+ 129 0046 B388     		ldrh	r3, [r6, #4]
+ 130 0048 D380     		strh	r3, [r2, #6]	@ movhi
+ 131 004a EBE7     		b	.L9
+ 132              	.L12:
+ 133 004c 0022     		movs	r2, #0
+ 134 004e 0549     		ldr	r1, .L15+12
+ 135 0050 0548     		ldr	r0, .L15+16
+ 136 0052 FFF7FEFF 		bl	log_buffer
+ 137 0056 E5E7     		b	.L9
+ 138              	.L16:
+ 139              		.align	2
+ 140              	.L15:
+ 141 0058 4C010000 		.word	format.9
+ 142 005c 02331021 		.word	554709762
+ 143 0060 00000000 		.word	tps_table
+ 144 0064 28010000 		.word	format.8
+ 145 0068 00331021 		.word	554709760
+ 147              		.section	.text.tps_client_disc_cb,"ax",%progbits
+ 148              		.align	1
+ 149              		.syntax unified
+ 150              		.thumb
+ 151              		.thumb_func
+ 153              	tps_client_disc_cb:
+ 154              		@ args = 0, pretend = 0, frame = 0
+ 155              		@ frame_needed = 0, uses_anonymous_args = 0
+ 156 0000 10B5     		push	{r4, lr}
+ 157 0002 0446     		mov	r4, r0
+ 158 0004 0022     		movs	r2, #0
+ 159 0006 0C49     		ldr	r1, .L22
+ 160 0008 0C48     		ldr	r0, .L22+4
+ 161 000a FFF7FEFF 		bl	log_buffer
+ 162 000e 0C4B     		ldr	r3, .L22+8
+ 163 0010 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 164 0012 A342     		cmp	r3, r4
+ 165 0014 08D9     		bls	.L21
+ 166 0016 0B4B     		ldr	r3, .L22+12
+ 167 0018 1A68     		ldr	r2, [r3]
+ 168 001a 02EBC401 		add	r1, r2, r4, lsl #3
+ 169 001e 0023     		movs	r3, #0
+ 170 0020 42F83430 		str	r3, [r2, r4, lsl #3]	@ unaligned
+ 171 0024 4B60     		str	r3, [r1, #4]	@ unaligned
+ 172              	.L17:
+ 173 0026 10BD     		pop	{r4, pc}
+ 174              	.L21:
+ 175 0028 2346     		mov	r3, r4
+ 176 002a 0122     		movs	r2, #1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 4
+
+
+ 177 002c 0649     		ldr	r1, .L22+16
+ 178 002e 0748     		ldr	r0, .L22+20
+ 179 0030 FFF7FEFF 		bl	log_buffer
+ 180 0034 F7E7     		b	.L17
+ 181              	.L23:
+ 182 0036 00BF     		.align	2
+ 183              	.L22:
+ 184 0038 9C000000 		.word	format.5
+ 185 003c 02331021 		.word	554709762
+ 186 0040 00000000 		.word	tps_link_num
+ 187 0044 00000000 		.word	tps_table
+ 188 0048 68000000 		.word	format.4
+ 189 004c 00331021 		.word	554709760
+ 191              		.section	.text.tps_client_discover_state_cb,"ax",%progbits
+ 192              		.align	1
+ 193              		.syntax unified
+ 194              		.thumb
+ 195              		.thumb_func
+ 197              	tps_client_discover_state_cb:
+ 198              		@ args = 0, pretend = 0, frame = 8
+ 199              		@ frame_needed = 0, uses_anonymous_args = 0
+ 200 0000 70B5     		push	{r4, r5, r6, lr}
+ 201 0002 82B0     		sub	sp, sp, #8
+ 202 0004 0446     		mov	r4, r0
+ 203 0006 0D46     		mov	r5, r1
+ 204 0008 0023     		movs	r3, #0
+ 205 000a 8DF80030 		strb	r3, [sp]
+ 206 000e 0B46     		mov	r3, r1
+ 207 0010 0122     		movs	r2, #1
+ 208 0012 3249     		ldr	r1, .L37
+ 209 0014 3248     		ldr	r0, .L37+4
+ 210 0016 FFF7FEFF 		bl	log_buffer
+ 211 001a 324B     		ldr	r3, .L37+8
+ 212 001c 1B68     		ldr	r3, [r3]
+ 213 001e 03EBC401 		add	r1, r3, r4, lsl #3
+ 214 0022 13F83420 		ldrb	r2, [r3, r4, lsl #3]	@ zero_extendqisi2
+ 215 0026 012A     		cmp	r2, #1
+ 216 0028 01D0     		beq	.L36
+ 217              	.L24:
+ 218 002a 02B0     		add	sp, sp, #8
+ 219              		@ sp needed
+ 220 002c 70BD     		pop	{r4, r5, r6, pc}
+ 221              	.L36:
+ 222 002e E600     		lsls	r6, r4, #3
+ 223 0030 023D     		subs	r5, r5, #2
+ 224 0032 092D     		cmp	r5, #9
+ 225 0034 4CD8     		bhi	.L26
+ 226 0036 01A2     		adr	r2, .L28
+ 227 0038 52F825F0 		ldr	pc, [r2, r5, lsl #2]
+ 228              		.p2align 2
+ 229              	.L28:
+ 230 003c 65000000 		.word	.L30+1
+ 231 0040 D1000000 		.word	.L26+1
+ 232 0044 D1000000 		.word	.L26+1
+ 233 0048 D1000000 		.word	.L26+1
+ 234 004c A3000000 		.word	.L29+1
+ 235 0050 D1000000 		.word	.L26+1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 5
+
+
+ 236 0054 D1000000 		.word	.L26+1
+ 237 0058 D1000000 		.word	.L26+1
+ 238 005c 2B000000 		.word	.L24+1
+ 239 0060 C9000000 		.word	.L27+1
+ 240              		.p2align 1
+ 241              	.L30:
+ 242 0064 4A88     		ldrh	r2, [r1, #2]
+ 243 0066 0AB9     		cbnz	r2, .L31
+ 244 0068 8A88     		ldrh	r2, [r1, #4]
+ 245 006a B2B1     		cbz	r2, .L32
+ 246              	.L31:
+ 247 006c 0022     		movs	r2, #0
+ 248 006e 1E49     		ldr	r1, .L37+12
+ 249 0070 1B48     		ldr	r0, .L37+4
+ 250 0072 FFF7FEFF 		bl	log_buffer
+ 251 0076 1B4B     		ldr	r3, .L37+8
+ 252 0078 1A68     		ldr	r2, [r3]
+ 253 007a 3244     		add	r2, r2, r6
+ 254 007c 9388     		ldrh	r3, [r2, #4]
+ 255 007e 5288     		ldrh	r2, [r2, #2]
+ 256 0080 1A49     		ldr	r1, .L37+16
+ 257 0082 0978     		ldrb	r1, [r1]	@ zero_extendqisi2
+ 258 0084 2046     		mov	r0, r4
+ 259 0086 FFF7FEFF 		bl	client_all_char_discovery
+ 260 008a 0028     		cmp	r0, #0
+ 261 008c CDD0     		beq	.L24
+ 262 008e 154B     		ldr	r3, .L37+8
+ 263 0090 1B68     		ldr	r3, [r3]
+ 264 0092 0322     		movs	r2, #3
+ 265 0094 03F83420 		strb	r2, [r3, r4, lsl #3]
+ 266 0098 06E0     		b	.L33
+ 267              	.L32:
+ 268 009a 0322     		movs	r2, #3
+ 269 009c 03F83420 		strb	r2, [r3, r4, lsl #3]
+ 270 00a0 02E0     		b	.L33
+ 271              	.L29:
+ 272 00a2 0222     		movs	r2, #2
+ 273 00a4 03F83420 		strb	r2, [r3, r4, lsl #3]
+ 274              	.L33:
+ 275 00a8 114B     		ldr	r3, .L37+20
+ 276 00aa 1B68     		ldr	r3, [r3]
+ 277 00ac 002B     		cmp	r3, #0
+ 278 00ae BCD0     		beq	.L24
+ 279 00b0 0C4A     		ldr	r2, .L37+8
+ 280 00b2 1268     		ldr	r2, [r2]
+ 281 00b4 12F83420 		ldrb	r2, [r2, r4, lsl #3]	@ zero_extendqisi2
+ 282 00b8 8DF80220 		strb	r2, [sp, #2]
+ 283 00bc 6A46     		mov	r2, sp
+ 284 00be 2146     		mov	r1, r4
+ 285 00c0 0A48     		ldr	r0, .L37+16
+ 286 00c2 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 287 00c4 9847     		blx	r3
+ 288 00c6 B0E7     		b	.L24
+ 289              	.L27:
+ 290 00c8 0322     		movs	r2, #3
+ 291 00ca 03F83420 		strb	r2, [r3, r4, lsl #3]
+ 292 00ce EBE7     		b	.L33
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 6
+
+
+ 293              	.L26:
+ 294 00d0 0022     		movs	r2, #0
+ 295 00d2 0849     		ldr	r1, .L37+24
+ 296 00d4 0848     		ldr	r0, .L37+28
+ 297 00d6 FFF7FEFF 		bl	log_buffer
+ 298 00da A6E7     		b	.L24
+ 299              	.L38:
+ 300              		.align	2
+ 301              	.L37:
+ 302 00dc 9C010000 		.word	format.11
+ 303 00e0 02331021 		.word	554709762
+ 304 00e4 00000000 		.word	tps_table
+ 305 00e8 D4010000 		.word	format.12
+ 306 00ec 00000000 		.word	tps_client
+ 307 00f0 00000000 		.word	tps_client_cb
+ 308 00f4 80010000 		.word	format.10
+ 309 00f8 00331021 		.word	554709760
+ 311              		.section	.text.tps_start_discovery,"ax",%progbits
+ 312              		.align	1
+ 313              		.global	tps_start_discovery
+ 314              		.syntax unified
+ 315              		.thumb
+ 316              		.thumb_func
+ 318              	tps_start_discovery:
+ 319              		@ args = 0, pretend = 0, frame = 0
+ 320              		@ frame_needed = 0, uses_anonymous_args = 0
+ 321 0000 10B5     		push	{r4, lr}
+ 322 0002 0446     		mov	r4, r0
+ 323 0004 0022     		movs	r2, #0
+ 324 0006 1349     		ldr	r1, .L44
+ 325 0008 1348     		ldr	r0, .L44+4
+ 326 000a FFF7FEFF 		bl	log_buffer
+ 327 000e 134B     		ldr	r3, .L44+8
+ 328 0010 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 329 0012 A342     		cmp	r3, r4
+ 330 0014 15D9     		bls	.L43
+ 331 0016 124B     		ldr	r3, .L44+12
+ 332 0018 1B68     		ldr	r3, [r3]
+ 333 001a 03EBC402 		add	r2, r3, r4, lsl #3
+ 334 001e 0021     		movs	r1, #0
+ 335 0020 C2F80110 		str	r1, [r2, #1]	@ unaligned
+ 336 0024 5160     		str	r1, [r2, #4]	@ unaligned
+ 337 0026 0122     		movs	r2, #1
+ 338 0028 03F83420 		strb	r2, [r3, r4, lsl #3]
+ 339 002c 41F60402 		movw	r2, #6148
+ 340 0030 0C4B     		ldr	r3, .L44+16
+ 341 0032 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 342 0034 2046     		mov	r0, r4
+ 343 0036 FFF7FEFF 		bl	client_by_uuid_srv_discovery
+ 344 003a B0FA80F0 		clz	r0, r0
+ 345 003e 4009     		lsrs	r0, r0, #5
+ 346              	.L41:
+ 347 0040 10BD     		pop	{r4, pc}
+ 348              	.L43:
+ 349 0042 2346     		mov	r3, r4
+ 350 0044 0122     		movs	r2, #1
+ 351 0046 0849     		ldr	r1, .L44+20
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 7
+
+
+ 352 0048 0848     		ldr	r0, .L44+24
+ 353 004a FFF7FEFF 		bl	log_buffer
+ 354 004e 0020     		movs	r0, #0
+ 355 0050 F6E7     		b	.L41
+ 356              	.L45:
+ 357 0052 00BF     		.align	2
+ 358              	.L44:
+ 359 0054 A0030000 		.word	format.22
+ 360 0058 02331021 		.word	554709762
+ 361 005c 00000000 		.word	tps_link_num
+ 362 0060 00000000 		.word	tps_table
+ 363 0064 00000000 		.word	tps_client
+ 364 0068 6C030000 		.word	format.21
+ 365 006c 00331021 		.word	554709760
+ 367              		.section	.text.tps_read_power_level,"ax",%progbits
+ 368              		.align	1
+ 369              		.global	tps_read_power_level
+ 370              		.syntax unified
+ 371              		.thumb
+ 372              		.thumb_func
+ 374              	tps_read_power_level:
+ 375              		@ args = 0, pretend = 0, frame = 0
+ 376              		@ frame_needed = 0, uses_anonymous_args = 0
+ 377 0000 08B5     		push	{r3, lr}
+ 378 0002 104B     		ldr	r3, .L53
+ 379 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 380 0006 8342     		cmp	r3, r0
+ 381 0008 11D9     		bls	.L52
+ 382 000a 0F4B     		ldr	r3, .L53+4
+ 383 000c 1B68     		ldr	r3, [r3]
+ 384 000e 03EBC003 		add	r3, r3, r0, lsl #3
+ 385 0012 DA88     		ldrh	r2, [r3, #6]
+ 386 0014 22B1     		cbz	r2, .L49
+ 387 0016 0D4B     		ldr	r3, .L53+8
+ 388 0018 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 389 001a FFF7FEFF 		bl	client_attr_read
+ 390 001e 70B1     		cbz	r0, .L50
+ 391              	.L49:
+ 392 0020 0022     		movs	r2, #0
+ 393 0022 0B49     		ldr	r1, .L53+12
+ 394 0024 0B48     		ldr	r0, .L53+16
+ 395 0026 FFF7FEFF 		bl	log_buffer
+ 396 002a 0020     		movs	r0, #0
+ 397              	.L48:
+ 398 002c 08BD     		pop	{r3, pc}
+ 399              	.L52:
+ 400 002e 0346     		mov	r3, r0
+ 401 0030 0122     		movs	r2, #1
+ 402 0032 0949     		ldr	r1, .L53+20
+ 403 0034 0748     		ldr	r0, .L53+16
+ 404 0036 FFF7FEFF 		bl	log_buffer
+ 405 003a 0020     		movs	r0, #0
+ 406 003c F6E7     		b	.L48
+ 407              	.L50:
+ 408 003e 0120     		movs	r0, #1
+ 409 0040 F4E7     		b	.L48
+ 410              	.L54:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 8
+
+
+ 411 0042 00BF     		.align	2
+ 412              	.L53:
+ 413 0044 00000000 		.word	tps_link_num
+ 414 0048 00000000 		.word	tps_table
+ 415 004c 00000000 		.word	tps_client
+ 416 0050 08030000 		.word	format.19
+ 417 0054 00331021 		.word	554709760
+ 418 0058 34030000 		.word	format.20
+ 420              		.section	.text.tps_get_hdl_cache,"ax",%progbits
+ 421              		.align	1
+ 422              		.global	tps_get_hdl_cache
+ 423              		.syntax unified
+ 424              		.thumb
+ 425              		.thumb_func
+ 427              	tps_get_hdl_cache:
+ 428              		@ args = 0, pretend = 0, frame = 0
+ 429              		@ frame_needed = 0, uses_anonymous_args = 0
+ 430 0000 08B5     		push	{r3, lr}
+ 431 0002 164B     		ldr	r3, .L63
+ 432 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 433 0006 8342     		cmp	r3, r0
+ 434 0008 11D9     		bls	.L61
+ 435 000a 154B     		ldr	r3, .L63+4
+ 436 000c 1B68     		ldr	r3, [r3]
+ 437 000e 03EBC00C 		add	ip, r3, r0, lsl #3
+ 438 0012 13F83030 		ldrb	r3, [r3, r0, lsl #3]	@ zero_extendqisi2
+ 439 0016 022B     		cmp	r3, #2
+ 440 0018 11D1     		bne	.L62
+ 441 001a 062A     		cmp	r2, #6
+ 442 001c 16D0     		beq	.L59
+ 443 001e 1346     		mov	r3, r2
+ 444 0020 0122     		movs	r2, #1
+ 445 0022 1049     		ldr	r1, .L63+8
+ 446 0024 1048     		ldr	r0, .L63+12
+ 447 0026 FFF7FEFF 		bl	log_buffer
+ 448 002a 0020     		movs	r0, #0
+ 449              	.L57:
+ 450 002c 08BD     		pop	{r3, pc}
+ 451              	.L61:
+ 452 002e 0346     		mov	r3, r0
+ 453 0030 0122     		movs	r2, #1
+ 454 0032 0E49     		ldr	r1, .L63+16
+ 455 0034 0C48     		ldr	r0, .L63+12
+ 456 0036 FFF7FEFF 		bl	log_buffer
+ 457 003a 0020     		movs	r0, #0
+ 458 003c F6E7     		b	.L57
+ 459              	.L62:
+ 460 003e 0122     		movs	r2, #1
+ 461 0040 0B49     		ldr	r1, .L63+20
+ 462 0042 0948     		ldr	r0, .L63+12
+ 463 0044 FFF7FEFF 		bl	log_buffer
+ 464 0048 0020     		movs	r0, #0
+ 465 004a EFE7     		b	.L57
+ 466              	.L59:
+ 467 004c DCF80230 		ldr	r3, [ip, #2]	@ unaligned
+ 468 0050 0B60     		str	r3, [r1]	@ unaligned
+ 469 0052 BCF80630 		ldrh	r3, [ip, #6]	@ unaligned
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 9
+
+
+ 470 0056 8B80     		strh	r3, [r1, #4]	@ unaligned
+ 471 0058 0120     		movs	r0, #1
+ 472 005a E7E7     		b	.L57
+ 473              	.L64:
+ 474              		.align	2
+ 475              	.L63:
+ 476 005c 00000000 		.word	tps_link_num
+ 477 0060 00000000 		.word	tps_table
+ 478 0064 7C020000 		.word	format.16
+ 479 0068 00331021 		.word	554709760
+ 480 006c D8020000 		.word	format.18
+ 481 0070 A8020000 		.word	format.17
+ 483              		.section	.text.tps_set_hdl_cache,"ax",%progbits
+ 484              		.align	1
+ 485              		.global	tps_set_hdl_cache
+ 486              		.syntax unified
+ 487              		.thumb
+ 488              		.thumb_func
+ 490              	tps_set_hdl_cache:
+ 491              		@ args = 0, pretend = 0, frame = 0
+ 492              		@ frame_needed = 0, uses_anonymous_args = 0
+ 493 0000 10B5     		push	{r4, lr}
+ 494 0002 174B     		ldr	r3, .L73
+ 495 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 496 0006 8342     		cmp	r3, r0
+ 497 0008 10D9     		bls	.L71
+ 498 000a 164B     		ldr	r3, .L73+4
+ 499 000c 1C68     		ldr	r4, [r3]
+ 500 000e 04EBC00C 		add	ip, r4, r0, lsl #3
+ 501 0012 14F83030 		ldrb	r3, [r4, r0, lsl #3]	@ zero_extendqisi2
+ 502 0016 8BB9     		cbnz	r3, .L72
+ 503 0018 062A     		cmp	r2, #6
+ 504 001a 16D0     		beq	.L69
+ 505 001c 1346     		mov	r3, r2
+ 506 001e 0122     		movs	r2, #1
+ 507 0020 1149     		ldr	r1, .L73+8
+ 508 0022 1248     		ldr	r0, .L73+12
+ 509 0024 FFF7FEFF 		bl	log_buffer
+ 510 0028 0020     		movs	r0, #0
+ 511              	.L67:
+ 512 002a 10BD     		pop	{r4, pc}
+ 513              	.L71:
+ 514 002c 0346     		mov	r3, r0
+ 515 002e 0122     		movs	r2, #1
+ 516 0030 0F49     		ldr	r1, .L73+16
+ 517 0032 0E48     		ldr	r0, .L73+12
+ 518 0034 FFF7FEFF 		bl	log_buffer
+ 519 0038 0020     		movs	r0, #0
+ 520 003a F6E7     		b	.L67
+ 521              	.L72:
+ 522 003c 0122     		movs	r2, #1
+ 523 003e 0D49     		ldr	r1, .L73+20
+ 524 0040 0A48     		ldr	r0, .L73+12
+ 525 0042 FFF7FEFF 		bl	log_buffer
+ 526 0046 0020     		movs	r0, #0
+ 527 0048 EFE7     		b	.L67
+ 528              	.L69:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 10
+
+
+ 529 004a 0B68     		ldr	r3, [r1]	@ unaligned
+ 530 004c CCF80230 		str	r3, [ip, #2]	@ unaligned
+ 531 0050 8B88     		ldrh	r3, [r1, #4]	@ unaligned
+ 532 0052 ACF80630 		strh	r3, [ip, #6]	@ unaligned
+ 533 0056 0223     		movs	r3, #2
+ 534 0058 04F83030 		strb	r3, [r4, r0, lsl #3]
+ 535 005c 0120     		movs	r0, #1
+ 536 005e E4E7     		b	.L67
+ 537              	.L74:
+ 538              		.align	2
+ 539              	.L73:
+ 540 0060 00000000 		.word	tps_link_num
+ 541 0064 00000000 		.word	tps_table
+ 542 0068 F0010000 		.word	format.13
+ 543 006c 00331021 		.word	554709760
+ 544 0070 4C020000 		.word	format.15
+ 545 0074 1C020000 		.word	format.14
+ 547              		.section	.text.tps_add_client,"ax",%progbits
+ 548              		.align	1
+ 549              		.global	tps_add_client
+ 550              		.syntax unified
+ 551              		.thumb
+ 552              		.thumb_func
+ 554              	tps_add_client:
+ 555              		@ args = 0, pretend = 0, frame = 0
+ 556              		@ frame_needed = 0, uses_anonymous_args = 0
+ 557 0000 70B5     		push	{r4, r5, r6, lr}
+ 558 0002 0C46     		mov	r4, r1
+ 559 0004 0229     		cmp	r1, #2
+ 560 0006 1BD8     		bhi	.L80
+ 561 0008 0546     		mov	r5, r0
+ 562 000a 1649     		ldr	r1, .L82
+ 563 000c 1648     		ldr	r0, .L82+4
+ 564 000e FFF7FEFF 		bl	client_register_spec_client_cb
+ 565 0012 E8B1     		cbz	r0, .L81
+ 566 0014 144E     		ldr	r6, .L82+4
+ 567 0016 3378     		ldrb	r3, [r6]	@ zero_extendqisi2
+ 568 0018 0122     		movs	r2, #1
+ 569 001a 1449     		ldr	r1, .L82+8
+ 570 001c 1448     		ldr	r0, .L82+12
+ 571 001e FFF7FEFF 		bl	log_buffer
+ 572 0022 144B     		ldr	r3, .L82+16
+ 573 0024 1D60     		str	r5, [r3]
+ 574 0026 144B     		ldr	r3, .L82+20
+ 575 0028 1C70     		strb	r4, [r3]
+ 576 002a 40F2D113 		movw	r3, #465
+ 577 002e 134A     		ldr	r2, .L82+24
+ 578 0030 E100     		lsls	r1, r4, #3
+ 579 0032 0020     		movs	r0, #0
+ 580 0034 FFF7FEFF 		bl	os_mem_zalloc_intern
+ 581 0038 114B     		ldr	r3, .L82+28
+ 582 003a 1860     		str	r0, [r3]
+ 583 003c 3078     		ldrb	r0, [r6]	@ zero_extendqisi2
+ 584              	.L77:
+ 585 003e 70BD     		pop	{r4, r5, r6, pc}
+ 586              	.L80:
+ 587 0040 0B46     		mov	r3, r1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 11
+
+
+ 588 0042 0122     		movs	r2, #1
+ 589 0044 0F49     		ldr	r1, .L82+32
+ 590 0046 1048     		ldr	r0, .L82+36
+ 591 0048 FFF7FEFF 		bl	log_buffer
+ 592 004c FF20     		movs	r0, #255
+ 593 004e F6E7     		b	.L77
+ 594              	.L81:
+ 595 0050 054C     		ldr	r4, .L82+4
+ 596 0052 FF23     		movs	r3, #255
+ 597 0054 2370     		strb	r3, [r4]
+ 598 0056 0022     		movs	r2, #0
+ 599 0058 0C49     		ldr	r1, .L82+40
+ 600 005a 0B48     		ldr	r0, .L82+36
+ 601 005c FFF7FEFF 		bl	log_buffer
+ 602 0060 2078     		ldrb	r0, [r4]	@ zero_extendqisi2
+ 603 0062 ECE7     		b	.L77
+ 604              	.L83:
+ 605              		.align	2
+ 606              	.L82:
+ 607 0064 00000000 		.word	tps_client_cbs
+ 608 0068 00000000 		.word	tps_client
+ 609 006c 00000000 		.word	format.1
+ 610 0070 02331021 		.word	554709762
+ 611 0074 00000000 		.word	tps_client_cb
+ 612 0078 00000000 		.word	tps_link_num
+ 613 007c 00000000 		.word	__func__.0
+ 614 0080 00000000 		.word	tps_table
+ 615 0084 40000000 		.word	format.3
+ 616 0088 00331021 		.word	554709760
+ 617 008c 20000000 		.word	format.2
+ 619              		.section	.rodata.__func__.0,"a"
+ 620              		.align	2
+ 623              	__func__.0:
+ 624 0000 7470735F 		.ascii	"tps_add_client\000"
+ 624      6164645F 
+ 624      636C6965 
+ 624      6E7400
+ 625              		.section	.TRACE,"a"
+ 626              		.align	2
+ 629              	format.1:
+ 630 0000 212A2A74 		.ascii	"!**tps_add_client: client id %d\000"
+ 630      70735F61 
+ 630      64645F63 
+ 630      6C69656E 
+ 630      743A2063 
+ 631              		.align	2
+ 634              	format.2:
+ 635 0020 21212174 		.ascii	"!!!tps_add_client:register fail\000"
+ 635      70735F61 
+ 635      64645F63 
+ 635      6C69656E 
+ 635      743A7265 
+ 636              		.align	2
+ 639              	format.3:
+ 640 0040 21212174 		.ascii	"!!!tps_add_client: invalid link_num %d\000"
+ 640      70735F61 
+ 640      64645F63 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 12
+
+
+ 640      6C69656E 
+ 640      743A2069 
+ 641              		.global	tps_client_cbs
+ 642              		.section	.rodata.tps_client_cbs,"a"
+ 643              		.align	2
+ 646              	tps_client_cbs:
+ 647 0000 00000000 		.word	tps_client_discover_state_cb
+ 648 0004 00000000 		.word	tps_client_discover_result_cb
+ 649 0008 00000000 		.word	tps_client_read_result_cb
+ 650 000c 00000000 		.word	0
+ 651 0010 00000000 		.word	0
+ 652 0014 00000000 		.word	tps_client_disc_cb
+ 653              		.section	.TRACE
+ 654 0067 00       		.align	2
+ 657              	format.4:
+ 658 0068 21212174 		.ascii	"!!!tps_client_disc_cb: failed invalid conn_id %d\000"
+ 658      70735F63 
+ 658      6C69656E 
+ 658      745F6469 
+ 658      73635F63 
+ 659 0099 000000   		.align	2
+ 662              	format.5:
+ 663 009c 212A2A74 		.ascii	"!**tps_client_disc_cb.\000"
+ 663      70735F63 
+ 663      6C69656E 
+ 663      745F6469 
+ 663      73635F63 
+ 664 00b3 00       		.align	2
+ 667              	format.6:
+ 668 00b4 21212174 		.ascii	"!!!tps_client_read_result_cb: invalid battery value"
+ 668      70735F63 
+ 668      6C69656E 
+ 668      745F7265 
+ 668      61645F72 
+ 669 00e7 206C656E 		.ascii	" len %d\000"
+ 669      20256400 
+ 670 00ef 00       		.align	2
+ 673              	format.7:
+ 674 00f0 212A2A74 		.ascii	"!**tps_client_read_result_cb: handle 0x%x, cause 0x"
+ 674      70735F63 
+ 674      6C69656E 
+ 674      745F7265 
+ 674      61645F72 
+ 675 0123 257800   		.ascii	"%x\000"
+ 676 0126 0000     		.align	2
+ 679              	format.8:
+ 680 0128 21212149 		.ascii	"!!!Invalid Discovery Result Type!\000"
+ 680      6E76616C 
+ 680      69642044 
+ 680      6973636F 
+ 680      76657279 
+ 681 014a 0000     		.align	2
+ 684              	format.9:
+ 685 014c 212A2A74 		.ascii	"!**tps_client_discover_result_cb: result_type = %d\000"
+ 685      70735F63 
+ 685      6C69656E 
+ 685      745F6469 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 13
+
+
+ 685      73636F76 
+ 686 017f 00       		.align	2
+ 689              	format.10:
+ 690 0180 21212149 		.ascii	"!!!Invalid Discovery State!\000"
+ 690      6E76616C 
+ 690      69642044 
+ 690      6973636F 
+ 690      76657279 
+ 691              		.align	2
+ 694              	format.11:
+ 695 019c 212A2A74 		.ascii	"!**tps_client_discover_state_cb: discovery_state = "
+ 695      70735F63 
+ 695      6C69656E 
+ 695      745F6469 
+ 695      73636F76 
+ 696 01cf 256400   		.ascii	"%d\000"
+ 697 01d2 0000     		.align	2
+ 700              	format.12:
+ 701 01d4 212A2A74 		.ascii	"!**tps_start_char_discovery\000"
+ 701      70735F73 
+ 701      74617274 
+ 701      5F636861 
+ 701      725F6469 
+ 702              		.align	2
+ 705              	format.13:
+ 706 01f0 21212174 		.ascii	"!!!tps_set_hdl_cache: failed invalid len %d\000"
+ 706      70735F73 
+ 706      65745F68 
+ 706      646C5F63 
+ 706      61636865 
+ 707              		.align	2
+ 710              	format.14:
+ 711 021c 21212174 		.ascii	"!!!tps_set_hdl_cache: failed invalid state %d\000"
+ 711      70735F73 
+ 711      65745F68 
+ 711      646C5F63 
+ 711      61636865 
+ 712 024a 0000     		.align	2
+ 715              	format.15:
+ 716 024c 21212174 		.ascii	"!!!tps_set_hdl_cache: failed invalid conn_id %d\000"
+ 716      70735F73 
+ 716      65745F68 
+ 716      646C5F63 
+ 716      61636865 
+ 717              		.align	2
+ 720              	format.16:
+ 721 027c 21212174 		.ascii	"!!!tps_get_hdl_cache: failed invalid len %d\000"
+ 721      70735F67 
+ 721      65745F68 
+ 721      646C5F63 
+ 721      61636865 
+ 722              		.align	2
+ 725              	format.17:
+ 726 02a8 21212174 		.ascii	"!!!tps_get_hdl_cache: failed invalid state %d\000"
+ 726      70735F67 
+ 726      65745F68 
+ 726      646C5F63 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 14
+
+
+ 726      61636865 
+ 727 02d6 0000     		.align	2
+ 730              	format.18:
+ 731 02d8 21212174 		.ascii	"!!!tps_get_hdl_cache: failed invalid conn_id %d\000"
+ 731      70735F67 
+ 731      65745F68 
+ 731      646C5F63 
+ 731      61636865 
+ 732              		.align	2
+ 735              	format.19:
+ 736 0308 21212174 		.ascii	"!!!tps_read_battery_level: false handle = 0\000"
+ 736      70735F72 
+ 736      6561645F 
+ 736      62617474 
+ 736      6572795F 
+ 737              		.align	2
+ 740              	format.20:
+ 741 0334 21212174 		.ascii	"!!!tps_read_battery_level: failed invalid conn_id %"
+ 741      70735F72 
+ 741      6561645F 
+ 741      62617474 
+ 741      6572795F 
+ 742 0367 6400     		.ascii	"d\000"
+ 743 0369 000000   		.align	2
+ 746              	format.21:
+ 747 036c 21212162 		.ascii	"!!!bas_start_discovery: failed invalid conn_id %d\000"
+ 747      61735F73 
+ 747      74617274 
+ 747      5F646973 
+ 747      636F7665 
+ 748 039e 0000     		.align	2
+ 751              	format.22:
+ 752 03a0 212A2A74 		.ascii	"!**tps_start_discovery\000"
+ 752      70735F73 
+ 752      74617274 
+ 752      5F646973 
+ 752      636F7665 
+ 753              		.section	.bss.tps_client_cb,"aw",%nobits
+ 754              		.align	2
+ 757              	tps_client_cb:
+ 758 0000 00000000 		.space	4
+ 759              		.section	.data.tps_client,"aw"
+ 762              	tps_client:
+ 763 0000 FF       		.byte	-1
+ 764              		.section	.bss.tps_link_num,"aw",%nobits
+ 767              	tps_link_num:
+ 768 0000 00       		.space	1
+ 769              		.section	.bss.tps_table,"aw",%nobits
+ 770              		.align	2
+ 773              	tps_table:
+ 774 0000 00000000 		.space	4
+ 775              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 15
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 tps_client.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:18     .text.tps_client_read_result_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:23     .text.tps_client_read_result_cb:00000000 tps_client_read_result_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:78     .text.tps_client_read_result_cb:00000070 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:773    .bss.tps_table:00000000 tps_table
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:673    .TRACE:000000f0 format.7
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:757    .bss.tps_client_cb:00000000 tps_client_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:762    .data.tps_client:00000000 tps_client
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:667    .TRACE:000000b4 format.6
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:87     .text.tps_client_discover_result_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:92     .text.tps_client_discover_result_cb:00000000 tps_client_discover_result_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:141    .text.tps_client_discover_result_cb:00000058 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:684    .TRACE:0000014c format.9
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:679    .TRACE:00000128 format.8
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:148    .text.tps_client_disc_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:153    .text.tps_client_disc_cb:00000000 tps_client_disc_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:184    .text.tps_client_disc_cb:00000038 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:662    .TRACE:0000009c format.5
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:767    .bss.tps_link_num:00000000 tps_link_num
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:657    .TRACE:00000068 format.4
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:192    .text.tps_client_discover_state_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:197    .text.tps_client_discover_state_cb:00000000 tps_client_discover_state_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:230    .text.tps_client_discover_state_cb:0000003c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:240    .text.tps_client_discover_state_cb:00000064 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:302    .text.tps_client_discover_state_cb:000000dc $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:694    .TRACE:0000019c format.11
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:700    .TRACE:000001d4 format.12
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:689    .TRACE:00000180 format.10
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:312    .text.tps_start_discovery:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:318    .text.tps_start_discovery:00000000 tps_start_discovery
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:359    .text.tps_start_discovery:00000054 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:751    .TRACE:000003a0 format.22
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:746    .TRACE:0000036c format.21
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:368    .text.tps_read_power_level:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:374    .text.tps_read_power_level:00000000 tps_read_power_level
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:413    .text.tps_read_power_level:00000044 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:735    .TRACE:00000308 format.19
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:740    .TRACE:00000334 format.20
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:421    .text.tps_get_hdl_cache:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:427    .text.tps_get_hdl_cache:00000000 tps_get_hdl_cache
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:476    .text.tps_get_hdl_cache:0000005c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:720    .TRACE:0000027c format.16
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:730    .TRACE:000002d8 format.18
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:725    .TRACE:000002a8 format.17
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:484    .text.tps_set_hdl_cache:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:490    .text.tps_set_hdl_cache:00000000 tps_set_hdl_cache
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:540    .text.tps_set_hdl_cache:00000060 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:705    .TRACE:000001f0 format.13
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:715    .TRACE:0000024c format.15
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:710    .TRACE:0000021c format.14
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:548    .text.tps_add_client:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:554    .text.tps_add_client:00000000 tps_add_client
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:607    .text.tps_add_client:00000064 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:646    .rodata.tps_client_cbs:00000000 tps_client_cbs
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:629    .TRACE:00000000 format.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:623    .rodata.__func__.0:00000000 __func__.0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s 			page 16
+
+
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:639    .TRACE:00000040 format.3
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:634    .TRACE:00000020 format.2
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:620    .rodata.__func__.0:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:626    .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:643    .rodata.tps_client_cbs:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:754    .bss.tps_client_cb:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:768    .bss.tps_link_num:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccNEz5cZ.s:770    .bss.tps_table:00000000 $d
+
+UNDEFINED SYMBOLS
+log_buffer
+client_all_char_discovery
+client_by_uuid_srv_discovery
+client_attr_read
+client_register_spec_client_cb
+os_mem_zalloc_intern

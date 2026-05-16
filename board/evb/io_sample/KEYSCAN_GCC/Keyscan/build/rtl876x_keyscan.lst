@@ -1,0 +1,549 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"rtl876x_keyscan.c"
+  16              		.text
+  17              		.section	.text.KeyScan_Init,"ax",%progbits
+  18              		.align	1
+  19              		.global	KeyScan_Init
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	KeyScan_Init:
+  25              		@ args = 0, pretend = 0, frame = 8
+  26              		@ frame_needed = 1, uses_anonymous_args = 0
+  27              		@ link register save eliminated.
+  28 0000 80B4     		push	{r7}
+  29 0002 83B0     		sub	sp, sp, #12
+  30 0004 00AF     		add	r7, sp, #0
+  31 0006 7860     		str	r0, [r7, #4]
+  32 0008 3960     		str	r1, [r7]
+  33 000a 7B68     		ldr	r3, [r7, #4]
+  34 000c 9B68     		ldr	r3, [r3, #8]
+  35 000e 23F00042 		bic	r2, r3, #-2147483648
+  36 0012 7B68     		ldr	r3, [r7, #4]
+  37 0014 9A60     		str	r2, [r3, #8]
+  38 0016 7B68     		ldr	r3, [r7, #4]
+  39 0018 9B69     		ldr	r3, [r3, #24]
+  40 001a 43F01F02 		orr	r2, r3, #31
+  41 001e 7B68     		ldr	r3, [r7, #4]
+  42 0020 9A61     		str	r2, [r3, #24]
+  43 0022 7B68     		ldr	r3, [r7, #4]
+  44 0024 1A68     		ldr	r2, [r3]
+  45 0026 3A4B     		ldr	r3, .L3
+  46 0028 1340     		ands	r3, r3, r2
+  47 002a 7A68     		ldr	r2, [r7, #4]
+  48 002c 1360     		str	r3, [r2]
+  49 002e 7B68     		ldr	r3, [r7, #4]
+  50 0030 1B68     		ldr	r3, [r3]
+  51 0032 3A68     		ldr	r2, [r7]
+  52 0034 928D     		ldrh	r2, [r2, #44]
+  53 0036 1202     		lsls	r2, r2, #8
+  54 0038 3968     		ldr	r1, [r7]
+  55 003a 91F82E10 		ldrb	r1, [r1, #46]	@ zero_extendqisi2
+  56 003e 0A43     		orrs	r2, r2, r1
+  57 0040 1A43     		orrs	r2, r2, r3
+  58 0042 7B68     		ldr	r3, [r7, #4]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s 			page 2
+
+
+  59 0044 1A60     		str	r2, [r3]
+  60 0046 3B68     		ldr	r3, [r7]
+  61 0048 9A6A     		ldr	r2, [r3, #40]
+  62 004a 3B68     		ldr	r3, [r7]
+  63 004c DB69     		ldr	r3, [r3, #28]
+  64 004e 1A43     		orrs	r2, r2, r3
+  65 0050 3B68     		ldr	r3, [r7]
+  66 0052 1B6A     		ldr	r3, [r3, #32]
+  67 0054 1A43     		orrs	r2, r2, r3
+  68 0056 7B68     		ldr	r3, [r7, #4]
+  69 0058 9A60     		str	r2, [r3, #8]
+  70 005a 7B68     		ldr	r3, [r7, #4]
+  71 005c 9A68     		ldr	r2, [r3, #8]
+  72 005e 3B68     		ldr	r3, [r7]
+  73 0060 1B8E     		ldrh	r3, [r3, #48]
+  74 0062 5B01     		lsls	r3, r3, #5
+  75 0064 1A43     		orrs	r2, r2, r3
+  76 0066 7B68     		ldr	r3, [r7, #4]
+  77 0068 9A60     		str	r2, [r3, #8]
+  78 006a 7B68     		ldr	r3, [r7, #4]
+  79 006c 9A68     		ldr	r2, [r3, #8]
+  80 006e 3B68     		ldr	r3, [r7]
+  81 0070 93F83430 		ldrb	r3, [r3, #52]	@ zero_extendqisi2
+  82 0074 DB05     		lsls	r3, r3, #23
+  83 0076 1A43     		orrs	r2, r2, r3
+  84 0078 7B68     		ldr	r3, [r7, #4]
+  85 007a 9A60     		str	r2, [r3, #8]
+  86 007c 3B68     		ldr	r3, [r7]
+  87 007e DA68     		ldr	r2, [r3, #12]
+  88 0080 3B68     		ldr	r3, [r7]
+  89 0082 5B69     		ldr	r3, [r3, #20]
+  90 0084 1A43     		orrs	r2, r2, r3
+  91 0086 3B68     		ldr	r3, [r7]
+  92 0088 1B69     		ldr	r3, [r3, #16]
+  93 008a 1A43     		orrs	r2, r2, r3
+  94 008c 7B68     		ldr	r3, [r7, #4]
+  95 008e 5A60     		str	r2, [r3, #4]
+  96 0090 7B68     		ldr	r3, [r7, #4]
+  97 0092 5B68     		ldr	r3, [r3, #4]
+  98 0094 3A68     		ldr	r2, [r7]
+  99 0096 92F83220 		ldrb	r2, [r2, #50]	@ zero_extendqisi2
+ 100 009a 9104     		lsls	r1, r2, #18
+ 101 009c 3A68     		ldr	r2, [r7]
+ 102 009e 5289     		ldrh	r2, [r2, #10]
+ 103 00a0 5202     		lsls	r2, r2, #9
+ 104 00a2 0A43     		orrs	r2, r2, r1
+ 105 00a4 3968     		ldr	r1, [r7]
+ 106 00a6 91F83310 		ldrb	r1, [r1, #51]	@ zero_extendqisi2
+ 107 00aa 0A43     		orrs	r2, r2, r1
+ 108 00ac 1A43     		orrs	r2, r2, r3
+ 109 00ae 7B68     		ldr	r3, [r7, #4]
+ 110 00b0 5A60     		str	r2, [r3, #4]
+ 111 00b2 3B68     		ldr	r3, [r7]
+ 112 00b4 5B88     		ldrh	r3, [r3, #2]
+ 113 00b6 1A46     		mov	r2, r3
+ 114 00b8 0123     		movs	r3, #1
+ 115 00ba 9340     		lsls	r3, r3, r2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s 			page 3
+
+
+ 116 00bc 013B     		subs	r3, r3, #1
+ 117 00be 1A02     		lsls	r2, r3, #8
+ 118 00c0 3B68     		ldr	r3, [r7]
+ 119 00c2 5B88     		ldrh	r3, [r3, #2]
+ 120 00c4 013B     		subs	r3, r3, #1
+ 121 00c6 1343     		orrs	r3, r3, r2
+ 122 00c8 1A46     		mov	r2, r3
+ 123 00ca 7B68     		ldr	r3, [r7, #4]
+ 124 00cc DA60     		str	r2, [r3, #12]
+ 125 00ce 3B68     		ldr	r3, [r7]
+ 126 00d0 1B88     		ldrh	r3, [r3]
+ 127 00d2 013B     		subs	r3, r3, #1
+ 128 00d4 1A04     		lsls	r2, r3, #16
+ 129 00d6 3B68     		ldr	r3, [r7]
+ 130 00d8 1B88     		ldrh	r3, [r3]
+ 131 00da 1946     		mov	r1, r3
+ 132 00dc 0123     		movs	r3, #1
+ 133 00de 8B40     		lsls	r3, r3, r1
+ 134 00e0 013B     		subs	r3, r3, #1
+ 135 00e2 1343     		orrs	r3, r3, r2
+ 136 00e4 1A46     		mov	r2, r3
+ 137 00e6 7B68     		ldr	r3, [r7, #4]
+ 138 00e8 1A61     		str	r2, [r3, #16]
+ 139 00ea 7B68     		ldr	r3, [r7, #4]
+ 140 00ec DB69     		ldr	r3, [r3, #28]
+ 141 00ee 43F0FF02 		orr	r2, r3, #255
+ 142 00f2 7B68     		ldr	r3, [r7, #4]
+ 143 00f4 DA61     		str	r2, [r3, #28]
+ 144 00f6 7B68     		ldr	r3, [r7, #4]
+ 145 00f8 9B69     		ldr	r3, [r3, #24]
+ 146 00fa 23F01F02 		bic	r2, r3, #31
+ 147 00fe 7B68     		ldr	r3, [r7, #4]
+ 148 0100 9A61     		str	r2, [r3, #24]
+ 149 0102 00BF     		nop
+ 150 0104 0C37     		adds	r7, r7, #12
+ 151 0106 BD46     		mov	sp, r7
+ 152              		@ sp needed
+ 153 0108 5DF8047B 		ldr	r7, [sp], #4
+ 154 010c 7047     		bx	lr
+ 155              	.L4:
+ 156 010e 00BF     		.align	2
+ 157              	.L3:
+ 158 0110 E000FCFF 		.word	-261920
+ 160              		.section	.text.KeyScan_DeInit,"ax",%progbits
+ 161              		.align	1
+ 162              		.global	KeyScan_DeInit
+ 163              		.syntax unified
+ 164              		.thumb
+ 165              		.thumb_func
+ 167              	KeyScan_DeInit:
+ 168              		@ args = 0, pretend = 0, frame = 8
+ 169              		@ frame_needed = 1, uses_anonymous_args = 0
+ 170 0000 80B5     		push	{r7, lr}
+ 171 0002 82B0     		sub	sp, sp, #8
+ 172 0004 00AF     		add	r7, sp, #0
+ 173 0006 7860     		str	r0, [r7, #4]
+ 174 0008 0022     		movs	r2, #0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s 			page 4
+
+
+ 175 000a 0449     		ldr	r1, .L7
+ 176 000c 0448     		ldr	r0, .L7+4
+ 177 000e FFF7FEFF 		bl	RCC_PeriphClockCmd
+ 178 0012 00BF     		nop
+ 179 0014 0837     		adds	r7, r7, #8
+ 180 0016 BD46     		mov	sp, r7
+ 181              		@ sp needed
+ 182 0018 80BD     		pop	{r7, pc}
+ 183              	.L8:
+ 184 001a 00BF     		.align	2
+ 185              	.L7:
+ 186 001c 40000060 		.word	1610612800
+ 187 0020 00000808 		.word	134742016
+ 189              		.section	.text.KeyScan_StructInit,"ax",%progbits
+ 190              		.align	1
+ 191              		.global	KeyScan_StructInit
+ 192              		.syntax unified
+ 193              		.thumb
+ 194              		.thumb_func
+ 196              	KeyScan_StructInit:
+ 197              		@ args = 0, pretend = 0, frame = 8
+ 198              		@ frame_needed = 1, uses_anonymous_args = 0
+ 199              		@ link register save eliminated.
+ 200 0000 80B4     		push	{r7}
+ 201 0002 83B0     		sub	sp, sp, #12
+ 202 0004 00AF     		add	r7, sp, #0
+ 203 0006 7860     		str	r0, [r7, #4]
+ 204 0008 7B68     		ldr	r3, [r7, #4]
+ 205 000a 0222     		movs	r2, #2
+ 206 000c 5A80     		strh	r2, [r3, #2]	@ movhi
+ 207 000e 7B68     		ldr	r3, [r7, #4]
+ 208 0010 0222     		movs	r2, #2
+ 209 0012 1A80     		strh	r2, [r3]	@ movhi
+ 210 0014 7B68     		ldr	r3, [r7, #4]
+ 211 0016 4FF08042 		mov	r2, #1073741824
+ 212 001a 9A62     		str	r2, [r3, #40]
+ 213 001c 7B68     		ldr	r3, [r7, #4]
+ 214 001e 4FF00052 		mov	r2, #536870912
+ 215 0022 DA61     		str	r2, [r3, #28]
+ 216 0024 7B68     		ldr	r3, [r7, #4]
+ 217 0026 4FF4FC72 		mov	r2, #504
+ 218 002a 9A85     		strh	r2, [r3, #44]	@ movhi
+ 219 002c 7B68     		ldr	r3, [r7, #4]
+ 220 002e 0122     		movs	r2, #1
+ 221 0030 83F82E20 		strb	r2, [r3, #46]
+ 222 0034 7B68     		ldr	r3, [r7, #4]
+ 223 0036 0122     		movs	r2, #1
+ 224 0038 1A86     		strh	r2, [r3, #48]	@ movhi
+ 225 003a 7B68     		ldr	r3, [r7, #4]
+ 226 003c 4FF08052 		mov	r2, #268435456
+ 227 0040 1A62     		str	r2, [r3, #32]
+ 228 0042 7B68     		ldr	r3, [r7, #4]
+ 229 0044 4FF00042 		mov	r2, #-2147483648
+ 230 0048 DA60     		str	r2, [r3, #12]
+ 231 004a 7B68     		ldr	r3, [r7, #4]
+ 232 004c 4FF08042 		mov	r2, #1073741824
+ 233 0050 1A61     		str	r2, [r3, #16]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s 			page 5
+
+
+ 234 0052 7B68     		ldr	r3, [r7, #4]
+ 235 0054 4FF00052 		mov	r2, #536870912
+ 236 0058 5A61     		str	r2, [r3, #20]
+ 237 005a 7B68     		ldr	r3, [r7, #4]
+ 238 005c 1022     		movs	r2, #16
+ 239 005e 5A81     		strh	r2, [r3, #10]	@ movhi
+ 240 0060 7B68     		ldr	r3, [r7, #4]
+ 241 0062 1022     		movs	r2, #16
+ 242 0064 83F83220 		strb	r2, [r3, #50]
+ 243 0068 7B68     		ldr	r3, [r7, #4]
+ 244 006a 0122     		movs	r2, #1
+ 245 006c 83F83320 		strb	r2, [r3, #51]
+ 246 0070 7B68     		ldr	r3, [r7, #4]
+ 247 0072 0322     		movs	r2, #3
+ 248 0074 83F83420 		strb	r2, [r3, #52]
+ 249 0078 00BF     		nop
+ 250 007a 0C37     		adds	r7, r7, #12
+ 251 007c BD46     		mov	sp, r7
+ 252              		@ sp needed
+ 253 007e 5DF8047B 		ldr	r7, [sp], #4
+ 254 0082 7047     		bx	lr
+ 256              		.section	.text.KeyScan_INTConfig,"ax",%progbits
+ 257              		.align	1
+ 258              		.global	KeyScan_INTConfig
+ 259              		.syntax unified
+ 260              		.thumb
+ 261              		.thumb_func
+ 263              	KeyScan_INTConfig:
+ 264              		@ args = 0, pretend = 0, frame = 16
+ 265              		@ frame_needed = 1, uses_anonymous_args = 0
+ 266              		@ link register save eliminated.
+ 267 0000 80B4     		push	{r7}
+ 268 0002 85B0     		sub	sp, sp, #20
+ 269 0004 00AF     		add	r7, sp, #0
+ 270 0006 F860     		str	r0, [r7, #12]
+ 271 0008 B960     		str	r1, [r7, #8]
+ 272 000a 1346     		mov	r3, r2
+ 273 000c FB71     		strb	r3, [r7, #7]
+ 274 000e FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 275 0010 012B     		cmp	r3, #1
+ 276 0012 06D1     		bne	.L12
+ 277 0014 FB68     		ldr	r3, [r7, #12]
+ 278 0016 9A68     		ldr	r2, [r3, #8]
+ 279 0018 BB68     		ldr	r3, [r7, #8]
+ 280 001a 1A43     		orrs	r2, r2, r3
+ 281 001c FB68     		ldr	r3, [r7, #12]
+ 282 001e 9A60     		str	r2, [r3, #8]
+ 283 0020 06E0     		b	.L14
+ 284              	.L12:
+ 285 0022 FB68     		ldr	r3, [r7, #12]
+ 286 0024 9A68     		ldr	r2, [r3, #8]
+ 287 0026 BB68     		ldr	r3, [r7, #8]
+ 288 0028 DB43     		mvns	r3, r3
+ 289 002a 1A40     		ands	r2, r2, r3
+ 290 002c FB68     		ldr	r3, [r7, #12]
+ 291 002e 9A60     		str	r2, [r3, #8]
+ 292              	.L14:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s 			page 6
+
+
+ 293 0030 00BF     		nop
+ 294 0032 1437     		adds	r7, r7, #20
+ 295 0034 BD46     		mov	sp, r7
+ 296              		@ sp needed
+ 297 0036 5DF8047B 		ldr	r7, [sp], #4
+ 298 003a 7047     		bx	lr
+ 300              		.section	.text.KeyScan_INTMask,"ax",%progbits
+ 301              		.align	1
+ 302              		.global	KeyScan_INTMask
+ 303              		.syntax unified
+ 304              		.thumb
+ 305              		.thumb_func
+ 307              	KeyScan_INTMask:
+ 308              		@ args = 0, pretend = 0, frame = 16
+ 309              		@ frame_needed = 1, uses_anonymous_args = 0
+ 310              		@ link register save eliminated.
+ 311 0000 80B4     		push	{r7}
+ 312 0002 85B0     		sub	sp, sp, #20
+ 313 0004 00AF     		add	r7, sp, #0
+ 314 0006 F860     		str	r0, [r7, #12]
+ 315 0008 B960     		str	r1, [r7, #8]
+ 316 000a 1346     		mov	r3, r2
+ 317 000c FB71     		strb	r3, [r7, #7]
+ 318 000e FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 319 0010 012B     		cmp	r3, #1
+ 320 0012 06D1     		bne	.L16
+ 321 0014 FB68     		ldr	r3, [r7, #12]
+ 322 0016 9A69     		ldr	r2, [r3, #24]
+ 323 0018 BB68     		ldr	r3, [r7, #8]
+ 324 001a 1A43     		orrs	r2, r2, r3
+ 325 001c FB68     		ldr	r3, [r7, #12]
+ 326 001e 9A61     		str	r2, [r3, #24]
+ 327 0020 06E0     		b	.L18
+ 328              	.L16:
+ 329 0022 FB68     		ldr	r3, [r7, #12]
+ 330 0024 9A69     		ldr	r2, [r3, #24]
+ 331 0026 BB68     		ldr	r3, [r7, #8]
+ 332 0028 DB43     		mvns	r3, r3
+ 333 002a 1A40     		ands	r2, r2, r3
+ 334 002c FB68     		ldr	r3, [r7, #12]
+ 335 002e 9A61     		str	r2, [r3, #24]
+ 336              	.L18:
+ 337 0030 00BF     		nop
+ 338 0032 1437     		adds	r7, r7, #20
+ 339 0034 BD46     		mov	sp, r7
+ 340              		@ sp needed
+ 341 0036 5DF8047B 		ldr	r7, [sp], #4
+ 342 003a 7047     		bx	lr
+ 344              		.section	.text.KeyScan_Read,"ax",%progbits
+ 345              		.align	1
+ 346              		.global	KeyScan_Read
+ 347              		.syntax unified
+ 348              		.thumb
+ 349              		.thumb_func
+ 351              	KeyScan_Read:
+ 352              		@ args = 0, pretend = 0, frame = 24
+ 353              		@ frame_needed = 1, uses_anonymous_args = 0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s 			page 7
+
+
+ 354              		@ link register save eliminated.
+ 355 0000 80B4     		push	{r7}
+ 356 0002 87B0     		sub	sp, sp, #28
+ 357 0004 00AF     		add	r7, sp, #0
+ 358 0006 F860     		str	r0, [r7, #12]
+ 359 0008 B960     		str	r1, [r7, #8]
+ 360 000a 1346     		mov	r3, r2
+ 361 000c FB80     		strh	r3, [r7, #6]	@ movhi
+ 362 000e 0023     		movs	r3, #0
+ 363 0010 FB82     		strh	r3, [r7, #22]	@ movhi
+ 364 0012 0023     		movs	r3, #0
+ 365 0014 FB82     		strh	r3, [r7, #22]	@ movhi
+ 366 0016 09E0     		b	.L20
+ 367              	.L21:
+ 368 0018 FB68     		ldr	r3, [r7, #12]
+ 369 001a 5969     		ldr	r1, [r3, #20]
+ 370 001c BB68     		ldr	r3, [r7, #8]
+ 371 001e 9A1C     		adds	r2, r3, #2
+ 372 0020 BA60     		str	r2, [r7, #8]
+ 373 0022 8AB2     		uxth	r2, r1
+ 374 0024 1A80     		strh	r2, [r3]	@ movhi
+ 375 0026 FB8A     		ldrh	r3, [r7, #22]
+ 376 0028 0133     		adds	r3, r3, #1
+ 377 002a FB82     		strh	r3, [r7, #22]	@ movhi
+ 378              	.L20:
+ 379 002c FA8A     		ldrh	r2, [r7, #22]
+ 380 002e FB88     		ldrh	r3, [r7, #6]
+ 381 0030 9A42     		cmp	r2, r3
+ 382 0032 F1D3     		bcc	.L21
+ 383 0034 00BF     		nop
+ 384 0036 1C37     		adds	r7, r7, #28
+ 385 0038 BD46     		mov	sp, r7
+ 386              		@ sp needed
+ 387 003a 5DF8047B 		ldr	r7, [sp], #4
+ 388 003e 7047     		bx	lr
+ 390              		.section	.text.KeyScan_Cmd,"ax",%progbits
+ 391              		.align	1
+ 392              		.global	KeyScan_Cmd
+ 393              		.syntax unified
+ 394              		.thumb
+ 395              		.thumb_func
+ 397              	KeyScan_Cmd:
+ 398              		@ args = 0, pretend = 0, frame = 8
+ 399              		@ frame_needed = 1, uses_anonymous_args = 0
+ 400              		@ link register save eliminated.
+ 401 0000 80B4     		push	{r7}
+ 402 0002 83B0     		sub	sp, sp, #12
+ 403 0004 00AF     		add	r7, sp, #0
+ 404 0006 7860     		str	r0, [r7, #4]
+ 405 0008 0B46     		mov	r3, r1
+ 406 000a FB70     		strb	r3, [r7, #3]
+ 407 000c FB78     		ldrb	r3, [r7, #3]	@ zero_extendqisi2
+ 408 000e 002B     		cmp	r3, #0
+ 409 0010 06D0     		beq	.L24
+ 410 0012 7B68     		ldr	r3, [r7, #4]
+ 411 0014 9B68     		ldr	r3, [r3, #8]
+ 412 0016 43F00042 		orr	r2, r3, #-2147483648
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s 			page 8
+
+
+ 413 001a 7B68     		ldr	r3, [r7, #4]
+ 414 001c 9A60     		str	r2, [r3, #8]
+ 415 001e 05E0     		b	.L26
+ 416              	.L24:
+ 417 0020 7B68     		ldr	r3, [r7, #4]
+ 418 0022 9B68     		ldr	r3, [r3, #8]
+ 419 0024 23F00042 		bic	r2, r3, #-2147483648
+ 420 0028 7B68     		ldr	r3, [r7, #4]
+ 421 002a 9A60     		str	r2, [r3, #8]
+ 422              	.L26:
+ 423 002c 00BF     		nop
+ 424 002e 0C37     		adds	r7, r7, #12
+ 425 0030 BD46     		mov	sp, r7
+ 426              		@ sp needed
+ 427 0032 5DF8047B 		ldr	r7, [sp], #4
+ 428 0036 7047     		bx	lr
+ 430              		.section	.text.KeyScan_FilterDataConfig,"ax",%progbits
+ 431              		.align	1
+ 432              		.global	KeyScan_FilterDataConfig
+ 433              		.syntax unified
+ 434              		.thumb
+ 435              		.thumb_func
+ 437              	KeyScan_FilterDataConfig:
+ 438              		@ args = 0, pretend = 0, frame = 8
+ 439              		@ frame_needed = 1, uses_anonymous_args = 0
+ 440              		@ link register save eliminated.
+ 441 0000 80B4     		push	{r7}
+ 442 0002 83B0     		sub	sp, sp, #12
+ 443 0004 00AF     		add	r7, sp, #0
+ 444 0006 7860     		str	r0, [r7, #4]
+ 445 0008 0B46     		mov	r3, r1
+ 446 000a 7B80     		strh	r3, [r7, #2]	@ movhi
+ 447 000c 1346     		mov	r3, r2
+ 448 000e 7B70     		strb	r3, [r7, #1]
+ 449 0010 7B78     		ldrb	r3, [r7, #1]	@ zero_extendqisi2
+ 450 0012 012B     		cmp	r3, #1
+ 451 0014 1DD1     		bne	.L28
+ 452 0016 7B68     		ldr	r3, [r7, #4]
+ 453 0018 9B68     		ldr	r3, [r3, #8]
+ 454 001a 23F40012 		bic	r2, r3, #2097152
+ 455 001e 7B68     		ldr	r3, [r7, #4]
+ 456 0020 9A60     		str	r2, [r3, #8]
+ 457 0022 7B68     		ldr	r3, [r7, #4]
+ 458 0024 9B68     		ldr	r3, [r3, #8]
+ 459 0026 23F4FF13 		bic	r3, r3, #2088960
+ 460 002a 23F48053 		bic	r3, r3, #4096
+ 461 002e 7A68     		ldr	r2, [r7, #4]
+ 462 0030 9360     		str	r3, [r2, #8]
+ 463 0032 7B68     		ldr	r3, [r7, #4]
+ 464 0034 9A68     		ldr	r2, [r3, #8]
+ 465 0036 7B88     		ldrh	r3, [r7, #2]
+ 466 0038 1903     		lsls	r1, r3, #12
+ 467 003a 144B     		ldr	r3, .L31
+ 468 003c 0B40     		ands	r3, r3, r1
+ 469 003e 1A43     		orrs	r2, r2, r3
+ 470 0040 7B68     		ldr	r3, [r7, #4]
+ 471 0042 9A60     		str	r2, [r3, #8]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s 			page 9
+
+
+ 472 0044 7B68     		ldr	r3, [r7, #4]
+ 473 0046 9B68     		ldr	r3, [r3, #8]
+ 474 0048 43F40012 		orr	r2, r3, #2097152
+ 475 004c 7B68     		ldr	r3, [r7, #4]
+ 476 004e 9A60     		str	r2, [r3, #8]
+ 477 0050 17E0     		b	.L27
+ 478              	.L28:
+ 479 0052 7B68     		ldr	r3, [r7, #4]
+ 480 0054 9B68     		ldr	r3, [r3, #8]
+ 481 0056 23F40012 		bic	r2, r3, #2097152
+ 482 005a 7B68     		ldr	r3, [r7, #4]
+ 483 005c 9A60     		str	r2, [r3, #8]
+ 484 005e 7B68     		ldr	r3, [r7, #4]
+ 485 0060 9B68     		ldr	r3, [r3, #8]
+ 486 0062 23F4FF13 		bic	r3, r3, #2088960
+ 487 0066 23F48053 		bic	r3, r3, #4096
+ 488 006a 7A68     		ldr	r2, [r7, #4]
+ 489 006c 9360     		str	r3, [r2, #8]
+ 490 006e 7B68     		ldr	r3, [r7, #4]
+ 491 0070 9A68     		ldr	r2, [r3, #8]
+ 492 0072 7B88     		ldrh	r3, [r7, #2]
+ 493 0074 1903     		lsls	r1, r3, #12
+ 494 0076 054B     		ldr	r3, .L31
+ 495 0078 0B40     		ands	r3, r3, r1
+ 496 007a 1A43     		orrs	r2, r2, r3
+ 497 007c 7B68     		ldr	r3, [r7, #4]
+ 498 007e 9A60     		str	r2, [r3, #8]
+ 499 0080 00BF     		nop
+ 500              	.L27:
+ 501 0082 0C37     		adds	r7, r7, #12
+ 502 0084 BD46     		mov	sp, r7
+ 503              		@ sp needed
+ 504 0086 5DF8047B 		ldr	r7, [sp], #4
+ 505 008a 7047     		bx	lr
+ 506              	.L32:
+ 507              		.align	2
+ 508              	.L31:
+ 509 008c 00F01F00 		.word	2093056
+ 511              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 rtl876x_keyscan.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:18     .text.KeyScan_Init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:24     .text.KeyScan_Init:00000000 KeyScan_Init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:158    .text.KeyScan_Init:00000110 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:161    .text.KeyScan_DeInit:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:167    .text.KeyScan_DeInit:00000000 KeyScan_DeInit
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:186    .text.KeyScan_DeInit:0000001c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:190    .text.KeyScan_StructInit:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:196    .text.KeyScan_StructInit:00000000 KeyScan_StructInit
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:257    .text.KeyScan_INTConfig:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:263    .text.KeyScan_INTConfig:00000000 KeyScan_INTConfig
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:301    .text.KeyScan_INTMask:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:307    .text.KeyScan_INTMask:00000000 KeyScan_INTMask
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:345    .text.KeyScan_Read:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:351    .text.KeyScan_Read:00000000 KeyScan_Read
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:391    .text.KeyScan_Cmd:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:397    .text.KeyScan_Cmd:00000000 KeyScan_Cmd
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:431    .text.KeyScan_FilterDataConfig:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:437    .text.KeyScan_FilterDataConfig:00000000 KeyScan_FilterDataConfig
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccW9jTbo.s:509    .text.KeyScan_FilterDataConfig:0000008c $d
+
+UNDEFINED SYMBOLS
+RCC_PeriphClockCmd

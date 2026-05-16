@@ -1,0 +1,15 @@
+.\objects\ttc_conn.o: TTCGroup\src\ttc_conn.c
+.\objects\ttc_conn.o: ..\ttc_ble\TTCGroup\inc\ttc_config.h
+.\objects\ttc_conn.o: ..\ttc_ble\board.h
+.\objects\ttc_conn.o: ..\..\..\inc\bluetooth\gap\gap_le.h
+.\objects\ttc_conn.o: ..\..\..\inc\bluetooth\gap\gap.h
+.\objects\ttc_conn.o: D:\keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\ttc_conn.o: D:\keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\ttc_conn.o: ..\..\..\inc\bluetooth\gap\bt_types.h
+.\objects\ttc_conn.o: ..\..\..\inc\bluetooth\gap\gap_callback_le.h
+.\objects\ttc_conn.o: ..\..\..\inc\bluetooth\gap\gap_storage_le.h
+.\objects\ttc_conn.o: ..\..\..\inc\bluetooth\gap\gap_le_types.h
+.\objects\ttc_conn.o: ..\..\..\inc\bluetooth\gap\gap_adv.h
+.\objects\ttc_conn.o: ..\ttc_ble\TTCGroup\inc\ttc_cmd.h
+.\objects\ttc_conn.o: ..\ttc_ble\TTCGroup\inc\ttc_conn.h
+.\objects\ttc_conn.o: ..\..\..\inc\platform\trace.h

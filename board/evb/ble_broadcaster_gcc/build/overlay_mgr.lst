@@ -1,0 +1,211 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"overlay_mgr.c"
+  16              		.text
+  17              		.section	.text.load_overlay,"ax",%progbits
+  18              		.align	1
+  19              		.global	load_overlay
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	load_overlay:
+  25              		@ args = 0, pretend = 0, frame = 0
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27 0000 0228     		cmp	r0, #2
+  28 0002 2AD8     		bhi	.L3
+  29 0004 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+  30 0008 0446     		mov	r4, r0
+  31 000a 00EBC003 		add	r3, r0, r0, lsl #3
+  32 000e 144A     		ldr	r2, .L10
+  33 0010 52F82360 		ldr	r6, [r2, r3, lsl #2]
+  34 0014 0822     		movs	r2, #8
+  35 0016 1349     		ldr	r1, .L10+4
+  36 0018 3046     		mov	r0, r6
+  37 001a FFF7FEFF 		bl	memcmp
+  38 001e 10B9     		cbnz	r0, .L9
+  39 0020 0120     		movs	r0, #1
+  40              	.L2:
+  41 0022 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+  42              	.L9:
+  43 0026 0E4F     		ldr	r7, .L10
+  44 0028 04EBC405 		add	r5, r4, r4, lsl #3
+  45 002c 07EB8505 		add	r5, r7, r5, lsl #2
+  46 0030 AA69     		ldr	r2, [r5, #24]
+  47 0032 6968     		ldr	r1, [r5, #4]
+  48 0034 E868     		ldr	r0, [r5, #12]
+  49 0036 FFF7FEFF 		bl	memcpy
+  50 003a EA69     		ldr	r2, [r5, #28]
+  51 003c A968     		ldr	r1, [r5, #8]
+  52 003e 2869     		ldr	r0, [r5, #16]
+  53 0040 FFF7FEFF 		bl	memcpy
+  54 0044 2A6A     		ldr	r2, [r5, #32]
+  55 0046 0021     		movs	r1, #0
+  56 0048 6869     		ldr	r0, [r5, #20]
+  57 004a FFF7FEFF 		bl	memset
+  58 004e 054B     		ldr	r3, .L10+4
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s 			page 2
+
+
+  59 0050 3068     		ldr	r0, [r6]	@ unaligned
+  60 0052 7168     		ldr	r1, [r6, #4]	@ unaligned
+  61 0054 03C3     		stmia	r3!, {r0, r1}
+  62 0056 0120     		movs	r0, #1
+  63 0058 E3E7     		b	.L2
+  64              	.L3:
+  65 005a 0020     		movs	r0, #0
+  66 005c 7047     		bx	lr
+  67              	.L11:
+  68 005e 00BF     		.align	2
+  69              	.L10:
+  70 0060 00000000 		.word	overlay_sections
+  71 0064 00000000 		.word	scenario_name
+  73              		.section	.text.get_current_scenario_index,"ax",%progbits
+  74              		.align	1
+  75              		.global	get_current_scenario_index
+  76              		.syntax unified
+  77              		.thumb
+  78              		.thumb_func
+  80              	get_current_scenario_index:
+  81              		@ args = 0, pretend = 0, frame = 0
+  82              		@ frame_needed = 0, uses_anonymous_args = 0
+  83 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+  84 0004 0025     		movs	r5, #0
+  85 0006 2C46     		mov	r4, r5
+  86 0008 DFF82880 		ldr	r8, .L19+4
+  87 000c 084F     		ldr	r7, .L19
+  88 000e 0826     		movs	r6, #8
+  89              	.L15:
+  90 0010 3246     		mov	r2, r6
+  91 0012 4146     		mov	r1, r8
+  92 0014 57F82500 		ldr	r0, [r7, r5, lsl #2]
+  93 0018 FFF7FEFF 		bl	memcmp
+  94 001c 30B1     		cbz	r0, .L18
+  95 001e 0134     		adds	r4, r4, #1
+  96 0020 0935     		adds	r5, r5, #9
+  97 0022 032C     		cmp	r4, #3
+  98 0024 F4D1     		bne	.L15
+  99 0026 0320     		movs	r0, #3
+ 100              	.L14:
+ 101 0028 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 102              	.L18:
+ 103 002c E0B2     		uxtb	r0, r4
+ 104 002e FBE7     		b	.L14
+ 105              	.L20:
+ 106              		.align	2
+ 107              	.L19:
+ 108 0030 00000000 		.word	overlay_sections
+ 109 0034 00000000 		.word	scenario_name
+ 111              		.section	.rodata.str1.4,"aMS",%progbits,1
+ 112              		.align	2
+ 113              	.LC0:
+ 114 0000 426F6F74 		.ascii	"BootOnce\000"
+ 114      4F6E6365 
+ 114      00
+ 115 0009 000000   		.align	2
+ 116              	.LC1:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s 			page 3
+
+
+ 117 000c 5363656E 		.ascii	"Scene_B\000"
+ 117      655F4200 
+ 118              		.align	2
+ 119              	.LC2:
+ 120 0014 5363656E 		.ascii	"Scene_C\000"
+ 120      655F4300 
+ 121              		.section	.rodata.overlay_sections,"a"
+ 122              		.align	2
+ 125              	overlay_sections:
+ 126 0000 00000000 		.word	.LC0
+ 127 0004 00000000 		.word	Load$$OVERLAY_A$$RO$$Base
+ 128 0008 00000000 		.word	Load$$OVERLAY_A$$RW$$Base
+ 129 000c 00000000 		.word	Image$$OVERLAY_A$$RO$$Base
+ 130 0010 00000000 		.word	Image$$OVERLAY_A$$RW$$Base
+ 131 0014 00000000 		.word	Image$$OVERLAY_A$$ZI$$Base
+ 132 0018 00000000 		.word	Image$$OVERLAY_A$$RO$$Length
+ 133 001c 00000000 		.word	Image$$OVERLAY_A$$RW$$Length
+ 134 0020 00000000 		.word	Image$$OVERLAY_A$$ZI$$Length
+ 135 0024 0C000000 		.word	.LC1
+ 136 0028 00000000 		.word	Load$$OVERLAY_B$$RO$$Base
+ 137 002c 00000000 		.word	Load$$OVERLAY_B$$RW$$Base
+ 138 0030 00000000 		.word	Image$$OVERLAY_B$$RO$$Base
+ 139 0034 00000000 		.word	Image$$OVERLAY_B$$RW$$Base
+ 140 0038 00000000 		.word	Image$$OVERLAY_B$$ZI$$Base
+ 141 003c 00000000 		.word	Image$$OVERLAY_B$$RO$$Length
+ 142 0040 00000000 		.word	Image$$OVERLAY_B$$RW$$Length
+ 143 0044 00000000 		.word	Image$$OVERLAY_B$$ZI$$Length
+ 144 0048 14000000 		.word	.LC2
+ 145 004c 00000000 		.word	Load$$OVERLAY_C$$RO$$Base
+ 146 0050 00000000 		.word	Load$$OVERLAY_C$$RW$$Base
+ 147 0054 00000000 		.word	Image$$OVERLAY_C$$RO$$Base
+ 148 0058 00000000 		.word	Image$$OVERLAY_C$$RW$$Base
+ 149 005c 00000000 		.word	Image$$OVERLAY_C$$ZI$$Base
+ 150 0060 00000000 		.word	Image$$OVERLAY_C$$RO$$Length
+ 151 0064 00000000 		.word	Image$$OVERLAY_C$$RW$$Length
+ 152 0068 00000000 		.word	Image$$OVERLAY_C$$ZI$$Length
+ 153              		.global	scenario_name
+ 154              		.section	.bss.scenario_name,"aw",%nobits
+ 155              		.align	2
+ 158              	scenario_name:
+ 159 0000 00000000 		.space	8
+ 159      00000000 
+ 160              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 overlay_mgr.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s:18     .text.load_overlay:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s:24     .text.load_overlay:00000000 load_overlay
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s:70     .text.load_overlay:00000060 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s:125    .rodata.overlay_sections:00000000 overlay_sections
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s:158    .bss.scenario_name:00000000 scenario_name
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s:74     .text.get_current_scenario_index:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s:80     .text.get_current_scenario_index:00000000 get_current_scenario_index
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s:108    .text.get_current_scenario_index:00000030 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s:112    .rodata.str1.4:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s:122    .rodata.overlay_sections:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccOUCs7p.s:155    .bss.scenario_name:00000000 $d
+
+UNDEFINED SYMBOLS
+memcmp
+memcpy
+memset
+Load$$OVERLAY_A$$RO$$Base
+Load$$OVERLAY_A$$RW$$Base
+Image$$OVERLAY_A$$RO$$Base
+Image$$OVERLAY_A$$RW$$Base
+Image$$OVERLAY_A$$ZI$$Base
+Image$$OVERLAY_A$$RO$$Length
+Image$$OVERLAY_A$$RW$$Length
+Image$$OVERLAY_A$$ZI$$Length
+Load$$OVERLAY_B$$RO$$Base
+Load$$OVERLAY_B$$RW$$Base
+Image$$OVERLAY_B$$RO$$Base
+Image$$OVERLAY_B$$RW$$Base
+Image$$OVERLAY_B$$ZI$$Base
+Image$$OVERLAY_B$$RO$$Length
+Image$$OVERLAY_B$$RW$$Length
+Image$$OVERLAY_B$$ZI$$Length
+Load$$OVERLAY_C$$RO$$Base
+Load$$OVERLAY_C$$RW$$Base
+Image$$OVERLAY_C$$RO$$Base
+Image$$OVERLAY_C$$RW$$Base
+Image$$OVERLAY_C$$ZI$$Base
+Image$$OVERLAY_C$$RO$$Length
+Image$$OVERLAY_C$$RW$$Length
+Image$$OVERLAY_C$$ZI$$Length

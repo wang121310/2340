@@ -1,0 +1,424 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"main.c"
+  16              		.text
+  17              		.section	.rodata.scan_rsp_data,"a"
+  18              		.align	2
+  21              	scan_rsp_data:
+  22 0000 03190000 		.ascii	"\003\031\000\000"
+  23              		.section	.rodata.adv_data,"a"
+  24              		.align	2
+  27              	adv_data:
+  28 0000 02010503 		.ascii	"\002\001\005\003\003\012\240\017\011BLE_PERIPHERAL"
+  28      030AA00F 
+  28      09424C45 
+  28      5F504552 
+  28      49504845 
+  29              		.section	.rodata
+  30              		.align	2
+  31              	.LC0:
+  32 0000 424C455F 		.ascii	"BLE_PERIPHERAL\000"
+  32      50455249 
+  32      50484552 
+  32      414C00
+  33 000f 00000000 		.space	25
+  33      00000000 
+  33      00000000 
+  33      00000000 
+  33      00000000 
+  34              		.section	.text.app_le_gap_init,"ax",%progbits
+  35              		.align	1
+  36              		.global	app_le_gap_init
+  37              		.syntax unified
+  38              		.thumb
+  39              		.thumb_func
+  41              	app_le_gap_init:
+  42              		@ args = 0, pretend = 0, frame = 80
+  43              		@ frame_needed = 1, uses_anonymous_args = 0
+  44 0000 90B5     		push	{r4, r7, lr}
+  45 0002 95B0     		sub	sp, sp, #84
+  46 0004 00AF     		add	r7, sp, #0
+  47 0006 6F4B     		ldr	r3, .L2
+  48 0008 07F12804 		add	r4, r7, #40
+  49 000c 0FCB     		ldm	r3, {r0, r1, r2, r3}
+  50 000e 07C4     		stmia	r4!, {r0, r1, r2}
+  51 0010 2380     		strh	r3, [r4]	@ movhi
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s 			page 2
+
+
+  52 0012 0234     		adds	r4, r4, #2
+  53 0014 1B0C     		lsrs	r3, r3, #16
+  54 0016 2370     		strb	r3, [r4]
+  55 0018 07F13703 		add	r3, r7, #55
+  56 001c 0022     		movs	r2, #0
+  57 001e 1A60     		str	r2, [r3]	@ unaligned
+  58 0020 5A60     		str	r2, [r3, #4]	@ unaligned
+  59 0022 9A60     		str	r2, [r3, #8]	@ unaligned
+  60 0024 DA60     		str	r2, [r3, #12]	@ unaligned
+  61 0026 1A61     		str	r2, [r3, #16]	@ unaligned
+  62 0028 5A61     		str	r2, [r3, #20]	@ unaligned
+  63 002a 1A76     		strb	r2, [r3, #24]
+  64 002c 0023     		movs	r3, #0
+  65 002e FB84     		strh	r3, [r7, #38]	@ movhi
+  66 0030 0023     		movs	r3, #0
+  67 0032 87F82530 		strb	r3, [r7, #37]
+  68 0036 0023     		movs	r3, #0
+  69 0038 87F82430 		strb	r3, [r7, #36]
+  70 003c 0023     		movs	r3, #0
+  71 003e 87F82330 		strb	r3, [r7, #35]
+  72 0042 07F11C03 		add	r3, r7, #28
+  73 0046 0022     		movs	r2, #0
+  74 0048 1A60     		str	r2, [r3]
+  75 004a 9A80     		strh	r2, [r3, #4]	@ movhi
+  76 004c 0723     		movs	r3, #7
+  77 004e FB76     		strb	r3, [r7, #27]
+  78 0050 0023     		movs	r3, #0
+  79 0052 BB76     		strb	r3, [r7, #26]
+  80 0054 4FF4A073 		mov	r3, #320
+  81 0058 3B83     		strh	r3, [r7, #24]	@ movhi
+  82 005a 4FF4A073 		mov	r3, #320
+  83 005e FB82     		strh	r3, [r7, #22]	@ movhi
+  84 0060 0123     		movs	r3, #1
+  85 0062 7B75     		strb	r3, [r7, #21]
+  86 0064 0123     		movs	r3, #1
+  87 0066 7B82     		strh	r3, [r7, #18]	@ movhi
+  88 0068 0323     		movs	r3, #3
+  89 006a 7B74     		strb	r3, [r7, #17]
+  90 006c 0023     		movs	r3, #0
+  91 006e 3B74     		strb	r3, [r7, #16]
+  92 0070 0023     		movs	r3, #0
+  93 0072 FB73     		strb	r3, [r7, #15]
+  94 0074 0023     		movs	r3, #0
+  95 0076 BB60     		str	r3, [r7, #8]
+  96 0078 0023     		movs	r3, #0
+  97 007a FB71     		strb	r3, [r7, #7]
+  98 007c 0123     		movs	r3, #1
+  99 007e BB80     		strh	r3, [r7, #4]	@ movhi
+ 100 0080 07F12803 		add	r3, r7, #40
+ 101 0084 1A46     		mov	r2, r3
+ 102 0086 2821     		movs	r1, #40
+ 103 0088 40F22220 		movw	r0, #546
+ 104 008c FFF7FEFF 		bl	le_set_gap_param
+ 105 0090 07F12603 		add	r3, r7, #38
+ 106 0094 1A46     		mov	r2, r3
+ 107 0096 0221     		movs	r1, #2
+ 108 0098 40F22120 		movw	r0, #545
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s 			page 3
+
+
+ 109 009c FFF7FEFF 		bl	le_set_gap_param
+ 110 00a0 07F12503 		add	r3, r7, #37
+ 111 00a4 1A46     		mov	r2, r3
+ 112 00a6 0121     		movs	r1, #1
+ 113 00a8 40F22320 		movw	r0, #547
+ 114 00ac FFF7FEFF 		bl	le_set_gap_param
+ 115 00b0 07F12403 		add	r3, r7, #36
+ 116 00b4 1A46     		mov	r2, r3
+ 117 00b6 0121     		movs	r1, #1
+ 118 00b8 40F26320 		movw	r0, #611
+ 119 00bc FFF7FEFF 		bl	le_adv_set_param
+ 120 00c0 07F12303 		add	r3, r7, #35
+ 121 00c4 1A46     		mov	r2, r3
+ 122 00c6 0121     		movs	r1, #1
+ 123 00c8 4FF41970 		mov	r0, #612
+ 124 00cc FFF7FEFF 		bl	le_adv_set_param
+ 125 00d0 07F11C03 		add	r3, r7, #28
+ 126 00d4 1A46     		mov	r2, r3
+ 127 00d6 0621     		movs	r1, #6
+ 128 00d8 40F26520 		movw	r0, #613
+ 129 00dc FFF7FEFF 		bl	le_adv_set_param
+ 130 00e0 07F11B03 		add	r3, r7, #27
+ 131 00e4 1A46     		mov	r2, r3
+ 132 00e6 0121     		movs	r1, #1
+ 133 00e8 40F26620 		movw	r0, #614
+ 134 00ec FFF7FEFF 		bl	le_adv_set_param
+ 135 00f0 07F11A03 		add	r3, r7, #26
+ 136 00f4 1A46     		mov	r2, r3
+ 137 00f6 0121     		movs	r1, #1
+ 138 00f8 40F26720 		movw	r0, #615
+ 139 00fc FFF7FEFF 		bl	le_adv_set_param
+ 140 0100 07F11803 		add	r3, r7, #24
+ 141 0104 1A46     		mov	r2, r3
+ 142 0106 0221     		movs	r1, #2
+ 143 0108 4FF41A70 		mov	r0, #616
+ 144 010c FFF7FEFF 		bl	le_adv_set_param
+ 145 0110 07F11603 		add	r3, r7, #22
+ 146 0114 1A46     		mov	r2, r3
+ 147 0116 0221     		movs	r1, #2
+ 148 0118 40F26920 		movw	r0, #617
+ 149 011c FFF7FEFF 		bl	le_adv_set_param
+ 150 0120 294A     		ldr	r2, .L2+4
+ 151 0122 1721     		movs	r1, #23
+ 152 0124 40F26120 		movw	r0, #609
+ 153 0128 FFF7FEFF 		bl	le_adv_set_param
+ 154 012c 274A     		ldr	r2, .L2+8
+ 155 012e 0421     		movs	r1, #4
+ 156 0130 40F26220 		movw	r0, #610
+ 157 0134 FFF7FEFF 		bl	le_adv_set_param
+ 158 0138 07F11503 		add	r3, r7, #21
+ 159 013c 1A46     		mov	r2, r3
+ 160 013e 0121     		movs	r1, #1
+ 161 0140 40F20220 		movw	r0, #514
+ 162 0144 FFF7FEFF 		bl	gap_set_param
+ 163 0148 07F11203 		add	r3, r7, #18
+ 164 014c 1A46     		mov	r2, r3
+ 165 014e 0221     		movs	r1, #2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s 			page 4
+
+
+ 166 0150 40F20320 		movw	r0, #515
+ 167 0154 FFF7FEFF 		bl	gap_set_param
+ 168 0158 07F11103 		add	r3, r7, #17
+ 169 015c 1A46     		mov	r2, r3
+ 170 015e 0121     		movs	r1, #1
+ 171 0160 4FF40170 		mov	r0, #516
+ 172 0164 FFF7FEFF 		bl	gap_set_param
+ 173 0168 07F11003 		add	r3, r7, #16
+ 174 016c 1A46     		mov	r2, r3
+ 175 016e 0121     		movs	r1, #1
+ 176 0170 40F20520 		movw	r0, #517
+ 177 0174 FFF7FEFF 		bl	gap_set_param
+ 178 0178 07F10803 		add	r3, r7, #8
+ 179 017c 1A46     		mov	r2, r3
+ 180 017e 0421     		movs	r1, #4
+ 181 0180 40F21120 		movw	r0, #529
+ 182 0184 FFF7FEFF 		bl	le_bond_set_param
+ 183 0188 07F10F03 		add	r3, r7, #15
+ 184 018c 1A46     		mov	r2, r3
+ 185 018e 0121     		movs	r1, #1
+ 186 0190 40F21220 		movw	r0, #530
+ 187 0194 FFF7FEFF 		bl	le_bond_set_param
+ 188 0198 FB1D     		adds	r3, r7, #7
+ 189 019a 1A46     		mov	r2, r3
+ 190 019c 0121     		movs	r1, #1
+ 191 019e 40F21320 		movw	r0, #531
+ 192 01a2 FFF7FEFF 		bl	le_bond_set_param
+ 193 01a6 3B1D     		adds	r3, r7, #4
+ 194 01a8 1A46     		mov	r2, r3
+ 195 01aa 0221     		movs	r1, #2
+ 196 01ac 4FF40570 		mov	r0, #532
+ 197 01b0 FFF7FEFF 		bl	le_bond_set_param
+ 198 01b4 0648     		ldr	r0, .L2+12
+ 199 01b6 FFF7FEFF 		bl	le_register_app_cb
+ 200 01ba 00BF     		nop
+ 201 01bc 5437     		adds	r7, r7, #84
+ 202 01be BD46     		mov	sp, r7
+ 203              		@ sp needed
+ 204 01c0 90BD     		pop	{r4, r7, pc}
+ 205              	.L3:
+ 206 01c2 00BF     		.align	2
+ 207              	.L2:
+ 208 01c4 00000000 		.word	.LC0
+ 209 01c8 00000000 		.word	adv_data
+ 210 01cc 00000000 		.word	scan_rsp_data
+ 211 01d0 00000000 		.word	app_gap_callback
+ 213              		.section	.text.app_le_profile_init,"ax",%progbits
+ 214              		.align	1
+ 215              		.global	app_le_profile_init
+ 216              		.syntax unified
+ 217              		.thumb
+ 218              		.thumb_func
+ 220              	app_le_profile_init:
+ 221              		@ args = 0, pretend = 0, frame = 0
+ 222              		@ frame_needed = 1, uses_anonymous_args = 0
+ 223 0000 80B5     		push	{r7, lr}
+ 224 0002 00AF     		add	r7, sp, #0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s 			page 5
+
+
+ 225 0004 0220     		movs	r0, #2
+ 226 0006 FFF7FEFF 		bl	server_init
+ 227 000a 0948     		ldr	r0, .L5
+ 228 000c FFF7FEFF 		bl	simp_ble_service_add_service
+ 229 0010 0346     		mov	r3, r0
+ 230 0012 1A46     		mov	r2, r3
+ 231 0014 074B     		ldr	r3, .L5+4
+ 232 0016 1A70     		strb	r2, [r3]
+ 233 0018 0548     		ldr	r0, .L5
+ 234 001a FFF7FEFF 		bl	bas_add_service
+ 235 001e 0346     		mov	r3, r0
+ 236 0020 1A46     		mov	r2, r3
+ 237 0022 054B     		ldr	r3, .L5+8
+ 238 0024 1A70     		strb	r2, [r3]
+ 239 0026 0248     		ldr	r0, .L5
+ 240 0028 FFF7FEFF 		bl	server_register_app_cb
+ 241 002c 00BF     		nop
+ 242 002e 80BD     		pop	{r7, pc}
+ 243              	.L6:
+ 244              		.align	2
+ 245              	.L5:
+ 246 0030 00000000 		.word	app_profile_callback
+ 247 0034 00000000 		.word	simp_srv_id
+ 248 0038 00000000 		.word	bas_srv_id
+ 250              		.section	.text.global_data_init,"ax",%progbits
+ 251              		.align	1
+ 252              		.global	global_data_init
+ 253              		.syntax unified
+ 254              		.thumb
+ 255              		.thumb_func
+ 257              	global_data_init:
+ 258              		@ args = 0, pretend = 0, frame = 0
+ 259              		@ frame_needed = 1, uses_anonymous_args = 0
+ 260 0000 80B5     		push	{r7, lr}
+ 261 0002 00AF     		add	r7, sp, #0
+ 262 0004 FFF7FEFF 		bl	global_data_keyscan_init
+ 263 0008 00BF     		nop
+ 264 000a 80BD     		pop	{r7, pc}
+ 266              		.section	.text.board_init,"ax",%progbits
+ 267              		.align	1
+ 268              		.global	board_init
+ 269              		.syntax unified
+ 270              		.thumb
+ 271              		.thumb_func
+ 273              	board_init:
+ 274              		@ args = 0, pretend = 0, frame = 0
+ 275              		@ frame_needed = 1, uses_anonymous_args = 0
+ 276 0000 80B5     		push	{r7, lr}
+ 277 0002 00AF     		add	r7, sp, #0
+ 278 0004 FFF7FEFF 		bl	board_keyboard_init
+ 279 0008 00BF     		nop
+ 280 000a 80BD     		pop	{r7, pc}
+ 282              		.section	.text.driver_init,"ax",%progbits
+ 283              		.align	1
+ 284              		.global	driver_init
+ 285              		.syntax unified
+ 286              		.thumb
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s 			page 6
+
+
+ 287              		.thumb_func
+ 289              	driver_init:
+ 290              		@ args = 0, pretend = 0, frame = 0
+ 291              		@ frame_needed = 1, uses_anonymous_args = 0
+ 292 0000 80B5     		push	{r7, lr}
+ 293 0002 00AF     		add	r7, sp, #0
+ 294 0004 4FF00040 		mov	r0, #-2147483648
+ 295 0008 FFF7FEFF 		bl	driver_keyboard_init
+ 296 000c 00BF     		nop
+ 297 000e 80BD     		pop	{r7, pc}
+ 299              		.section	.text.pwr_mgr_init,"ax",%progbits
+ 300              		.align	1
+ 301              		.global	pwr_mgr_init
+ 302              		.syntax unified
+ 303              		.thumb
+ 304              		.thumb_func
+ 306              	pwr_mgr_init:
+ 307              		@ args = 0, pretend = 0, frame = 0
+ 308              		@ frame_needed = 1, uses_anonymous_args = 0
+ 309              		@ link register save eliminated.
+ 310 0000 80B4     		push	{r7}
+ 311 0002 00AF     		add	r7, sp, #0
+ 312 0004 00BF     		nop
+ 313 0006 BD46     		mov	sp, r7
+ 314              		@ sp needed
+ 315 0008 5DF8047B 		ldr	r7, [sp], #4
+ 316 000c 7047     		bx	lr
+ 318              		.section	.text.task_init,"ax",%progbits
+ 319              		.align	1
+ 320              		.global	task_init
+ 321              		.syntax unified
+ 322              		.thumb
+ 323              		.thumb_func
+ 325              	task_init:
+ 326              		@ args = 0, pretend = 0, frame = 0
+ 327              		@ frame_needed = 1, uses_anonymous_args = 0
+ 328 0000 80B5     		push	{r7, lr}
+ 329 0002 00AF     		add	r7, sp, #0
+ 330 0004 FFF7FEFF 		bl	app_task_init
+ 331 0008 00BF     		nop
+ 332 000a 80BD     		pop	{r7, pc}
+ 334              		.section	.text.main,"ax",%progbits
+ 335              		.align	1
+ 336              		.global	main
+ 337              		.syntax unified
+ 338              		.thumb
+ 339              		.thumb_func
+ 341              	main:
+ 342              		@ args = 0, pretend = 0, frame = 0
+ 343              		@ frame_needed = 1, uses_anonymous_args = 0
+ 344 0000 80B5     		push	{r7, lr}
+ 345 0002 00AF     		add	r7, sp, #0
+ 346 0004 FFF7FEFF 		bl	global_data_init
+ 347 0008 FFF7FEFF 		bl	board_init
+ 348 000c 0120     		movs	r0, #1
+ 349 000e FFF7FEFF 		bl	le_gap_init
+ 350 0012 FFF7FEFF 		bl	gap_lib_init
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s 			page 7
+
+
+ 351 0016 FFF7FEFF 		bl	app_le_gap_init
+ 352 001a FFF7FEFF 		bl	app_le_profile_init
+ 353 001e FFF7FEFF 		bl	pwr_mgr_init
+ 354 0022 FFF7FEFF 		bl	sw_timer_init
+ 355 0026 FFF7FEFF 		bl	task_init
+ 356 002a FFF7FEFF 		bl	os_sched_start
+ 357 002e 0023     		movs	r3, #0
+ 358 0030 1846     		mov	r0, r3
+ 359 0032 80BD     		pop	{r7, pc}
+ 361              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s 			page 8
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 main.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:18     .rodata.scan_rsp_data:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:21     .rodata.scan_rsp_data:00000000 scan_rsp_data
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:24     .rodata.adv_data:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:27     .rodata.adv_data:00000000 adv_data
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:30     .rodata:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:35     .text.app_le_gap_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:41     .text.app_le_gap_init:00000000 app_le_gap_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:208    .text.app_le_gap_init:000001c4 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:214    .text.app_le_profile_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:220    .text.app_le_profile_init:00000000 app_le_profile_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:246    .text.app_le_profile_init:00000030 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:251    .text.global_data_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:257    .text.global_data_init:00000000 global_data_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:267    .text.board_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:273    .text.board_init:00000000 board_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:283    .text.driver_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:289    .text.driver_init:00000000 driver_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:300    .text.pwr_mgr_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:306    .text.pwr_mgr_init:00000000 pwr_mgr_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:319    .text.task_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:325    .text.task_init:00000000 task_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:335    .text.main:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmcxqLp.s:341    .text.main:00000000 main
+
+UNDEFINED SYMBOLS
+le_set_gap_param
+le_adv_set_param
+gap_set_param
+le_bond_set_param
+le_register_app_cb
+app_gap_callback
+server_init
+simp_ble_service_add_service
+bas_add_service
+server_register_app_cb
+app_profile_callback
+simp_srv_id
+bas_srv_id
+global_data_keyscan_init
+board_keyboard_init
+driver_keyboard_init
+app_task_init
+le_gap_init
+gap_lib_init
+sw_timer_init
+os_sched_start

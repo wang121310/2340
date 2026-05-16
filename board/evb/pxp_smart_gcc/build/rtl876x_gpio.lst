@@ -1,0 +1,395 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"rtl876x_gpio.c"
+  16              		.text
+  17              		.section	.text.GPIO_DeInit,"ax",%progbits
+  18              		.align	1
+  19              		.global	GPIO_DeInit
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	GPIO_DeInit:
+  25              		@ args = 0, pretend = 0, frame = 0
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27 0000 08B5     		push	{r3, lr}
+  28 0002 0022     		movs	r2, #0
+  29 0004 4FF00451 		mov	r1, #553648128
+  30 0008 0148     		ldr	r0, .L3
+  31 000a FFF7FEFF 		bl	RCC_PeriphClockCmd
+  32 000e 08BD     		pop	{r3, pc}
+  33              	.L4:
+  34              		.align	2
+  35              	.L3:
+  36 0010 0001000C 		.word	201326848
+  38              		.section	.text.GPIO_Init,"ax",%progbits
+  39              		.align	1
+  40              		.global	GPIO_Init
+  41              		.syntax unified
+  42              		.thumb
+  43              		.thumb_func
+  45              	GPIO_Init:
+  46              		@ args = 0, pretend = 0, frame = 0
+  47              		@ frame_needed = 0, uses_anonymous_args = 0
+  48              		@ link register save eliminated.
+  49 0000 0379     		ldrb	r3, [r0, #4]	@ zero_extendqisi2
+  50 0002 012B     		cmp	r3, #1
+  51 0004 09D0     		beq	.L15
+  52 0006 3A4A     		ldr	r2, .L18
+  53 0008 5368     		ldr	r3, [r2, #4]
+  54 000a 0168     		ldr	r1, [r0]
+  55 000c 23EA0103 		bic	r3, r3, r1
+  56 0010 5360     		str	r3, [r2, #4]
+  57 0012 4379     		ldrb	r3, [r0, #5]	@ zero_extendqisi2
+  58 0014 012B     		cmp	r3, #1
+  59 0016 13D0     		beq	.L16
+  60              	.L5:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s 			page 2
+
+
+  61 0018 7047     		bx	lr
+  62              	.L15:
+  63 001a 354A     		ldr	r2, .L18
+  64 001c 5368     		ldr	r3, [r2, #4]
+  65 001e 0168     		ldr	r1, [r0]
+  66 0020 0B43     		orrs	r3, r3, r1
+  67 0022 5360     		str	r3, [r2, #4]
+  68 0024 437A     		ldrb	r3, [r0, #9]	@ zero_extendqisi2
+  69 0026 2BB9     		cbnz	r3, .L7
+  70 0028 9368     		ldr	r3, [r2, #8]
+  71 002a 0168     		ldr	r1, [r0]
+  72 002c 23EA0103 		bic	r3, r3, r1
+  73 0030 9360     		str	r3, [r2, #8]
+  74 0032 7047     		bx	lr
+  75              	.L7:
+  76 0034 2E4A     		ldr	r2, .L18
+  77 0036 9368     		ldr	r3, [r2, #8]
+  78 0038 0168     		ldr	r1, [r0]
+  79 003a 0B43     		orrs	r3, r3, r1
+  80 003c 9360     		str	r3, [r2, #8]
+  81 003e 7047     		bx	lr
+  82              	.L16:
+  83 0040 1346     		mov	r3, r2
+  84 0042 0022     		movs	r2, #0
+  85 0044 5A63     		str	r2, [r3, #52]
+  86 0046 8379     		ldrb	r3, [r0, #6]	@ zero_extendqisi2
+  87 0048 FBB9     		cbnz	r3, .L9
+  88 004a 294B     		ldr	r3, .L18
+  89 004c 9A6E     		ldr	r2, [r3, #104]
+  90 004e 0168     		ldr	r1, [r0]
+  91 0050 22EA0102 		bic	r2, r2, r1
+  92 0054 9A66     		str	r2, [r3, #104]
+  93 0056 9A6B     		ldr	r2, [r3, #56]
+  94 0058 0168     		ldr	r1, [r0]
+  95 005a 22EA0102 		bic	r2, r2, r1
+  96 005e 9A63     		str	r2, [r3, #56]
+  97 0060 1A6E     		ldr	r2, [r3, #96]
+  98 0062 0168     		ldr	r1, [r0]
+  99 0064 0A43     		orrs	r2, r2, r1
+ 100 0066 1A66     		str	r2, [r3, #96]
+ 101              	.L10:
+ 102 0068 C379     		ldrb	r3, [r0, #7]	@ zero_extendqisi2
+ 103 006a 0BBB     		cbnz	r3, .L12
+ 104 006c 204A     		ldr	r2, .L18
+ 105 006e D36B     		ldr	r3, [r2, #60]
+ 106 0070 0168     		ldr	r1, [r0]
+ 107 0072 23EA0103 		bic	r3, r3, r1
+ 108 0076 D363     		str	r3, [r2, #60]
+ 109              	.L13:
+ 110 0078 037A     		ldrb	r3, [r0, #8]	@ zero_extendqisi2
+ 111 007a FBB9     		cbnz	r3, .L14
+ 112 007c 1C4A     		ldr	r2, .L18
+ 113 007e 936C     		ldr	r3, [r2, #72]
+ 114 0080 0168     		ldr	r1, [r0]
+ 115 0082 23EA0103 		bic	r3, r3, r1
+ 116 0086 9364     		str	r3, [r2, #72]
+ 117 0088 7047     		bx	lr
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s 			page 3
+
+
+ 118              	.L9:
+ 119 008a 012B     		cmp	r3, #1
+ 120 008c 05D0     		beq	.L17
+ 121 008e 184A     		ldr	r2, .L18
+ 122 0090 936E     		ldr	r3, [r2, #104]
+ 123 0092 0168     		ldr	r1, [r0]
+ 124 0094 0B43     		orrs	r3, r3, r1
+ 125 0096 9366     		str	r3, [r2, #104]
+ 126 0098 E6E7     		b	.L10
+ 127              	.L17:
+ 128 009a 154B     		ldr	r3, .L18
+ 129 009c 9A6E     		ldr	r2, [r3, #104]
+ 130 009e 0168     		ldr	r1, [r0]
+ 131 00a0 22EA0102 		bic	r2, r2, r1
+ 132 00a4 9A66     		str	r2, [r3, #104]
+ 133 00a6 9A6B     		ldr	r2, [r3, #56]
+ 134 00a8 0168     		ldr	r1, [r0]
+ 135 00aa 0A43     		orrs	r2, r2, r1
+ 136 00ac 9A63     		str	r2, [r3, #56]
+ 137 00ae DBE7     		b	.L10
+ 138              	.L12:
+ 139 00b0 0F4A     		ldr	r2, .L18
+ 140 00b2 D36B     		ldr	r3, [r2, #60]
+ 141 00b4 0168     		ldr	r1, [r0]
+ 142 00b6 0B43     		orrs	r3, r3, r1
+ 143 00b8 D363     		str	r3, [r2, #60]
+ 144 00ba DDE7     		b	.L13
+ 145              	.L14:
+ 146 00bc 0C4A     		ldr	r2, .L18
+ 147 00be 936C     		ldr	r3, [r2, #72]
+ 148 00c0 0168     		ldr	r1, [r0]
+ 149 00c2 0B43     		orrs	r3, r3, r1
+ 150 00c4 9364     		str	r3, [r2, #72]
+ 151 00c6 4FF08042 		mov	r2, #1073741824
+ 152 00ca 4FF4E053 		mov	r3, #7168
+ 153 00ce C2F84433 		str	r3, [r2, #836]
+ 154 00d2 D2F84413 		ldr	r1, [r2, #836]
+ 155 00d6 C368     		ldr	r3, [r0, #12]
+ 156 00d8 44F62060 		movw	r0, #20000
+ 157 00dc 00FB03F3 		mul	r3, r0, r3
+ 158 00e0 5B0B     		lsrs	r3, r3, #13
+ 159 00e2 013B     		subs	r3, r3, #1
+ 160 00e4 DBB2     		uxtb	r3, r3
+ 161 00e6 0B43     		orrs	r3, r3, r1
+ 162 00e8 C2F84433 		str	r3, [r2, #836]
+ 163 00ec 94E7     		b	.L5
+ 164              	.L19:
+ 165 00ee 00BF     		.align	2
+ 166              	.L18:
+ 167 00f0 00100040 		.word	1073745920
+ 169              		.section	.text.GPIO_StructInit,"ax",%progbits
+ 170              		.align	1
+ 171              		.global	GPIO_StructInit
+ 172              		.syntax unified
+ 173              		.thumb
+ 174              		.thumb_func
+ 176              	GPIO_StructInit:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s 			page 4
+
+
+ 177              		@ args = 0, pretend = 0, frame = 0
+ 178              		@ frame_needed = 0, uses_anonymous_args = 0
+ 179              		@ link register save eliminated.
+ 180 0000 4FF0FF33 		mov	r3, #-1
+ 181 0004 0360     		str	r3, [r0]
+ 182 0006 0023     		movs	r3, #0
+ 183 0008 0371     		strb	r3, [r0, #4]
+ 184 000a 4371     		strb	r3, [r0, #5]
+ 185 000c 8371     		strb	r3, [r0, #6]
+ 186 000e C371     		strb	r3, [r0, #7]
+ 187 0010 0372     		strb	r3, [r0, #8]
+ 188 0012 4372     		strb	r3, [r0, #9]
+ 189 0014 1423     		movs	r3, #20
+ 190 0016 C360     		str	r3, [r0, #12]
+ 191 0018 7047     		bx	lr
+ 193              		.section	.text.GPIO_INTConfig,"ax",%progbits
+ 194              		.align	1
+ 195              		.global	GPIO_INTConfig
+ 196              		.syntax unified
+ 197              		.thumb
+ 198              		.thumb_func
+ 200              	GPIO_INTConfig:
+ 201              		@ args = 0, pretend = 0, frame = 0
+ 202              		@ frame_needed = 0, uses_anonymous_args = 0
+ 203              		@ link register save eliminated.
+ 204 0000 21B1     		cbz	r1, .L22
+ 205 0002 054A     		ldr	r2, .L24
+ 206 0004 136B     		ldr	r3, [r2, #48]
+ 207 0006 0343     		orrs	r3, r3, r0
+ 208 0008 1363     		str	r3, [r2, #48]
+ 209 000a 7047     		bx	lr
+ 210              	.L22:
+ 211 000c 024A     		ldr	r2, .L24
+ 212 000e 136B     		ldr	r3, [r2, #48]
+ 213 0010 23EA0003 		bic	r3, r3, r0
+ 214 0014 1363     		str	r3, [r2, #48]
+ 215 0016 7047     		bx	lr
+ 216              	.L25:
+ 217              		.align	2
+ 218              	.L24:
+ 219 0018 00100040 		.word	1073745920
+ 221              		.section	.text.GPIO_ClearINTPendingBit,"ax",%progbits
+ 222              		.align	1
+ 223              		.global	GPIO_ClearINTPendingBit
+ 224              		.syntax unified
+ 225              		.thumb
+ 226              		.thumb_func
+ 228              	GPIO_ClearINTPendingBit:
+ 229              		@ args = 0, pretend = 0, frame = 0
+ 230              		@ frame_needed = 0, uses_anonymous_args = 0
+ 231              		@ link register save eliminated.
+ 232 0000 014B     		ldr	r3, .L27
+ 233 0002 D864     		str	r0, [r3, #76]
+ 234 0004 7047     		bx	lr
+ 235              	.L28:
+ 236 0006 00BF     		.align	2
+ 237              	.L27:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s 			page 5
+
+
+ 238 0008 00100040 		.word	1073745920
+ 240              		.section	.text.GPIO_MaskINTConfig,"ax",%progbits
+ 241              		.align	1
+ 242              		.global	GPIO_MaskINTConfig
+ 243              		.syntax unified
+ 244              		.thumb
+ 245              		.thumb_func
+ 247              	GPIO_MaskINTConfig:
+ 248              		@ args = 0, pretend = 0, frame = 0
+ 249              		@ frame_needed = 0, uses_anonymous_args = 0
+ 250              		@ link register save eliminated.
+ 251 0000 21B1     		cbz	r1, .L30
+ 252 0002 054A     		ldr	r2, .L32
+ 253 0004 536B     		ldr	r3, [r2, #52]
+ 254 0006 0343     		orrs	r3, r3, r0
+ 255 0008 5363     		str	r3, [r2, #52]
+ 256 000a 7047     		bx	lr
+ 257              	.L30:
+ 258 000c 024A     		ldr	r2, .L32
+ 259 000e 536B     		ldr	r3, [r2, #52]
+ 260 0010 23EA0003 		bic	r3, r3, r0
+ 261 0014 5363     		str	r3, [r2, #52]
+ 262 0016 7047     		bx	lr
+ 263              	.L33:
+ 264              		.align	2
+ 265              	.L32:
+ 266 0018 00100040 		.word	1073745920
+ 268              		.section	.text.GPIO_GetPin,"ax",%progbits
+ 269              		.align	1
+ 270              		.global	GPIO_GetPin
+ 271              		.syntax unified
+ 272              		.thumb
+ 273              		.thumb_func
+ 275              	GPIO_GetPin:
+ 276              		@ args = 0, pretend = 0, frame = 0
+ 277              		@ frame_needed = 0, uses_anonymous_args = 0
+ 278              		@ link register save eliminated.
+ 279 0000 1E28     		cmp	r0, #30
+ 280 0002 0FD9     		bls	.L39
+ 281 0004 A0F12003 		sub	r3, r0, #32
+ 282 0008 DBB2     		uxtb	r3, r3
+ 283 000a 032B     		cmp	r3, #3
+ 284 000c 0ED9     		bls	.L40
+ 285 000e A0F12403 		sub	r3, r0, #36
+ 286 0012 DBB2     		uxtb	r3, r3
+ 287 0014 022B     		cmp	r3, #2
+ 288 0016 9DBF     		ittte	ls
+ 289 0018 0B38     		subls	r0, r0, #11
+ 290 001a 0123     		movls	r3, #1
+ 291 001c 03FA00F0 		lslls	r0, r3, r0
+ 292 0020 FF20     		movhi	r0, #255
+ 293 0022 7047     		bx	lr
+ 294              	.L39:
+ 295 0024 0123     		movs	r3, #1
+ 296 0026 03FA00F0 		lsl	r0, r3, r0
+ 297 002a 7047     		bx	lr
+ 298              	.L40:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s 			page 6
+
+
+ 299 002c 0438     		subs	r0, r0, #4
+ 300 002e 0123     		movs	r3, #1
+ 301 0030 03FA00F0 		lsl	r0, r3, r0
+ 302 0034 7047     		bx	lr
+ 304              		.section	.text.GPIO_GetNum,"ax",%progbits
+ 305              		.align	1
+ 306              		.global	GPIO_GetNum
+ 307              		.syntax unified
+ 308              		.thumb
+ 309              		.thumb_func
+ 311              	GPIO_GetNum:
+ 312              		@ args = 0, pretend = 0, frame = 0
+ 313              		@ frame_needed = 0, uses_anonymous_args = 0
+ 314              		@ link register save eliminated.
+ 315 0000 1E28     		cmp	r0, #30
+ 316 0002 0AD9     		bls	.L42
+ 317 0004 A0F12003 		sub	r3, r0, #32
+ 318 0008 DBB2     		uxtb	r3, r3
+ 319 000a 032B     		cmp	r3, #3
+ 320 000c 06D9     		bls	.L46
+ 321 000e A0F12403 		sub	r3, r0, #36
+ 322 0012 DBB2     		uxtb	r3, r3
+ 323 0014 022B     		cmp	r3, #2
+ 324 0016 04D9     		bls	.L47
+ 325 0018 FF20     		movs	r0, #255
+ 326              	.L42:
+ 327 001a 7047     		bx	lr
+ 328              	.L46:
+ 329 001c 0438     		subs	r0, r0, #4
+ 330 001e C0B2     		uxtb	r0, r0
+ 331 0020 7047     		bx	lr
+ 332              	.L47:
+ 333 0022 0B38     		subs	r0, r0, #11
+ 334 0024 C0B2     		uxtb	r0, r0
+ 335 0026 7047     		bx	lr
+ 337              		.section	.text.GPIO_DBClkCmd,"ax",%progbits
+ 338              		.align	1
+ 339              		.global	GPIO_DBClkCmd
+ 340              		.syntax unified
+ 341              		.thumb
+ 342              		.thumb_func
+ 344              	GPIO_DBClkCmd:
+ 345              		@ args = 0, pretend = 0, frame = 0
+ 346              		@ frame_needed = 0, uses_anonymous_args = 0
+ 347              		@ link register save eliminated.
+ 348 0000 40B1     		cbz	r0, .L49
+ 349 0002 4FF08042 		mov	r2, #1073741824
+ 350 0006 D2F84433 		ldr	r3, [r2, #836]
+ 351 000a 43F48053 		orr	r3, r3, #4096
+ 352 000e C2F84433 		str	r3, [r2, #836]
+ 353 0012 7047     		bx	lr
+ 354              	.L49:
+ 355 0014 4FF08042 		mov	r2, #1073741824
+ 356 0018 D2F84433 		ldr	r3, [r2, #836]
+ 357 001c 23F48053 		bic	r3, r3, #4096
+ 358 0020 C2F84433 		str	r3, [r2, #836]
+ 359 0024 7047     		bx	lr
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s 			page 7
+
+
+ 361              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s 			page 8
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 rtl876x_gpio.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:18     .text.GPIO_DeInit:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:24     .text.GPIO_DeInit:00000000 GPIO_DeInit
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:36     .text.GPIO_DeInit:00000010 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:39     .text.GPIO_Init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:45     .text.GPIO_Init:00000000 GPIO_Init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:167    .text.GPIO_Init:000000f0 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:170    .text.GPIO_StructInit:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:176    .text.GPIO_StructInit:00000000 GPIO_StructInit
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:194    .text.GPIO_INTConfig:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:200    .text.GPIO_INTConfig:00000000 GPIO_INTConfig
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:219    .text.GPIO_INTConfig:00000018 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:222    .text.GPIO_ClearINTPendingBit:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:228    .text.GPIO_ClearINTPendingBit:00000000 GPIO_ClearINTPendingBit
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:238    .text.GPIO_ClearINTPendingBit:00000008 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:241    .text.GPIO_MaskINTConfig:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:247    .text.GPIO_MaskINTConfig:00000000 GPIO_MaskINTConfig
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:266    .text.GPIO_MaskINTConfig:00000018 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:269    .text.GPIO_GetPin:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:275    .text.GPIO_GetPin:00000000 GPIO_GetPin
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:305    .text.GPIO_GetNum:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:311    .text.GPIO_GetNum:00000000 GPIO_GetNum
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:338    .text.GPIO_DBClkCmd:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccp7QdBd.s:344    .text.GPIO_DBClkCmd:00000000 GPIO_DBClkCmd
+
+UNDEFINED SYMBOLS
+RCC_PeriphClockCmd

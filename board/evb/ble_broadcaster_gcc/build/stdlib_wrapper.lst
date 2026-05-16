@@ -1,0 +1,174 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"stdlib_wrapper.c"
+  16              		.text
+  17              		.section	.text.memset,"ax",%progbits
+  18              		.align	1
+  19              		.global	memset
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	memset:
+  25              		@ args = 0, pretend = 0, frame = 0
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27 0000 08B5     		push	{r3, lr}
+  28 0002 1346     		mov	r3, r2
+  29 0004 0A46     		mov	r2, r1
+  30 0006 1946     		mov	r1, r3
+  31 0008 FFF7FEFF 		bl	__aeabi_memset
+  32 000c 08BD     		pop	{r3, pc}
+  34              		.section	.text._close,"ax",%progbits
+  35              		.align	1
+  36              		.weak	_close
+  37              		.syntax unified
+  38              		.thumb
+  39              		.thumb_func
+  41              	_close:
+  42              		@ args = 0, pretend = 0, frame = 0
+  43              		@ frame_needed = 0, uses_anonymous_args = 0
+  44              		@ link register save eliminated.
+  45 0000 4FF0FF30 		mov	r0, #-1
+  46 0004 7047     		bx	lr
+  48              		.section	.text._fstat,"ax",%progbits
+  49              		.align	1
+  50              		.weak	_fstat
+  51              		.syntax unified
+  52              		.thumb
+  53              		.thumb_func
+  55              	_fstat:
+  56              		@ args = 0, pretend = 0, frame = 0
+  57              		@ frame_needed = 0, uses_anonymous_args = 0
+  58              		@ link register save eliminated.
+  59 0000 4FF40053 		mov	r3, #8192
+  60 0004 4B60     		str	r3, [r1, #4]
+  61 0006 0020     		movs	r0, #0
+  62 0008 7047     		bx	lr
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s 			page 2
+
+
+  64              		.section	.text._getpid,"ax",%progbits
+  65              		.align	1
+  66              		.weak	_getpid
+  67              		.syntax unified
+  68              		.thumb
+  69              		.thumb_func
+  71              	_getpid:
+  72              		@ args = 0, pretend = 0, frame = 0
+  73              		@ frame_needed = 0, uses_anonymous_args = 0
+  74              		@ link register save eliminated.
+  75 0000 0120     		movs	r0, #1
+  76 0002 7047     		bx	lr
+  78              		.section	.text._isatty,"ax",%progbits
+  79              		.align	1
+  80              		.weak	_isatty
+  81              		.syntax unified
+  82              		.thumb
+  83              		.thumb_func
+  85              	_isatty:
+  86              		@ args = 0, pretend = 0, frame = 0
+  87              		@ frame_needed = 0, uses_anonymous_args = 0
+  88              		@ link register save eliminated.
+  89 0000 0120     		movs	r0, #1
+  90 0002 7047     		bx	lr
+  92              		.section	.text._kill,"ax",%progbits
+  93              		.align	1
+  94              		.weak	_kill
+  95              		.syntax unified
+  96              		.thumb
+  97              		.thumb_func
+  99              	_kill:
+ 100              		@ args = 0, pretend = 0, frame = 0
+ 101              		@ frame_needed = 0, uses_anonymous_args = 0
+ 102              		@ link register save eliminated.
+ 103 0000 024B     		ldr	r3, .L8
+ 104 0002 1622     		movs	r2, #22
+ 105 0004 1A60     		str	r2, [r3]
+ 106 0006 4FF0FF30 		mov	r0, #-1
+ 107 000a 7047     		bx	lr
+ 108              	.L9:
+ 109              		.align	2
+ 110              	.L8:
+ 111 000c 00000000 		.word	errno
+ 113              		.section	.text._lseek,"ax",%progbits
+ 114              		.align	1
+ 115              		.weak	_lseek
+ 116              		.syntax unified
+ 117              		.thumb
+ 118              		.thumb_func
+ 120              	_lseek:
+ 121              		@ args = 0, pretend = 0, frame = 0
+ 122              		@ frame_needed = 0, uses_anonymous_args = 0
+ 123              		@ link register save eliminated.
+ 124 0000 0020     		movs	r0, #0
+ 125 0002 7047     		bx	lr
+ 127              		.section	.text._read,"ax",%progbits
+ 128              		.align	1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s 			page 3
+
+
+ 129              		.weak	_read
+ 130              		.syntax unified
+ 131              		.thumb
+ 132              		.thumb_func
+ 134              	_read:
+ 135              		@ args = 0, pretend = 0, frame = 0
+ 136              		@ frame_needed = 0, uses_anonymous_args = 0
+ 137              		@ link register save eliminated.
+ 138 0000 0020     		movs	r0, #0
+ 139 0002 7047     		bx	lr
+ 141              		.section	.text._write,"ax",%progbits
+ 142              		.align	1
+ 143              		.weak	_write
+ 144              		.syntax unified
+ 145              		.thumb
+ 146              		.thumb_func
+ 148              	_write:
+ 149              		@ args = 0, pretend = 0, frame = 0
+ 150              		@ frame_needed = 0, uses_anonymous_args = 0
+ 151              		@ link register save eliminated.
+ 152 0000 1046     		mov	r0, r2
+ 153 0002 7047     		bx	lr
+ 155              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stdlib_wrapper.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:18     .text.memset:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:24     .text.memset:00000000 memset
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:35     .text._close:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:41     .text._close:00000000 _close
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:49     .text._fstat:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:55     .text._fstat:00000000 _fstat
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:65     .text._getpid:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:71     .text._getpid:00000000 _getpid
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:79     .text._isatty:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:85     .text._isatty:00000000 _isatty
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:93     .text._kill:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:99     .text._kill:00000000 _kill
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:111    .text._kill:0000000c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:114    .text._lseek:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:120    .text._lseek:00000000 _lseek
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:128    .text._read:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:134    .text._read:00000000 _read
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:142    .text._write:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccLaan89.s:148    .text._write:00000000 _write
+
+UNDEFINED SYMBOLS
+__aeabi_memset
+errno

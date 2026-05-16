@@ -1,0 +1,475 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"rtl876x_rcc.c"
+  16              		.text
+  17              		.section	.text.RCC_PeriphClockCmd,"ax",%progbits
+  18              		.align	1
+  19              		.global	RCC_PeriphClockCmd
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	RCC_PeriphClockCmd:
+  25              		@ args = 0, pretend = 0, frame = 0
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27              		@ link register save eliminated.
+  28 0000 C0F38163 		ubfx	r3, r0, #26, #2
+  29 0004 C1F3417C 		ubfx	ip, r1, #29, #2
+  30 0008 012A     		cmp	r2, #1
+  31 000a 23D0     		beq	.L2
+  32 000c B1F5907F 		cmp	r1, #288
+  33 0010 00F08580 		beq	.L3
+  34 0014 B1F5A07F 		cmp	r1, #320
+  35 0018 00F08180 		beq	.L3
+  36 001c 1029     		cmp	r1, #16
+  37 001e 7ED0     		beq	.L3
+  38 0020 21F0C041 		bic	r1, r1, #1610612736
+  39 0024 9A00     		lsls	r2, r3, #2
+  40 0026 02F18042 		add	r2, r2, #1073741824
+  41 002a 20F04060 		bic	r0, r0, #201326592
+  42 002e D2F81032 		ldr	r3, [r2, #528]
+  43 0032 23EA0000 		bic	r0, r3, r0
+  44 0036 C2F81002 		str	r0, [r2, #528]
+  45 003a 4FEA8C03 		lsl	r3, ip, #2
+  46 003e 03F18043 		add	r3, r3, #1073741824
+  47 0042 41EA4101 		orr	r1, r1, r1, lsl #1
+  48 0046 D3F82C22 		ldr	r2, [r3, #556]
+  49 004a 22EA0102 		bic	r2, r2, r1
+  50 004e C3F82C22 		str	r2, [r3, #556]
+  51 0052 7047     		bx	lr
+  52              	.L2:
+  53 0054 10B4     		push	{r4}
+  54 0056 354A     		ldr	r2, .L23
+  55 0058 9142     		cmp	r1, r2
+  56 005a 19D0     		beq	.L19
+  57 005c B1F1C24F 		cmp	r1, #1627389952
+  58 0060 37D0     		beq	.L20
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s 			page 2
+
+
+  59 0062 334A     		ldr	r2, .L23+4
+  60 0064 9142     		cmp	r1, r2
+  61 0066 3ED0     		beq	.L8
+  62 0068 324A     		ldr	r2, .L23+8
+  63 006a 9142     		cmp	r1, r2
+  64 006c 3BD0     		beq	.L8
+  65 006e 324A     		ldr	r2, .L23+12
+  66 0070 9142     		cmp	r1, r2
+  67 0072 42D0     		beq	.L21
+  68 0074 B1F5907F 		cmp	r1, #288
+  69 0078 02D0     		beq	.L11
+  70 007a B1F5A07F 		cmp	r1, #320
+  71 007e 4BD1     		bne	.L22
+  72              	.L11:
+  73 0080 2E4A     		ldr	r2, .L23+16
+  74 0082 136A     		ldr	r3, [r2, #32]
+  75 0084 0B43     		orrs	r3, r3, r1
+  76 0086 0343     		orrs	r3, r3, r0
+  77 0088 1362     		str	r3, [r2, #32]
+  78              	.L1:
+  79 008a 5DF8044B 		ldr	r4, [sp], #4
+  80 008e 7047     		bx	lr
+  81              	.L19:
+  82 0090 2A4A     		ldr	r2, .L23+16
+  83 0092 D468     		ldr	r4, [r2, #12]
+  84 0094 44F08064 		orr	r4, r4, #67108864
+  85 0098 D460     		str	r4, [r2, #12]
+  86 009a D468     		ldr	r4, [r2, #12]
+  87 009c 44F00054 		orr	r4, r4, #536870912
+  88 00a0 D460     		str	r4, [r2, #12]
+  89              	.L12:
+  90 00a2 21F0C041 		bic	r1, r1, #1610612736
+  91 00a6 9B00     		lsls	r3, r3, #2
+  92 00a8 03F18043 		add	r3, r3, #1073741824
+  93 00ac 20F04060 		bic	r0, r0, #201326592
+  94 00b0 D3F81022 		ldr	r2, [r3, #528]
+  95 00b4 0243     		orrs	r2, r2, r0
+  96 00b6 C3F81022 		str	r2, [r3, #528]
+  97 00ba 4FEA8C03 		lsl	r3, ip, #2
+  98 00be 03F18043 		add	r3, r3, #1073741824
+  99 00c2 41EA4101 		orr	r1, r1, r1, lsl #1
+ 100 00c6 D3F82C22 		ldr	r2, [r3, #556]
+ 101 00ca 0A43     		orrs	r2, r2, r1
+ 102 00cc C3F82C22 		str	r2, [r3, #556]
+ 103 00d0 DBE7     		b	.L1
+ 104              	.L20:
+ 105 00d2 1A4A     		ldr	r2, .L23+16
+ 106 00d4 D468     		ldr	r4, [r2, #12]
+ 107 00d6 44F08064 		orr	r4, r4, #67108864
+ 108 00da D460     		str	r4, [r2, #12]
+ 109 00dc D468     		ldr	r4, [r2, #12]
+ 110 00de 44F08054 		orr	r4, r4, #268435456
+ 111 00e2 D460     		str	r4, [r2, #12]
+ 112 00e4 DDE7     		b	.L12
+ 113              	.L8:
+ 114 00e6 154A     		ldr	r2, .L23+16
+ 115 00e8 D468     		ldr	r4, [r2, #12]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s 			page 3
+
+
+ 116 00ea 44F08064 		orr	r4, r4, #67108864
+ 117 00ee D460     		str	r4, [r2, #12]
+ 118 00f0 D468     		ldr	r4, [r2, #12]
+ 119 00f2 44F00064 		orr	r4, r4, #134217728
+ 120 00f6 D460     		str	r4, [r2, #12]
+ 121 00f8 D3E7     		b	.L12
+ 122              	.L21:
+ 123 00fa 4FF08042 		mov	r2, #1073741824
+ 124 00fe D2F86043 		ldr	r4, [r2, #864]
+ 125 0102 44F40074 		orr	r4, r4, #512
+ 126 0106 C2F86043 		str	r4, [r2, #864]
+ 127 010a D2F84843 		ldr	r4, [r2, #840]
+ 128 010e 44F01004 		orr	r4, r4, #16
+ 129 0112 C2F84843 		str	r4, [r2, #840]
+ 130 0116 C4E7     		b	.L12
+ 131              	.L22:
+ 132 0118 1029     		cmp	r1, #16
+ 133 011a B1D0     		beq	.L11
+ 134 011c C1E7     		b	.L12
+ 135              	.L3:
+ 136 011e 074A     		ldr	r2, .L23+16
+ 137 0120 136A     		ldr	r3, [r2, #32]
+ 138 0122 0143     		orrs	r1, r1, r0
+ 139 0124 23EA0101 		bic	r1, r3, r1
+ 140 0128 1162     		str	r1, [r2, #32]
+ 141 012a 7047     		bx	lr
+ 142              	.L24:
+ 143              		.align	2
+ 144              	.L23:
+ 145 012c 40000060 		.word	1610612800
+ 146 0130 10000060 		.word	1610612752
+ 147 0134 00000160 		.word	1610678272
+ 148 0138 00400020 		.word	536887296
+ 149 013c 00020040 		.word	1073742336
+ 151              		.section	.text.RCC_SPIClkDivConfig,"ax",%progbits
+ 152              		.align	1
+ 153              		.global	RCC_SPIClkDivConfig
+ 154              		.syntax unified
+ 155              		.thumb
+ 156              		.thumb_func
+ 158              	RCC_SPIClkDivConfig:
+ 159              		@ args = 0, pretend = 0, frame = 0
+ 160              		@ frame_needed = 0, uses_anonymous_args = 0
+ 161              		@ link register save eliminated.
+ 162 0000 1C4B     		ldr	r3, .L30
+ 163 0002 9842     		cmp	r0, r3
+ 164 0004 03D0     		beq	.L28
+ 165 0006 1C4B     		ldr	r3, .L30+4
+ 166 0008 9842     		cmp	r0, r3
+ 167 000a 19D0     		beq	.L29
+ 168              	.L25:
+ 169 000c 7047     		bx	lr
+ 170              	.L28:
+ 171 000e A3F59733 		sub	r3, r3, #77312
+ 172 0012 5A6B     		ldr	r2, [r3, #52]
+ 173 0014 22F48032 		bic	r2, r2, #65536
+ 174 0018 5A63     		str	r2, [r3, #52]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s 			page 4
+
+
+ 175 001a 4FF08042 		mov	r2, #1073741824
+ 176 001e D2F85C03 		ldr	r0, [r2, #860]
+ 177 0022 20F4C010 		bic	r0, r0, #1572864
+ 178 0026 C2F85C03 		str	r0, [r2, #860]
+ 179 002a D2F85C03 		ldr	r0, [r2, #860]
+ 180 002e 40EAC141 		orr	r1, r0, r1, lsl #19
+ 181 0032 C2F85C13 		str	r1, [r2, #860]
+ 182 0036 5A6B     		ldr	r2, [r3, #52]
+ 183 0038 42F48032 		orr	r2, r2, #65536
+ 184 003c 5A63     		str	r2, [r3, #52]
+ 185 003e 7047     		bx	lr
+ 186              	.L29:
+ 187 0040 A3F59933 		sub	r3, r3, #78336
+ 188 0044 5A6B     		ldr	r2, [r3, #52]
+ 189 0046 22F48022 		bic	r2, r2, #262144
+ 190 004a 5A63     		str	r2, [r3, #52]
+ 191 004c 4FF08042 		mov	r2, #1073741824
+ 192 0050 D2F85C03 		ldr	r0, [r2, #860]
+ 193 0054 20F4C000 		bic	r0, r0, #6291456
+ 194 0058 C2F85C03 		str	r0, [r2, #860]
+ 195 005c D2F85C03 		ldr	r0, [r2, #860]
+ 196 0060 40EA4151 		orr	r1, r0, r1, lsl #21
+ 197 0064 C2F85C13 		str	r1, [r2, #860]
+ 198 0068 5A6B     		ldr	r2, [r3, #52]
+ 199 006a 42F48022 		orr	r2, r2, #262144
+ 200 006e 5A63     		str	r2, [r3, #52]
+ 201 0070 CCE7     		b	.L25
+ 202              	.L31:
+ 203 0072 00BF     		.align	2
+ 204              	.L30:
+ 205 0074 00300140 		.word	1073819648
+ 206 0078 00340140 		.word	1073820672
+ 208              		.section	.text.RCC_I2CClkDivConfig,"ax",%progbits
+ 209              		.align	1
+ 210              		.global	RCC_I2CClkDivConfig
+ 211              		.syntax unified
+ 212              		.thumb
+ 213              		.thumb_func
+ 215              	RCC_I2CClkDivConfig:
+ 216              		@ args = 0, pretend = 0, frame = 0
+ 217              		@ frame_needed = 0, uses_anonymous_args = 0
+ 218              		@ link register save eliminated.
+ 219 0000 1C4B     		ldr	r3, .L37
+ 220 0002 9842     		cmp	r0, r3
+ 221 0004 03D0     		beq	.L35
+ 222 0006 1C4B     		ldr	r3, .L37+4
+ 223 0008 9842     		cmp	r0, r3
+ 224 000a 19D0     		beq	.L36
+ 225              	.L32:
+ 226 000c 7047     		bx	lr
+ 227              	.L35:
+ 228 000e A3F5A733 		sub	r3, r3, #85504
+ 229 0012 9A6B     		ldr	r2, [r3, #56]
+ 230 0014 22F00102 		bic	r2, r2, #1
+ 231 0018 9A63     		str	r2, [r3, #56]
+ 232 001a 4FF08042 		mov	r2, #1073741824
+ 233 001e D2F85C03 		ldr	r0, [r2, #860]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s 			page 5
+
+
+ 234 0022 20F4C030 		bic	r0, r0, #98304
+ 235 0026 C2F85C03 		str	r0, [r2, #860]
+ 236 002a D2F85C03 		ldr	r0, [r2, #860]
+ 237 002e 40EAC131 		orr	r1, r0, r1, lsl #15
+ 238 0032 C2F85C13 		str	r1, [r2, #860]
+ 239 0036 9A6B     		ldr	r2, [r3, #56]
+ 240 0038 42F00102 		orr	r2, r2, #1
+ 241 003c 9A63     		str	r2, [r3, #56]
+ 242 003e 7047     		bx	lr
+ 243              	.L36:
+ 244 0040 A3F5A933 		sub	r3, r3, #86528
+ 245 0044 9A6B     		ldr	r2, [r3, #56]
+ 246 0046 22F00402 		bic	r2, r2, #4
+ 247 004a 9A63     		str	r2, [r3, #56]
+ 248 004c 4FF08042 		mov	r2, #1073741824
+ 249 0050 D2F85C03 		ldr	r0, [r2, #860]
+ 250 0054 20F4C020 		bic	r0, r0, #393216
+ 251 0058 C2F85C03 		str	r0, [r2, #860]
+ 252 005c D2F85C03 		ldr	r0, [r2, #860]
+ 253 0060 40EA4141 		orr	r1, r0, r1, lsl #17
+ 254 0064 C2F85C13 		str	r1, [r2, #860]
+ 255 0068 9A6B     		ldr	r2, [r3, #56]
+ 256 006a 42F00402 		orr	r2, r2, #4
+ 257 006e 9A63     		str	r2, [r3, #56]
+ 258 0070 CCE7     		b	.L32
+ 259              	.L38:
+ 260 0072 00BF     		.align	2
+ 261              	.L37:
+ 262 0074 00500140 		.word	1073827840
+ 263 0078 00540140 		.word	1073828864
+ 265              		.section	.text.RCC_UARTClkDivConfig,"ax",%progbits
+ 266              		.align	1
+ 267              		.global	RCC_UARTClkDivConfig
+ 268              		.syntax unified
+ 269              		.thumb
+ 270              		.thumb_func
+ 272              	RCC_UARTClkDivConfig:
+ 273              		@ args = 0, pretend = 0, frame = 0
+ 274              		@ frame_needed = 0, uses_anonymous_args = 0
+ 275              		@ link register save eliminated.
+ 276 0000 1C4B     		ldr	r3, .L44
+ 277 0002 9842     		cmp	r0, r3
+ 278 0004 03D0     		beq	.L42
+ 279 0006 1C4B     		ldr	r3, .L44+4
+ 280 0008 9842     		cmp	r0, r3
+ 281 000a 19D0     		beq	.L43
+ 282              	.L39:
+ 283 000c 7047     		bx	lr
+ 284              	.L42:
+ 285 000e A3F58F33 		sub	r3, r3, #73216
+ 286 0012 5A6B     		ldr	r2, [r3, #52]
+ 287 0014 22F00102 		bic	r2, r2, #1
+ 288 0018 5A63     		str	r2, [r3, #52]
+ 289 001a 4FF08042 		mov	r2, #1073741824
+ 290 001e D2F85C03 		ldr	r0, [r2, #860]
+ 291 0022 20F4C060 		bic	r0, r0, #1536
+ 292 0026 C2F85C03 		str	r0, [r2, #860]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s 			page 6
+
+
+ 293 002a D2F85C03 		ldr	r0, [r2, #860]
+ 294 002e 40EA4121 		orr	r1, r0, r1, lsl #9
+ 295 0032 C2F85C13 		str	r1, [r2, #860]
+ 296 0036 5A6B     		ldr	r2, [r3, #52]
+ 297 0038 42F00102 		orr	r2, r2, #1
+ 298 003c 5A63     		str	r2, [r3, #52]
+ 299 003e 7047     		bx	lr
+ 300              	.L43:
+ 301 0040 A3F58733 		sub	r3, r3, #69120
+ 302 0044 1A6B     		ldr	r2, [r3, #48]
+ 303 0046 22F48052 		bic	r2, r2, #4096
+ 304 004a 1A63     		str	r2, [r3, #48]
+ 305 004c 4FF08042 		mov	r2, #1073741824
+ 306 0050 D2F85C03 		ldr	r0, [r2, #860]
+ 307 0054 20F4C050 		bic	r0, r0, #6144
+ 308 0058 C2F85C03 		str	r0, [r2, #860]
+ 309 005c D2F85C03 		ldr	r0, [r2, #860]
+ 310 0060 40EAC121 		orr	r1, r0, r1, lsl #11
+ 311 0064 C2F85C13 		str	r1, [r2, #860]
+ 312 0068 1A6B     		ldr	r2, [r3, #48]
+ 313 006a 42F48052 		orr	r2, r2, #4096
+ 314 006e 1A63     		str	r2, [r3, #48]
+ 315 0070 CCE7     		b	.L39
+ 316              	.L45:
+ 317 0072 00BF     		.align	2
+ 318              	.L44:
+ 319 0074 00200140 		.word	1073815552
+ 320 0078 00100140 		.word	1073811456
+ 322              		.section	.text.RCC_PeriClockConfig,"ax",%progbits
+ 323              		.align	1
+ 324              		.global	RCC_PeriClockConfig
+ 325              		.syntax unified
+ 326              		.thumb
+ 327              		.thumb_func
+ 329              	RCC_PeriClockConfig:
+ 330              		@ args = 0, pretend = 0, frame = 0
+ 331              		@ frame_needed = 0, uses_anonymous_args = 0
+ 332              		@ link register save eliminated.
+ 333 0000 C0F34173 		ubfx	r3, r0, #29, #2
+ 334 0004 0129     		cmp	r1, #1
+ 335 0006 15D0     		beq	.L53
+ 336 0008 B0F5907F 		cmp	r0, #288
+ 337 000c 2CD0     		beq	.L51
+ 338 000e B0F5A07F 		cmp	r0, #320
+ 339 0012 29D0     		beq	.L51
+ 340 0014 1028     		cmp	r0, #16
+ 341 0016 27D0     		beq	.L51
+ 342 0018 20F0C040 		bic	r0, r0, #1610612736
+ 343 001c 9B00     		lsls	r3, r3, #2
+ 344 001e 03F18043 		add	r3, r3, #1073741824
+ 345 0022 40EA4000 		orr	r0, r0, r0, lsl #1
+ 346 0026 D3F82C22 		ldr	r2, [r3, #556]
+ 347 002a 22EA0002 		bic	r2, r2, r0
+ 348 002e C3F82C22 		str	r2, [r3, #556]
+ 349 0032 7047     		bx	lr
+ 350              	.L53:
+ 351 0034 B0F5907F 		cmp	r0, #288
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s 			page 7
+
+
+ 352 0038 11D0     		beq	.L48
+ 353 003a B0F5A07F 		cmp	r0, #320
+ 354 003e 0ED0     		beq	.L48
+ 355 0040 1028     		cmp	r0, #16
+ 356 0042 0CD0     		beq	.L48
+ 357 0044 20F0C040 		bic	r0, r0, #1610612736
+ 358 0048 9B00     		lsls	r3, r3, #2
+ 359 004a 03F18043 		add	r3, r3, #1073741824
+ 360 004e 40EA4000 		orr	r0, r0, r0, lsl #1
+ 361 0052 D3F82C22 		ldr	r2, [r3, #556]
+ 362 0056 0243     		orrs	r2, r2, r0
+ 363 0058 C3F82C22 		str	r2, [r3, #556]
+ 364 005c 7047     		bx	lr
+ 365              	.L48:
+ 366 005e 054A     		ldr	r2, .L54
+ 367 0060 136A     		ldr	r3, [r2, #32]
+ 368 0062 0343     		orrs	r3, r3, r0
+ 369 0064 1362     		str	r3, [r2, #32]
+ 370 0066 7047     		bx	lr
+ 371              	.L51:
+ 372 0068 024A     		ldr	r2, .L54
+ 373 006a 136A     		ldr	r3, [r2, #32]
+ 374 006c 23EA0003 		bic	r3, r3, r0
+ 375 0070 1362     		str	r3, [r2, #32]
+ 376 0072 7047     		bx	lr
+ 377              	.L55:
+ 378              		.align	2
+ 379              	.L54:
+ 380 0074 00020040 		.word	1073742336
+ 382              		.section	.text.RCC_PeriFunctionConfig,"ax",%progbits
+ 383              		.align	1
+ 384              		.global	RCC_PeriFunctionConfig
+ 385              		.syntax unified
+ 386              		.thumb
+ 387              		.thumb_func
+ 389              	RCC_PeriFunctionConfig:
+ 390              		@ args = 0, pretend = 0, frame = 0
+ 391              		@ frame_needed = 0, uses_anonymous_args = 0
+ 392              		@ link register save eliminated.
+ 393 0000 C0F38163 		ubfx	r3, r0, #26, #2
+ 394 0004 0129     		cmp	r1, #1
+ 395 0006 10D0     		beq	.L63
+ 396 0008 421E     		subs	r2, r0, #1
+ 397 000a 012A     		cmp	r2, #1
+ 398 000c 22D9     		bls	.L61
+ 399 000e 0428     		cmp	r0, #4
+ 400 0010 20D0     		beq	.L61
+ 401 0012 9B00     		lsls	r3, r3, #2
+ 402 0014 03F18043 		add	r3, r3, #1073741824
+ 403 0018 20F04060 		bic	r0, r0, #201326592
+ 404 001c D3F81022 		ldr	r2, [r3, #528]
+ 405 0020 22EA0002 		bic	r2, r2, r0
+ 406 0024 C3F81022 		str	r2, [r3, #528]
+ 407 0028 7047     		bx	lr
+ 408              	.L63:
+ 409 002a 421E     		subs	r2, r0, #1
+ 410 002c 012A     		cmp	r2, #1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s 			page 8
+
+
+ 411 002e 0CD9     		bls	.L58
+ 412 0030 0428     		cmp	r0, #4
+ 413 0032 0AD0     		beq	.L58
+ 414 0034 9B00     		lsls	r3, r3, #2
+ 415 0036 03F18043 		add	r3, r3, #1073741824
+ 416 003a 20F04060 		bic	r0, r0, #201326592
+ 417 003e D3F81022 		ldr	r2, [r3, #528]
+ 418 0042 0243     		orrs	r2, r2, r0
+ 419 0044 C3F81022 		str	r2, [r3, #528]
+ 420 0048 7047     		bx	lr
+ 421              	.L58:
+ 422 004a 054A     		ldr	r2, .L64
+ 423 004c 136A     		ldr	r3, [r2, #32]
+ 424 004e 0343     		orrs	r3, r3, r0
+ 425 0050 1362     		str	r3, [r2, #32]
+ 426 0052 7047     		bx	lr
+ 427              	.L61:
+ 428 0054 024A     		ldr	r2, .L64
+ 429 0056 136A     		ldr	r3, [r2, #32]
+ 430 0058 23EA0003 		bic	r3, r3, r0
+ 431 005c 1362     		str	r3, [r2, #32]
+ 432 005e 7047     		bx	lr
+ 433              	.L65:
+ 434              		.align	2
+ 435              	.L64:
+ 436 0060 00020040 		.word	1073742336
+ 438              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 rtl876x_rcc.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:18     .text.RCC_PeriphClockCmd:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:24     .text.RCC_PeriphClockCmd:00000000 RCC_PeriphClockCmd
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:145    .text.RCC_PeriphClockCmd:0000012c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:152    .text.RCC_SPIClkDivConfig:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:158    .text.RCC_SPIClkDivConfig:00000000 RCC_SPIClkDivConfig
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:205    .text.RCC_SPIClkDivConfig:00000074 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:209    .text.RCC_I2CClkDivConfig:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:215    .text.RCC_I2CClkDivConfig:00000000 RCC_I2CClkDivConfig
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:262    .text.RCC_I2CClkDivConfig:00000074 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:266    .text.RCC_UARTClkDivConfig:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:272    .text.RCC_UARTClkDivConfig:00000000 RCC_UARTClkDivConfig
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:319    .text.RCC_UARTClkDivConfig:00000074 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:323    .text.RCC_PeriClockConfig:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:329    .text.RCC_PeriClockConfig:00000000 RCC_PeriClockConfig
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:380    .text.RCC_PeriClockConfig:00000074 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:383    .text.RCC_PeriFunctionConfig:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:389    .text.RCC_PeriFunctionConfig:00000000 RCC_PeriFunctionConfig
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccnjzBg4.s:436    .text.RCC_PeriFunctionConfig:00000060 $d
+
+NO UNDEFINED SYMBOLS

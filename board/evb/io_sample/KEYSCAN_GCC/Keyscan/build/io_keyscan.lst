@@ -1,0 +1,827 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"io_keyscan.c"
+  16              		.text
+  17              		.section	.text.KeyScan_GetFifoDataNum,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  23              	KeyScan_GetFifoDataNum:
+  24              		@ args = 0, pretend = 0, frame = 8
+  25              		@ frame_needed = 1, uses_anonymous_args = 0
+  26              		@ link register save eliminated.
+  27 0000 80B4     		push	{r7}
+  28 0002 83B0     		sub	sp, sp, #12
+  29 0004 00AF     		add	r7, sp, #0
+  30 0006 7860     		str	r0, [r7, #4]
+  31 0008 7B68     		ldr	r3, [r7, #4]
+  32 000a 1B6A     		ldr	r3, [r3, #32]
+  33 000c 1B09     		lsrs	r3, r3, #4
+  34 000e 9BB2     		uxth	r3, r3
+  35 0010 03F03F03 		and	r3, r3, #63
+  36 0014 9BB2     		uxth	r3, r3
+  37 0016 1846     		mov	r0, r3
+  38 0018 0C37     		adds	r7, r7, #12
+  39 001a BD46     		mov	sp, r7
+  40              		@ sp needed
+  41 001c 5DF8047B 		ldr	r7, [sp], #4
+  42 0020 7047     		bx	lr
+  44              		.section	.text.KeyScan_ClearINTPendingBit,"ax",%progbits
+  45              		.align	1
+  46              		.syntax unified
+  47              		.thumb
+  48              		.thumb_func
+  50              	KeyScan_ClearINTPendingBit:
+  51              		@ args = 0, pretend = 0, frame = 8
+  52              		@ frame_needed = 1, uses_anonymous_args = 0
+  53              		@ link register save eliminated.
+  54 0000 80B4     		push	{r7}
+  55 0002 83B0     		sub	sp, sp, #12
+  56 0004 00AF     		add	r7, sp, #0
+  57 0006 7860     		str	r0, [r7, #4]
+  58 0008 3960     		str	r1, [r7]
+  59 000a 7B68     		ldr	r3, [r7, #4]
+  60 000c DA69     		ldr	r2, [r3, #28]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 2
+
+
+  61 000e 3B68     		ldr	r3, [r7]
+  62 0010 1A43     		orrs	r2, r2, r3
+  63 0012 7B68     		ldr	r3, [r7, #4]
+  64 0014 DA61     		str	r2, [r3, #28]
+  65 0016 00BF     		nop
+  66 0018 0C37     		adds	r7, r7, #12
+  67 001a BD46     		mov	sp, r7
+  68              		@ sp needed
+  69 001c 5DF8047B 		ldr	r7, [sp], #4
+  70 0020 7047     		bx	lr
+  72              		.section	.text.KeyScan_GetFlagState,"ax",%progbits
+  73              		.align	1
+  74              		.syntax unified
+  75              		.thumb
+  76              		.thumb_func
+  78              	KeyScan_GetFlagState:
+  79              		@ args = 0, pretend = 0, frame = 16
+  80              		@ frame_needed = 1, uses_anonymous_args = 0
+  81              		@ link register save eliminated.
+  82 0000 80B4     		push	{r7}
+  83 0002 85B0     		sub	sp, sp, #20
+  84 0004 00AF     		add	r7, sp, #0
+  85 0006 7860     		str	r0, [r7, #4]
+  86 0008 3960     		str	r1, [r7]
+  87 000a 0023     		movs	r3, #0
+  88 000c FB73     		strb	r3, [r7, #15]
+  89 000e 7B68     		ldr	r3, [r7, #4]
+  90 0010 1A6A     		ldr	r2, [r3, #32]
+  91 0012 3B68     		ldr	r3, [r7]
+  92 0014 1340     		ands	r3, r3, r2
+  93 0016 002B     		cmp	r3, #0
+  94 0018 01D0     		beq	.L6
+  95 001a 0123     		movs	r3, #1
+  96 001c FB73     		strb	r3, [r7, #15]
+  97              	.L6:
+  98 001e FB7B     		ldrb	r3, [r7, #15]	@ zero_extendqisi2
+  99 0020 1846     		mov	r0, r3
+ 100 0022 1437     		adds	r7, r7, #20
+ 101 0024 BD46     		mov	sp, r7
+ 102              		@ sp needed
+ 103 0026 5DF8047B 		ldr	r7, [sp], #4
+ 104 002a 7047     		bx	lr
+ 106              		.global	KeyScan_Timer_Handle
+ 107              		.section	.bss.KeyScan_Timer_Handle,"aw",%nobits
+ 108              		.align	2
+ 111              	KeyScan_Timer_Handle:
+ 112 0000 00000000 		.space	4
+ 113              		.global	Current_Key_Data
+ 114              		.section	.bss.Current_Key_Data,"aw",%nobits
+ 115              		.align	2
+ 118              	Current_Key_Data:
+ 119 0000 00000000 		.space	56
+ 119      00000000 
+ 119      00000000 
+ 119      00000000 
+ 119      00000000 
+ 120              		.global	Key_Pressed_Flag
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 3
+
+
+ 121              		.section	.bss.Key_Pressed_Flag,"aw",%nobits
+ 124              	Key_Pressed_Flag:
+ 125 0000 00       		.space	1
+ 126              		.section	.text.global_data_keyscan_init,"ax",%progbits
+ 127              		.align	1
+ 128              		.global	global_data_keyscan_init
+ 129              		.syntax unified
+ 130              		.thumb
+ 131              		.thumb_func
+ 133              	global_data_keyscan_init:
+ 134              		@ args = 0, pretend = 0, frame = 0
+ 135              		@ frame_needed = 1, uses_anonymous_args = 0
+ 136 0000 80B5     		push	{r7, lr}
+ 137 0002 00AF     		add	r7, sp, #0
+ 138 0004 3822     		movs	r2, #56
+ 139 0006 0021     		movs	r1, #0
+ 140 0008 0248     		ldr	r0, .L9
+ 141 000a FFF7FEFF 		bl	memset
+ 142 000e 00BF     		nop
+ 143 0010 80BD     		pop	{r7, pc}
+ 144              	.L10:
+ 145 0012 00BF     		.align	2
+ 146              	.L9:
+ 147 0014 00000000 		.word	Current_Key_Data
+ 149              		.section	.text.board_keyboard_init,"ax",%progbits
+ 150              		.align	1
+ 151              		.global	board_keyboard_init
+ 152              		.syntax unified
+ 153              		.thumb
+ 154              		.thumb_func
+ 156              	board_keyboard_init:
+ 157              		@ args = 0, pretend = 0, frame = 0
+ 158              		@ frame_needed = 1, uses_anonymous_args = 0
+ 159 0000 80B5     		push	{r7, lr}
+ 160 0002 82B0     		sub	sp, sp, #8
+ 161 0004 02AF     		add	r7, sp, #8
+ 162 0006 0023     		movs	r3, #0
+ 163 0008 0193     		str	r3, [sp, #4]
+ 164 000a 0023     		movs	r3, #0
+ 165 000c 0093     		str	r3, [sp]
+ 166 000e 0123     		movs	r3, #1
+ 167 0010 0122     		movs	r2, #1
+ 168 0012 0121     		movs	r1, #1
+ 169 0014 1320     		movs	r0, #19
+ 170 0016 FFF7FEFF 		bl	Pad_Config
+ 171 001a 0023     		movs	r3, #0
+ 172 001c 0193     		str	r3, [sp, #4]
+ 173 001e 0023     		movs	r3, #0
+ 174 0020 0093     		str	r3, [sp]
+ 175 0022 0123     		movs	r3, #1
+ 176 0024 0122     		movs	r2, #1
+ 177 0026 0121     		movs	r1, #1
+ 178 0028 1420     		movs	r0, #20
+ 179 002a FFF7FEFF 		bl	Pad_Config
+ 180 002e 0023     		movs	r3, #0
+ 181 0030 0193     		str	r3, [sp, #4]
+ 182 0032 0123     		movs	r3, #1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 4
+
+
+ 183 0034 0093     		str	r3, [sp]
+ 184 0036 0023     		movs	r3, #0
+ 185 0038 0122     		movs	r2, #1
+ 186 003a 0121     		movs	r1, #1
+ 187 003c 2020     		movs	r0, #32
+ 188 003e FFF7FEFF 		bl	Pad_Config
+ 189 0042 0023     		movs	r3, #0
+ 190 0044 0193     		str	r3, [sp, #4]
+ 191 0046 0123     		movs	r3, #1
+ 192 0048 0093     		str	r3, [sp]
+ 193 004a 0023     		movs	r3, #0
+ 194 004c 0122     		movs	r2, #1
+ 195 004e 0121     		movs	r1, #1
+ 196 0050 2120     		movs	r0, #33
+ 197 0052 FFF7FEFF 		bl	Pad_Config
+ 198 0056 4E21     		movs	r1, #78
+ 199 0058 1320     		movs	r0, #19
+ 200 005a FFF7FEFF 		bl	Pinmux_Config
+ 201 005e 4F21     		movs	r1, #79
+ 202 0060 1420     		movs	r0, #20
+ 203 0062 FFF7FEFF 		bl	Pinmux_Config
+ 204 0066 3A21     		movs	r1, #58
+ 205 0068 2020     		movs	r0, #32
+ 206 006a FFF7FEFF 		bl	Pinmux_Config
+ 207 006e 3B21     		movs	r1, #59
+ 208 0070 2120     		movs	r0, #33
+ 209 0072 FFF7FEFF 		bl	Pinmux_Config
+ 210 0076 00BF     		nop
+ 211 0078 BD46     		mov	sp, r7
+ 212              		@ sp needed
+ 213 007a 80BD     		pop	{r7, pc}
+ 215              		.section	.text.driver_keyboard_init,"ax",%progbits
+ 216              		.align	1
+ 217              		.global	driver_keyboard_init
+ 218              		.syntax unified
+ 219              		.thumb
+ 220              		.thumb_func
+ 222              	driver_keyboard_init:
+ 223              		@ args = 0, pretend = 0, frame = 80
+ 224              		@ frame_needed = 1, uses_anonymous_args = 0
+ 225 0000 80B5     		push	{r7, lr}
+ 226 0002 94B0     		sub	sp, sp, #80
+ 227 0004 00AF     		add	r7, sp, #0
+ 228 0006 7860     		str	r0, [r7, #4]
+ 229 0008 0122     		movs	r2, #1
+ 230 000a 1C49     		ldr	r1, .L13
+ 231 000c 1C48     		ldr	r0, .L13+4
+ 232 000e FFF7FEFF 		bl	RCC_PeriphClockCmd
+ 233 0012 07F11803 		add	r3, r7, #24
+ 234 0016 1846     		mov	r0, r3
+ 235 0018 FFF7FEFF 		bl	KeyScan_StructInit
+ 236 001c 0223     		movs	r3, #2
+ 237 001e 3B83     		strh	r3, [r7, #24]	@ movhi
+ 238 0020 0223     		movs	r3, #2
+ 239 0022 7B83     		strh	r3, [r7, #26]	@ movhi
+ 240 0024 0023     		movs	r3, #0
+ 241 0026 3B64     		str	r3, [r7, #64]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 5
+
+
+ 242 0028 7B68     		ldr	r3, [r7, #4]
+ 243 002a 7B62     		str	r3, [r7, #36]
+ 244 002c 07F11803 		add	r3, r7, #24
+ 245 0030 1946     		mov	r1, r3
+ 246 0032 1448     		ldr	r0, .L13+8
+ 247 0034 FFF7FEFF 		bl	KeyScan_Init
+ 248 0038 0122     		movs	r2, #1
+ 249 003a 0421     		movs	r1, #4
+ 250 003c 1148     		ldr	r0, .L13+8
+ 251 003e FFF7FEFF 		bl	KeyScan_INTConfig
+ 252 0042 0421     		movs	r1, #4
+ 253 0044 0F48     		ldr	r0, .L13+8
+ 254 0046 FFF7FEFF 		bl	KeyScan_ClearINTPendingBit
+ 255 004a 0022     		movs	r2, #0
+ 256 004c 0421     		movs	r1, #4
+ 257 004e 0D48     		ldr	r0, .L13+8
+ 258 0050 FFF7FEFF 		bl	KeyScan_INTMask
+ 259 0054 0121     		movs	r1, #1
+ 260 0056 0B48     		ldr	r0, .L13+8
+ 261 0058 FFF7FEFF 		bl	KeyScan_Cmd
+ 262 005c 3623     		movs	r3, #54
+ 263 005e 3B73     		strb	r3, [r7, #12]
+ 264 0060 0123     		movs	r3, #1
+ 265 0062 3B75     		strb	r3, [r7, #20]
+ 266 0064 0323     		movs	r3, #3
+ 267 0066 3B61     		str	r3, [r7, #16]
+ 268 0068 07F10C03 		add	r3, r7, #12
+ 269 006c 1846     		mov	r0, r3
+ 270 006e FFF7FEFF 		bl	NVIC_Init
+ 271 0072 00BF     		nop
+ 272 0074 5037     		adds	r7, r7, #80
+ 273 0076 BD46     		mov	sp, r7
+ 274              		@ sp needed
+ 275 0078 80BD     		pop	{r7, pc}
+ 276              	.L14:
+ 277 007a 00BF     		.align	2
+ 278              	.L13:
+ 279 007c 40000060 		.word	1610612800
+ 280 0080 00000808 		.word	134742016
+ 281 0084 00500040 		.word	1073762304
+ 283              		.section	.TRACE,"a"
+ 284              		.align	2
+ 287              	format.8:
+ 288 0000 212A2A5B 		.ascii	"!**[io_keyscan] io_keyscan_handle_keys: Single key "
+ 288      696F5F6B 
+ 288      65797363 
+ 288      616E5D20 
+ 288      696F5F6B 
+ 289 0033 70726573 		.ascii	"press. key: (%d, %d)\000"
+ 289      732E206B 
+ 289      65793A20 
+ 289      2825642C 
+ 289      20256429 
+ 290              		.align	2
+ 293              	format.7:
+ 294 0048 212A2A5B 		.ascii	"!**[io_keyscan] io_keyscan_handle_keys: Two key pre"
+ 294      696F5F6B 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 6
+
+
+ 294      65797363 
+ 294      616E5D20 
+ 294      696F5F6B 
+ 295 007b 73732E20 		.ascii	"ss. key0: (%d, %d), key1: (%d, %d)\000"
+ 295      6B657930 
+ 295      3A202825 
+ 295      642C2025 
+ 295      64292C20 
+ 296 009e 0000     		.align	2
+ 299              	format.6:
+ 300 00a0 212A2A5B 		.ascii	"!**[io_keyscan] io_keyscan_handle_keys: All keys re"
+ 300      696F5F6B 
+ 300      65797363 
+ 300      616E5D20 
+ 300      696F5F6B 
+ 301 00d3 6C656173 		.ascii	"lease.\000"
+ 301      652E00
+ 302 00da 0000     		.align	2
+ 305              	format.5:
+ 306 00dc 212A2A5B 		.ascii	"!**[io_keyscan] io_keyscan_handle_keys: Wrong key e"
+ 306      696F5F6B 
+ 306      65797363 
+ 306      616E5D20 
+ 306      696F5F6B 
+ 307 010f 76656E74 		.ascii	"vent!\000"
+ 307      2100
+ 308              		.section	.text.io_keyscan_handle_keys,"ax",%progbits
+ 309              		.align	1
+ 310              		.syntax unified
+ 311              		.thumb
+ 312              		.thumb_func
+ 314              	io_keyscan_handle_keys:
+ 315              		@ args = 0, pretend = 0, frame = 16
+ 316              		@ frame_needed = 1, uses_anonymous_args = 0
+ 317 0000 90B5     		push	{r4, r7, lr}
+ 318 0002 89B0     		sub	sp, sp, #36
+ 319 0004 04AF     		add	r7, sp, #16
+ 320 0006 7860     		str	r0, [r7, #4]
+ 321 0008 7B68     		ldr	r3, [r7, #4]
+ 322 000a 5B88     		ldrh	r3, [r3, #2]	@ movhi
+ 323 000c FB81     		strh	r3, [r7, #14]	@ movhi
+ 324 000e FB89     		ldrh	r3, [r7, #14]
+ 325 0010 012B     		cmp	r3, #1
+ 326 0012 3DD1     		bne	.L16
+ 327 0014 7B68     		ldr	r3, [r7, #4]
+ 328 0016 5B68     		ldr	r3, [r3, #4]
+ 329 0018 BB60     		str	r3, [r7, #8]
+ 330 001a BB68     		ldr	r3, [r7, #8]
+ 331 001c 1B68     		ldr	r3, [r3]
+ 332 001e 012B     		cmp	r3, #1
+ 333 0020 11D1     		bne	.L17
+ 334 0022 2549     		ldr	r1, .L21
+ 335 0024 BB68     		ldr	r3, [r7, #8]
+ 336 0026 9B88     		ldrh	r3, [r3, #4]	@ movhi
+ 337 0028 C3F34313 		ubfx	r3, r3, #5, #4
+ 338 002c DBB2     		uxtb	r3, r3
+ 339 002e 1A46     		mov	r2, r3
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 7
+
+
+ 340 0030 BB68     		ldr	r3, [r7, #8]
+ 341 0032 1B79     		ldrb	r3, [r3, #4]
+ 342 0034 C3F30403 		ubfx	r3, r3, #0, #5
+ 343 0038 DBB2     		uxtb	r3, r3
+ 344 003a 0093     		str	r3, [sp]
+ 345 003c 1346     		mov	r3, r2
+ 346 003e 0222     		movs	r2, #2
+ 347 0040 1E48     		ldr	r0, .L21+4
+ 348 0042 FFF7FEFF 		bl	log_buffer
+ 349              	.L17:
+ 350 0046 BB68     		ldr	r3, [r7, #8]
+ 351 0048 1B68     		ldr	r3, [r3]
+ 352 004a 022B     		cmp	r3, #2
+ 353 004c 30D1     		bne	.L20
+ 354 004e 1C49     		ldr	r1, .L21+8
+ 355 0050 BB68     		ldr	r3, [r7, #8]
+ 356 0052 9B88     		ldrh	r3, [r3, #4]	@ movhi
+ 357 0054 C3F34313 		ubfx	r3, r3, #5, #4
+ 358 0058 DBB2     		uxtb	r3, r3
+ 359 005a 1C46     		mov	r4, r3
+ 360 005c BB68     		ldr	r3, [r7, #8]
+ 361 005e 1B79     		ldrb	r3, [r3, #4]
+ 362 0060 C3F30403 		ubfx	r3, r3, #0, #5
+ 363 0064 DBB2     		uxtb	r3, r3
+ 364 0066 1A46     		mov	r2, r3
+ 365 0068 BB68     		ldr	r3, [r7, #8]
+ 366 006a DB88     		ldrh	r3, [r3, #6]	@ movhi
+ 367 006c C3F34313 		ubfx	r3, r3, #5, #4
+ 368 0070 DBB2     		uxtb	r3, r3
+ 369 0072 1846     		mov	r0, r3
+ 370 0074 BB68     		ldr	r3, [r7, #8]
+ 371 0076 9B79     		ldrb	r3, [r3, #6]
+ 372 0078 C3F30403 		ubfx	r3, r3, #0, #5
+ 373 007c DBB2     		uxtb	r3, r3
+ 374 007e 0293     		str	r3, [sp, #8]
+ 375 0080 0190     		str	r0, [sp, #4]
+ 376 0082 0092     		str	r2, [sp]
+ 377 0084 2346     		mov	r3, r4
+ 378 0086 0422     		movs	r2, #4
+ 379 0088 0C48     		ldr	r0, .L21+4
+ 380 008a FFF7FEFF 		bl	log_buffer
+ 381 008e 0FE0     		b	.L20
+ 382              	.L16:
+ 383 0090 FB89     		ldrh	r3, [r7, #14]
+ 384 0092 032B     		cmp	r3, #3
+ 385 0094 06D1     		bne	.L19
+ 386 0096 0B4B     		ldr	r3, .L21+12
+ 387 0098 0022     		movs	r2, #0
+ 388 009a 1946     		mov	r1, r3
+ 389 009c 0748     		ldr	r0, .L21+4
+ 390 009e FFF7FEFF 		bl	log_buffer
+ 391 00a2 05E0     		b	.L20
+ 392              	.L19:
+ 393 00a4 084B     		ldr	r3, .L21+16
+ 394 00a6 0022     		movs	r2, #0
+ 395 00a8 1946     		mov	r1, r3
+ 396 00aa 0448     		ldr	r0, .L21+4
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 8
+
+
+ 397 00ac FFF7FEFF 		bl	log_buffer
+ 398              	.L20:
+ 399 00b0 00BF     		nop
+ 400 00b2 1437     		adds	r7, r7, #20
+ 401 00b4 BD46     		mov	sp, r7
+ 402              		@ sp needed
+ 403 00b6 90BD     		pop	{r4, r7, pc}
+ 404              	.L22:
+ 405              		.align	2
+ 406              	.L21:
+ 407 00b8 00000000 		.word	format.8
+ 408 00bc 02301021 		.word	554708994
+ 409 00c0 48000000 		.word	format.7
+ 410 00c4 A0000000 		.word	format.6
+ 411 00c8 DC000000 		.word	format.5
+ 413              		.section	.text.io_handle_keyscan_msg,"ax",%progbits
+ 414              		.align	1
+ 415              		.global	io_handle_keyscan_msg
+ 416              		.syntax unified
+ 417              		.thumb
+ 418              		.thumb_func
+ 420              	io_handle_keyscan_msg:
+ 421              		@ args = 0, pretend = 0, frame = 8
+ 422              		@ frame_needed = 1, uses_anonymous_args = 0
+ 423 0000 80B5     		push	{r7, lr}
+ 424 0002 82B0     		sub	sp, sp, #8
+ 425 0004 00AF     		add	r7, sp, #0
+ 426 0006 7860     		str	r0, [r7, #4]
+ 427 0008 7868     		ldr	r0, [r7, #4]
+ 428 000a FFF7FEFF 		bl	io_keyscan_handle_keys
+ 429 000e 00BF     		nop
+ 430 0010 0837     		adds	r7, r7, #8
+ 431 0012 BD46     		mov	sp, r7
+ 432              		@ sp needed
+ 433 0014 80BD     		pop	{r7, pc}
+ 435              		.section	.TRACE
+ 436 0115 000000   		.align	2
+ 439              	format.4:
+ 440 0118 2121215B 		.ascii	"!!![io_keyscan] timer_keyscan_callback: Send IO_MSG"
+ 440      696F5F6B 
+ 440      65797363 
+ 440      616E5D20 
+ 440      74696D65 
+ 441 014b 5F4B4559 		.ascii	"_KEYSCAN_ALLKEYRELEASE failed!\000"
+ 441      5343414E 
+ 441      5F414C4C 
+ 441      4B455952 
+ 441      454C4541 
+ 442              		.section	.text.timer_keyscan_callback,"ax",%progbits
+ 443              		.align	1
+ 444              		.global	timer_keyscan_callback
+ 445              		.syntax unified
+ 446              		.thumb
+ 447              		.thumb_func
+ 449              	timer_keyscan_callback:
+ 450              		@ args = 0, pretend = 0, frame = 16
+ 451              		@ frame_needed = 1, uses_anonymous_args = 0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 9
+
+
+ 452 0000 80B5     		push	{r7, lr}
+ 453 0002 84B0     		sub	sp, sp, #16
+ 454 0004 00AF     		add	r7, sp, #0
+ 455 0006 7860     		str	r0, [r7, #4]
+ 456 0008 174B     		ldr	r3, .L29
+ 457 000a 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 458 000c 002B     		cmp	r3, #0
+ 459 000e 0BD0     		beq	.L25
+ 460 0010 154B     		ldr	r3, .L29
+ 461 0012 0022     		movs	r2, #0
+ 462 0014 1A70     		strb	r2, [r3]
+ 463 0016 0020     		movs	r0, #0
+ 464 0018 FFF7FEFF 		bl	driver_keyboard_init
+ 465 001c 3B1D     		adds	r3, r7, #4
+ 466 001e 0A21     		movs	r1, #10
+ 467 0020 1846     		mov	r0, r3
+ 468 0022 FFF7FEFF 		bl	os_timer_restart
+ 469 0026 1AE0     		b	.L28
+ 470              	.L25:
+ 471 0028 0123     		movs	r3, #1
+ 472 002a 3B81     		strh	r3, [r7, #8]	@ movhi
+ 473 002c 0323     		movs	r3, #3
+ 474 002e 7B81     		strh	r3, [r7, #10]	@ movhi
+ 475 0030 07F10803 		add	r3, r7, #8
+ 476 0034 1846     		mov	r0, r3
+ 477 0036 FFF7FEFF 		bl	app_send_msg_to_apptask
+ 478 003a 0346     		mov	r3, r0
+ 479 003c 83F00103 		eor	r3, r3, #1
+ 480 0040 DBB2     		uxtb	r3, r3
+ 481 0042 002B     		cmp	r3, #0
+ 482 0044 05D0     		beq	.L27
+ 483 0046 094B     		ldr	r3, .L29+4
+ 484 0048 0022     		movs	r2, #0
+ 485 004a 1946     		mov	r1, r3
+ 486 004c 0848     		ldr	r0, .L29+8
+ 487 004e FFF7FEFF 		bl	log_buffer
+ 488              	.L27:
+ 489 0052 FFF7FEFF 		bl	global_data_keyscan_init
+ 490 0056 4FF00040 		mov	r0, #-2147483648
+ 491 005a FFF7FEFF 		bl	driver_keyboard_init
+ 492              	.L28:
+ 493 005e 00BF     		nop
+ 494 0060 1037     		adds	r7, r7, #16
+ 495 0062 BD46     		mov	sp, r7
+ 496              		@ sp needed
+ 497 0064 80BD     		pop	{r7, pc}
+ 498              	.L30:
+ 499 0066 00BF     		.align	2
+ 500              	.L29:
+ 501 0068 00000000 		.word	Key_Pressed_Flag
+ 502 006c 18010000 		.word	format.4
+ 503 0070 00301021 		.word	554708992
+ 505              		.section	.TRACE
+ 506 016a 0000     		.align	2
+ 509              	format.3:
+ 510 016c 212A2A5B 		.ascii	"!**[io_keyscan] timer_keyscan_init: keyscan timer i"
+ 510      696F5F6B 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 10
+
+
+ 510      65797363 
+ 510      616E5D20 
+ 510      74696D65 
+ 511 019f 6E697400 		.ascii	"nit\000"
+ 512 01a3 00       		.align	2
+ 515              	format.2:
+ 516 01a4 2121215B 		.ascii	"!!![io_keyscan] timer_keyscan_init: timer creat fai"
+ 516      696F5F6B 
+ 516      65797363 
+ 516      616E5D20 
+ 516      74696D65 
+ 517 01d7 6C656421 		.ascii	"led!\000"
+ 517      00
+ 518              		.section	.rodata
+ 519              		.align	2
+ 520              	.LC0:
+ 521 0000 6B657973 		.ascii	"keyscan_timer\000"
+ 521      63616E5F 
+ 521      74696D65 
+ 521      7200
+ 522              		.section	.text.timer_keyscan_init,"ax",%progbits
+ 523              		.align	1
+ 524              		.global	timer_keyscan_init
+ 525              		.syntax unified
+ 526              		.thumb
+ 527              		.thumb_func
+ 529              	timer_keyscan_init:
+ 530              		@ args = 0, pretend = 0, frame = 0
+ 531              		@ frame_needed = 1, uses_anonymous_args = 0
+ 532 0000 80B5     		push	{r7, lr}
+ 533 0002 82B0     		sub	sp, sp, #8
+ 534 0004 02AF     		add	r7, sp, #8
+ 535 0006 0F4B     		ldr	r3, .L34
+ 536 0008 0022     		movs	r2, #0
+ 537 000a 1946     		mov	r1, r3
+ 538 000c 0E48     		ldr	r0, .L34+4
+ 539 000e FFF7FEFF 		bl	log_buffer
+ 540 0012 0E4B     		ldr	r3, .L34+8
+ 541 0014 0193     		str	r3, [sp, #4]
+ 542 0016 0023     		movs	r3, #0
+ 543 0018 0093     		str	r3, [sp]
+ 544 001a C823     		movs	r3, #200
+ 545 001c 0122     		movs	r2, #1
+ 546 001e 0C49     		ldr	r1, .L34+12
+ 547 0020 0C48     		ldr	r0, .L34+16
+ 548 0022 FFF7FEFF 		bl	os_timer_create
+ 549 0026 0346     		mov	r3, r0
+ 550 0028 83F00103 		eor	r3, r3, #1
+ 551 002c DBB2     		uxtb	r3, r3
+ 552 002e 002B     		cmp	r3, #0
+ 553 0030 05D0     		beq	.L33
+ 554 0032 094B     		ldr	r3, .L34+20
+ 555 0034 0022     		movs	r2, #0
+ 556 0036 1946     		mov	r1, r3
+ 557 0038 0848     		ldr	r0, .L34+24
+ 558 003a FFF7FEFF 		bl	log_buffer
+ 559              	.L33:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 11
+
+
+ 560 003e 00BF     		nop
+ 561 0040 BD46     		mov	sp, r7
+ 562              		@ sp needed
+ 563 0042 80BD     		pop	{r7, pc}
+ 564              	.L35:
+ 565              		.align	2
+ 566              	.L34:
+ 567 0044 6C010000 		.word	format.3
+ 568 0048 02301021 		.word	554708994
+ 569 004c 00000000 		.word	timer_keyscan_callback
+ 570 0050 00000000 		.word	.LC0
+ 571 0054 00000000 		.word	KeyScan_Timer_Handle
+ 572 0058 A4010000 		.word	format.2
+ 573 005c 00301021 		.word	554708992
+ 575              		.section	.TRACE
+ 576              		.align	2
+ 579              	format.1:
+ 580 01dc 2121215B 		.ascii	"!!![io_keyscan] Keyscan_Handler: Restart keyscan_ti"
+ 580      696F5F6B 
+ 580      65797363 
+ 580      616E5D20 
+ 580      4B657973 
+ 581 020f 6D657220 		.ascii	"mer failed!\000"
+ 581      6661696C 
+ 581      65642100 
+ 582 021b 00       		.align	2
+ 585              	format.0:
+ 586 021c 2121215B 		.ascii	"!!![io_keyscan] Keyscan_Handler: Send IO_MSG_KEYSCA"
+ 586      696F5F6B 
+ 586      65797363 
+ 586      616E5D20 
+ 586      4B657973 
+ 587 024f 4E5F5258 		.ascii	"N_RX_PKT failed!\000"
+ 587      5F504B54 
+ 587      20666169 
+ 587      6C656421 
+ 587      00
+ 588              		.section	.text.Keyscan_Handler,"ax",%progbits
+ 589              		.align	1
+ 590              		.global	Keyscan_Handler
+ 591              		.syntax unified
+ 592              		.thumb
+ 593              		.thumb_func
+ 595              	Keyscan_Handler:
+ 596              		@ args = 0, pretend = 0, frame = 16
+ 597              		@ frame_needed = 1, uses_anonymous_args = 0
+ 598 0000 80B5     		push	{r7, lr}
+ 599 0002 84B0     		sub	sp, sp, #16
+ 600 0004 00AF     		add	r7, sp, #0
+ 601 0006 4FF40031 		mov	r1, #131072
+ 602 000a 3148     		ldr	r0, .L42
+ 603 000c FFF7FEFF 		bl	KeyScan_GetFlagState
+ 604 0010 0346     		mov	r3, r0
+ 605 0012 012B     		cmp	r3, #1
+ 606 0014 59D1     		bne	.L36
+ 607 0016 0122     		movs	r2, #1
+ 608 0018 0421     		movs	r1, #4
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 12
+
+
+ 609 001a 2D48     		ldr	r0, .L42
+ 610 001c FFF7FEFF 		bl	KeyScan_INTMask
+ 611 0020 3822     		movs	r2, #56
+ 612 0022 0021     		movs	r1, #0
+ 613 0024 2B48     		ldr	r0, .L42+4
+ 614 0026 FFF7FEFF 		bl	memset
+ 615 002a 0121     		movs	r1, #1
+ 616 002c 2848     		ldr	r0, .L42
+ 617 002e FFF7FEFF 		bl	KeyScan_GetFlagState
+ 618 0032 0346     		mov	r3, r0
+ 619 0034 012B     		cmp	r3, #1
+ 620 0036 3FD0     		beq	.L38
+ 621 0038 2548     		ldr	r0, .L42
+ 622 003a FFF7FEFF 		bl	KeyScan_GetFifoDataNum
+ 623 003e 0346     		mov	r3, r0
+ 624 0040 FB60     		str	r3, [r7, #12]
+ 625 0042 FB68     		ldr	r3, [r7, #12]
+ 626 0044 9BB2     		uxth	r3, r3
+ 627 0046 1A46     		mov	r2, r3
+ 628 0048 2349     		ldr	r1, .L42+8
+ 629 004a 2148     		ldr	r0, .L42
+ 630 004c FFF7FEFF 		bl	KeyScan_Read
+ 631 0050 204A     		ldr	r2, .L42+4
+ 632 0052 FB68     		ldr	r3, [r7, #12]
+ 633 0054 1360     		str	r3, [r2]
+ 634 0056 214B     		ldr	r3, .L42+12
+ 635 0058 0122     		movs	r2, #1
+ 636 005a 1A70     		strb	r2, [r3]
+ 637 005c C821     		movs	r1, #200
+ 638 005e 2048     		ldr	r0, .L42+16
+ 639 0060 FFF7FEFF 		bl	os_timer_restart
+ 640 0064 0346     		mov	r3, r0
+ 641 0066 83F00103 		eor	r3, r3, #1
+ 642 006a DBB2     		uxtb	r3, r3
+ 643 006c 002B     		cmp	r3, #0
+ 644 006e 0CD0     		beq	.L39
+ 645 0070 1C4B     		ldr	r3, .L42+20
+ 646 0072 0022     		movs	r2, #0
+ 647 0074 1946     		mov	r1, r3
+ 648 0076 1C48     		ldr	r0, .L42+24
+ 649 0078 FFF7FEFF 		bl	log_buffer
+ 650 007c FFF7FEFF 		bl	global_data_keyscan_init
+ 651 0080 4FF00040 		mov	r0, #-2147483648
+ 652 0084 FFF7FEFF 		bl	driver_keyboard_init
+ 653 0088 1FE0     		b	.L36
+ 654              	.L39:
+ 655 008a 0123     		movs	r3, #1
+ 656 008c BB80     		strh	r3, [r7, #4]	@ movhi
+ 657 008e 0123     		movs	r3, #1
+ 658 0090 FB80     		strh	r3, [r7, #6]	@ movhi
+ 659 0092 104B     		ldr	r3, .L42+4
+ 660 0094 BB60     		str	r3, [r7, #8]
+ 661 0096 3B1D     		adds	r3, r7, #4
+ 662 0098 1846     		mov	r0, r3
+ 663 009a FFF7FEFF 		bl	app_send_msg_to_apptask
+ 664 009e 0346     		mov	r3, r0
+ 665 00a0 83F00103 		eor	r3, r3, #1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 13
+
+
+ 666 00a4 DBB2     		uxtb	r3, r3
+ 667 00a6 002B     		cmp	r3, #0
+ 668 00a8 06D0     		beq	.L38
+ 669 00aa 104B     		ldr	r3, .L42+28
+ 670 00ac 0022     		movs	r2, #0
+ 671 00ae 1946     		mov	r1, r3
+ 672 00b0 0D48     		ldr	r0, .L42+24
+ 673 00b2 FFF7FEFF 		bl	log_buffer
+ 674 00b6 08E0     		b	.L36
+ 675              	.L38:
+ 676 00b8 0421     		movs	r1, #4
+ 677 00ba 0548     		ldr	r0, .L42
+ 678 00bc FFF7FEFF 		bl	KeyScan_ClearINTPendingBit
+ 679 00c0 0022     		movs	r2, #0
+ 680 00c2 0421     		movs	r1, #4
+ 681 00c4 0248     		ldr	r0, .L42
+ 682 00c6 FFF7FEFF 		bl	KeyScan_INTMask
+ 683              	.L36:
+ 684 00ca 1037     		adds	r7, r7, #16
+ 685 00cc BD46     		mov	sp, r7
+ 686              		@ sp needed
+ 687 00ce 80BD     		pop	{r7, pc}
+ 688              	.L43:
+ 689              		.align	2
+ 690              	.L42:
+ 691 00d0 00500040 		.word	1073762304
+ 692 00d4 00000000 		.word	Current_Key_Data
+ 693 00d8 04000000 		.word	Current_Key_Data+4
+ 694 00dc 00000000 		.word	Key_Pressed_Flag
+ 695 00e0 00000000 		.word	KeyScan_Timer_Handle
+ 696 00e4 DC010000 		.word	format.1
+ 697 00e8 00301021 		.word	554708992
+ 698 00ec 1C020000 		.word	format.0
+ 700              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 14
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 io_keyscan.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:18     .text.KeyScan_GetFifoDataNum:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:23     .text.KeyScan_GetFifoDataNum:00000000 KeyScan_GetFifoDataNum
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:45     .text.KeyScan_ClearINTPendingBit:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:50     .text.KeyScan_ClearINTPendingBit:00000000 KeyScan_ClearINTPendingBit
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:73     .text.KeyScan_GetFlagState:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:78     .text.KeyScan_GetFlagState:00000000 KeyScan_GetFlagState
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:111    .bss.KeyScan_Timer_Handle:00000000 KeyScan_Timer_Handle
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:108    .bss.KeyScan_Timer_Handle:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:118    .bss.Current_Key_Data:00000000 Current_Key_Data
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:115    .bss.Current_Key_Data:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:124    .bss.Key_Pressed_Flag:00000000 Key_Pressed_Flag
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:125    .bss.Key_Pressed_Flag:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:127    .text.global_data_keyscan_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:133    .text.global_data_keyscan_init:00000000 global_data_keyscan_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:147    .text.global_data_keyscan_init:00000014 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:150    .text.board_keyboard_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:156    .text.board_keyboard_init:00000000 board_keyboard_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:216    .text.driver_keyboard_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:222    .text.driver_keyboard_init:00000000 driver_keyboard_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:279    .text.driver_keyboard_init:0000007c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:284    .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:287    .TRACE:00000000 format.8
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:293    .TRACE:00000048 format.7
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:299    .TRACE:000000a0 format.6
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:305    .TRACE:000000dc format.5
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:309    .text.io_keyscan_handle_keys:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:314    .text.io_keyscan_handle_keys:00000000 io_keyscan_handle_keys
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:407    .text.io_keyscan_handle_keys:000000b8 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:414    .text.io_handle_keyscan_msg:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:420    .text.io_handle_keyscan_msg:00000000 io_handle_keyscan_msg
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:439    .TRACE:00000118 format.4
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:443    .text.timer_keyscan_callback:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:449    .text.timer_keyscan_callback:00000000 timer_keyscan_callback
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:501    .text.timer_keyscan_callback:00000068 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:509    .TRACE:0000016c format.3
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:515    .TRACE:000001a4 format.2
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:519    .rodata:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:523    .text.timer_keyscan_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:529    .text.timer_keyscan_init:00000000 timer_keyscan_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:567    .text.timer_keyscan_init:00000044 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:579    .TRACE:000001dc format.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:585    .TRACE:0000021c format.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:589    .text.Keyscan_Handler:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:595    .text.Keyscan_Handler:00000000 Keyscan_Handler
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s:691    .text.Keyscan_Handler:000000d0 $d
+
+UNDEFINED SYMBOLS
+memset
+Pad_Config
+Pinmux_Config
+RCC_PeriphClockCmd
+KeyScan_StructInit
+KeyScan_Init
+KeyScan_INTConfig
+KeyScan_INTMask
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc0116Wt.s 			page 15
+
+
+KeyScan_Cmd
+NVIC_Init
+log_buffer
+os_timer_restart
+app_send_msg_to_apptask
+os_timer_create
+KeyScan_Read

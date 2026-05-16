@@ -1,0 +1,1271 @@
+Realtek Semiconductor Corp.Inc.
+
+RTL MP Programing Tool.
+Release Notes
+
+Version 1.1.2.3
+Sep.4, 2025.
+Notice:
+   1. update pack tool
+   2. update rtkmp.dll
+Changes and Enhancements:
+   1. modify rf test patch load way
+   
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.2.2
+July.16, 2025.
+Notice:
+   1. update bee3+ fw
+   2. update libcurl.dll
+   3. update flash avl
+Changes and Enhancements:
+   1. allow to lock mp_setting when there is no packet image
+   2. clear mp_setting info when ic change
+   3. fix config tx power error for bee4 vb
+   4. fix config lowstack error for bee3+ 
+   
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.1.2.1
+Apr.29, 2025.
+Notice:
+   1. update packtool
+Changes and Enhancements:
+   1. fix incorrect ic type on rd_download
+   2. add 802.15.4 address for bee3 plus
+   3. fix txpower display error for bee3 plus
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.1.2.0
+Mar.27, 2025.
+Notice:
+   1. update flashmaptool
+   2. update bee3plus fw
+Changes and Enhancements:
+   1. fix incorrect config saving
+   2. add LE AE item for bee2/sbee2/bee3
+   3. remove tx1(-11, -4dbm)(-7, -4 dbm), tx2(2, 4dbm)  for bee4 vb
+   4. add update fw online
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.1.1.9
+Jan.10, 2025.
+Notice:
+   1. update pack tool
+   2. update bee3plus fw
+Changes and Enhancements:
+   1. add 8771GTV
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.1.1.8
+Nov.11, 2024.
+Notice:
+   1. update pack tool
+   2. update flashmaptool
+       ->fix load flashmap.ini error
+   3. update sbee2/bee3plus/bee4 fw
+Changes and Enhancements:
+   1. add bkp data config layout for bee4 vb
+   2. modify dek number
+   3. fix set config error for bee4 a-cut
+   4. add merge bank for bee3plus
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.1.7
+Aug.28, 2024.
+Notice:
+   1. update flashmaptool
+       ->modify app data6 to app config file for bee3+
+       ->modify flashmap.ini/.h storage location when loading one
+   2. update bee3+/bee4 fw
+Changes and Enhancements:
+   1. fix load old config error
+   2. modify tx power 0dbm value for sbee2
+   3. add ota aes key and image trans for bee4 vb
+   4. add secure boot for bee4 vb
+   5. add data encryption set for bee4 vb
+   6. save flash when readall is interrupted
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.1.6
+Apr.28, 2024.
+Notice:
+   1. update pack tool
+   2. update flashmaptool
+       ->add user data1-8 for RTL8772GWP/RTL8777G/RTL8771GUV
+       ->modify ota header for bee4 vb
+   3. update prependheader.exe
+   4. update bee4 b-cut fw
+Changes and Enhancements:
+   1. modify trustzone_enable to TrustZone for bee4 vb
+   2. hide Secure Heap for bee4 vb
+   3. display diferent tx power level according to diferent package id for bee4 vb
+   4. display diferent security level according to ic type
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.1.5
+Apr.10, 2024.
+Notice:
+   1. update flash map tool
+      ->update flash map for bee3+
+   2. update bee3+ fw
+   3. update pack tool
+Changes and Enhancements:
+   1. add app config set for bee3+
+   2. add RTL8772G
+   3. add EXT32 xtal type for bee4 vb
+   4. fix load config error when change ic type
+   5. modify logo on ICSelect
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.1.4
+Mar.15, 2024.
+
+Notice:
+   1. update flash map tool
+      ->add app config file for bee4 vb
+   2. update bee2 fw
+   3. update pack tool
+   4. update bee3+ fw
+Changes and Enhancements:
+   1. add app config set
+   2. add ota header check with flash map.ini
+   3. add LE power control for bee3+/bee4
+   4. modify LE AE scan task number 2~8 for bee3+/bee4
+   5. add EXT32 xtal capacity/param power supply for bee4 vb
+   6. add 8dbm for bee3+ zigbee power
+   7. add mac's auto-incrementation when getting mac from UI
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.1.3
+Feb.1, 2024.
+
+Notice:
+   1. update flash map tool
+      ->modify iot config dlg£¬address and size adaptive
+      ->add bkp data1/2 for bee4 vb
+      ->fix 8771HTV layout init error
+   2. update bee4 b-cut fw
+      ->add PY25Q64HA, XM25QH64D
+   3. update bee3+ fw
+     ->Improve programming performance (for PUYA);
+     ->Enable Security Level support (Only SWD supported);
+     ->Apply the new plain dump strategy (Bee3 style);
+     ->Support clear boot_cfg.ota_copy_image_before_secure_boot  to improve Puya Flash OTA copy speed
+   4. update pack tool
+
+Changes and Enhancements:
+   1. support bee4 b-cut merge bank file
+   2. add config layout check with flash map.ini
+   3. add result status in MP for not one button download
+   4. single port download match with one button download
+   5. fix mac item in config for bee3+/bee4
+   6. single port in MP can download at the same time
+   7. fix mutil open fail from task bar
+   8. support bee3+ plain text dump
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.1.2
+Dec.26, 2023.
+
+Notice:
+   1. update flash map tool
+      ->add guv oper
+      ->add 8777g
+      ->add user data1~8 for bee4 vb
+      ->modify iot config
+   2. update rtkmp.dll
+      ->support bee3pro download
+   3. update prependheader.exe
+   4. update pack tool
+Changes and Enhancements:
+   1. fix bee4 vb boot patch1 load error
+   2. remove rf test dlg
+   3. save image files status in RD
+   4. apply bee3+/bee4 normal tab config
+   5. devide bee4 vb power 2402/2480
+   6. add 8777g
+   7. add user data1~8 for bee4 vb
+   8. modify logdisable/xtal delay/LBT in config
+   9. add no-mp-header config
+   10. add bee3 all power/modify bee2/sbee2 all power
+   11. modify LBT config
+ 
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.1.1
+Nov.30, 2023.
+
+Notice:
+   1. update flash map tool
+      ->modify iot_persistent_config.h
+   2. update pack tool user guide
+Changes and Enhancements:
+   1. support bee3+ image trans function
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.1.0
+Nov.28, 2023.
+
+Notice:
+   1. update flash map tool
+      ->modify bee4 b-cut layout init dlg
+      ->modify IOT config dlg
+   2. update pack tool
+      ->modify bee4 pack rule and sbee2 crc
+
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.1.0
+Nov.27, 2023.
+
+Notice:
+   1. update flash map tool
+      ->add 8772GWP/8771GUV/8771HTV
+   2. update pack tool
+      ->fix bug with space in path
+      ->add 8772GWP/8771GUV/8771HTV
+   3. update prepend header.exe
+      ->fix all 0 in bee4/bee3pro config file
+   4. update rtkmp.dll
+      ->filter bluetooth virtual com
+   5. update bee4 b-cut fw
+      ->support XT25F128F/PY25Q128HA flash
+Changes and Enhancements:
+   1. modify bee4 b-cut adaptive xtal delay default set disable->enable
+   2. add 8772GWP/8771GUV/8771HTV
+
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.0.9
+Nov.10, 2023.
+
+Notice:
+   1. remove register
+   2. update flash map tool
+      ->fix bee3+ ota header error
+      ->modify bee4 b-cut default map(secure app size=0;enable bank ota temp can modify )
+Changes and Enhancements:
+   1. modify bee3plus config 7.5dbm->0x0F
+   2. modify bee3plus config MAX power data
+   3. remove auto switch in bee3plus config
+   4. modify bee4 a cut config User RTC 32k clock src and SEGCOM 32k clock src
+       ->length 4->2
+   5. modify bee4 b cut config User RTC 32k clock src and SEGCOM 32k clock src
+
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.0.9
+Nov.01, 2023.
+
+Notice:
+   1. update bee3plus fw(support app encryption)
+   2. update bee4 b-cut fw(erase suspend)
+   3. update pack tool
+      ->modify file name again
+   4. update flash map tool£¨modify bt stack patch image£©
+Changes and Enhancements:
+   1. add bee4 a-cut conifg XTAL Delay
+   2. add bee4 b-cut config PMU/CLOCK/CLOCK TREE module
+   3. modify bee3pro config lowstack item(LE entry size...)
+   4. modify bt stack patch image show in RD
+   5. fix hci uart flow control bug
+
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.0.9
+Oct.26, 2023.
+
+Notice:
+   1. update pack tool
+      ->fix bee3 rf test image load error
+      ->fix called by mp tool error
+      ->modify file name
+   2. update flash map tool
+      ->modify file name
+      ->Non-secure Patch code->Sys Patch code;Upperstack code->BT Host code in flash map.h
+Changes and Enhancements:
+   1. add bee3plus config power(normal:-20/0/3/4/7.5;soluM:4/5)
+   2. add bee3pro config lowstack item(disable BT mode/LE entry size...) 
+   3. modify normal tab UI
+   4. modify bee4 ic type->RTL87x2G_VA/RTL87x2G_VB
+   4. modify file name
+      ->boot patch0/1->bank0/1 boot patch image
+      ->secure app code0/1->bank0/1 secure app image
+      ->secure app data0/1->bank0/1 secure app data
+      ->NS Patch Image->System Patch Image
+      ->Upperstack Image->BT Host Image
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.1.0.8
+Oct.13, 2023.
+
+Notice:
+   1. update bee3 fw
+   2. update flash map tool
+    ->modify bee3plus bank switch overlap error
+    ->modify Layout Init Dlg
+    ->modify bee4 b-cut flash map 
+        ->bt lowstack patch size 28k->60k£¬app size decrease
+        ->change the order of bt lowstack patch and ns patch
+Changes and Enhancements:
+   1. add bee3plus config core mode and auto switch
+   2. move bee4 b-cut config trustzone from log tab to normal tab
+   3. fix bee4 a-cut config crash
+   4. modify Mac.txt's saving path
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.0.7
+Sep.21, 2023.
+
+Notice:
+   1. update flash map tool
+    ->modify bee3plus flash map:rom patch increases 4k, app decreases 4k 
+Changes and Enhancements:
+   1. add bee4 b-cut partial config
+   2. modify bee3pro power tab dlg 
+   3. fix browse file bug in RD
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.0.6
+Sep.12, 2023.
+
+Notice:
+   1. add bee4 b-cut download ,not support config
+
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.0.5
+Aug.18, 2023.
+
+Notice:
+   1. update bee4 fw(reduce erase time)
+   2. update pack tool£¨unify BT_STACK_PATCH£©
+   2. add uart flow control for bee3pro/bee3+/bee4
+   3. modify bee3+ config:master link num 0~3;slave link num 0~2  
+
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.0.4
+Aug.2, 2023.
+
+Notice:
+   1. add read back mac for new IC
+   2. modify flash map for bee3plus
+
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.0.3
+July.25, 2023.
+
+Notice:
+   1. add bee4 a-cut/b-cut
+
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.0.2
+July.06, 2023.
+
+Notice:
+   1. update flash map tool
+      ->modify bee4 flash layout
+      ->add boot patch1
+      ->remove secure app and secure data   
+      ->remove app conifg data
+   2. add bee4/bee3plus config upperstack data
+   3. add bee3plus config LBT
+   4. modify bee4 config logDisable 
+      ->data length:1byte->4byte
+      ->mask:bit1->bit8
+
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.0.2
+June.25, 2023.
+
+Notice:
+   1. update flash map tool and pack tool
+   2. modify bee4/bee3plus config mode(default show normal mode)
+
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.1.0.2
+June.16, 2023.
+
+Notice:
+   1. add bee3pro,bee4,bee3plus
+
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.6.2
+December.12, 2022.
+
+Notice:
+   1. update bee2/sbee2/bee3 fw
+   2. update flash avl
+Changes and Enhancements:
+   1. add random BT Address in MP(DESSMANN)
+   2. add readall for bee3 in RD
+   3. fix open time out bug
+   4. add Dog.switch for super dog repeat and normal button£¨haobogao£©
+   5. modify RD setting OCEK input limit
+   6. add show flash size when getting flash id
+   7. remove show memory layout in RD
+   8. add csv log(yunmai)
+
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.5.8
+June.24, 2022.
+
+Notice:
+   1. update bee3 fw
+Changes and Enhancements:
+   1. modify mpsetting ui
+   2. modify mpsetting messagebox
+   3. modify bee3 config power mode display
+   4. add ocek choice for bee3 read function
+   5. fix socket bug caused by getting file data length is 0 from server 
+   6. fix tri-group bug
+   
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.0.5.7
+June.02, 2022.
+
+Notice:
+   1. update flash map tool 
+Changes and Enhancements:
+   1. modify mpsetting ui
+   
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.0.5.6
+May.18, 2022.
+
+Notice:
+   1. update flash map tool 
+   2. update pack tool
+Changes and Enhancements:
+   1. add MD5 and app check in mpsetting
+   2. fix bugs of socket
+   
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.0.5.5
+April.26, 2022.
+
+Notice:
+   1. update bee3 firmware
+   2. update pack tool
+Changes and Enhancements:
+   1. modify bee3 config
+   2. modify default display of bee2/sbee2's power mode
+   3. add check bee3 config size in RD 
+   4. modify bee3 power mode default display
+   5. add MD5 and app check 
+   
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.0.5.4
+March.25, 2022.
+
+Notice:
+   1. update firmware
+Changes and Enhancements:
+   1. fix bug of aes item in bee3 config
+   2. modify RD-setting of bee3
+   3. modify default setting of bee3 stack
+   4. fix bugs of bee3 stack'item
+   5. modify bee3 tx power
+   
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.5.2
+January.20, 2022.
+
+Notice:
+   1.update fw
+Changes and Enhancements:
+   1. modify messagebox
+   2. reuse 40MHz XTAL Delay in bee3 config
+   3. add auto detect xtal delay in bee3 config
+   4. fix some bugs of RD
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.5.1
+January.13, 2022.
+
+Notice:
+   1.update fw/flash avl/rtkmp.dll
+Changes and Enhancements:
+   1. modify tx power of bee3
+   2. add external 40MHz in bee3 config
+   3. fix the begining 4k data erased of bee3
+   4. modify of image trans function
+Known Issues:
+   NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.5.0
+November.22, 2021.
+
+Notice:
+   NULL.
+Changes and Enhancements:
+   1. fix bugs of mac address in RD
+   2. modify tx power of bee3
+   3. add use external 40MHz in bee3 config
+Known Issues:
+   NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.4.7
+November.10, 2021.
+
+Notice:
+    1.update firmware0.bin
+    2.update rtkmp.dll
+    3.update flash avl
+Changes and Enhancements:
+   1. add open-fail info
+   2. modify config/image trans UI
+   3. modify read function in RD£¨when less than 0x1000£©
+   4. add crc verify when load image
+   5. fix bugs of memory leak and pointer
+   6. modify sn to 16 bytes again
+   7. add reboot cmd when only download efuse
+   8. add select all when click layout file
+  10. add show flash ID in MP
+
+Known Issues:
+    NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.0.4.6
+September.6, 2021.
+
+Notice:
+    NULL.
+Changes and Enhancements:
+   1. add readback mac for bee3.
+   2. add flash check for bee3
+   3. modify BT Core Spec Version in config for bee3
+   4. modify uuid of bee3
+   5. fix bugs of userdata dlg
+   6. fix bugs of uinque mode
+   7. add Disable ROM FTL Init for bee2 in RD setting
+   8. add flash delay in RD setting
+   9. fix erase-write bug of 4k assign
+  10. add security level 3/4/5 in RD setting
+  11. fix bug of timeout when open port
+  12. add get flashID in RD
+  13. modify sn
+  14. fix bug of write string file 
+
+Known Issues:
+    NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.0.4.5
+July.9, 2021.
+
+Notice:
+   1. add support 8762E.
+   2. update fw and flash avl
+Changes and Enhancements:
+   1. add 2dbm-0x90 in sbee2 config
+   2. add reboot in RD 
+   3. fix read 32M flash bug
+   4. add flash delay in RDSetting
+   5. add protect the beginning 4k data for bee3
+   6. add ic check when load bin
+   7. add ic_sn_euid in MPlog
+   8. add delete all in RD
+   9. mofify delete function in RD
+  10.fix some bugs in RD
+  11.hide read back mac¡¢read all¡¢flash check for bee3
+  12.read data is encrypted in RD
+  13.modify LDO mode in RD for bee3
+Bug Fixs:
+    1. fix some bugs of RD'files display
+
+Known Issues:
+    NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.0.4.2
+March.4, 2021.
+
+Notice:
+    1. add flash avl in config.
+    2. add function of call flash map tool and pack tool
+Changes and Enhancements:
+   1. Add ictype select in menu
+   2. Add showing spipin set in menu 
+   3. Add factory code file for sbee2
+   4. Add read back mac in RD
+
+Known Issues:
+    NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.4.1
+Sep.3, 2020.
+
+Notice:
+    1. change firmware RTL8762D_FW_A.BIN of S-bee2.
+Changes and Enhancements:
+    1. Add download tri-group in RD
+    2. Modify Sbee2 config item 40 xtal delay and ldo/swr
+    3. Modify data in battery box of userdata
+    4. Add all items in tx power of sbee2 config(needs switch)
+    5. Add ic-type check in flash check
+    6. Change readback folder to backup folder
+    7. Add ic_type check in mp download and mp setting
+    8. Modify max flash read size to 32
+    9. Modify SBee2 config tx power value -20~7.5dbm
+  10. Modify retry time and delay time when open ports
+  11. Modify ICSelectDlg UI
+  12. Add single port download(special)
+  13. Add to support keyboard for singe port download
+  14. Add download button  match to enter key
+  15. Modify progress bar of RD
+  16. Add Efuse set record in MP log
+  17. Add ictype select in menu
+  18. Add showing spipin set in menu 
+  19. Add factory code file for sbee2
+  20. Add read back mac in RD
+Bug Fixs:
+    1. fix browse button issue of userdata dlg
+    2. fix error code
+
+Known Issues:
+    NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.4.0
+May.21, 2020.
+
+Notice:
+    1. add firmware to support S-bee2.
+    2. update prepend_header.exe
+Changes and Enhancements:
+    1. Add 40MHz XTAL for high temperature calibration in config set(hidden)
+    2. Add 0x40 for txpower in config set(internal switch)
+    3. Add 8762D selection
+    4. Add selection of PWM(internal switch)
+    5. Modify edit browse to load path more conveniently
+    6. Add mac in battery box of user data page
+    7. Add baidu tri file download
+    8. modify tri-group download setting to user data dlg
+    9. add normal and repeat mode download in MP 
+
+Bug Fixs:
+    1. fix bug of config file path
+    2. fix error code
+    3. fix bug of loadbin function in config file
+
+Known Issues:
+    NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.3.4
+March.20, 2020.
+
+Notice:
+      NULL.
+
+Changes and Enhancements:
+    1.Increase the dividing line between download button and erase button in RD_download page 
+    2.Optimize Config Setting page to show RSA key
+    3.Add string file download in MP and RD
+    4.Add download 24 ports mode in MP
+    5.Add record string file in MPlog
+    6.Add Amazon eFuse configuration in RDsetting
+    7.Add packet+userdata image download in MP
+    8.Add unique mode in setting
+
+Bug Fixs:
+    1.fix bug when download SN 
+    2.fix address confict in userdata tab1 dlg
+    3.fix progress bar when download sn or string file in RD
+    4.increase delimiter for information in MPlog
+    5.fix bug when browse SN file and string file at the same time in RD
+
+Known Issues:
+    NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.3.3
+January.02, 2020.
+
+Notice:
+     1.update firmware0
+
+Changes and Enhancements:
+    1.Add a switch case for max link to 11 
+    2.Add according to Bt MAC from UI to download tri file
+    3.Add a switch case for fr1 in config normal page
+    4.Add a switch case for single port log in MP download apply for ailian' demand
+    5.Add electric meter page in user data dialog
+    6.Optimize the display logic of select erase function in RD
+    7.Set tx power's defalut value is 7.5
+    8.Add receive status of writing efuse
+    9.Add log to show flashsize of readall
+
+Bug Fixs:
+    1.fix read function bug in RD 
+    2.fix a hidden bug when update SN in download
+    3.fix a code error of CSKBAssignmentLibrar
+    4.fix a code error when call the read interface of dll
+
+Known Issues:
+    NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.3.2
+September.27, 2019.
+
+Notice:
+     NULL.
+
+Changes and Enhancements:
+    1.Divide the user data page into two tabs page.
+    2.Hidden interface selection SWD.
+
+Bug Fixs:
+    NULL.
+
+Known Issues:
+    NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.3.1
+August.26, 2019.
+
+Notice:
+    1.update prepend_header.exe
+
+Changes and Enhancements:
+    1.Change ways of updating download times in superdog.
+    2.Add timer before showing not check Bt address message.
+    3.Add select erase function in RD
+    4.Add read FTL file of read all function in RD
+    5.Hidden 32KHz XTAL selection in config setting
+    6.Hidden interface selection SWD
+
+Bug Fixs:
+    NULL.
+
+Known Issues:
+    NULL.
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.3.0
+August.20, 2019.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Add showing status of success or fail for MAC in MP
+    2.Add showing projet name ¡¢IC type and other logs in MPLog file.
+    3.Add prompt message when config file is not check Bt address checkbox. 
+    4.Set the tool configuration Bt address to the default check.
+
+Bug Fixs:
+    NULL.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.2.9
+August.15, 2019.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Add tips for config setting page in RD
+    2.Add showing log of MAC or SN whether update or note in MP .
+    3.Add prompt message when config setting page's bt address is unchecked and show download error. 
+
+Bug Fixs:
+    NULL.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.2.8
+August.6, 2019.
+
+Notice:
+    Replace firmware0,rtkmp.dll and MP Tool User Guide CN.PDF.
+
+Changes and Enhancements:
+    1.Add the function for supporting the reading of OTA temp in read all
+    2.Modify the rtkmp.dll to support for checking of spi pin cmd
+    3.Modify the maxmum of flash reading size from 8Mbytes to 16Mbytes
+
+Bug Fixs:
+    1.Fix a series of problems about read all function in RD
+    2.Fix the problem of "setting out of flash size" in setting extra flash 
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.2.7
+July.15, 2019.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Add extra flash function by setting spi pin config in MP and RD
+    2.Add automatic SN function in RD
+
+Bug Fixs:
+    1.Fix the issue of com6 detected on UI showed incompletely 
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.2.6
+June.26, 2019.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Change Random BT address to  Automatic BT address in RD.
+
+Bug Fixs:
+    NULL.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.2.5
+June.10, 2019.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Add MP Finish Beep item in setting.
+
+Bug Fixs:
+    1.Fix rd download bugs while not downloading config file.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.2.4
+May.31, 2019.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Add Random BT address in RD.
+    2.Add Read all flash in RD.
+    3.Add log in superdog mode.
+
+Bug Fixs:
+    1.Fix download 16 ports may cause button not clickable.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.2.2
+Mar.20, 2019.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Add Random BT address in mp.
+    2.Add download 16 ports mode in mp.
+
+Bug Fixs:
+    1.Fix download 8 ports may cause crash.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Release Notes
+Version 1.0.2.1
+Jan.11, 2019.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Add Update from file/UI for SN setting.
+    2.Add normal download in MP mode.
+    3.Add baudrate select in RD mode.
+
+Bug Fixs:
+    NULL.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.2.0
+Dec.19, 2018.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Suspend SuperDog Mode in RD Download.
+
+Bug Fixs:
+    NULL.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.1.9
+Dec.14, 2018.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Add SuperDog Mode to protect Efuse download.
+    2.Add Detect/Open Mode for MP Download.
+    3.Add Erase choice in MP Setting.
+
+Bug Fixs:
+    1.Fix chip erase in RD Download.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.1.7
+Nov.28, 2018.
+
+Notice:
+    1.Baudrate set to 2M may cause Transmission Instable.
+
+Changes and Enhancements:
+    1.Add SN in userdata Dlg.
+    2.Add Name in userdata Dlg.
+    3.Add AppData3-6.
+    4.Add Baudrate Setting in MP Setting Dlg.
+    5.Add Tri-group Download Setting in MP Setting Dlg.
+
+Bug Fixs:
+    1.Fix size check problems while downloading to 0x800000.
+    2.Fix a problem that flash larger than 8M cannot erase correctly. 
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.1.6
+Nov.2, 2018.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Update DLL to upgrade multi-ports downloading rate performance.
+    2.Update firmware to upgrade firmware reboot rate.
+    3.Add flash size check during downloading.
+    4.Add txpowerex.switch for tx power config.
+    5.Change UI usage in log config set.
+
+Bug Fixs:
+    1.Fix write flash timeout porblems.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.1.5
+Oct.26, 2018.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Update version performance for different kinds of bins.
+    2.Update save setting function for user data settings.
+
+Bug Fixs:
+    1.Fix some UI problems.
+    2.Fix LDO/SWR item in config setting.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.1.4
+Oct.17, 2018.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Add only write Efuse item in MP Setting Dlg.
+    2.Add Flash Check in RD Download Dlg.
+    3.Add Load Bin in Config Setting Dlg.
+
+Bug Fixs:
+    1.Fix Chip Erase function in MP Download.
+    2.Fix config items about log.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.1.3
+Sep.27, 2018.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    NULL.
+
+Bug Fixs:
+    1.Fix Efuse write time out.
+
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.1.1
+Sep.20, 2018.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Add efuse write item in MPSetting Dlg.
+
+Bug Fixs:
+    1.Fix some UI's bugs.
+    2.Fix dpi object not release bugs.
+    3.Fix handle object not release bugs.
+
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.1.0
+Aug.31, 2018.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Add RD setting for efuse cfg Dlg.
+    2.Add judge for rsa key items while there is no "key.switch" file in /dll folder, these items will not be shown.
+    3.Add password inputing in RD dlg.
+    4.FW Loader: Support XTX25F32B and GD25Q40C.
+    5.Adjust some cfg items on Config Set Dlg.
+    6.Add RF Test page on RD mode.
+
+Bug Fixs:
+    1.Fix some UI's bugs.
+    2.Fix com port occupation bug when switch dialog page.
+
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Version 1.0.0.8
+Jun.11, 2018.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Add some config items on Config setting page.
+    2.Add patch conversion function on RD mode.
+    3.Add memory layout loading from flash map.ini file.
+
+Bug Fixs:
+    1.Fix a bug that causes tool crashed when switchs to RD_Setting Dlg.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.0.0.7
+May.16, 2018.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Add 32KHz XTAL Selection item on Config setting page.
+
+Bug Fixs:
+    1.Fix Config downloading failed bug on SWD interface.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.0.0.6
+Apr.11, 2018.
+
+Notice:
+    NULL.
+
+Changes and Enhancements:
+    1.Refine UI to adjust to different DPI.
+
+Bug Fixs:
+    NULL.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+Version 1.0.0.5
+Apr.10, 2018.
+
+Notice:
+    First Release.
+
+Changes and Enhancements:
+    NULL.
+
+Bug Fixs:
+    NULL.
+
+Known Issues:
+    NULL.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------

@@ -1,0 +1,219 @@
+version: "4.1"
+name: ttc_ble
+type: ARM
+deviceName: null
+packDir: null
+srcDirs: []
+virtualFolder:
+  name: <virtual_root>
+  files: []
+  folders:
+    - name: include
+      files:
+        - path: ../../../inc/platform/rom_uuid.h
+      folders: []
+    - name: lib
+      files:
+        - path: ../../../bin/ROM.lib
+        - path: ../../../bin/gap_utils.lib
+        - path: ../../../bin/auto_k_rf.a
+      folders: []
+    - name: cmsis
+      files:
+        - path: ../../../src/mcu/rtl876x/arm/startup_rtl8762c.s
+        - path: ../../../src/mcu/rtl876x/system_rtl8762c.c
+      folders: []
+    - name: peripheral
+      files:
+        - path: ../../../src/mcu/peripheral/rtl876x_rcc.c
+        - path: ../../../src/mcu/peripheral/rtl876x_uart.c
+        - path: ../../../src/mcu/peripheral/rtl876x_gpio.c
+      folders: []
+    - name: TTCGroup
+      files:
+        - path: TTCGroup/inc/ttc_config.h
+        - path: TTCGroup/inc/ttc_app_task.h
+        - path: TTCGroup/inc/ttc_cmd.h
+        - path: TTCGroup/inc/ttc_ptm.h
+        - path: TTCGroup/inc/ttc_xtal.h
+        - path: TTCGroup/inc/ttc_io.h
+        - path: TTCGroup/inc/ttc_conn.h
+        - path: TTCGroup/inc/ttc_profile.h
+        - path: TTCGroup/inc/ttc_bridge.h
+        - path: TTCGroup/inc/ttc_app_normal.h
+        - path: TTCGroup/src/ttc_main.c
+        - path: TTCGroup/src/ttc_app_task.c
+        - path: TTCGroup/src/ttc_cmd.c
+        - path: TTCGroup/src/ttc_ptm.c
+        - path: TTCGroup/src/ttc_xtal.c
+        - path: TTCGroup/src/ttc_io.c
+        - path: TTCGroup/src/ttc_conn.c
+        - path: TTCGroup/src/ttc_profile.c
+        - path: TTCGroup/src/ttc_bridge.c
+        - path: TTCGroup/src/ttc_app_normal.c
+        - path: ../../../src/mcu/rtl876x/overlay_mgr.c
+      folders: []
+dependenceList: []
+outDir: build
+miscInfo:
+  uid: 35b5e24efa8a1278f12ba3edf612b080
+targets:
+  ttc_ble:
+    cppPreprocessAttrs:
+      defineList: []
+      incList:
+        - ../../../inc/app
+        - ../../../inc/bluetooth/gap
+        - ../../../inc/bluetooth/gap/gap_lib
+        - ../../../inc/bluetooth/profile
+        - ../../../inc/os
+        - ../../../inc/io
+        - ../../../inc/peripheral
+        - ../../../inc/platform
+        - ../../../inc/platform/cmsis
+        - .
+        - TTCGroup/inc
+      libList: []
+    excludeList: []
+    settings: {}
+    toolchain: AC5
+    toolchainConfigMap:
+      AC5:
+        archExtensions: ""
+        cpuType: Cortex-M4
+        floatingPointHardware: single
+        options:
+          version: 4
+          afterBuildTasks:
+            - name: "[Copy linker output for Keil User Commands]"
+              abortAfterFailed: true
+              command: mkdir ${KEIL_OUTPUT_DIR} & copy "${OutDir}\${ProjectName}.axf" "${KEIL_OUTPUT_DIR}\${KEIL_OUTPUT_NAME}.axf"
+              disable: false
+            - name: "..\\..\\..\\tool\\after_build_common.bat $J #L @L"
+              abortAfterFailed: true
+              command: ..\..\..\tool\after_build_common.bat ${ToolchainRoot}\include\ ${KEIL_OUTPUT_DIR}\${KEIL_OUTPUT_NAME}.axf ${KEIL_OUTPUT_NAME}
+              disable: false
+            - name: after_build_special.bat
+              abortAfterFailed: true
+              command: after_build_special.bat
+              disable: false
+          asm-compiler:
+            defines: []
+            thumb-mode: true
+          beforeBuildTasks:
+            - name: ..\..\..\tool\before_build_common.bat $K
+              abortAfterFailed: true
+              command: ..\..\..\tool\before_build_common.bat ${ToolchainRoot}\
+              disable: false
+              stopBuildAfterFailed: true
+            - name: before_build_special.bat
+              abortAfterFailed: true
+              command: before_build_special.bat
+              disable: false
+              stopBuildAfterFailed: true
+          c/cpp-compiler:
+            CXX_FLAGS: --gnu --preinclude ttc_config.h --bss_threshold=0
+            C_FLAGS: --gnu --preinclude ttc_config.h --bss_threshold=0
+            c99-mode: true
+            one-elf-section-per-function: true
+            optimization: level-2
+            warnings: all-warnings
+          global:
+            output-debug-info: enable
+            use-microLIB: false
+          linker:
+            $disableOutputTask: false
+            $outputTaskExcludes:
+              - .bin
+              - .s19
+            misc-controls: --datacompressor off --diag_suppress=L6242E
+            output-format: elf
+            ro-base: "0x00000000"
+            rw-base: "0x20000000"
+            xo-base: ""
+        scatterFilePath: app.sct
+        storageLayout:
+          RAM:
+            - id: 1
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: RAM
+            - id: 2
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: RAM
+            - id: 3
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: RAM
+            - id: 1
+              isChecked: true
+              mem:
+                size: "0x20000"
+                startAddr: "0x20000000"
+              noInit: false
+              tag: IRAM
+            - id: 2
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: IRAM
+          ROM:
+            - id: 1
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 2
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 3
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 1
+              isChecked: true
+              isStartup: true
+              mem:
+                size: "0x80000"
+                startAddr: "0x0"
+              tag: IROM
+            - id: 2
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: IROM
+        useCustomScatterFile: true
+    uploadConfigMap:
+      JLink:
+        baseAddr: ""
+        bin: ""
+        cpuInfo:
+          cpuName: "null"
+          vendor: "null"
+        otherCmds: ""
+        proType: 1
+        speed: 8000
+    uploader: JLink

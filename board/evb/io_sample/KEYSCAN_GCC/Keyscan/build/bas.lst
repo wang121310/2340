@@ -1,0 +1,559 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"bas.c"
+  16              		.text
+  17              		.section	.bss.battery_level,"aw",%nobits
+  20              	battery_level:
+  21 0000 00       		.space	1
+  22              		.section	.bss.bas_read_battery_level_pending,"aw",%nobits
+  25              	bas_read_battery_level_pending:
+  26 0000 00       		.space	1
+  27              		.section	.bss.pfn_bas_cb,"aw",%nobits
+  28              		.align	2
+  31              	pfn_bas_cb:
+  32 0000 00000000 		.space	4
+  33              		.section	.rodata.bas_attr_tbl,"a"
+  34              		.align	2
+  37              	bas_attr_tbl:
+  38 0000 0208     		.short	2050
+  39 0002 00280F18 		.ascii	"\000(\017\030\000"
+  39      00
+  40 0007 00000000 		.space	11
+  40      00000000 
+  40      000000
+  41 0012 0200     		.short	2
+  42 0014 00000000 		.word	0
+  43 0018 01000000 		.word	1
+  44 001c 0200     		.short	2
+  45 001e 03281200 		.ascii	"\003(\022\000"
+  46 0022 00000000 		.space	12
+  46      00000000 
+  46      00000000 
+  47 002e 0100     		.short	1
+  48 0030 00000000 		.word	0
+  49 0034 01000000 		.word	1
+  50 0038 0400     		.short	4
+  51 003a 192A00   		.ascii	"\031*\000"
+  52 003d 00000000 		.space	13
+  52      00000000 
+  52      00000000 
+  52      00
+  53 004a 0000     		.short	0
+  54 004c 00000000 		.word	0
+  55 0050 01000000 		.word	1
+  56 0054 1200     		.short	18
+  57 0056 02290000 		.ascii	"\002)\000\000\000"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s 			page 2
+
+
+  57      00
+  58 005b 00000000 		.space	11
+  58      00000000 
+  58      000000
+  59 0066 0200     		.short	2
+  60 0068 00000000 		.word	0
+  61 006c 11000000 		.word	17
+  62              		.section	.rodata.bas_attr_tbl_size,"a"
+  63              		.align	1
+  66              	bas_attr_tbl_size:
+  67 0000 7000     		.short	112
+  68              		.section	.TRACE,"a"
+  69              		.align	2
+  72              	format.4:
+  73 0000 21212162 		.ascii	"!!!bas_set_parameter: unknown param_type 0x%02x\000"
+  73      61735F73 
+  73      65745F70 
+  73      6172616D 
+  73      65746572 
+  74              		.section	.text.bas_set_parameter,"ax",%progbits
+  75              		.align	1
+  76              		.global	bas_set_parameter
+  77              		.syntax unified
+  78              		.thumb
+  79              		.thumb_func
+  81              	bas_set_parameter:
+  82              		@ args = 0, pretend = 0, frame = 16
+  83              		@ frame_needed = 1, uses_anonymous_args = 0
+  84 0000 80B5     		push	{r7, lr}
+  85 0002 84B0     		sub	sp, sp, #16
+  86 0004 00AF     		add	r7, sp, #0
+  87 0006 0346     		mov	r3, r0
+  88 0008 3A60     		str	r2, [r7]
+  89 000a FB71     		strb	r3, [r7, #7]
+  90 000c 0B46     		mov	r3, r1
+  91 000e BB71     		strb	r3, [r7, #6]
+  92 0010 0123     		movs	r3, #1
+  93 0012 FB73     		strb	r3, [r7, #15]
+  94 0014 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+  95 0016 012B     		cmp	r3, #1
+  96 0018 08D0     		beq	.L2
+  97 001a 0023     		movs	r3, #0
+  98 001c FB73     		strb	r3, [r7, #15]
+  99 001e 0B49     		ldr	r1, .L8
+ 100 0020 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 101 0022 0122     		movs	r2, #1
+ 102 0024 0A48     		ldr	r0, .L8+4
+ 103 0026 FFF7FEFF 		bl	log_buffer
+ 104 002a 0AE0     		b	.L3
+ 105              	.L2:
+ 106 002c BB79     		ldrb	r3, [r7, #6]	@ zero_extendqisi2
+ 107 002e 012B     		cmp	r3, #1
+ 108 0030 02D0     		beq	.L4
+ 109 0032 0023     		movs	r3, #0
+ 110 0034 FB73     		strb	r3, [r7, #15]
+ 111 0036 03E0     		b	.L7
+ 112              	.L4:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s 			page 3
+
+
+ 113 0038 3B68     		ldr	r3, [r7]
+ 114 003a 1A78     		ldrb	r2, [r3]	@ zero_extendqisi2
+ 115 003c 054B     		ldr	r3, .L8+8
+ 116 003e 1A70     		strb	r2, [r3]
+ 117              	.L7:
+ 118 0040 00BF     		nop
+ 119              	.L3:
+ 120 0042 FB7B     		ldrb	r3, [r7, #15]	@ zero_extendqisi2
+ 121 0044 1846     		mov	r0, r3
+ 122 0046 1037     		adds	r7, r7, #16
+ 123 0048 BD46     		mov	sp, r7
+ 124              		@ sp needed
+ 125 004a 80BD     		pop	{r7, pc}
+ 126              	.L9:
+ 127              		.align	2
+ 128              	.L8:
+ 129 004c 00000000 		.word	format.4
+ 130 0050 00331021 		.word	554709760
+ 131 0054 00000000 		.word	battery_level
+ 133              		.section	.text.bas_battery_level_value_notify,"ax",%progbits
+ 134              		.align	1
+ 135              		.global	bas_battery_level_value_notify
+ 136              		.syntax unified
+ 137              		.thumb
+ 138              		.thumb_func
+ 140              	bas_battery_level_value_notify:
+ 141              		@ args = 0, pretend = 0, frame = 8
+ 142              		@ frame_needed = 1, uses_anonymous_args = 0
+ 143 0000 80B5     		push	{r7, lr}
+ 144 0002 84B0     		sub	sp, sp, #16
+ 145 0004 02AF     		add	r7, sp, #8
+ 146 0006 0346     		mov	r3, r0
+ 147 0008 FB71     		strb	r3, [r7, #7]
+ 148 000a 0B46     		mov	r3, r1
+ 149 000c BB71     		strb	r3, [r7, #6]
+ 150 000e 1346     		mov	r3, r2
+ 151 0010 7B71     		strb	r3, [r7, #5]
+ 152 0012 7B1D     		adds	r3, r7, #5
+ 153 0014 B979     		ldrb	r1, [r7, #6]	@ zero_extendqisi2
+ 154 0016 F879     		ldrb	r0, [r7, #7]	@ zero_extendqisi2
+ 155 0018 0022     		movs	r2, #0
+ 156 001a 0192     		str	r2, [sp, #4]
+ 157 001c 0122     		movs	r2, #1
+ 158 001e 0092     		str	r2, [sp]
+ 159 0020 0222     		movs	r2, #2
+ 160 0022 FFF7FEFF 		bl	server_send_data
+ 161 0026 0346     		mov	r3, r0
+ 162 0028 1846     		mov	r0, r3
+ 163 002a 0837     		adds	r7, r7, #8
+ 164 002c BD46     		mov	sp, r7
+ 165              		@ sp needed
+ 166 002e 80BD     		pop	{r7, pc}
+ 168              		.section	.text.bas_battery_level_value_read_confirm,"ax",%progbits
+ 169              		.align	1
+ 170              		.global	bas_battery_level_value_read_confirm
+ 171              		.syntax unified
+ 172              		.thumb
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s 			page 4
+
+
+ 173              		.thumb_func
+ 175              	bas_battery_level_value_read_confirm:
+ 176              		@ args = 0, pretend = 0, frame = 8
+ 177              		@ frame_needed = 1, uses_anonymous_args = 0
+ 178 0000 80B5     		push	{r7, lr}
+ 179 0002 84B0     		sub	sp, sp, #16
+ 180 0004 02AF     		add	r7, sp, #8
+ 181 0006 0346     		mov	r3, r0
+ 182 0008 FB71     		strb	r3, [r7, #7]
+ 183 000a 0B46     		mov	r3, r1
+ 184 000c BB71     		strb	r3, [r7, #6]
+ 185 000e 1346     		mov	r3, r2
+ 186 0010 7B71     		strb	r3, [r7, #5]
+ 187 0012 0C4B     		ldr	r3, .L15
+ 188 0014 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 189 0016 002B     		cmp	r3, #0
+ 190 0018 0ED0     		beq	.L13
+ 191 001a 0A4B     		ldr	r3, .L15
+ 192 001c 0022     		movs	r2, #0
+ 193 001e 1A70     		strb	r2, [r3]
+ 194 0020 7B1D     		adds	r3, r7, #5
+ 195 0022 B979     		ldrb	r1, [r7, #6]	@ zero_extendqisi2
+ 196 0024 F879     		ldrb	r0, [r7, #7]	@ zero_extendqisi2
+ 197 0026 0022     		movs	r2, #0
+ 198 0028 0192     		str	r2, [sp, #4]
+ 199 002a 0122     		movs	r2, #1
+ 200 002c 0092     		str	r2, [sp]
+ 201 002e 0222     		movs	r2, #2
+ 202 0030 FFF7FEFF 		bl	server_attr_read_confirm
+ 203 0034 0346     		mov	r3, r0
+ 204 0036 00E0     		b	.L14
+ 205              	.L13:
+ 206 0038 0023     		movs	r3, #0
+ 207              	.L14:
+ 208 003a 1846     		mov	r0, r3
+ 209 003c 0837     		adds	r7, r7, #8
+ 210 003e BD46     		mov	sp, r7
+ 211              		@ sp needed
+ 212 0040 80BD     		pop	{r7, pc}
+ 213              	.L16:
+ 214 0042 00BF     		.align	2
+ 215              	.L15:
+ 216 0044 00000000 		.word	bas_read_battery_level_pending
+ 218              		.section	.TRACE
+ 219              		.align	2
+ 222              	format.3:
+ 223 0030 212A2A62 		.ascii	"!**bas_attr_read_cb: attrib_index %d offset %d\000"
+ 223      61735F61 
+ 223      7474725F 
+ 223      72656164 
+ 223      5F63623A 
+ 224 005f 00       		.align	2
+ 227              	format.2:
+ 228 0060 21212162 		.ascii	"!!!bas_attr_read_cb: unknown attrib_index\000"
+ 228      61735F61 
+ 228      7474725F 
+ 228      72656164 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s 			page 5
+
+
+ 228      5F63623A 
+ 229              		.section	.text.bas_attr_read_cb,"ax",%progbits
+ 230              		.align	1
+ 231              		.global	bas_attr_read_cb
+ 232              		.syntax unified
+ 233              		.thumb
+ 234              		.thumb_func
+ 236              	bas_attr_read_cb:
+ 237              		@ args = 8, pretend = 0, frame = 16
+ 238              		@ frame_needed = 1, uses_anonymous_args = 0
+ 239 0000 90B5     		push	{r4, r7, lr}
+ 240 0002 87B0     		sub	sp, sp, #28
+ 241 0004 02AF     		add	r7, sp, #8
+ 242 0006 0446     		mov	r4, r0
+ 243 0008 0846     		mov	r0, r1
+ 244 000a 1146     		mov	r1, r2
+ 245 000c 1A46     		mov	r2, r3
+ 246 000e 2346     		mov	r3, r4
+ 247 0010 FB71     		strb	r3, [r7, #7]
+ 248 0012 0346     		mov	r3, r0
+ 249 0014 BB71     		strb	r3, [r7, #6]
+ 250 0016 0B46     		mov	r3, r1	@ movhi
+ 251 0018 BB80     		strh	r3, [r7, #4]	@ movhi
+ 252 001a 1346     		mov	r3, r2	@ movhi
+ 253 001c 7B80     		strh	r3, [r7, #2]	@ movhi
+ 254 001e 0023     		movs	r3, #0
+ 255 0020 FB81     		strh	r3, [r7, #14]	@ movhi
+ 256 0022 3B6A     		ldr	r3, [r7, #32]
+ 257 0024 0022     		movs	r2, #0
+ 258 0026 1A80     		strh	r2, [r3]	@ movhi
+ 259 0028 1C49     		ldr	r1, .L22
+ 260 002a BA88     		ldrh	r2, [r7, #4]
+ 261 002c 7B88     		ldrh	r3, [r7, #2]
+ 262 002e 0093     		str	r3, [sp]
+ 263 0030 1346     		mov	r3, r2
+ 264 0032 0222     		movs	r2, #2
+ 265 0034 1A48     		ldr	r0, .L22+4
+ 266 0036 FFF7FEFF 		bl	log_buffer
+ 267 003a BB88     		ldrh	r3, [r7, #4]
+ 268 003c 022B     		cmp	r3, #2
+ 269 003e 09D0     		beq	.L18
+ 270 0040 184B     		ldr	r3, .L22+8
+ 271 0042 0022     		movs	r2, #0
+ 272 0044 1946     		mov	r1, r3
+ 273 0046 1848     		ldr	r0, .L22+12
+ 274 0048 FFF7FEFF 		bl	log_buffer
+ 275 004c 40F20A43 		movw	r3, #1034
+ 276 0050 FB81     		strh	r3, [r7, #14]	@ movhi
+ 277 0052 1DE0     		b	.L19
+ 278              	.L18:
+ 279 0054 0223     		movs	r3, #2
+ 280 0056 7B72     		strb	r3, [r7, #9]
+ 281 0058 FB79     		ldrb	r3, [r7, #7]
+ 282 005a 3B72     		strb	r3, [r7, #8]
+ 283 005c 0123     		movs	r3, #1
+ 284 005e BB72     		strb	r3, [r7, #10]
+ 285 0060 124B     		ldr	r3, .L22+16
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s 			page 6
+
+
+ 286 0062 1B68     		ldr	r3, [r3]
+ 287 0064 07F10801 		add	r1, r7, #8
+ 288 0068 BA79     		ldrb	r2, [r7, #6]	@ zero_extendqisi2
+ 289 006a 1046     		mov	r0, r2
+ 290 006c 9847     		blx	r3
+ 291 006e 0346     		mov	r3, r0
+ 292 0070 FB81     		strh	r3, [r7, #14]	@ movhi
+ 293 0072 FB89     		ldrh	r3, [r7, #14]
+ 294 0074 40F60152 		movw	r2, #3329
+ 295 0078 9342     		cmp	r3, r2
+ 296 007a 02D1     		bne	.L20
+ 297 007c 0C4B     		ldr	r3, .L22+20
+ 298 007e 0122     		movs	r2, #1
+ 299 0080 1A70     		strb	r2, [r3]
+ 300              	.L20:
+ 301 0082 7B6A     		ldr	r3, [r7, #36]
+ 302 0084 0B4A     		ldr	r2, .L22+24
+ 303 0086 1A60     		str	r2, [r3]
+ 304 0088 3B6A     		ldr	r3, [r7, #32]
+ 305 008a 0122     		movs	r2, #1
+ 306 008c 1A80     		strh	r2, [r3]	@ movhi
+ 307 008e 00BF     		nop
+ 308              	.L19:
+ 309 0090 FB89     		ldrh	r3, [r7, #14]
+ 310 0092 1846     		mov	r0, r3
+ 311 0094 1437     		adds	r7, r7, #20
+ 312 0096 BD46     		mov	sp, r7
+ 313              		@ sp needed
+ 314 0098 90BD     		pop	{r4, r7, pc}
+ 315              	.L23:
+ 316 009a 00BF     		.align	2
+ 317              	.L22:
+ 318 009c 30000000 		.word	format.3
+ 319 00a0 02331021 		.word	554709762
+ 320 00a4 60000000 		.word	format.2
+ 321 00a8 00331021 		.word	554709760
+ 322 00ac 00000000 		.word	pfn_bas_cb
+ 323 00b0 00000000 		.word	bas_read_battery_level_pending
+ 324 00b4 00000000 		.word	battery_level
+ 326              		.section	.TRACE
+ 327 008a 0000     		.align	2
+ 330              	format.1:
+ 331 008c 212A2A62 		.ascii	"!**bas_cccd_update_cb: index %d ccc_bits 0x%04x\000"
+ 331      61735F63 
+ 331      6363645F 
+ 331      75706461 
+ 331      74655F63 
+ 332              		.section	.text.bas_cccd_update_cb,"ax",%progbits
+ 333              		.align	1
+ 334              		.global	bas_cccd_update_cb
+ 335              		.syntax unified
+ 336              		.thumb
+ 337              		.thumb_func
+ 339              	bas_cccd_update_cb:
+ 340              		@ args = 0, pretend = 0, frame = 16
+ 341              		@ frame_needed = 1, uses_anonymous_args = 0
+ 342 0000 90B5     		push	{r4, r7, lr}
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s 			page 7
+
+
+ 343 0002 87B0     		sub	sp, sp, #28
+ 344 0004 02AF     		add	r7, sp, #8
+ 345 0006 0446     		mov	r4, r0
+ 346 0008 0846     		mov	r0, r1
+ 347 000a 1146     		mov	r1, r2
+ 348 000c 1A46     		mov	r2, r3
+ 349 000e 2346     		mov	r3, r4
+ 350 0010 FB71     		strb	r3, [r7, #7]
+ 351 0012 0346     		mov	r3, r0
+ 352 0014 BB71     		strb	r3, [r7, #6]
+ 353 0016 0B46     		mov	r3, r1	@ movhi
+ 354 0018 BB80     		strh	r3, [r7, #4]	@ movhi
+ 355 001a 1346     		mov	r3, r2	@ movhi
+ 356 001c 7B80     		strh	r3, [r7, #2]	@ movhi
+ 357 001e 0123     		movs	r3, #1
+ 358 0020 7B73     		strb	r3, [r7, #13]
+ 359 0022 FB79     		ldrb	r3, [r7, #7]
+ 360 0024 3B73     		strb	r3, [r7, #12]
+ 361 0026 0123     		movs	r3, #1
+ 362 0028 FB73     		strb	r3, [r7, #15]
+ 363 002a 1649     		ldr	r1, .L32
+ 364 002c BA88     		ldrh	r2, [r7, #4]
+ 365 002e 7B88     		ldrh	r3, [r7, #2]
+ 366 0030 0093     		str	r3, [sp]
+ 367 0032 1346     		mov	r3, r2
+ 368 0034 0222     		movs	r2, #2
+ 369 0036 1448     		ldr	r0, .L32+4
+ 370 0038 FFF7FEFF 		bl	log_buffer
+ 371 003c BB88     		ldrh	r3, [r7, #4]
+ 372 003e 032B     		cmp	r3, #3
+ 373 0040 0AD1     		bne	.L25
+ 374 0042 7B88     		ldrh	r3, [r7, #2]
+ 375 0044 03F00103 		and	r3, r3, #1
+ 376 0048 002B     		cmp	r3, #0
+ 377 004a 02D0     		beq	.L26
+ 378 004c 0123     		movs	r3, #1
+ 379 004e BB73     		strb	r3, [r7, #14]
+ 380 0050 05E0     		b	.L28
+ 381              	.L26:
+ 382 0052 0223     		movs	r3, #2
+ 383 0054 BB73     		strb	r3, [r7, #14]
+ 384 0056 02E0     		b	.L28
+ 385              	.L25:
+ 386 0058 0023     		movs	r3, #0
+ 387 005a FB73     		strb	r3, [r7, #15]
+ 388 005c 00BF     		nop
+ 389              	.L28:
+ 390 005e 0B4B     		ldr	r3, .L32+8
+ 391 0060 1B68     		ldr	r3, [r3]
+ 392 0062 002B     		cmp	r3, #0
+ 393 0064 0AD0     		beq	.L31
+ 394 0066 FB7B     		ldrb	r3, [r7, #15]	@ zero_extendqisi2
+ 395 0068 002B     		cmp	r3, #0
+ 396 006a 07D0     		beq	.L31
+ 397 006c 074B     		ldr	r3, .L32+8
+ 398 006e 1B68     		ldr	r3, [r3]
+ 399 0070 07F10C01 		add	r1, r7, #12
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s 			page 8
+
+
+ 400 0074 BA79     		ldrb	r2, [r7, #6]	@ zero_extendqisi2
+ 401 0076 1046     		mov	r0, r2
+ 402 0078 9847     		blx	r3
+ 403 007a 00BF     		nop
+ 404              	.L31:
+ 405 007c 00BF     		nop
+ 406 007e 1437     		adds	r7, r7, #20
+ 407 0080 BD46     		mov	sp, r7
+ 408              		@ sp needed
+ 409 0082 90BD     		pop	{r4, r7, pc}
+ 410              	.L33:
+ 411              		.align	2
+ 412              	.L32:
+ 413 0084 8C000000 		.word	format.1
+ 414 0088 02331021 		.word	554709762
+ 415 008c 00000000 		.word	pfn_bas_cb
+ 417              		.global	bas_cbs
+ 418              		.section	.rodata.bas_cbs,"a"
+ 419              		.align	2
+ 422              	bas_cbs:
+ 423 0000 00000000 		.word	bas_attr_read_cb
+ 424 0004 00000000 		.word	0
+ 425 0008 00000000 		.word	bas_cccd_update_cb
+ 426              		.section	.TRACE
+ 427              		.align	2
+ 430              	format.0:
+ 431 00bc 21212162 		.ascii	"!!!bas_add_service: service_id %d\000"
+ 431      61735F61 
+ 431      64645F73 
+ 431      65727669 
+ 431      63653A20 
+ 432              		.section	.text.bas_add_service,"ax",%progbits
+ 433              		.align	1
+ 434              		.global	bas_add_service
+ 435              		.syntax unified
+ 436              		.thumb
+ 437              		.thumb_func
+ 439              	bas_add_service:
+ 440              		@ args = 0, pretend = 0, frame = 16
+ 441              		@ frame_needed = 1, uses_anonymous_args = 0
+ 442 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 443 0002 87B0     		sub	sp, sp, #28
+ 444 0004 02AF     		add	r7, sp, #8
+ 445 0006 7860     		str	r0, [r7, #4]
+ 446 0008 7026     		movs	r6, #112
+ 447 000a 124B     		ldr	r3, .L37
+ 448 000c 07F10F04 		add	r4, r7, #15
+ 449 0010 6D46     		mov	r5, sp
+ 450 0012 1A1D     		adds	r2, r3, #4
+ 451 0014 92E80300 		ldm	r2, {r0, r1}
+ 452 0018 85E80300 		stm	r5, {r0, r1}
+ 453 001c 1B68     		ldr	r3, [r3]
+ 454 001e 3246     		mov	r2, r6
+ 455 0020 0D49     		ldr	r1, .L37+4
+ 456 0022 2046     		mov	r0, r4
+ 457 0024 FFF7FEFF 		bl	server_add_service
+ 458 0028 0346     		mov	r3, r0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s 			page 9
+
+
+ 459 002a 83F00103 		eor	r3, r3, #1
+ 460 002e DBB2     		uxtb	r3, r3
+ 461 0030 002B     		cmp	r3, #0
+ 462 0032 07D0     		beq	.L35
+ 463 0034 0949     		ldr	r1, .L37+8
+ 464 0036 FB7B     		ldrb	r3, [r7, #15]	@ zero_extendqisi2
+ 465 0038 0122     		movs	r2, #1
+ 466 003a 0948     		ldr	r0, .L37+12
+ 467 003c FFF7FEFF 		bl	log_buffer
+ 468 0040 FF23     		movs	r3, #255
+ 469 0042 FB73     		strb	r3, [r7, #15]
+ 470              	.L35:
+ 471 0044 7B68     		ldr	r3, [r7, #4]
+ 472 0046 074A     		ldr	r2, .L37+16
+ 473 0048 1360     		str	r3, [r2]
+ 474 004a FB7B     		ldrb	r3, [r7, #15]	@ zero_extendqisi2
+ 475 004c 1846     		mov	r0, r3
+ 476 004e 1437     		adds	r7, r7, #20
+ 477 0050 BD46     		mov	sp, r7
+ 478              		@ sp needed
+ 479 0052 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 480              	.L38:
+ 481              		.align	2
+ 482              	.L37:
+ 483 0054 00000000 		.word	bas_cbs
+ 484 0058 00000000 		.word	bas_attr_tbl
+ 485 005c BC000000 		.word	format.0
+ 486 0060 00331021 		.word	554709760
+ 487 0064 00000000 		.word	pfn_bas_cb
+ 489              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 bas.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:20     .bss.battery_level:00000000 battery_level
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:21     .bss.battery_level:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:25     .bss.bas_read_battery_level_pending:00000000 bas_read_battery_level_pending
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:26     .bss.bas_read_battery_level_pending:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:28     .bss.pfn_bas_cb:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:31     .bss.pfn_bas_cb:00000000 pfn_bas_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:34     .rodata.bas_attr_tbl:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:37     .rodata.bas_attr_tbl:00000000 bas_attr_tbl
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:63     .rodata.bas_attr_tbl_size:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:66     .rodata.bas_attr_tbl_size:00000000 bas_attr_tbl_size
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:69     .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:72     .TRACE:00000000 format.4
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:75     .text.bas_set_parameter:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:81     .text.bas_set_parameter:00000000 bas_set_parameter
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:129    .text.bas_set_parameter:0000004c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:134    .text.bas_battery_level_value_notify:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:140    .text.bas_battery_level_value_notify:00000000 bas_battery_level_value_notify
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:169    .text.bas_battery_level_value_read_confirm:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:175    .text.bas_battery_level_value_read_confirm:00000000 bas_battery_level_value_read_confirm
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:216    .text.bas_battery_level_value_read_confirm:00000044 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:222    .TRACE:00000030 format.3
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:227    .TRACE:00000060 format.2
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:230    .text.bas_attr_read_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:236    .text.bas_attr_read_cb:00000000 bas_attr_read_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:318    .text.bas_attr_read_cb:0000009c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:330    .TRACE:0000008c format.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:333    .text.bas_cccd_update_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:339    .text.bas_cccd_update_cb:00000000 bas_cccd_update_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:413    .text.bas_cccd_update_cb:00000084 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:422    .rodata.bas_cbs:00000000 bas_cbs
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:419    .rodata.bas_cbs:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:430    .TRACE:000000bc format.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:433    .text.bas_add_service:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:439    .text.bas_add_service:00000000 bas_add_service
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVCcbXA.s:483    .text.bas_add_service:00000054 $d
+
+UNDEFINED SYMBOLS
+log_buffer
+server_send_data
+server_attr_read_confirm
+server_add_service

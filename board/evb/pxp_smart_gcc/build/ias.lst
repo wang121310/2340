@@ -1,0 +1,222 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"ias.c"
+  16              		.text
+  17              		.section	.text.ias_attr_write_cb,"ax",%progbits
+  18              		.align	1
+  19              		.global	ias_attr_write_cb
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	ias_attr_write_cb:
+  25              		@ args = 12, pretend = 0, frame = 8
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27 0000 10B5     		push	{r4, lr}
+  28 0002 84B0     		sub	sp, sp, #16
+  29 0004 0346     		mov	r3, r0
+  30 0006 0846     		mov	r0, r1
+  31 0008 BDF81840 		ldrh	r4, [sp, #24]
+  32 000c 0799     		ldr	r1, [sp, #28]
+  33 000e 29B1     		cbz	r1, .L10
+  34 0010 022A     		cmp	r2, #2
+  35 0012 0DD0     		beq	.L11
+  36 0014 40F20A40 		movw	r0, #1034
+  37              	.L8:
+  38 0018 04B0     		add	sp, sp, #16
+  39              		@ sp needed
+  40 001a 10BD     		pop	{r4, pc}
+  41              	.L10:
+  42 001c 0094     		str	r4, [sp]
+  43 001e 0023     		movs	r3, #0
+  44 0020 0222     		movs	r2, #2
+  45 0022 0E49     		ldr	r1, .L13
+  46 0024 0E48     		ldr	r0, .L13+4
+  47 0026 FFF7FEFF 		bl	log_buffer
+  48 002a 40F20440 		movw	r0, #1028
+  49 002e F3E7     		b	.L8
+  50              	.L11:
+  51 0030 012C     		cmp	r4, #1
+  52 0032 02D0     		beq	.L12
+  53 0034 40F20D40 		movw	r0, #1037
+  54 0038 EEE7     		b	.L8
+  55              	.L12:
+  56 003a 8DF80C30 		strb	r3, [sp, #12]
+  57 003e 0323     		movs	r3, #3
+  58 0040 8DF80D30 		strb	r3, [sp, #13]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s 			page 2
+
+
+  59 0044 0B78     		ldrb	r3, [r1]	@ zero_extendqisi2
+  60 0046 8DF80E30 		strb	r3, [sp, #14]
+  61 004a 064B     		ldr	r3, .L13+8
+  62 004c 1B68     		ldr	r3, [r3]
+  63 004e 1BB1     		cbz	r3, .L7
+  64 0050 03A9     		add	r1, sp, #12
+  65 0052 9847     		blx	r3
+  66 0054 0020     		movs	r0, #0
+  67 0056 DFE7     		b	.L8
+  68              	.L7:
+  69 0058 0020     		movs	r0, #0
+  70 005a DDE7     		b	.L8
+  71              	.L14:
+  72              		.align	2
+  73              	.L13:
+  74 005c 24000000 		.word	format.1
+  75 0060 00331021 		.word	554709760
+  76 0064 00000000 		.word	pfn_ias_cb
+  78              		.section	.text.ias_add_service,"ax",%progbits
+  79              		.align	1
+  80              		.global	ias_add_service
+  81              		.syntax unified
+  82              		.thumb
+  83              		.thumb_func
+  85              	ias_add_service:
+  86              		@ args = 0, pretend = 0, frame = 8
+  87              		@ frame_needed = 0, uses_anonymous_args = 0
+  88 0000 10B5     		push	{r4, lr}
+  89 0002 84B0     		sub	sp, sp, #16
+  90 0004 0446     		mov	r4, r0
+  91 0006 0F4B     		ldr	r3, .L19
+  92 0008 1A1D     		adds	r2, r3, #4
+  93 000a 92E80300 		ldm	r2, {r0, r1}
+  94 000e 8DE80300 		stm	sp, {r0, r1}
+  95 0012 1B68     		ldr	r3, [r3]
+  96 0014 5422     		movs	r2, #84
+  97 0016 0C49     		ldr	r1, .L19+4
+  98 0018 0DF10F00 		add	r0, sp, #15
+  99 001c FFF7FEFF 		bl	server_add_service
+ 100 0020 28B1     		cbz	r0, .L18
+ 101              	.L16:
+ 102 0022 0A4B     		ldr	r3, .L19+8
+ 103 0024 1C60     		str	r4, [r3]
+ 104 0026 9DF80F00 		ldrb	r0, [sp, #15]	@ zero_extendqisi2
+ 105 002a 04B0     		add	sp, sp, #16
+ 106              		@ sp needed
+ 107 002c 10BD     		pop	{r4, pc}
+ 108              	.L18:
+ 109 002e 9DF80F30 		ldrb	r3, [sp, #15]	@ zero_extendqisi2
+ 110 0032 0122     		movs	r2, #1
+ 111 0034 0649     		ldr	r1, .L19+12
+ 112 0036 0748     		ldr	r0, .L19+16
+ 113 0038 FFF7FEFF 		bl	log_buffer
+ 114 003c FF23     		movs	r3, #255
+ 115 003e 8DF80F30 		strb	r3, [sp, #15]
+ 116 0042 EEE7     		b	.L16
+ 117              	.L20:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s 			page 3
+
+
+ 118              		.align	2
+ 119              	.L19:
+ 120 0044 00000000 		.word	ias_cbs
+ 121 0048 00000000 		.word	ias_attr_tbl
+ 122 004c 00000000 		.word	pfn_ias_cb
+ 123 0050 00000000 		.word	format.0
+ 124 0054 00331021 		.word	554709760
+ 126              		.section	.TRACE,"a"
+ 127              		.align	2
+ 130              	format.0:
+ 131 0000 21212169 		.ascii	"!!!ias_add_service: service_id %d\000"
+ 131      61735F61 
+ 131      64645F73 
+ 131      65727669 
+ 131      63653A20 
+ 132              		.global	ias_cbs
+ 133              		.section	.rodata.ias_cbs,"a"
+ 134              		.align	2
+ 137              	ias_cbs:
+ 138 0000 00000000 		.word	0
+ 139 0004 00000000 		.word	ias_attr_write_cb
+ 140 0008 00000000 		.word	0
+ 141              		.section	.TRACE
+ 142 0022 0000     		.align	2
+ 145              	format.1:
+ 146 0024 21212169 		.ascii	"!!!ias_attr_write_cb: p_value %p length= 0x%x\000"
+ 146      61735F61 
+ 146      7474725F 
+ 146      77726974 
+ 146      655F6362 
+ 147              		.global	ias_attr_tbl_size
+ 148              		.section	.rodata.ias_attr_tbl_size,"a"
+ 149              		.align	2
+ 152              	ias_attr_tbl_size:
+ 153 0000 54000000 		.word	84
+ 154              		.global	ias_attr_tbl
+ 155              		.section	.rodata.ias_attr_tbl,"a"
+ 156              		.align	2
+ 159              	ias_attr_tbl:
+ 160 0000 0208     		.short	2050
+ 161 0002 00280218 		.ascii	"\000(\002\030\000"
+ 161      00
+ 162 0007 00000000 		.space	11
+ 162      00000000 
+ 162      000000
+ 163 0012 0200     		.short	2
+ 164 0014 00000000 		.word	0
+ 165 0018 01000000 		.word	1
+ 166 001c 0200     		.short	2
+ 167 001e 03280400 		.ascii	"\003(\004\000"
+ 168 0022 00000000 		.space	12
+ 168      00000000 
+ 168      00000000 
+ 169 002e 0100     		.short	1
+ 170 0030 00000000 		.word	0
+ 171 0034 01000000 		.word	1
+ 172 0038 0400     		.short	4
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s 			page 4
+
+
+ 173 003a 062A00   		.ascii	"\006*\000"
+ 174 003d 00000000 		.space	13
+ 174      00000000 
+ 174      00000000 
+ 174      00
+ 175 004a 0000     		.short	0
+ 176 004c 00000000 		.word	0
+ 177 0050 11000000 		.word	17
+ 178              		.section	.bss.pfn_ias_cb,"aw",%nobits
+ 179              		.align	2
+ 182              	pfn_ias_cb:
+ 183 0000 00000000 		.space	4
+ 184              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 ias.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:18     .text.ias_attr_write_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:24     .text.ias_attr_write_cb:00000000 ias_attr_write_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:74     .text.ias_attr_write_cb:0000005c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:145    .TRACE:00000024 format.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:182    .bss.pfn_ias_cb:00000000 pfn_ias_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:79     .text.ias_add_service:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:85     .text.ias_add_service:00000000 ias_add_service
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:120    .text.ias_add_service:00000044 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:137    .rodata.ias_cbs:00000000 ias_cbs
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:159    .rodata.ias_attr_tbl:00000000 ias_attr_tbl
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:130    .TRACE:00000000 format.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:127    .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:134    .rodata.ias_cbs:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:152    .rodata.ias_attr_tbl_size:00000000 ias_attr_tbl_size
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:149    .rodata.ias_attr_tbl_size:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:156    .rodata.ias_attr_tbl:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc1kAjNR.s:179    .bss.pfn_ias_cb:00000000 $d
+
+UNDEFINED SYMBOLS
+log_buffer
+server_add_service

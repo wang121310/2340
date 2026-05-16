@@ -1,0 +1,59 @@
+Rebuild started: Project: ttc_ble_peripheral
+*** Using Compiler 'V5.06 update 6 (build 750)', folder: 'C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\Bin'
+Rebuild target 'ttc_ble_peripheral'
+Before Build - User command #1: ..\..\..\tool\before_build_common.bat C:\Users\PC\software\keil\Keil_v5\
+before_build_common bat
+Before Build - User command #2: before_build_special.bat
+build_before_special bat
+assembling startup_rtl8762c.s...
+compiling ttc_ble.c...
+TTCGroup\src\ttc_ble.c(522): warning:  #188-D: enumerated type mixed with another type
+      le_bond_set_param(GAP_PARAM_BOND_IO_CAPABILITIES, sizeof(io_cap), &io_cap);
+TTCGroup\src\ttc_ble.c(523): warning:  #188-D: enumerated type mixed with another type
+      le_bond_set_param(GAP_PARAM_BOND_AUTHEN_REQUIREMENTS_FLAGS, sizeof(auth), &auth);
+TTCGroup\src\ttc_ble.c(51): warning:  #550-D: variable "ble_stack_started"  was set but never used
+  static uint8_t ble_stack_started = 0;
+TTCGroup\src\ttc_ble.c: 3 warnings, 0 errors
+compiling rtl876x_rcc.c...
+compiling rtl876x_uart.c...
+compiling system_rtl8762c.c...
+compiling rtl876x_gpio.c...
+compiling ttc_ptm.c...
+TTCGroup\src\ttc_ptm.c(50): warning:  #177-D: variable "boot_tick_ms"  was declared but never referenced
+  static uint32_t boot_tick_ms = 0;
+TTCGroup\src\ttc_ptm.c: 1 warning, 0 errors
+compiling ttc_main.c...
+compiling ttc_uart.c...
+TTCGroup\src\ttc_uart.c(208): warning:  #550-D: variable "data_len"  was set but never used
+                  uint16_t data_len;
+TTCGroup\src\ttc_uart.c(40): warning:  #550-D: variable "uart_initialized"  was set but never used
+  static uint8_t uart_initialized = 0;
+TTCGroup\src\ttc_uart.c: 2 warnings, 0 errors
+compiling ttc_factory.c...
+TTCGroup\src\ttc_factory.c(38): warning:  #550-D: variable "pwm_init_done"  was set but never used
+  static uint8_t pwm_init_done = 0;
+TTCGroup\src\ttc_factory.c: 1 warning, 0 errors
+compiling ttc_gpio.c...
+TTCGroup\src\ttc_gpio.c(151): warning:  #188-D: enumerated type mixed with another type
+      GPIO_WriteBit(GPIO_GetPin(pin), level ? SET : RESET);
+TTCGroup\src\ttc_gpio.c(41): warning:  #550-D: variable "gpio_callbacks"  was set but never used
+  static ttc_gpio_callback_t gpio_callbacks[GPIO_NUM_MAX];
+TTCGroup\src\ttc_gpio.c: 2 warnings, 0 errors
+compiling ttc_cmd.c...
+TTCGroup\src\ttc_cmd.c(46): warning:  #550-D: variable "at_rx_len"  was set but never used
+  static uint16_t at_rx_len = 0;
+TTCGroup\src\ttc_cmd.c: 1 warning, 0 errors
+compiling overlay_mgr.c...
+compiling ttc_bridge.c...
+linking...
+.\objects\app.axf: Error: L6218E: Undefined symbol ttc_profile_add_service (referred from ttc_ble.o).
+.\objects\app.axf: Error: L6218E: Undefined symbol ttc_profile_send_notify (referred from ttc_ble.o).
+.\objects\app.axf: Error: L6218E: Undefined symbol TIM_Cmd (referred from ttc_factory.o).
+.\objects\app.axf: Error: L6218E: Undefined symbol TIM_StructInit (referred from ttc_factory.o).
+.\objects\app.axf: Error: L6218E: Undefined symbol TIM_TimeBaseInit (referred from ttc_factory.o).
+Not enough information to list image symbols.
+Not enough information to list load addresses in the image map.
+Finished: 2 information, 0 warning and 5 error messages.
+".\objects\app.axf" - 5 Error(s), 10 Warning(s).
+Target not created.
+Build Time Elapsed:  00:00:01

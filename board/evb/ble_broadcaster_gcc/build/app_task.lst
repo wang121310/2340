@@ -1,0 +1,182 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"app_task.c"
+  16              		.text
+  17              		.section	.text.app_main_task,"ax",%progbits
+  18              		.align	1
+  19              		.global	app_main_task
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	app_main_task:
+  25              		@ Volatile: function does not return.
+  26              		@ args = 0, pretend = 0, frame = 16
+  27              		@ frame_needed = 0, uses_anonymous_args = 0
+  28 0000 00B5     		push	{lr}
+  29 0002 87B0     		sub	sp, sp, #28
+  30 0004 1F4E     		ldr	r6, .L9
+  31 0006 204D     		ldr	r5, .L9+4
+  32 0008 4B23     		movs	r3, #75
+  33 000a 0093     		str	r3, [sp]
+  34 000c 3346     		mov	r3, r6
+  35 000e 0822     		movs	r2, #8
+  36 0010 2021     		movs	r1, #32
+  37 0012 2846     		mov	r0, r5
+  38 0014 FFF7FEFF 		bl	os_msg_queue_create_intern
+  39 0018 1C4C     		ldr	r4, .L9+8
+  40 001a 4C23     		movs	r3, #76
+  41 001c 0093     		str	r3, [sp]
+  42 001e 3346     		mov	r3, r6
+  43 0020 0122     		movs	r2, #1
+  44 0022 4021     		movs	r1, #64
+  45 0024 2046     		mov	r0, r4
+  46 0026 FFF7FEFF 		bl	os_msg_queue_create_intern
+  47 002a 2022     		movs	r2, #32
+  48 002c 2968     		ldr	r1, [r5]
+  49 002e 2068     		ldr	r0, [r4]
+  50 0030 FFF7FEFF 		bl	gap_start_bt_stack
+  51 0034 FFF7FEFF 		bl	driver_init
+  52 0038 3446     		mov	r4, r6
+  53 003a 144D     		ldr	r5, .L9+8
+  54 003c 124E     		ldr	r6, .L9+4
+  55 003e 01E0     		b	.L3
+  56              	.L4:
+  57 0040 FFF7FEFF 		bl	gap_handle_msg
+  58              	.L3:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s 			page 2
+
+
+  59 0044 5323     		movs	r3, #83
+  60 0046 0093     		str	r3, [sp]
+  61 0048 2346     		mov	r3, r4
+  62 004a 4FF0FF32 		mov	r2, #-1
+  63 004e 0DF11701 		add	r1, sp, #23
+  64 0052 2868     		ldr	r0, [r5]
+  65 0054 FFF7FEFF 		bl	os_msg_recv_intern
+  66 0058 0028     		cmp	r0, #0
+  67 005a F3D0     		beq	.L3
+  68 005c 9DF81700 		ldrb	r0, [sp, #23]	@ zero_extendqisi2
+  69 0060 0228     		cmp	r0, #2
+  70 0062 EDD1     		bne	.L4
+  71 0064 5823     		movs	r3, #88
+  72 0066 0093     		str	r3, [sp]
+  73 0068 2346     		mov	r3, r4
+  74 006a 0022     		movs	r2, #0
+  75 006c 03A9     		add	r1, sp, #12
+  76 006e 3068     		ldr	r0, [r6]
+  77 0070 FFF7FEFF 		bl	os_msg_recv_intern
+  78 0074 0028     		cmp	r0, #0
+  79 0076 E5D0     		beq	.L3
+  80 0078 03AB     		add	r3, sp, #12
+  81 007a 93E80300 		ldm	r3, {r0, r1}
+  82 007e FFF7FEFF 		bl	app_handle_io_msg
+  83 0082 DFE7     		b	.L3
+  84              	.L10:
+  85              		.align	2
+  86              	.L9:
+  87 0084 00000000 		.word	__func__.0
+  88 0088 00000000 		.word	io_queue_handle
+  89 008c 00000000 		.word	evt_queue_handle
+  91              		.section	.rodata.app_task_init.str1.4,"aMS",%progbits,1
+  92              		.align	2
+  93              	.LC0:
+  94 0000 61707000 		.ascii	"app\000"
+  95              		.section	.text.app_task_init,"ax",%progbits
+  96              		.align	1
+  97              		.global	app_task_init
+  98              		.syntax unified
+  99              		.thumb
+ 100              		.thumb_func
+ 102              	app_task_init:
+ 103              		@ args = 0, pretend = 0, frame = 0
+ 104              		@ frame_needed = 0, uses_anonymous_args = 0
+ 105 0000 00B5     		push	{lr}
+ 106 0002 83B0     		sub	sp, sp, #12
+ 107 0004 0123     		movs	r3, #1
+ 108 0006 0193     		str	r3, [sp, #4]
+ 109 0008 4FF48063 		mov	r3, #1024
+ 110 000c 0093     		str	r3, [sp]
+ 111 000e 0023     		movs	r3, #0
+ 112 0010 034A     		ldr	r2, .L13
+ 113 0012 0449     		ldr	r1, .L13+4
+ 114 0014 0448     		ldr	r0, .L13+8
+ 115 0016 FFF7FEFF 		bl	os_task_create
+ 116 001a 03B0     		add	sp, sp, #12
+ 117              		@ sp needed
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s 			page 3
+
+
+ 118 001c 5DF804FB 		ldr	pc, [sp], #4
+ 119              	.L14:
+ 120              		.align	2
+ 121              	.L13:
+ 122 0020 00000000 		.word	app_main_task
+ 123 0024 00000000 		.word	.LC0
+ 124 0028 00000000 		.word	app_task_handle
+ 126              		.section	.rodata.__func__.0,"a"
+ 127              		.align	2
+ 130              	__func__.0:
+ 131 0000 6170705F 		.ascii	"app_main_task\000"
+ 131      6D61696E 
+ 131      5F746173 
+ 131      6B00
+ 132              		.global	io_queue_handle
+ 133              		.section	.bss.io_queue_handle,"aw",%nobits
+ 134              		.align	2
+ 137              	io_queue_handle:
+ 138 0000 00000000 		.space	4
+ 139              		.global	evt_queue_handle
+ 140              		.section	.bss.evt_queue_handle,"aw",%nobits
+ 141              		.align	2
+ 144              	evt_queue_handle:
+ 145 0000 00000000 		.space	4
+ 146              		.global	app_task_handle
+ 147              		.section	.bss.app_task_handle,"aw",%nobits
+ 148              		.align	2
+ 151              	app_task_handle:
+ 152 0000 00000000 		.space	4
+ 153              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 app_task.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:18     .text.app_main_task:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:24     .text.app_main_task:00000000 app_main_task
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:87     .text.app_main_task:00000084 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:130    .rodata.__func__.0:00000000 __func__.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:137    .bss.io_queue_handle:00000000 io_queue_handle
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:144    .bss.evt_queue_handle:00000000 evt_queue_handle
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:92     .rodata.app_task_init.str1.4:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:96     .text.app_task_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:102    .text.app_task_init:00000000 app_task_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:122    .text.app_task_init:00000020 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:151    .bss.app_task_handle:00000000 app_task_handle
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:127    .rodata.__func__.0:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:134    .bss.io_queue_handle:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:141    .bss.evt_queue_handle:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccqjIape.s:148    .bss.app_task_handle:00000000 $d
+
+UNDEFINED SYMBOLS
+os_msg_queue_create_intern
+gap_start_bt_stack
+driver_init
+gap_handle_msg
+os_msg_recv_intern
+app_handle_io_msg
+os_task_create

@@ -1,0 +1,1792 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"system_rtl8762c.c"
+  16              		.text
+  17              		.section	.text.app_cb0_wdg_reset,"ax",%progbits
+  18              		.align	1
+  19              		.global	app_cb0_wdg_reset
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	app_cb0_wdg_reset:
+  25              		@ args = 0, pretend = 0, frame = 0
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27 0000 08B5     		push	{r3, lr}
+  28 0002 034B     		ldr	r3, .L4
+  29 0004 D970     		strb	r1, [r3, #3]
+  30 0006 034B     		ldr	r3, .L4+4
+  31 0008 1B68     		ldr	r3, [r3]
+  32 000a 03B1     		cbz	r3, .L1
+  33 000c 9847     		blx	r3
+  34              	.L1:
+  35 000e 08BD     		pop	{r3, pc}
+  36              	.L5:
+  37              		.align	2
+  38              	.L4:
+  39 0010 00000000 		.word	check_reset_ram
+  40 0014 00000000 		.word	user_wdg_cb
+  42              		.section	.text.app_cb5_dfu_status,"ax",%progbits
+  43              		.align	1
+  44              		.global	app_cb5_dfu_status
+  45              		.syntax unified
+  46              		.thumb
+  47              		.thumb_func
+  49              	app_cb5_dfu_status:
+  50              		@ args = 0, pretend = 0, frame = 0
+  51              		@ frame_needed = 0, uses_anonymous_args = 0
+  52 0000 08B5     		push	{r3, lr}
+  53 0002 024B     		ldr	r3, .L9
+  54 0004 1B68     		ldr	r3, [r3]
+  55 0006 03B1     		cbz	r3, .L6
+  56 0008 9847     		blx	r3
+  57              	.L6:
+  58 000a 08BD     		pop	{r3, pc}
+  59              	.L10:
+  60              		.align	2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 2
+
+
+  61              	.L9:
+  62 000c 00000000 		.word	user_dfu_status_cb
+  64              		.section	.text.app_cb6_rtc_handler,"ax",%progbits
+  65              		.align	1
+  66              		.global	app_cb6_rtc_handler
+  67              		.syntax unified
+  68              		.thumb
+  69              		.thumb_func
+  71              	app_cb6_rtc_handler:
+  72              		@ args = 0, pretend = 0, frame = 0
+  73              		@ frame_needed = 0, uses_anonymous_args = 0
+  74 0000 08B5     		push	{r3, lr}
+  75 0002 024B     		ldr	r3, .L14
+  76 0004 1B68     		ldr	r3, [r3]
+  77 0006 03B1     		cbz	r3, .L11
+  78 0008 9847     		blx	r3
+  79              	.L11:
+  80 000a 08BD     		pop	{r3, pc}
+  81              	.L15:
+  82              		.align	2
+  83              	.L14:
+  84 000c 00000000 		.word	user_rtc_handler_cb
+  86              		.section	.rodata.common_main.str1.4,"aMS",%progbits,1
+  87              		.align	2
+  88              	.LC59:
+  89 0000 496E2053 		.ascii	"In SoC Mode\000"
+  89      6F43204D 
+  89      6F646500 
+  90              		.align	2
+  91              	.LC60:
+  92 000c 5741524E 		.ascii	"WARNING: In HCI Mode, will not run APP Task\000"
+  92      494E473A 
+  92      20496E20 
+  92      48434920 
+  92      4D6F6465 
+  93              		.section	.text.common_main,"ax",%progbits
+  94              		.align	1
+  95              		.global	common_main
+  96              		.syntax unified
+  97              		.thumb
+  98              		.thumb_func
+ 100              	common_main:
+ 101              		@ args = 0, pretend = 0, frame = 0
+ 102              		@ frame_needed = 0, uses_anonymous_args = 0
+ 103 0000 08B5     		push	{r3, lr}
+ 104 0002 144B     		ldr	r3, .L22
+ 105 0004 93F89B22 		ldrb	r2, [r3, #667]	@ zero_extendqisi2
+ 106 0008 42F08002 		orr	r2, r2, #128
+ 107 000c 83F89B22 		strb	r2, [r3, #667]
+ 108 0010 93F8DC31 		ldrb	r3, [r3, #476]	@ zero_extendqisi2
+ 109 0014 13F0010F 		tst	r3, #1
+ 110 0018 0DD0     		beq	.L17
+ 111 001a 0F49     		ldr	r1, .L22+4
+ 112 001c 4FF00450 		mov	r0, #553648128
+ 113 0020 FFF7FEFF 		bl	log_direct
+ 114              	.L18:
+ 115 0024 0B4B     		ldr	r3, .L22
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 3
+
+
+ 116 0026 93F89A32 		ldrb	r3, [r3, #666]	@ zero_extendqisi2
+ 117 002a 13F0010F 		tst	r3, #1
+ 118 002e 0CD1     		bne	.L21
+ 119              	.L19:
+ 120 0030 FFF7FEFF 		bl	main
+ 121 0034 08BD     		pop	{r3, pc}
+ 122              	.L17:
+ 123 0036 0949     		ldr	r1, .L22+8
+ 124 0038 4FF00450 		mov	r0, #553648128
+ 125 003c FFF7FEFF 		bl	log_direct
+ 126 0040 FFF7FEFF 		bl	WDG_Disable
+ 127 0044 FFF7FEFF 		bl	os_sched_start
+ 128 0048 ECE7     		b	.L18
+ 129              	.L21:
+ 130 004a 0020     		movs	r0, #0
+ 131 004c FFF7FEFF 		bl	log_module_trace_init
+ 132 0050 EEE7     		b	.L19
+ 133              	.L23:
+ 134 0052 00BF     		.align	2
+ 135              	.L22:
+ 136 0054 00012000 		.word	2097408
+ 137 0058 00000000 		.word	.LC59
+ 138 005c 0C000000 		.word	.LC60
+ 140              		.section	.app.flash.text,"ax",%progbits
+ 141              		.align	1
+ 142              		.global	SystemInit
+ 143              		.syntax unified
+ 144              		.thumb
+ 145              		.thumb_func
+ 147              	SystemInit:
+ 148              		@ args = 0, pretend = 0, frame = 0
+ 149              		@ frame_needed = 0, uses_anonymous_args = 0
+ 150 0000 08B5     		push	{r3, lr}
+ 151 0002 FFF7FEFF 		bl	check_hci_mode_flag
+ 152 0006 28B9     		cbnz	r0, .L24
+ 153 0008 2B4B     		ldr	r3, .L28
+ 154 000a 93F8DC31 		ldrb	r3, [r3, #476]	@ zero_extendqisi2
+ 155 000e 13F0010F 		tst	r3, #1
+ 156 0012 00D1     		bne	.L27
+ 157              	.L24:
+ 158 0014 08BD     		pop	{r3, pc}
+ 159              	.L27:
+ 160 0016 294B     		ldr	r3, .L28+4
+ 161 0018 294A     		ldr	r2, .L28+8
+ 162 001a 1A60     		str	r2, [r3]
+ 163 001c 294B     		ldr	r3, .L28+12
+ 164 001e 2A4A     		ldr	r2, .L28+16
+ 165 0020 1A60     		str	r2, [r3]
+ 166 0022 254B     		ldr	r3, .L28
+ 167 0024 4FF40C42 		mov	r2, #35840
+ 168 0028 C3F88422 		str	r2, [r3, #644]
+ 169 002c 47F2F072 		movw	r2, #30704
+ 170 0030 C3F88822 		str	r2, [r3, #648]
+ 171 0034 254A     		ldr	r2, .L28+20
+ 172 0036 C3F8CC22 		str	r2, [r3, #716]
+ 173 003a 93F84D22 		ldrb	r2, [r3, #589]	@ zero_extendqisi2
+ 174 003e 42F00802 		orr	r2, r2, #8
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 4
+
+
+ 175 0042 83F84D22 		strb	r2, [r3, #589]
+ 176 0046 0622     		movs	r2, #6
+ 177 0048 83F84F22 		strb	r2, [r3, #591]
+ 178 004c 93F89A22 		ldrb	r2, [r3, #666]	@ zero_extendqisi2
+ 179 0050 93F87812 		ldrb	r1, [r3, #632]	@ zero_extendqisi2
+ 180 0054 41F02601 		orr	r1, r1, #38
+ 181 0058 83F87812 		strb	r1, [r3, #632]
+ 182 005c 02F0DF02 		and	r2, r2, #223
+ 183 0060 22F00102 		bic	r2, r2, #1
+ 184 0064 83F89A22 		strb	r2, [r3, #666]
+ 185 0068 93F8C222 		ldrb	r2, [r3, #706]	@ zero_extendqisi2
+ 186 006c 22F00202 		bic	r2, r2, #2
+ 187 0070 83F8C222 		strb	r2, [r3, #706]
+ 188 0074 93F83422 		ldrb	r2, [r3, #564]	@ zero_extendqisi2
+ 189 0078 42F00102 		orr	r2, r2, #1
+ 190 007c 83F83422 		strb	r2, [r3, #564]
+ 191 0080 93F87A22 		ldrb	r2, [r3, #634]	@ zero_extendqisi2
+ 192 0084 22F01002 		bic	r2, r2, #16
+ 193 0088 83F87A22 		strb	r2, [r3, #634]
+ 194 008c 93F8C322 		ldrb	r2, [r3, #707]	@ zero_extendqisi2
+ 195 0090 22F0C002 		bic	r2, r2, #192
+ 196 0094 83F8C322 		strb	r2, [r3, #707]
+ 197 0098 F022     		movs	r2, #240
+ 198 009a 83F82022 		strb	r2, [r3, #544]
+ 199 009e 3C22     		movs	r2, #60
+ 200 00a0 83F82122 		strb	r2, [r3, #545]
+ 201 00a4 C822     		movs	r2, #200
+ 202 00a6 83F82222 		strb	r2, [r3, #546]
+ 203 00aa FF22     		movs	r2, #255
+ 204 00ac 83F82322 		strb	r2, [r3, #547]
+ 205 00b0 FFF7FEFF 		bl	bt_stack_config_init
+ 206 00b4 AEE7     		b	.L24
+ 207              	.L29:
+ 208 00b6 00BF     		.align	2
+ 209              	.L28:
+ 210 00b8 00012000 		.word	2097408
+ 211 00bc 00000000 		.word	app_pre_main
+ 212 00c0 00000000 		.word	pre_main
+ 213 00c4 00000000 		.word	app_main
+ 214 00c8 00000000 		.word	common_main
+ 215 00cc 0300AAA2 		.word	-1565917181
+ 217              		.align	1
+ 218              		.global	ram_init
+ 219              		.syntax unified
+ 220              		.thumb
+ 221              		.thumb_func
+ 223              	ram_init:
+ 224              		@ args = 0, pretend = 0, frame = 0
+ 225              		@ frame_needed = 0, uses_anonymous_args = 0
+ 226 00d0 08B5     		push	{r3, lr}
+ 227 00d2 084A     		ldr	r2, .L32
+ 228 00d4 0849     		ldr	r1, .L32+4
+ 229 00d6 0948     		ldr	r0, .L32+8
+ 230 00d8 FFF7FEFF 		bl	flash_split_read
+ 231 00dc 084A     		ldr	r2, .L32+12
+ 232 00de 0021     		movs	r1, #0
+ 233 00e0 0848     		ldr	r0, .L32+16
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 5
+
+
+ 234 00e2 FFF7FEFF 		bl	memset
+ 235 00e6 084A     		ldr	r2, .L32+20
+ 236 00e8 0849     		ldr	r1, .L32+24
+ 237 00ea 0948     		ldr	r0, .L32+28
+ 238 00ec FFF7FEFF 		bl	memcpy
+ 239 00f0 08BD     		pop	{r3, pc}
+ 240              	.L33:
+ 241 00f2 00BF     		.align	2
+ 242              	.L32:
+ 243 00f4 00000000 		.word	__ram_dataon_rw_start__
+ 244 00f8 00000000 		.word	__ram_dataon_rw_length__
+ 245 00fc 00000000 		.word	__ram_rw_load_ad__
+ 246 0100 00000000 		.word	__ram_dataon_zi_length__
+ 247 0104 00000000 		.word	__ram_dataon_zi_start__
+ 248 0108 00000000 		.word	__cache_dataon_length__
+ 249 010c 00000000 		.word	__cache_data_load_ad__
+ 250 0110 00000000 		.word	__cache_dataon_start__
+ 252              		.align	1
+ 253              		.global	random_seed_init
+ 254              		.syntax unified
+ 255              		.thumb
+ 256              		.thumb_func
+ 258              	random_seed_init:
+ 259              		@ args = 0, pretend = 0, frame = 16
+ 260              		@ frame_needed = 0, uses_anonymous_args = 0
+ 261 0114 30B5     		push	{r4, r5, lr}
+ 262 0116 85B0     		sub	sp, sp, #20
+ 263 0118 1A4A     		ldr	r2, .L38
+ 264 011a D2F88032 		ldr	r3, [r2, #640]
+ 265 011e D2F88412 		ldr	r1, [r2, #644]
+ 266 0122 0B44     		add	r3, r3, r1
+ 267 0124 D2F88822 		ldr	r2, [r2, #648]
+ 268 0128 9C18     		adds	r4, r3, r2
+ 269 012a EC46     		mov	ip, sp
+ 270 012c 9858     		ldr	r0, [r3, r2]	@ unaligned
+ 271 012e 6168     		ldr	r1, [r4, #4]	@ unaligned
+ 272 0130 A268     		ldr	r2, [r4, #8]	@ unaligned
+ 273 0132 E368     		ldr	r3, [r4, #12]	@ unaligned
+ 274 0134 ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 275 0138 1022     		movs	r2, #16
+ 276 013a 6946     		mov	r1, sp
+ 277 013c 0020     		movs	r0, #0
+ 278 013e FFF7FEFF 		bl	btxfcs
+ 279 0142 114B     		ldr	r3, .L38+4
+ 280 0144 D3F87C31 		ldr	r3, [r3, #380]
+ 281 0148 104D     		ldr	r5, .L38+8
+ 282 014a 9BB2     		uxth	r3, r3
+ 283 014c 43EA0043 		orr	r3, r3, r0, lsl #16
+ 284 0150 2B60     		str	r3, [r5]
+ 285 0152 4FF0FF30 		mov	r0, #-1
+ 286 0156 FFF7FEFF 		bl	platform_random
+ 287 015a 2B68     		ldr	r3, [r5]
+ 288 015c 03FB00F0 		mul	r0, r3, r0
+ 289 0160 2860     		str	r0, [r5]
+ 290 0162 FFF7FEFF 		bl	srand
+ 291 0166 04F11005 		add	r5, r4, #16
+ 292              	.L35:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 6
+
+
+ 293 016a FFF7FEFF 		bl	rand
+ 294 016e 44F8040B 		str	r0, [r4], #4
+ 295 0172 AC42     		cmp	r4, r5
+ 296 0174 F9D1     		bne	.L35
+ 297 0176 FFF7FEFF 		bl	rand
+ 298 017a 044B     		ldr	r3, .L38+8
+ 299 017c 1860     		str	r0, [r3]
+ 300 017e 05B0     		add	sp, sp, #20
+ 301              		@ sp needed
+ 302 0180 30BD     		pop	{r4, r5, pc}
+ 303              	.L39:
+ 304 0182 00BF     		.align	2
+ 305              	.L38:
+ 306 0184 00012000 		.word	2097408
+ 307 0188 00800540 		.word	1074102272
+ 308 018c 00000000 		.word	random_seed_value
+ 310              		.align	1
+ 311              		.global	print_reset_reason
+ 312              		.syntax unified
+ 313              		.thumb
+ 314              		.thumb_func
+ 316              	print_reset_reason:
+ 317              		@ args = 0, pretend = 0, frame = 0
+ 318              		@ frame_needed = 0, uses_anonymous_args = 0
+ 319 0190 08B5     		push	{r3, lr}
+ 320 0192 0022     		movs	r2, #0
+ 321 0194 1549     		ldr	r1, .L46
+ 322 0196 1648     		ldr	r0, .L46+4
+ 323 0198 FFF7FEFF 		bl	log_buffer
+ 324 019c 0022     		movs	r2, #0
+ 325 019e 1146     		mov	r1, r2
+ 326 01a0 45F20600 		movw	r0, #20486
+ 327 01a4 FFF7FEFF 		bl	flash_ioctl
+ 328 01a8 C2B2     		uxtb	r2, r0
+ 329 01aa 124B     		ldr	r3, .L46+8
+ 330 01ac 1B68     		ldr	r3, [r3]
+ 331 01ae 23F07F43 		bic	r3, r3, #-16777216
+ 332 01b2 1149     		ldr	r1, .L46+12
+ 333 01b4 8B42     		cmp	r3, r1
+ 334 01b6 09D0     		beq	.L41
+ 335 01b8 C02A     		cmp	r2, #192
+ 336 01ba 4FF00002 		mov	r2, #0
+ 337 01be 0CBF     		ite	eq
+ 338 01c0 0E49     		ldreq	r1, .L46+16
+ 339 01c2 0F49     		ldrne	r1, .L46+20
+ 340 01c4 0A48     		ldr	r0, .L46+4
+ 341 01c6 FFF7FEFF 		bl	log_buffer
+ 342              	.L40:
+ 343 01ca 08BD     		pop	{r3, pc}
+ 344              	.L41:
+ 345 01cc 32B1     		cbz	r2, .L44
+ 346 01ce C3B2     		uxtb	r3, r0
+ 347 01d0 0122     		movs	r2, #1
+ 348 01d2 0C49     		ldr	r1, .L46+24
+ 349 01d4 0648     		ldr	r0, .L46+4
+ 350 01d6 FFF7FEFF 		bl	log_buffer
+ 351 01da F6E7     		b	.L40
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 7
+
+
+ 352              	.L44:
+ 353 01dc 054B     		ldr	r3, .L46+8
+ 354 01de DB78     		ldrb	r3, [r3, #3]	@ zero_extendqisi2
+ 355 01e0 0122     		movs	r2, #1
+ 356 01e2 0949     		ldr	r1, .L46+28
+ 357 01e4 0248     		ldr	r0, .L46+4
+ 358 01e6 FFF7FEFF 		bl	log_buffer
+ 359 01ea EEE7     		b	.L40
+ 360              	.L47:
+ 361              		.align	2
+ 362              	.L46:
+ 363 01ec 40010000 		.word	format.11
+ 364 01f0 02031021 		.word	554697474
+ 365 01f4 00000000 		.word	check_reset_ram
+ 366 01f8 74657200 		.word	7497076
+ 367 01fc 0C010000 		.word	format.10
+ 368 0200 E4000000 		.word	format.9
+ 369 0204 A4000000 		.word	format.8
+ 370 0208 6C000000 		.word	format.7
+ 372              		.section	.rodata.str1.4,"aMS",%progbits,1
+ 373              		.align	2
+ 374              	.LC61:
+ 375 0000 312E332E 		.ascii	"1.3.0.1\000"
+ 375      302E3100 
+ 376              		.align	2
+ 377              	.LC62:
+ 378 0008 46726920 		.ascii	"Fri Dec 19 14:27:41 2025\000"
+ 378      44656320 
+ 378      31392031 
+ 378      343A3237 
+ 378      3A343120 
+ 379              		.section	.app.flash.text
+ 380              		.align	1
+ 381              		.global	pre_main
+ 382              		.syntax unified
+ 383              		.thumb
+ 384              		.thumb_func
+ 386              	pre_main:
+ 387              		@ args = 0, pretend = 0, frame = 248
+ 388              		@ frame_needed = 0, uses_anonymous_args = 0
+ 389 020c 2DE9F047 		push	{r4, r5, r6, r7, r8, r9, r10, lr}
+ 390 0210 C0B0     		sub	sp, sp, #256
+ 391              		.syntax unified
+ 392              	@ 215 "../../../inc/platform/cmsis_gcc.h" 1
+ 393 0212 72B6     		cpsid i
+ 394              	@ 0 "" 2
+ 395              		.thumb
+ 396              		.syntax unified
+ 397 0214 FFF7FEFF 		bl	print_reset_reason
+ 398 0218 FFF7FEFF 		bl	ram_init
+ 399 021c FFF7FEFF 		bl	random_seed_init
+ 400 0220 484B     		ldr	r3, .L61
+ 401 0222 4FF48002 		mov	r2, #4194304
+ 402 0226 C3F88020 		str	r2, [r3, #128]
+ 403              		.syntax unified
+ 404              	@ 952 "../../../inc/platform/cmsis_gcc.h" 1
+ 405 022a BFF34F8F 		dsb 0xF
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 8
+
+
+ 406              	@ 0 "" 2
+ 407              	@ 941 "../../../inc/platform/cmsis_gcc.h" 1
+ 408 022e BFF36F8F 		isb 0xF
+ 409              	@ 0 "" 2
+ 410              		.thumb
+ 411              		.syntax unified
+ 412 0232 4FF40002 		mov	r2, #8388608
+ 413 0236 C3F88020 		str	r2, [r3, #128]
+ 414              		.syntax unified
+ 415              	@ 952 "../../../inc/platform/cmsis_gcc.h" 1
+ 416 023a BFF34F8F 		dsb 0xF
+ 417              	@ 0 "" 2
+ 418              	@ 941 "../../../inc/platform/cmsis_gcc.h" 1
+ 419 023e BFF36F8F 		isb 0xF
+ 420              	@ 0 "" 2
+ 421              		.thumb
+ 422              		.syntax unified
+ 423 0242 4149     		ldr	r1, .L61+4
+ 424 0244 4FF00550 		mov	r0, #557842432
+ 425 0248 FFF7FEFF 		bl	trace_string
+ 426 024c 0446     		mov	r4, r0
+ 427 024e 3F49     		ldr	r1, .L61+8
+ 428 0250 4FF00550 		mov	r0, #557842432
+ 429 0254 FFF7FEFF 		bl	trace_string
+ 430 0258 0090     		str	r0, [sp]
+ 431 025a 2346     		mov	r3, r4
+ 432 025c 0222     		movs	r2, #2
+ 433 025e 3C49     		ldr	r1, .L61+12
+ 434 0260 3C48     		ldr	r0, .L61+16
+ 435 0262 FFF7FEFF 		bl	log_buffer
+ 436 0266 3C4E     		ldr	r6, .L61+20
+ 437 0268 03AC     		add	r4, sp, #12
+ 438 026a 3546     		mov	r5, r6
+ 439 026c 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
+ 440 026e 0FC4     		stmia	r4!, {r0, r1, r2, r3}
+ 441 0270 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
+ 442 0272 0FC4     		stmia	r4!, {r0, r1, r2, r3}
+ 443 0274 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
+ 444 0276 0FC4     		stmia	r4!, {r0, r1, r2, r3}
+ 445 0278 95E80F00 		ldm	r5, {r0, r1, r2, r3}
+ 446 027c 84E80F00 		stm	r4, {r0, r1, r2, r3}
+ 447 0280 B422     		movs	r2, #180
+ 448 0282 06F14001 		add	r1, r6, #64
+ 449 0286 13A8     		add	r0, sp, #76
+ 450 0288 FFF7FEFF 		bl	memcpy
+ 451 028c 334C     		ldr	r4, .L61+24
+ 452 028e 344B     		ldr	r3, .L61+28
+ 453 0290 9B68     		ldr	r3, [r3, #8]
+ 454 0292 B3F5001F 		cmp	r3, #2097152
+ 455 0296 0AD1     		bne	.L60
+ 456              	.L49:
+ 457 0298 A608     		lsrs	r6, r4, #2
+ 458 029a 032C     		cmp	r4, #3
+ 459 029c 46D9     		bls	.L50
+ 460 029e 314D     		ldr	r5, .L61+32
+ 461 02a0 0024     		movs	r4, #0
+ 462 02a2 314F     		ldr	r7, .L61+36
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 9
+
+
+ 463 02a4 DFF8CC90 		ldr	r9, .L61+48
+ 464 02a8 DFF8CC80 		ldr	r8, .L61+52
+ 465 02ac 22E0     		b	.L51
+ 466              	.L60:
+ 467 02ae 4FF40010 		mov	r0, #2097152
+ 468 02b2 FFF7FEFF 		bl	RamVectorTableInit
+ 469 02b6 EFE7     		b	.L49
+ 470              	.L53:
+ 471 02b8 A300     		lsls	r3, r4, #2
+ 472 02ba 03F50013 		add	r3, r3, #2097152
+ 473 02be 1A68     		ldr	r2, [r3]
+ 474 02c0 40F25513 		movw	r3, #341
+ 475 02c4 9A42     		cmp	r2, r3
+ 476 02c6 15D1     		bne	.L51
+ 477 02c8 20E0     		b	.L54
+ 478              	.L55:
+ 479 02ca 40AB     		add	r3, sp, #256
+ 480 02cc 03EB8403 		add	r3, r3, r4, lsl #2
+ 481 02d0 53F8F41C 		ldr	r1, [r3, #-244]
+ 482 02d4 4FF00550 		mov	r0, #557842432
+ 483 02d8 FFF7FEFF 		bl	trace_string
+ 484 02dc 0346     		mov	r3, r0
+ 485 02de 0122     		movs	r2, #1
+ 486 02e0 4946     		mov	r1, r9
+ 487 02e2 4046     		mov	r0, r8
+ 488 02e4 FFF7FEFF 		bl	log_buffer
+ 489              	.L56:
+ 490 02e8 DAF80020 		ldr	r2, [r10]
+ 491 02ec A300     		lsls	r3, r4, #2
+ 492 02ee 03F50013 		add	r3, r3, #2097152
+ 493 02f2 1A60     		str	r2, [r3]
+ 494              	.L51:
+ 495 02f4 0134     		adds	r4, r4, #1
+ 496 02f6 0435     		adds	r5, r5, #4
+ 497 02f8 B442     		cmp	r4, r6
+ 498 02fa 17D2     		bcs	.L50
+ 499 02fc 012C     		cmp	r4, #1
+ 500 02fe F9D9     		bls	.L51
+ 501 0300 AA46     		mov	r10, r5
+ 502 0302 2B68     		ldr	r3, [r5]
+ 503 0304 BB42     		cmp	r3, r7
+ 504 0306 D7D0     		beq	.L53
+ 505 0308 002B     		cmp	r3, #0
+ 506 030a F3D0     		beq	.L51
+ 507              	.L54:
+ 508 030c 0F2C     		cmp	r4, #15
+ 509 030e DCD8     		bhi	.L55
+ 510 0310 03AB     		add	r3, sp, #12
+ 511 0312 53F82410 		ldr	r1, [r3, r4, lsl #2]
+ 512 0316 4FF00550 		mov	r0, #557842432
+ 513 031a FFF7FEFF 		bl	trace_string
+ 514 031e 0346     		mov	r3, r0
+ 515 0320 0122     		movs	r2, #1
+ 516 0322 1249     		ldr	r1, .L61+40
+ 517 0324 4046     		mov	r0, r8
+ 518 0326 FFF7FEFF 		bl	log_buffer
+ 519 032a DDE7     		b	.L56
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 10
+
+
+ 520              	.L50:
+ 521              		.syntax unified
+ 522              	@ 963 "../../../inc/platform/cmsis_gcc.h" 1
+ 523 032c BFF35F8F 		dmb 0xF
+ 524              	@ 0 "" 2
+ 525              	@ 952 "../../../inc/platform/cmsis_gcc.h" 1
+ 526 0330 BFF34F8F 		dsb 0xF
+ 527              	@ 0 "" 2
+ 528              		.thumb
+ 529              		.syntax unified
+ 530 0334 0E4B     		ldr	r3, .L61+44
+ 531 0336 1B68     		ldr	r3, [r3]
+ 532 0338 03B1     		cbz	r3, .L48
+ 533 033a 9847     		blx	r3
+ 534              	.L48:
+ 535 033c 40B0     		add	sp, sp, #256
+ 536              		@ sp needed
+ 537 033e BDE8F087 		pop	{r4, r5, r6, r7, r8, r9, r10, pc}
+ 538              	.L62:
+ 539 0342 00BF     		.align	2
+ 540              	.L61:
+ 541 0344 00E100E0 		.word	-536813312
+ 542 0348 00000000 		.word	.LC61
+ 543 034c 08000000 		.word	.LC62
+ 544 0350 4C000000 		.word	format.6
+ 545 0354 00031021 		.word	554697472
+ 546 0358 00000000 		.word	.LANCHOR0
+ 547 035c 00000000 		.word	__ram_vector_table_length__
+ 548 0360 00ED00E0 		.word	-536810240
+ 549 0364 00000000 		.word	__ram_vector_load_ad__
+ 550 0368 00000000 		.word	Default_Handler
+ 551 036c 28000000 		.word	format.5
+ 552 0370 00000000 		.word	app_pre_main_cb
+ 553 0374 00000000 		.word	format.4
+ 554 0378 01011021 		.word	554696961
+ 556              		.section	.ram.dataon.data,"ax",%progbits
+ 557              		.align	1
+ 558              		.global	GPIO_Group3_Handler
+ 559              		.syntax unified
+ 560              		.thumb
+ 561              		.thumb_func
+ 563              	GPIO_Group3_Handler:
+ 564              		@ args = 0, pretend = 0, frame = 0
+ 565              		@ frame_needed = 0, uses_anonymous_args = 0
+ 566 0000 10B5     		push	{r4, lr}
+ 567 0002 194B     		ldr	r3, .L81
+ 568 0004 1C6C     		ldr	r4, [r3, #64]
+ 569 0006 14F0080F 		tst	r4, #8
+ 570 000a 14D1     		bne	.L73
+ 571              	.L64:
+ 572 000c 14F0800F 		tst	r4, #128
+ 573 0010 14D1     		bne	.L74
+ 574              	.L65:
+ 575 0012 14F4006F 		tst	r4, #2048
+ 576 0016 14D1     		bne	.L75
+ 577              	.L66:
+ 578 0018 14F4004F 		tst	r4, #32768
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 11
+
+
+ 579 001c 14D1     		bne	.L76
+ 580              	.L67:
+ 581 001e 14F4002F 		tst	r4, #524288
+ 582 0022 14D1     		bne	.L77
+ 583              	.L68:
+ 584 0024 14F4000F 		tst	r4, #8388608
+ 585 0028 14D1     		bne	.L78
+ 586              	.L69:
+ 587 002a 14F0006F 		tst	r4, #134217728
+ 588 002e 14D1     		bne	.L79
+ 589              	.L70:
+ 590 0030 002C     		cmp	r4, #0
+ 591 0032 15DB     		blt	.L80
+ 592              	.L63:
+ 593 0034 10BD     		pop	{r4, pc}
+ 594              	.L73:
+ 595 0036 FFF7FEFF 		bl	GPIO3_Handler
+ 596 003a E7E7     		b	.L64
+ 597              	.L74:
+ 598 003c FFF7FEFF 		bl	GPIO7_Handler
+ 599 0040 E7E7     		b	.L65
+ 600              	.L75:
+ 601 0042 FFF7FEFF 		bl	GPIO11_Handler
+ 602 0046 E7E7     		b	.L66
+ 603              	.L76:
+ 604 0048 FFF7FEFF 		bl	GPIO15_Handler
+ 605 004c E7E7     		b	.L67
+ 606              	.L77:
+ 607 004e FFF7FEFF 		bl	GPIO19_Handler
+ 608 0052 E7E7     		b	.L68
+ 609              	.L78:
+ 610 0054 FFF7FEFF 		bl	GPIO23_Handler
+ 611 0058 E7E7     		b	.L69
+ 612              	.L79:
+ 613 005a FFF7FEFF 		bl	GPIO27_Handler
+ 614 005e E7E7     		b	.L70
+ 615              	.L80:
+ 616 0060 FFF7FEFF 		bl	GPIO31_Handler
+ 617 0064 E6E7     		b	.L63
+ 618              	.L82:
+ 619 0066 00BF     		.align	2
+ 620              	.L81:
+ 621 0068 00100040 		.word	1073745920
+ 623              		.align	1
+ 624              		.global	GPIO_Group2_Handler
+ 625              		.syntax unified
+ 626              		.thumb
+ 627              		.thumb_func
+ 629              	GPIO_Group2_Handler:
+ 630              		@ args = 0, pretend = 0, frame = 0
+ 631              		@ frame_needed = 0, uses_anonymous_args = 0
+ 632 006c 10B5     		push	{r4, lr}
+ 633 006e 194B     		ldr	r3, .L101
+ 634 0070 1C6C     		ldr	r4, [r3, #64]
+ 635 0072 14F0040F 		tst	r4, #4
+ 636 0076 15D1     		bne	.L93
+ 637              	.L84:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 12
+
+
+ 638 0078 14F0400F 		tst	r4, #64
+ 639 007c 15D1     		bne	.L94
+ 640              	.L85:
+ 641 007e 14F4806F 		tst	r4, #1024
+ 642 0082 15D1     		bne	.L95
+ 643              	.L86:
+ 644 0084 14F4804F 		tst	r4, #16384
+ 645 0088 15D1     		bne	.L96
+ 646              	.L87:
+ 647 008a 14F4802F 		tst	r4, #262144
+ 648 008e 15D1     		bne	.L97
+ 649              	.L88:
+ 650 0090 14F4800F 		tst	r4, #4194304
+ 651 0094 15D1     		bne	.L98
+ 652              	.L89:
+ 653 0096 14F0806F 		tst	r4, #67108864
+ 654 009a 15D1     		bne	.L99
+ 655              	.L90:
+ 656 009c 14F0804F 		tst	r4, #1073741824
+ 657 00a0 15D1     		bne	.L100
+ 658              	.L83:
+ 659 00a2 10BD     		pop	{r4, pc}
+ 660              	.L93:
+ 661 00a4 FFF7FEFF 		bl	GPIO2_Handler
+ 662 00a8 E6E7     		b	.L84
+ 663              	.L94:
+ 664 00aa FFF7FEFF 		bl	GPIO6_Handler
+ 665 00ae E6E7     		b	.L85
+ 666              	.L95:
+ 667 00b0 FFF7FEFF 		bl	GPIO10_Handler
+ 668 00b4 E6E7     		b	.L86
+ 669              	.L96:
+ 670 00b6 FFF7FEFF 		bl	GPIO14_Handler
+ 671 00ba E6E7     		b	.L87
+ 672              	.L97:
+ 673 00bc FFF7FEFF 		bl	GPIO18_Handler
+ 674 00c0 E6E7     		b	.L88
+ 675              	.L98:
+ 676 00c2 FFF7FEFF 		bl	GPIO22_Handler
+ 677 00c6 E6E7     		b	.L89
+ 678              	.L99:
+ 679 00c8 FFF7FEFF 		bl	GPIO26_Handler
+ 680 00cc E6E7     		b	.L90
+ 681              	.L100:
+ 682 00ce FFF7FEFF 		bl	GPIO30_Handler
+ 683 00d2 E6E7     		b	.L83
+ 684              	.L102:
+ 685              		.align	2
+ 686              	.L101:
+ 687 00d4 00100040 		.word	1073745920
+ 689              		.align	1
+ 690              		.global	GPIO_Group1_Handler
+ 691              		.syntax unified
+ 692              		.thumb
+ 693              		.thumb_func
+ 695              	GPIO_Group1_Handler:
+ 696              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 13
+
+
+ 697              		@ frame_needed = 0, uses_anonymous_args = 0
+ 698 00d8 10B5     		push	{r4, lr}
+ 699 00da 164B     		ldr	r3, .L119
+ 700 00dc 1C6C     		ldr	r4, [r3, #64]
+ 701 00de 14F0020F 		tst	r4, #2
+ 702 00e2 12D1     		bne	.L112
+ 703              	.L104:
+ 704 00e4 14F4007F 		tst	r4, #512
+ 705 00e8 12D1     		bne	.L113
+ 706              	.L105:
+ 707 00ea 14F4005F 		tst	r4, #8192
+ 708 00ee 12D1     		bne	.L114
+ 709              	.L106:
+ 710 00f0 14F4003F 		tst	r4, #131072
+ 711 00f4 12D1     		bne	.L115
+ 712              	.L107:
+ 713 00f6 14F4001F 		tst	r4, #2097152
+ 714 00fa 12D1     		bne	.L116
+ 715              	.L108:
+ 716 00fc 14F0007F 		tst	r4, #33554432
+ 717 0100 12D1     		bne	.L117
+ 718              	.L109:
+ 719 0102 14F0005F 		tst	r4, #536870912
+ 720 0106 12D1     		bne	.L118
+ 721              	.L103:
+ 722 0108 10BD     		pop	{r4, pc}
+ 723              	.L112:
+ 724 010a FFF7FEFF 		bl	GPIO1_Handler
+ 725 010e E9E7     		b	.L104
+ 726              	.L113:
+ 727 0110 FFF7FEFF 		bl	GPIO9_Handler
+ 728 0114 E9E7     		b	.L105
+ 729              	.L114:
+ 730 0116 FFF7FEFF 		bl	GPIO13_Handler
+ 731 011a E9E7     		b	.L106
+ 732              	.L115:
+ 733 011c FFF7FEFF 		bl	GPIO17_Handler
+ 734 0120 E9E7     		b	.L107
+ 735              	.L116:
+ 736 0122 FFF7FEFF 		bl	GPIO21_Handler
+ 737 0126 E9E7     		b	.L108
+ 738              	.L117:
+ 739 0128 FFF7FEFF 		bl	GPIO25_Handler
+ 740 012c E9E7     		b	.L109
+ 741              	.L118:
+ 742 012e FFF7FEFF 		bl	GPIO29_Handler
+ 743 0132 E9E7     		b	.L103
+ 744              	.L120:
+ 745              		.align	2
+ 746              	.L119:
+ 747 0134 00100040 		.word	1073745920
+ 749              		.align	1
+ 750              		.global	GPIO_Group0_Handler
+ 751              		.syntax unified
+ 752              		.thumb
+ 753              		.thumb_func
+ 755              	GPIO_Group0_Handler:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 14
+
+
+ 756              		@ args = 0, pretend = 0, frame = 0
+ 757              		@ frame_needed = 0, uses_anonymous_args = 0
+ 758 0138 10B5     		push	{r4, lr}
+ 759 013a 164B     		ldr	r3, .L137
+ 760 013c 1C6C     		ldr	r4, [r3, #64]
+ 761 013e 14F0010F 		tst	r4, #1
+ 762 0142 12D1     		bne	.L130
+ 763              	.L122:
+ 764 0144 14F4807F 		tst	r4, #256
+ 765 0148 12D1     		bne	.L131
+ 766              	.L123:
+ 767 014a 14F4805F 		tst	r4, #4096
+ 768 014e 12D1     		bne	.L132
+ 769              	.L124:
+ 770 0150 14F4803F 		tst	r4, #65536
+ 771 0154 12D1     		bne	.L133
+ 772              	.L125:
+ 773 0156 14F4801F 		tst	r4, #1048576
+ 774 015a 12D1     		bne	.L134
+ 775              	.L126:
+ 776 015c 14F0807F 		tst	r4, #16777216
+ 777 0160 12D1     		bne	.L135
+ 778              	.L127:
+ 779 0162 14F0805F 		tst	r4, #268435456
+ 780 0166 12D1     		bne	.L136
+ 781              	.L121:
+ 782 0168 10BD     		pop	{r4, pc}
+ 783              	.L130:
+ 784 016a FFF7FEFF 		bl	GPIO0_Handler
+ 785 016e E9E7     		b	.L122
+ 786              	.L131:
+ 787 0170 FFF7FEFF 		bl	GPIO8_Handler
+ 788 0174 E9E7     		b	.L123
+ 789              	.L132:
+ 790 0176 FFF7FEFF 		bl	GPIO12_Handler
+ 791 017a E9E7     		b	.L124
+ 792              	.L133:
+ 793 017c FFF7FEFF 		bl	GPIO16_Handler
+ 794 0180 E9E7     		b	.L125
+ 795              	.L134:
+ 796 0182 FFF7FEFF 		bl	GPIO20_Handler
+ 797 0186 E9E7     		b	.L126
+ 798              	.L135:
+ 799 0188 FFF7FEFF 		bl	GPIO24_Handler
+ 800 018c E9E7     		b	.L127
+ 801              	.L136:
+ 802 018e FFF7FEFF 		bl	GPIO28_Handler
+ 803 0192 E9E7     		b	.L121
+ 804              	.L138:
+ 805              		.align	2
+ 806              	.L137:
+ 807 0194 00100040 		.word	1073745920
+ 809              		.section	.text.WDG_SystemReset,"ax",%progbits
+ 810              		.align	1
+ 811              		.global	WDG_SystemReset
+ 812              		.syntax unified
+ 813              		.thumb
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 15
+
+
+ 814              		.thumb_func
+ 816              	WDG_SystemReset:
+ 817              		@ args = 0, pretend = 0, frame = 0
+ 818              		@ frame_needed = 0, uses_anonymous_args = 0
+ 819 0000 08B5     		push	{r3, lr}
+ 820 0002 40EA0121 		orr	r1, r0, r1, lsl #8
+ 821 0006 0120     		movs	r0, #1
+ 822 0008 FFF7FEFF 		bl	SystemCall
+ 823 000c 08BD     		pop	{r3, pc}
+ 825              		.section	.text.flash_try_high_speed,"ax",%progbits
+ 826              		.align	1
+ 827              		.global	flash_try_high_speed
+ 828              		.syntax unified
+ 829              		.thumb
+ 830              		.thumb_func
+ 832              	flash_try_high_speed:
+ 833              		@ args = 0, pretend = 0, frame = 0
+ 834              		@ frame_needed = 0, uses_anonymous_args = 0
+ 835 0000 08B5     		push	{r3, lr}
+ 836 0002 0B4B     		ldr	r3, .L144
+ 837 0004 93F84C22 		ldrb	r2, [r3, #588]	@ zero_extendqisi2
+ 838 0008 60F30102 		bfi	r2, r0, #0, #2
+ 839 000c 83F84C22 		strb	r2, [r3, #588]
+ 840 0010 0022     		movs	r2, #0
+ 841 0012 1146     		mov	r1, r2
+ 842 0014 45F20200 		movw	r0, #20482
+ 843 0018 FFF7FEFF 		bl	flash_ioctl
+ 844 001c 30B9     		cbnz	r0, .L141
+ 845 001e 044A     		ldr	r2, .L144
+ 846 0020 92F84C32 		ldrb	r3, [r2, #588]	@ zero_extendqisi2
+ 847 0024 23F00303 		bic	r3, r3, #3
+ 848 0028 82F84C32 		strb	r3, [r2, #588]
+ 849              	.L141:
+ 850 002c 08BD     		pop	{r3, pc}
+ 851              	.L145:
+ 852 002e 00BF     		.align	2
+ 853              	.L144:
+ 854 0030 00012000 		.word	2097408
+ 856              		.section	.text.malloc,"ax",%progbits
+ 857              		.align	1
+ 858              		.global	malloc
+ 859              		.syntax unified
+ 860              		.thumb
+ 861              		.thumb_func
+ 863              	malloc:
+ 864              		@ args = 0, pretend = 0, frame = 0
+ 865              		@ frame_needed = 0, uses_anonymous_args = 0
+ 866 0000 08B5     		push	{r3, lr}
+ 867 0002 0146     		mov	r1, r0
+ 868 0004 40F2EC43 		movw	r3, #1260
+ 869 0008 024A     		ldr	r2, .L148
+ 870 000a 0020     		movs	r0, #0
+ 871 000c FFF7FEFF 		bl	os_mem_alloc_intern
+ 872 0010 08BD     		pop	{r3, pc}
+ 873              	.L149:
+ 874 0012 00BF     		.align	2
+ 875              	.L148:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 16
+
+
+ 876 0014 00000000 		.word	__func__.3
+ 878              		.section	.text.calloc,"ax",%progbits
+ 879              		.align	1
+ 880              		.global	calloc
+ 881              		.syntax unified
+ 882              		.thumb
+ 883              		.thumb_func
+ 885              	calloc:
+ 886              		@ args = 0, pretend = 0, frame = 0
+ 887              		@ frame_needed = 0, uses_anonymous_args = 0
+ 888 0000 08B5     		push	{r3, lr}
+ 889 0002 40F2F243 		movw	r3, #1266
+ 890 0006 034A     		ldr	r2, .L152
+ 891 0008 00FB01F1 		mul	r1, r0, r1
+ 892 000c 0020     		movs	r0, #0
+ 893 000e FFF7FEFF 		bl	os_mem_zalloc_intern
+ 894 0012 08BD     		pop	{r3, pc}
+ 895              	.L153:
+ 896              		.align	2
+ 897              	.L152:
+ 898 0014 00000000 		.word	__func__.2
+ 900              		.section	.text.realloc,"ax",%progbits
+ 901              		.align	1
+ 902              		.global	realloc
+ 903              		.syntax unified
+ 904              		.thumb
+ 905              		.thumb_func
+ 907              	realloc:
+ 908              		@ args = 0, pretend = 0, frame = 0
+ 909              		@ frame_needed = 0, uses_anonymous_args = 0
+ 910 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 911 0002 0C46     		mov	r4, r1
+ 912 0004 58B3     		cbz	r0, .L162
+ 913 0006 0646     		mov	r6, r0
+ 914 0008 81B3     		cbz	r1, .L163
+ 915 000a 50F8045C 		ldr	r5, [r0, #-4]
+ 916 000e C5F31B05 		ubfx	r5, r5, #0, #28
+ 917 0012 A5F10807 		sub	r7, r5, #8
+ 918 0016 21F00703 		bic	r3, r1, #7
+ 919 001a 0833     		adds	r3, r3, #8
+ 920 001c 9F42     		cmp	r7, r3
+ 921 001e 28D0     		beq	.L160
+ 922 0020 FFF7FEFF 		bl	os_sched_suspend
+ 923 0024 3046     		mov	r0, r6
+ 924 0026 FFF7FEFF 		bl	os_mem_free
+ 925 002a 40F21253 		movw	r3, #1298
+ 926 002e 124A     		ldr	r2, .L164
+ 927 0030 2146     		mov	r1, r4
+ 928 0032 0020     		movs	r0, #0
+ 929 0034 FFF7FEFF 		bl	os_mem_alloc_intern
+ 930 0038 0446     		mov	r4, r0
+ 931 003a 8642     		cmp	r6, r0
+ 932 003c 0BD0     		beq	.L158
+ 933 003e 50F8043C 		ldr	r3, [r0, #-4]
+ 934 0042 C3F31B03 		ubfx	r3, r3, #0, #28
+ 935 0046 9D42     		cmp	r5, r3
+ 936 0048 28BF     		it	cs
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 17
+
+
+ 937 004a A3F10807 		subcs	r7, r3, #8
+ 938 004e 3A46     		mov	r2, r7
+ 939 0050 3146     		mov	r1, r6
+ 940 0052 FFF7FEFF 		bl	memcpy
+ 941              	.L158:
+ 942 0056 FFF7FEFF 		bl	os_sched_resume
+ 943              	.L154:
+ 944 005a 2046     		mov	r0, r4
+ 945 005c F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 946              	.L162:
+ 947 005e 40F2FD43 		movw	r3, #1277
+ 948 0062 054A     		ldr	r2, .L164
+ 949 0064 FFF7FEFF 		bl	os_mem_alloc_intern
+ 950 0068 0446     		mov	r4, r0
+ 951 006a F6E7     		b	.L154
+ 952              	.L163:
+ 953 006c FFF7FEFF 		bl	os_mem_free
+ 954 0070 F3E7     		b	.L154
+ 955              	.L160:
+ 956 0072 0446     		mov	r4, r0
+ 957 0074 F1E7     		b	.L154
+ 958              	.L165:
+ 959 0076 00BF     		.align	2
+ 960              	.L164:
+ 961 0078 00000000 		.word	__func__.1
+ 963              		.section	.text.free,"ax",%progbits
+ 964              		.align	1
+ 965              		.global	free
+ 966              		.syntax unified
+ 967              		.thumb
+ 968              		.thumb_func
+ 970              	free:
+ 971              		@ args = 0, pretend = 0, frame = 0
+ 972              		@ frame_needed = 0, uses_anonymous_args = 0
+ 973 0000 08B5     		push	{r3, lr}
+ 974 0002 FFF7FEFF 		bl	os_mem_free
+ 975 0006 08BD     		pop	{r3, pc}
+ 977              		.section	.text.get_cpu_clock,"ax",%progbits
+ 978              		.align	1
+ 979              		.global	get_cpu_clock
+ 980              		.syntax unified
+ 981              		.thumb
+ 982              		.thumb_func
+ 984              	get_cpu_clock:
+ 985              		@ args = 0, pretend = 0, frame = 0
+ 986              		@ frame_needed = 0, uses_anonymous_args = 0
+ 987              		@ link register save eliminated.
+ 988 0000 014B     		ldr	r3, .L169
+ 989 0002 1868     		ldr	r0, [r3]
+ 990 0004 7047     		bx	lr
+ 991              	.L170:
+ 992 0006 00BF     		.align	2
+ 993              	.L169:
+ 994 0008 00000000 		.word	SystemCpuClock
+ 996              		.section	.text.get_ic_euid,"ax",%progbits
+ 997              		.align	1
+ 998              		.global	get_ic_euid
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 18
+
+
+ 999              		.syntax unified
+ 1000              		.thumb
+ 1001              		.thumb_func
+ 1003              	get_ic_euid:
+ 1004              		@ args = 0, pretend = 0, frame = 0
+ 1005              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1006              		@ link register save eliminated.
+ 1007 0000 30B4     		push	{r4, r5}
+ 1008 0002 084D     		ldr	r5, .L173
+ 1009 0004 084C     		ldr	r4, .L173+4
+ 1010 0006 2B46     		mov	r3, r5
+ 1011 0008 D4F8F500 		ldr	r0, [r4, #245]	@ unaligned
+ 1012 000c D4F8F910 		ldr	r1, [r4, #249]	@ unaligned
+ 1013 0010 D4F8FD20 		ldr	r2, [r4, #253]	@ unaligned
+ 1014 0014 07C3     		stmia	r3!, {r0, r1, r2}
+ 1015 0016 B4F80121 		ldrh	r2, [r4, #257]	@ unaligned
+ 1016 001a 1A80     		strh	r2, [r3]	@ unaligned
+ 1017 001c 2846     		mov	r0, r5
+ 1018 001e 30BC     		pop	{r4, r5}
+ 1019 0020 7047     		bx	lr
+ 1020              	.L174:
+ 1021 0022 00BF     		.align	2
+ 1022              	.L173:
+ 1023 0024 00000000 		.word	euid.0
+ 1024 0028 00282000 		.word	2107392
+ 1026              		.section	.text.get_ic_type,"ax",%progbits
+ 1027              		.align	1
+ 1028              		.global	get_ic_type
+ 1029              		.syntax unified
+ 1030              		.thumb
+ 1031              		.thumb_func
+ 1033              	get_ic_type:
+ 1034              		@ args = 0, pretend = 0, frame = 0
+ 1035              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1036              		@ link register save eliminated.
+ 1037 0000 014B     		ldr	r3, .L176
+ 1038 0002 93F8F300 		ldrb	r0, [r3, #243]	@ zero_extendqisi2
+ 1039 0006 7047     		bx	lr
+ 1040              	.L177:
+ 1041              		.align	2
+ 1042              	.L176:
+ 1043 0008 00282000 		.word	2107392
+ 1045              		.section	.bss.euid.0,"aw",%nobits
+ 1046              		.align	2
+ 1049              	euid.0:
+ 1050 0000 00000000 		.space	15
+ 1050      00000000 
+ 1050      00000000 
+ 1050      000000
+ 1051              		.section	.rodata.__func__.1,"a"
+ 1052              		.align	2
+ 1055              	__func__.1:
+ 1056 0000 7265616C 		.ascii	"realloc\000"
+ 1056      6C6F6300 
+ 1057              		.section	.rodata.__func__.2,"a"
+ 1058              		.align	2
+ 1061              	__func__.2:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 19
+
+
+ 1062 0000 63616C6C 		.ascii	"calloc\000"
+ 1062      6F6300
+ 1063              		.section	.rodata.__func__.3,"a"
+ 1064              		.align	2
+ 1067              	__func__.3:
+ 1068 0000 6D616C6C 		.ascii	"malloc\000"
+ 1068      6F6300
+ 1069              		.section	.rodata.str1.4
+ 1070 0021 000000   		.align	2
+ 1071              	.LC13:
+ 1072 0024 53797374 		.ascii	"System\000"
+ 1072      656D00
+ 1073 002b 00       		.align	2
+ 1074              	.LC14:
+ 1075 002c 57444700 		.ascii	"WDG\000"
+ 1076              		.align	2
+ 1077              	.LC15:
+ 1078 0030 42544D41 		.ascii	"BTMAC\000"
+ 1078      4300
+ 1079 0036 0000     		.align	2
+ 1080              	.LC16:
+ 1081 0038 54494D33 		.ascii	"TIM3\000"
+ 1081      00
+ 1082 003d 000000   		.align	2
+ 1083              	.LC17:
+ 1084 0040 54494D32 		.ascii	"TIM2\000"
+ 1084      00
+ 1085 0045 000000   		.align	2
+ 1086              	.LC18:
+ 1087 0048 506C6174 		.ascii	"Platform\000"
+ 1087      666F726D 
+ 1087      00
+ 1088 0051 000000   		.align	2
+ 1089              	.LC19:
+ 1090 0054 49325330 		.ascii	"I2S0_TX\000"
+ 1090      5F545800 
+ 1091              		.align	2
+ 1092              	.LC20:
+ 1093 005c 49325330 		.ascii	"I2S0_RX\000"
+ 1093      5F525800 
+ 1094              		.align	2
+ 1095              	.LC21:
+ 1096 0064 54696D65 		.ascii	"Timer4-7\000"
+ 1096      72342D37 
+ 1096      00
+ 1097 006d 000000   		.align	2
+ 1098              	.LC22:
+ 1099 0070 4750494F 		.ascii	"GPIO4\000"
+ 1099      3400
+ 1100 0076 0000     		.align	2
+ 1101              	.LC23:
+ 1102 0078 4750494F 		.ascii	"GPIO5\000"
+ 1102      3500
+ 1103 007e 0000     		.align	2
+ 1104              	.LC24:
+ 1105 0080 55415254 		.ascii	"UART1\000"
+ 1105      3100
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 20
+
+
+ 1106 0086 0000     		.align	2
+ 1107              	.LC25:
+ 1108 0088 55415254 		.ascii	"UART0\000"
+ 1108      3000
+ 1109 008e 0000     		.align	2
+ 1110              	.LC26:
+ 1111 0090 52544300 		.ascii	"RTC\000"
+ 1112              		.align	2
+ 1113              	.LC27:
+ 1114 0094 53504930 		.ascii	"SPI0\000"
+ 1114      00
+ 1115 0099 000000   		.align	2
+ 1116              	.LC28:
+ 1117 009c 53504931 		.ascii	"SPI1\000"
+ 1117      00
+ 1118 00a1 000000   		.align	2
+ 1119              	.LC29:
+ 1120 00a4 49324330 		.ascii	"I2C0\000"
+ 1120      00
+ 1121 00a9 000000   		.align	2
+ 1122              	.LC30:
+ 1123 00ac 49324331 		.ascii	"I2C1\000"
+ 1123      00
+ 1124 00b1 000000   		.align	2
+ 1125              	.LC31:
+ 1126 00b4 41444300 		.ascii	"ADC\000"
+ 1127              		.align	2
+ 1128              	.LC32:
+ 1129 00b8 50657269 		.ascii	"Peripheral\000"
+ 1129      70686572 
+ 1129      616C00
+ 1130 00c3 00       		.align	2
+ 1131              	.LC33:
+ 1132 00c4 47444D41 		.ascii	"GDMA0 Channel0\000"
+ 1132      30204368 
+ 1132      616E6E65 
+ 1132      6C3000
+ 1133 00d3 00       		.align	2
+ 1134              	.LC34:
+ 1135 00d4 47444D41 		.ascii	"GDMA0 Channel1\000"
+ 1135      30204368 
+ 1135      616E6E65 
+ 1135      6C3100
+ 1136 00e3 00       		.align	2
+ 1137              	.LC35:
+ 1138 00e4 47444D41 		.ascii	"GDMA0 Channel2\000"
+ 1138      30204368 
+ 1138      616E6E65 
+ 1138      6C3200
+ 1139 00f3 00       		.align	2
+ 1140              	.LC36:
+ 1141 00f4 47444D41 		.ascii	"GDMA0 Channel3\000"
+ 1141      30204368 
+ 1141      616E6E65 
+ 1141      6C3300
+ 1142 0103 00       		.align	2
+ 1143              	.LC37:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 21
+
+
+ 1144 0104 47444D41 		.ascii	"GDMA0 Channel4\000"
+ 1144      30204368 
+ 1144      616E6E65 
+ 1144      6C3400
+ 1145 0113 00       		.align	2
+ 1146              	.LC38:
+ 1147 0114 47444D41 		.ascii	"GDMA0 Channel5\000"
+ 1147      30204368 
+ 1147      616E6E65 
+ 1147      6C3500
+ 1148 0123 00       		.align	2
+ 1149              	.LC39:
+ 1150 0124 4750494F 		.ascii	"GPIO_Group3\000"
+ 1150      5F47726F 
+ 1150      75703300 
+ 1151              		.align	2
+ 1152              	.LC40:
+ 1153 0130 4750494F 		.ascii	"GPIO_Group2\000"
+ 1153      5F47726F 
+ 1153      75703200 
+ 1154              		.align	2
+ 1155              	.LC41:
+ 1156 013c 495200   		.ascii	"IR\000"
+ 1157 013f 00       		.align	2
+ 1158              	.LC42:
+ 1159 0140 4750494F 		.ascii	"GPIO_Group1\000"
+ 1159      5F47726F 
+ 1159      75703100 
+ 1160              		.align	2
+ 1161              	.LC43:
+ 1162 014c 4750494F 		.ascii	"GPIO_Group0\000"
+ 1162      5F47726F 
+ 1162      75703000 
+ 1163              		.align	2
+ 1164              	.LC44:
+ 1165 0158 55415254 		.ascii	"UART2\000"
+ 1165      3200
+ 1166 015e 0000     		.align	2
+ 1167              	.LC45:
+ 1168 0160 54494D34 		.ascii	"TIM4\000"
+ 1168      00
+ 1169 0165 000000   		.align	2
+ 1170              	.LC46:
+ 1171 0168 54494D35 		.ascii	"TIM5\000"
+ 1171      00
+ 1172 016d 000000   		.align	2
+ 1173              	.LC47:
+ 1174 0170 54494D36 		.ascii	"TIM6\000"
+ 1174      00
+ 1175 0175 000000   		.align	2
+ 1176              	.LC48:
+ 1177 0178 54494D37 		.ascii	"TIM7\000"
+ 1177      00
+ 1178 017d 000000   		.align	2
+ 1179              	.LC49:
+ 1180 0180 5350495F 		.ascii	"SPI_Flash\000"
+ 1180      466C6173 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 22
+
+
+ 1180      6800
+ 1181 018a 0000     		.align	2
+ 1182              	.LC50:
+ 1183 018c 51646563 		.ascii	"Qdecode\000"
+ 1183      6F646500 
+ 1184              		.align	2
+ 1185              	.LC51:
+ 1186 0194 4B657973 		.ascii	"Keyscan\000"
+ 1186      63616E00 
+ 1187              		.align	2
+ 1188              	.LC52:
+ 1189 019c 53504932 		.ascii	"SPI2W\000"
+ 1189      5700
+ 1190 01a2 0000     		.align	2
+ 1191              	.LC53:
+ 1192 01a4 4C50434F 		.ascii	"LPCOMP\000"
+ 1192      4D5000
+ 1193 01ab 00       		.align	2
+ 1194              	.LC54:
+ 1195 01ac 5054415F 		.ascii	"PTA_Mailbox\000"
+ 1195      4D61696C 
+ 1195      626F7800 
+ 1196              		.align	2
+ 1197              	.LC55:
+ 1198 01b8 53504F52 		.ascii	"SPORT1 TX\000"
+ 1198      54312054 
+ 1198      5800
+ 1199 01c2 0000     		.align	2
+ 1200              	.LC56:
+ 1201 01c4 53504F52 		.ascii	"SPORT1 RX\000"
+ 1201      54312052 
+ 1201      5800
+ 1202 01ce 0000     		.align	2
+ 1203              	.LC57:
+ 1204 01d0 4C434400 		.ascii	"LCD\000"
+ 1205              		.align	2
+ 1206              	.LC0:
+ 1207 01d4 496E6974 		.ascii	"InitialSP\000"
+ 1207      69616C53 
+ 1207      5000
+ 1208 01de 0000     		.align	2
+ 1209              	.LC1:
+ 1210 01e0 52657365 		.ascii	"Reset\000"
+ 1210      7400
+ 1211 01e6 0000     		.align	2
+ 1212              	.LC2:
+ 1213 01e8 4E4D4900 		.ascii	"NMI\000"
+ 1214              		.align	2
+ 1215              	.LC3:
+ 1216 01ec 48617264 		.ascii	"HardFault\000"
+ 1216      4661756C 
+ 1216      7400
+ 1217 01f6 0000     		.align	2
+ 1218              	.LC4:
+ 1219 01f8 4D656D4D 		.ascii	"MemManage\000"
+ 1219      616E6167 
+ 1219      6500
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 23
+
+
+ 1220 0202 0000     		.align	2
+ 1221              	.LC5:
+ 1222 0204 42757346 		.ascii	"BusFault\000"
+ 1222      61756C74 
+ 1222      00
+ 1223 020d 000000   		.align	2
+ 1224              	.LC6:
+ 1225 0210 55736167 		.ascii	"UsageFault\000"
+ 1225      65466175 
+ 1225      6C7400
+ 1226 021b 00       		.align	2
+ 1227              	.LC7:
+ 1228 021c 52737664 		.ascii	"Rsvd\000"
+ 1228      00
+ 1229 0221 000000   		.align	2
+ 1230              	.LC8:
+ 1231 0224 53564300 		.ascii	"SVC\000"
+ 1232              		.align	2
+ 1233              	.LC9:
+ 1234 0228 44656275 		.ascii	"DebugMon\000"
+ 1234      674D6F6E 
+ 1234      00
+ 1235 0231 000000   		.align	2
+ 1236              	.LC10:
+ 1237 0234 50656E64 		.ascii	"PendSV\000"
+ 1237      535600
+ 1238 023b 00       		.align	2
+ 1239              	.LC11:
+ 1240 023c 53797354 		.ascii	"SysTick\000"
+ 1240      69636B00 
+ 1241              		.section	.TRACE,"a"
+ 1242              		.align	2
+ 1245              	format.4:
+ 1246 0000 21212A57 		.ascii	"!!*Warning! ISR %s is updated by APP!\000"
+ 1246      61726E69 
+ 1246      6E672120 
+ 1246      49535220 
+ 1246      25732069 
+ 1247 0026 0000     		.align	2
+ 1250              	format.5:
+ 1251 0028 21212A57 		.ascii	"!!*Warning! %s is updated by APP!\000"
+ 1251      61726E69 
+ 1251      6E672120 
+ 1251      25732069 
+ 1251      73207570 
+ 1252 004a 0000     		.align	2
+ 1255              	format.6:
+ 1256 004c 21212153 		.ascii	"!!!SDK Ver: %s, Build Time: %s\000"
+ 1256      444B2056 
+ 1256      65723A20 
+ 1256      25732C20 
+ 1256      4275696C 
+ 1257 006b 00       		.align	2
+ 1260              	format.7:
+ 1261 006c 212A2A5B 		.ascii	"!**[Debug Info]RESET Reason: SW(reset all), TYPE 0x"
+ 1261      44656275 
+ 1261      6720496E 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 24
+
+
+ 1261      666F5D52 
+ 1261      45534554 
+ 1262 009f 257800   		.ascii	"%x\000"
+ 1263 00a2 0000     		.align	2
+ 1266              	format.8:
+ 1267 00a4 212A2A5B 		.ascii	"!**[Debug Info]RESET Reason: SW(reset except aon), "
+ 1267      44656275 
+ 1267      6720496E 
+ 1267      666F5D52 
+ 1267      45534554 
+ 1268 00d7 54595045 		.ascii	"TYPE 0x%x\000"
+ 1268      20307825 
+ 1268      7800
+ 1269 00e1 000000   		.align	2
+ 1272              	format.9:
+ 1273 00e4 212A2A5B 		.ascii	"!**[Debug Info]RESET Reason: HW or OTA\000"
+ 1273      44656275 
+ 1273      6720496E 
+ 1273      666F5D52 
+ 1273      45534554 
+ 1274 010b 00       		.align	2
+ 1277              	format.10:
+ 1278 010c 212A2A5B 		.ascii	"!**[Debug Info]RESET Reason: Wakeup From Powerdown\000"
+ 1278      44656275 
+ 1278      6720496E 
+ 1278      666F5D52 
+ 1278      45534554 
+ 1279 013f 00       		.align	2
+ 1282              	format.11:
+ 1283 0140 212A2A4E 		.ascii	"!**Notes: The Following RESET Reason Info is unreli"
+ 1283      6F746573 
+ 1283      3A205468 
+ 1283      6520466F 
+ 1283      6C6C6F77 
+ 1284 0173 61626C65 		.ascii	"able!\000"
+ 1284      2100
+ 1285              		.global	random_seed_value
+ 1286              		.section	.bss.random_seed_value,"aw",%nobits
+ 1287              		.align	2
+ 1290              	random_seed_value:
+ 1291 0000 00000000 		.space	4
+ 1292              		.global	auth_header
+ 1293              		.section	.app.flash.header.auth,"a"
+ 1294              		.align	2
+ 1297              	auth_header:
+ 1298 0000 00000000 		.space	256
+ 1298      00000000 
+ 1298      00000000 
+ 1298      00000000 
+ 1298      00000000 
+ 1299 0100 FFFFFFFF 		.ascii	"\377\377\377\377\377\377\377\377\377\377\377\377\377"
+ 1299      FFFFFFFF 
+ 1299      FFFFFFFF 
+ 1299      FF
+ 1300 010d FFFFFF   		.ascii	"\377\377\377"
+ 1301 0110 00000000 		.space	256
+ 1301      00000000 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 25
+
+
+ 1301      00000000 
+ 1301      00000000 
+ 1301      00000000 
+ 1302 0210 FFFFFFFF 		.ascii	"\377\377\377\377\377\377\377\377\377\377\377\377\377"
+ 1302      FFFFFFFF 
+ 1302      FFFFFFFF 
+ 1302      FF
+ 1303 021d FFFFFF   		.ascii	"\377\377\377"
+ 1304              		.global	img_header
+ 1305              		.section	.app.flash.header,"a"
+ 1306              		.align	2
+ 1309              	img_header:
+ 1310 0000 05       		.byte	5
+ 1311 0001 00       		.byte	0
+ 1312 0002 01       		.byte	1
+ 1313 0003 09       		.byte	9
+ 1314 0004 9327     		.short	10131
+ 1315 0006 0000     		.space	2
+ 1316 0008 00010000 		.word	256
+ 1317 000c 6D67DEF1 		.ascii	"mg\336\361>3\350\021\261\002M-\364\014\336\001"
+ 1317      3E33E811 
+ 1317      B1024D2D 
+ 1317      F40CDE01 
+ 1318 001c 00000000 		.word	SystemInit
+ 1319 0020 00000000 		.word	0
+ 1320 0024 00000000 		.word	0
+ 1321 0028 00E08000 		.word	8445952
+ 1322 002c 00000000 		.space	52
+ 1322      00000000 
+ 1322      00000000 
+ 1322      00000000 
+ 1322      00000000 
+ 1323 0060 31       		.byte	49
+ 1324 0061 00       		.byte	0
+ 1325 0062 00       		.byte	0
+ 1326 0063 08       		.byte	8
+ 1327 0064 79FE80D0 		.word	-796852615
+ 1328 0068 73646B23 		.ascii	"sdk#####"
+ 1328      23232323 
+ 1329 0070 00000000 		.space	356
+ 1329      00000000 
+ 1329      00000000 
+ 1329      00000000 
+ 1329      00000000 
+ 1330 01d4 A5A5     		.short	-23131
+ 1331 01d6 FF       		.byte	-1
+ 1332 01d7 00       		.byte	0
+ 1333 01d8 01D1850E 		.word	243650817
+ 1334 01dc 00000000 		.word	app_cb_table
+ 1335              		.global	app_cb_table
+ 1336              		.section	.rodata.app_cb_table,"a"
+ 1337              		.align	2
+ 1340              	app_cb_table:
+ 1341 0000 01D1850E 		.word	243650817
+ 1342 0004 07000000 		.word	7
+ 1343 0008 00000000 		.word	app_cb0_wdg_reset
+ 1344 000c 00000000 		.word	0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 26
+
+
+ 1345 0010 00000000 		.word	0
+ 1346 0014 00000000 		.word	0
+ 1347 0018 00000000 		.word	0
+ 1348 001c 00000000 		.word	app_cb5_dfu_status
+ 1349 0020 00000000 		.word	app_cb6_rtc_handler
+ 1350              		.global	check_reset_ram
+ 1351              		.section	.data.check_reset_ram,"aw"
+ 1352              		.align	2
+ 1355              	check_reset_ram:
+ 1356 0000 74       		.byte	116
+ 1357 0001 65       		.byte	101
+ 1358 0002 72       		.byte	114
+ 1359 0003 01       		.byte	1
+ 1360              		.weak	app_pre_main_cb
+ 1361              		.section	.bss.app_pre_main_cb,"aw",%nobits
+ 1362              		.align	2
+ 1365              	app_pre_main_cb:
+ 1366 0000 00000000 		.space	4
+ 1367              		.weak	user_rtc_handler_cb
+ 1368              		.section	.bss.user_rtc_handler_cb,"aw",%nobits
+ 1369              		.align	2
+ 1372              	user_rtc_handler_cb:
+ 1373 0000 00000000 		.space	4
+ 1374              		.weak	user_dfu_status_cb
+ 1375              		.section	.bss.user_dfu_status_cb,"aw",%nobits
+ 1376              		.align	2
+ 1379              	user_dfu_status_cb:
+ 1380 0000 00000000 		.space	4
+ 1381              		.global	user_wdg_cb
+ 1382              		.section	.bss.user_wdg_cb,"aw",%nobits
+ 1383              		.align	2
+ 1386              	user_wdg_cb:
+ 1387 0000 00000000 		.space	4
+ 1388              		.section	.rodata
+ 1389              		.align	2
+ 1390              		.set	.LANCHOR0,. + 0
+ 1391              	.LC63:
+ 1392 0000 D4010000 		.word	.LC0
+ 1393 0004 E0010000 		.word	.LC1
+ 1394 0008 E8010000 		.word	.LC2
+ 1395 000c EC010000 		.word	.LC3
+ 1396 0010 F8010000 		.word	.LC4
+ 1397 0014 04020000 		.word	.LC5
+ 1398 0018 10020000 		.word	.LC6
+ 1399 001c 1C020000 		.word	.LC7
+ 1400 0020 1C020000 		.word	.LC7
+ 1401 0024 1C020000 		.word	.LC7
+ 1402 0028 1C020000 		.word	.LC7
+ 1403 002c 24020000 		.word	.LC8
+ 1404 0030 28020000 		.word	.LC9
+ 1405 0034 1C020000 		.word	.LC7
+ 1406 0038 34020000 		.word	.LC10
+ 1407 003c 3C020000 		.word	.LC11
+ 1408              	.LC64:
+ 1409 0040 24000000 		.word	.LC13
+ 1410 0044 2C000000 		.word	.LC14
+ 1411 0048 30000000 		.word	.LC15
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 27
+
+
+ 1412 004c 38000000 		.word	.LC16
+ 1413 0050 40000000 		.word	.LC17
+ 1414 0054 48000000 		.word	.LC18
+ 1415 0058 54000000 		.word	.LC19
+ 1416 005c 5C000000 		.word	.LC20
+ 1417 0060 64000000 		.word	.LC21
+ 1418 0064 70000000 		.word	.LC22
+ 1419 0068 78000000 		.word	.LC23
+ 1420 006c 80000000 		.word	.LC24
+ 1421 0070 88000000 		.word	.LC25
+ 1422 0074 90000000 		.word	.LC26
+ 1423 0078 94000000 		.word	.LC27
+ 1424 007c 9C000000 		.word	.LC28
+ 1425 0080 A4000000 		.word	.LC29
+ 1426 0084 AC000000 		.word	.LC30
+ 1427 0088 B4000000 		.word	.LC31
+ 1428 008c B8000000 		.word	.LC32
+ 1429 0090 C4000000 		.word	.LC33
+ 1430 0094 D4000000 		.word	.LC34
+ 1431 0098 E4000000 		.word	.LC35
+ 1432 009c F4000000 		.word	.LC36
+ 1433 00a0 04010000 		.word	.LC37
+ 1434 00a4 14010000 		.word	.LC38
+ 1435 00a8 24010000 		.word	.LC39
+ 1436 00ac 30010000 		.word	.LC40
+ 1437 00b0 3C010000 		.word	.LC41
+ 1438 00b4 40010000 		.word	.LC42
+ 1439 00b8 4C010000 		.word	.LC43
+ 1440 00bc 58010000 		.word	.LC44
+ 1441 00c0 60010000 		.word	.LC45
+ 1442 00c4 68010000 		.word	.LC46
+ 1443 00c8 70010000 		.word	.LC47
+ 1444 00cc 78010000 		.word	.LC48
+ 1445 00d0 80010000 		.word	.LC49
+ 1446 00d4 8C010000 		.word	.LC50
+ 1447 00d8 94010000 		.word	.LC51
+ 1448 00dc 9C010000 		.word	.LC52
+ 1449 00e0 A4010000 		.word	.LC53
+ 1450 00e4 AC010000 		.word	.LC54
+ 1451 00e8 B8010000 		.word	.LC55
+ 1452 00ec C4010000 		.word	.LC56
+ 1453 00f0 D0010000 		.word	.LC57
+ 1454              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 28
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 system_rtl8762c.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:18     .text.app_cb0_wdg_reset:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:24     .text.app_cb0_wdg_reset:00000000 app_cb0_wdg_reset
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:39     .text.app_cb0_wdg_reset:00000010 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1355   .data.check_reset_ram:00000000 check_reset_ram
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1386   .bss.user_wdg_cb:00000000 user_wdg_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:43     .text.app_cb5_dfu_status:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:49     .text.app_cb5_dfu_status:00000000 app_cb5_dfu_status
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:62     .text.app_cb5_dfu_status:0000000c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1379   .bss.user_dfu_status_cb:00000000 user_dfu_status_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:65     .text.app_cb6_rtc_handler:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:71     .text.app_cb6_rtc_handler:00000000 app_cb6_rtc_handler
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:84     .text.app_cb6_rtc_handler:0000000c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1372   .bss.user_rtc_handler_cb:00000000 user_rtc_handler_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:87     .rodata.common_main.str1.4:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:94     .text.common_main:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:100    .text.common_main:00000000 common_main
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:136    .text.common_main:00000054 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:141    .app.flash.text:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:147    .app.flash.text:00000000 SystemInit
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:210    .app.flash.text:000000b8 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:386    .app.flash.text:0000020c pre_main
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:217    .app.flash.text:000000d0 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:223    .app.flash.text:000000d0 ram_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:243    .app.flash.text:000000f4 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:252    .app.flash.text:00000114 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:258    .app.flash.text:00000114 random_seed_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:306    .app.flash.text:00000184 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1290   .bss.random_seed_value:00000000 random_seed_value
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:310    .app.flash.text:00000190 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:316    .app.flash.text:00000190 print_reset_reason
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:363    .app.flash.text:000001ec $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1282   .TRACE:00000140 format.11
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1277   .TRACE:0000010c format.10
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1272   .TRACE:000000e4 format.9
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1266   .TRACE:000000a4 format.8
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1260   .TRACE:0000006c format.7
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:373    .rodata.str1.4:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:380    .app.flash.text:0000020c $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:541    .app.flash.text:00000344 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1255   .TRACE:0000004c format.6
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1250   .TRACE:00000028 format.5
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1365   .bss.app_pre_main_cb:00000000 app_pre_main_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1245   .TRACE:00000000 format.4
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:557    .ram.dataon.data:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:563    .ram.dataon.data:00000000 GPIO_Group3_Handler
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:621    .ram.dataon.data:00000068 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:623    .ram.dataon.data:0000006c $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:629    .ram.dataon.data:0000006c GPIO_Group2_Handler
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:687    .ram.dataon.data:000000d4 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:689    .ram.dataon.data:000000d8 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:695    .ram.dataon.data:000000d8 GPIO_Group1_Handler
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:747    .ram.dataon.data:00000134 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:749    .ram.dataon.data:00000138 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:755    .ram.dataon.data:00000138 GPIO_Group0_Handler
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:807    .ram.dataon.data:00000194 $d
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 29
+
+
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:810    .text.WDG_SystemReset:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:816    .text.WDG_SystemReset:00000000 WDG_SystemReset
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:826    .text.flash_try_high_speed:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:832    .text.flash_try_high_speed:00000000 flash_try_high_speed
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:854    .text.flash_try_high_speed:00000030 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:857    .text.malloc:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:863    .text.malloc:00000000 malloc
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:876    .text.malloc:00000014 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1067   .rodata.__func__.3:00000000 __func__.3
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:879    .text.calloc:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:885    .text.calloc:00000000 calloc
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:898    .text.calloc:00000014 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1061   .rodata.__func__.2:00000000 __func__.2
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:901    .text.realloc:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:907    .text.realloc:00000000 realloc
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:961    .text.realloc:00000078 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1055   .rodata.__func__.1:00000000 __func__.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:964    .text.free:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:970    .text.free:00000000 free
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:978    .text.get_cpu_clock:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:984    .text.get_cpu_clock:00000000 get_cpu_clock
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:994    .text.get_cpu_clock:00000008 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:997    .text.get_ic_euid:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1003   .text.get_ic_euid:00000000 get_ic_euid
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1023   .text.get_ic_euid:00000024 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1049   .bss.euid.0:00000000 euid.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1027   .text.get_ic_type:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1033   .text.get_ic_type:00000000 get_ic_type
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1043   .text.get_ic_type:00000008 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1046   .bss.euid.0:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1052   .rodata.__func__.1:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1058   .rodata.__func__.2:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1064   .rodata.__func__.3:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1242   .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1287   .bss.random_seed_value:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1297   .app.flash.header.auth:00000000 auth_header
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1294   .app.flash.header.auth:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1309   .app.flash.header:00000000 img_header
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1306   .app.flash.header:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1340   .rodata.app_cb_table:00000000 app_cb_table
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1337   .rodata.app_cb_table:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1352   .data.check_reset_ram:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1362   .bss.app_pre_main_cb:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1369   .bss.user_rtc_handler_cb:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1376   .bss.user_dfu_status_cb:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1383   .bss.user_wdg_cb:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s:1389   .rodata:00000000 $d
+
+UNDEFINED SYMBOLS
+log_direct
+main
+WDG_Disable
+os_sched_start
+log_module_trace_init
+check_hci_mode_flag
+bt_stack_config_init
+app_pre_main
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 30
+
+
+app_main
+flash_split_read
+memset
+memcpy
+__ram_dataon_rw_start__
+__ram_dataon_rw_length__
+__ram_rw_load_ad__
+__ram_dataon_zi_length__
+__ram_dataon_zi_start__
+__cache_dataon_length__
+__cache_data_load_ad__
+__cache_dataon_start__
+btxfcs
+platform_random
+srand
+rand
+log_buffer
+flash_ioctl
+trace_string
+RamVectorTableInit
+__ram_vector_table_length__
+__ram_vector_load_ad__
+Default_Handler
+GPIO3_Handler
+GPIO7_Handler
+GPIO11_Handler
+GPIO15_Handler
+GPIO19_Handler
+GPIO23_Handler
+GPIO27_Handler
+GPIO31_Handler
+GPIO2_Handler
+GPIO6_Handler
+GPIO10_Handler
+GPIO14_Handler
+GPIO18_Handler
+GPIO22_Handler
+GPIO26_Handler
+GPIO30_Handler
+GPIO1_Handler
+GPIO9_Handler
+GPIO13_Handler
+GPIO17_Handler
+GPIO21_Handler
+GPIO25_Handler
+GPIO29_Handler
+GPIO0_Handler
+GPIO8_Handler
+GPIO12_Handler
+GPIO16_Handler
+GPIO20_Handler
+GPIO24_Handler
+GPIO28_Handler
+SystemCall
+os_mem_alloc_intern
+os_mem_zalloc_intern
+os_sched_suspend
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc6cHhoc.s 			page 31
+
+
+os_mem_free
+os_sched_resume
+SystemCpuClock

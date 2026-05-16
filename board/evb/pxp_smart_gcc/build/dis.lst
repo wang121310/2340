@@ -1,0 +1,846 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"dis.c"
+  16              		.text
+  17              		.section	.text.dis_attr_read_cb,"ax",%progbits
+  18              		.align	1
+  19              		.global	dis_attr_read_cb
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	dis_attr_read_cb:
+  25              		@ args = 8, pretend = 0, frame = 8
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27 0000 70B5     		push	{r4, r5, r6, lr}
+  28 0002 84B0     		sub	sp, sp, #16
+  29 0004 0346     		mov	r3, r0
+  30 0006 0846     		mov	r0, r1
+  31 0008 1446     		mov	r4, r2
+  32 000a 089D     		ldr	r5, [sp, #32]
+  33 000c 0022     		movs	r2, #0
+  34 000e 2A80     		strh	r2, [r5]	@ movhi
+  35 0010 0222     		movs	r2, #2
+  36 0012 8DF80C20 		strb	r2, [sp, #12]
+  37 0016 8DF80D30 		strb	r3, [sp, #13]
+  38 001a A31E     		subs	r3, r4, #2
+  39 001c 102B     		cmp	r3, #16
+  40 001e 0AD8     		bhi	.L2
+  41 0020 DFE803F0 		tbb	[pc, r3]
+  42              	.L4:
+  43 0024 2A       		.byte	(.L12-.L4)/2
+  44 0025 09       		.byte	(.L2-.L4)/2
+  45 0026 92       		.byte	(.L11-.L4)/2
+  46 0027 09       		.byte	(.L2-.L4)/2
+  47 0028 39       		.byte	(.L10-.L4)/2
+  48 0029 09       		.byte	(.L2-.L4)/2
+  49 002a 57       		.byte	(.L9-.L4)/2
+  50 002b 09       		.byte	(.L2-.L4)/2
+  51 002c 48       		.byte	(.L8-.L4)/2
+  52 002d 09       		.byte	(.L2-.L4)/2
+  53 002e 66       		.byte	(.L7-.L4)/2
+  54 002f 09       		.byte	(.L2-.L4)/2
+  55 0030 1C       		.byte	(.L6-.L4)/2
+  56 0031 09       		.byte	(.L2-.L4)/2
+  57 0032 75       		.byte	(.L5-.L4)/2
+  58 0033 09       		.byte	(.L2-.L4)/2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 2
+
+
+  59 0034 84       		.byte	(.L3-.L4)/2
+  60 0035 00       		.p2align 1
+  61              	.L2:
+  62 0036 2346     		mov	r3, r4
+  63 0038 0122     		movs	r2, #1
+  64 003a 4B49     		ldr	r1, .L15
+  65 003c 4B48     		ldr	r0, .L15+4
+  66 003e FFF7FEFF 		bl	log_buffer
+  67 0042 40F20A46 		movw	r6, #1034
+  68              	.L13:
+  69 0046 2B88     		ldrh	r3, [r5]
+  70 0048 0093     		str	r3, [sp]
+  71 004a 2346     		mov	r3, r4
+  72 004c 0222     		movs	r2, #2
+  73 004e 4849     		ldr	r1, .L15+8
+  74 0050 4848     		ldr	r0, .L15+12
+  75 0052 FFF7FEFF 		bl	log_buffer
+  76 0056 3046     		mov	r0, r6
+  77 0058 04B0     		add	sp, sp, #16
+  78              		@ sp needed
+  79 005a 70BD     		pop	{r4, r5, r6, pc}
+  80              	.L6:
+  81 005c 0723     		movs	r3, #7
+  82 005e 8DF80E30 		strb	r3, [sp, #14]
+  83 0062 454B     		ldr	r3, .L15+16
+  84 0064 1B68     		ldr	r3, [r3]
+  85 0066 03A9     		add	r1, sp, #12
+  86 0068 9847     		blx	r3
+  87 006a 444B     		ldr	r3, .L15+20
+  88 006c 099A     		ldr	r2, [sp, #36]
+  89 006e 1360     		str	r3, [r2]
+  90 0070 0823     		movs	r3, #8
+  91 0072 2B80     		strh	r3, [r5]	@ movhi
+  92 0074 0026     		movs	r6, #0
+  93 0076 E6E7     		b	.L13
+  94              	.L12:
+  95 0078 0123     		movs	r3, #1
+  96 007a 8DF80E30 		strb	r3, [sp, #14]
+  97 007e 3E4B     		ldr	r3, .L15+16
+  98 0080 1B68     		ldr	r3, [r3]
+  99 0082 03A9     		add	r1, sp, #12
+ 100 0084 9847     		blx	r3
+ 101 0086 3E4B     		ldr	r3, .L15+24
+ 102 0088 099A     		ldr	r2, [sp, #36]
+ 103 008a 1360     		str	r3, [r2]
+ 104 008c 3D4B     		ldr	r3, .L15+28
+ 105 008e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 106 0090 2B80     		strh	r3, [r5]	@ movhi
+ 107 0092 0026     		movs	r6, #0
+ 108 0094 D7E7     		b	.L13
+ 109              	.L10:
+ 110 0096 0323     		movs	r3, #3
+ 111 0098 8DF80E30 		strb	r3, [sp, #14]
+ 112 009c 364B     		ldr	r3, .L15+16
+ 113 009e 1B68     		ldr	r3, [r3]
+ 114 00a0 03A9     		add	r1, sp, #12
+ 115 00a2 9847     		blx	r3
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 3
+
+
+ 116 00a4 384B     		ldr	r3, .L15+32
+ 117 00a6 099A     		ldr	r2, [sp, #36]
+ 118 00a8 1360     		str	r3, [r2]
+ 119 00aa 384B     		ldr	r3, .L15+36
+ 120 00ac 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 121 00ae 2B80     		strh	r3, [r5]	@ movhi
+ 122 00b0 0026     		movs	r6, #0
+ 123 00b2 C8E7     		b	.L13
+ 124              	.L8:
+ 125 00b4 0523     		movs	r3, #5
+ 126 00b6 8DF80E30 		strb	r3, [sp, #14]
+ 127 00ba 2F4B     		ldr	r3, .L15+16
+ 128 00bc 1B68     		ldr	r3, [r3]
+ 129 00be 03A9     		add	r1, sp, #12
+ 130 00c0 9847     		blx	r3
+ 131 00c2 334B     		ldr	r3, .L15+40
+ 132 00c4 099A     		ldr	r2, [sp, #36]
+ 133 00c6 1360     		str	r3, [r2]
+ 134 00c8 324B     		ldr	r3, .L15+44
+ 135 00ca 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 136 00cc 2B80     		strh	r3, [r5]	@ movhi
+ 137 00ce 0026     		movs	r6, #0
+ 138 00d0 B9E7     		b	.L13
+ 139              	.L9:
+ 140 00d2 0423     		movs	r3, #4
+ 141 00d4 8DF80E30 		strb	r3, [sp, #14]
+ 142 00d8 274B     		ldr	r3, .L15+16
+ 143 00da 1B68     		ldr	r3, [r3]
+ 144 00dc 03A9     		add	r1, sp, #12
+ 145 00de 9847     		blx	r3
+ 146 00e0 2D4B     		ldr	r3, .L15+48
+ 147 00e2 099A     		ldr	r2, [sp, #36]
+ 148 00e4 1360     		str	r3, [r2]
+ 149 00e6 2D4B     		ldr	r3, .L15+52
+ 150 00e8 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 151 00ea 2B80     		strh	r3, [r5]	@ movhi
+ 152 00ec 0026     		movs	r6, #0
+ 153 00ee AAE7     		b	.L13
+ 154              	.L7:
+ 155 00f0 0623     		movs	r3, #6
+ 156 00f2 8DF80E30 		strb	r3, [sp, #14]
+ 157 00f6 204B     		ldr	r3, .L15+16
+ 158 00f8 1B68     		ldr	r3, [r3]
+ 159 00fa 03A9     		add	r1, sp, #12
+ 160 00fc 9847     		blx	r3
+ 161 00fe 284B     		ldr	r3, .L15+56
+ 162 0100 099A     		ldr	r2, [sp, #36]
+ 163 0102 1360     		str	r3, [r2]
+ 164 0104 274B     		ldr	r3, .L15+60
+ 165 0106 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 166 0108 2B80     		strh	r3, [r5]	@ movhi
+ 167 010a 0026     		movs	r6, #0
+ 168 010c 9BE7     		b	.L13
+ 169              	.L5:
+ 170 010e 0823     		movs	r3, #8
+ 171 0110 8DF80E30 		strb	r3, [sp, #14]
+ 172 0114 184B     		ldr	r3, .L15+16
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 4
+
+
+ 173 0116 1B68     		ldr	r3, [r3]
+ 174 0118 03A9     		add	r1, sp, #12
+ 175 011a 9847     		blx	r3
+ 176 011c 224B     		ldr	r3, .L15+64
+ 177 011e 099A     		ldr	r2, [sp, #36]
+ 178 0120 1360     		str	r3, [r2]
+ 179 0122 224B     		ldr	r3, .L15+68
+ 180 0124 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 181 0126 2B80     		strh	r3, [r5]	@ movhi
+ 182 0128 0026     		movs	r6, #0
+ 183 012a 8CE7     		b	.L13
+ 184              	.L3:
+ 185 012c 0923     		movs	r3, #9
+ 186 012e 8DF80E30 		strb	r3, [sp, #14]
+ 187 0132 114B     		ldr	r3, .L15+16
+ 188 0134 1B68     		ldr	r3, [r3]
+ 189 0136 03A9     		add	r1, sp, #12
+ 190 0138 9847     		blx	r3
+ 191 013a 1D4B     		ldr	r3, .L15+72
+ 192 013c 099A     		ldr	r2, [sp, #36]
+ 193 013e 1360     		str	r3, [r2]
+ 194 0140 0723     		movs	r3, #7
+ 195 0142 2B80     		strh	r3, [r5]	@ movhi
+ 196 0144 0026     		movs	r6, #0
+ 197 0146 7EE7     		b	.L13
+ 198              	.L11:
+ 199 0148 0223     		movs	r3, #2
+ 200 014a 8DF80E30 		strb	r3, [sp, #14]
+ 201 014e 0A4B     		ldr	r3, .L15+16
+ 202 0150 1B68     		ldr	r3, [r3]
+ 203 0152 03A9     		add	r1, sp, #12
+ 204 0154 9847     		blx	r3
+ 205 0156 174B     		ldr	r3, .L15+76
+ 206 0158 099A     		ldr	r2, [sp, #36]
+ 207 015a 1360     		str	r3, [r2]
+ 208 015c 164B     		ldr	r3, .L15+80
+ 209 015e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 210 0160 2B80     		strh	r3, [r5]	@ movhi
+ 211 0162 0026     		movs	r6, #0
+ 212 0164 6FE7     		b	.L13
+ 213              	.L16:
+ 214 0166 00BF     		.align	2
+ 215              	.L15:
+ 216 0168 5C000000 		.word	format.2
+ 217 016c 00331021 		.word	554709760
+ 218 0170 24000000 		.word	format.1
+ 219 0174 02331021 		.word	554709762
+ 220 0178 00000000 		.word	pfn_dis_cb
+ 221 017c 00000000 		.word	dis_system_id
+ 222 0180 00000000 		.word	dis_manufacturer_name
+ 223 0184 00000000 		.word	dis_manufacturer_name_len
+ 224 0188 00000000 		.word	dis_serial_number
+ 225 018c 00000000 		.word	dis_serial_number_len
+ 226 0190 00000000 		.word	dis_firmware_rev
+ 227 0194 00000000 		.word	dis_firmware_rev_len
+ 228 0198 00000000 		.word	dis_hardware_rev
+ 229 019c 00000000 		.word	dis_hardware_rev_len
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 5
+
+
+ 230 01a0 00000000 		.word	dis_software_rev
+ 231 01a4 00000000 		.word	dis_software_rev_len
+ 232 01a8 00000000 		.word	dis_ieee_data_list
+ 233 01ac 00000000 		.word	dis_ieee_data_list_len
+ 234 01b0 00000000 		.word	dis_pnp_id
+ 235 01b4 00000000 		.word	dis_model_number
+ 236 01b8 00000000 		.word	dis_model_number_len
+ 238              		.section	.text.dis_set_parameter,"ax",%progbits
+ 239              		.align	1
+ 240              		.global	dis_set_parameter
+ 241              		.syntax unified
+ 242              		.thumb
+ 243              		.thumb_func
+ 245              	dis_set_parameter:
+ 246              		@ args = 0, pretend = 0, frame = 0
+ 247              		@ frame_needed = 0, uses_anonymous_args = 0
+ 248 0000 08B5     		push	{r3, lr}
+ 249 0002 0B46     		mov	r3, r1
+ 250 0004 1146     		mov	r1, r2
+ 251 0006 0828     		cmp	r0, #8
+ 252 0008 06D8     		bhi	.L18
+ 253 000a DFE800F0 		tbb	[pc, r0]
+ 254              	.L20:
+ 255 000e 0C       		.byte	(.L28-.L20)/2
+ 256 000f 17       		.byte	(.L27-.L20)/2
+ 257 0010 22       		.byte	(.L26-.L20)/2
+ 258 0011 2D       		.byte	(.L25-.L20)/2
+ 259 0012 38       		.byte	(.L24-.L20)/2
+ 260 0013 43       		.byte	(.L23-.L20)/2
+ 261 0014 4E       		.byte	(.L22-.L20)/2
+ 262 0015 57       		.byte	(.L21-.L20)/2
+ 263 0016 62       		.byte	(.L19-.L20)/2
+ 264 0017 00       		.p2align 1
+ 265              	.L18:
+ 266 0018 0022     		movs	r2, #0
+ 267 001a 3249     		ldr	r1, .L31
+ 268 001c 3248     		ldr	r0, .L31+4
+ 269 001e FFF7FEFF 		bl	log_buffer
+ 270 0022 0020     		movs	r0, #0
+ 271 0024 09E0     		b	.L29
+ 272              	.L28:
+ 273 0026 142B     		cmp	r3, #20
+ 274 0028 28BF     		it	cs
+ 275 002a 1423     		movcs	r3, #20
+ 276 002c 1A46     		mov	r2, r3
+ 277 002e 2F4B     		ldr	r3, .L31+8
+ 278 0030 1A70     		strb	r2, [r3]
+ 279 0032 2F48     		ldr	r0, .L31+12
+ 280 0034 FFF7FEFF 		bl	memcpy
+ 281 0038 0120     		movs	r0, #1
+ 282              	.L29:
+ 283 003a 08BD     		pop	{r3, pc}
+ 284              	.L27:
+ 285 003c 142B     		cmp	r3, #20
+ 286 003e 28BF     		it	cs
+ 287 0040 1423     		movcs	r3, #20
+ 288 0042 1A46     		mov	r2, r3
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 6
+
+
+ 289 0044 2B4B     		ldr	r3, .L31+16
+ 290 0046 1A70     		strb	r2, [r3]
+ 291 0048 2B48     		ldr	r0, .L31+20
+ 292 004a FFF7FEFF 		bl	memcpy
+ 293 004e 0120     		movs	r0, #1
+ 294 0050 F3E7     		b	.L29
+ 295              	.L26:
+ 296 0052 142B     		cmp	r3, #20
+ 297 0054 28BF     		it	cs
+ 298 0056 1423     		movcs	r3, #20
+ 299 0058 1A46     		mov	r2, r3
+ 300 005a 284B     		ldr	r3, .L31+24
+ 301 005c 1A70     		strb	r2, [r3]
+ 302 005e 2848     		ldr	r0, .L31+28
+ 303 0060 FFF7FEFF 		bl	memcpy
+ 304 0064 0120     		movs	r0, #1
+ 305 0066 E8E7     		b	.L29
+ 306              	.L25:
+ 307 0068 142B     		cmp	r3, #20
+ 308 006a 28BF     		it	cs
+ 309 006c 1423     		movcs	r3, #20
+ 310 006e 1A46     		mov	r2, r3
+ 311 0070 244B     		ldr	r3, .L31+32
+ 312 0072 1A70     		strb	r2, [r3]
+ 313 0074 2448     		ldr	r0, .L31+36
+ 314 0076 FFF7FEFF 		bl	memcpy
+ 315 007a 0120     		movs	r0, #1
+ 316 007c DDE7     		b	.L29
+ 317              	.L24:
+ 318 007e 142B     		cmp	r3, #20
+ 319 0080 28BF     		it	cs
+ 320 0082 1423     		movcs	r3, #20
+ 321 0084 1A46     		mov	r2, r3
+ 322 0086 214B     		ldr	r3, .L31+40
+ 323 0088 1A70     		strb	r2, [r3]
+ 324 008a 2148     		ldr	r0, .L31+44
+ 325 008c FFF7FEFF 		bl	memcpy
+ 326 0090 0120     		movs	r0, #1
+ 327 0092 D2E7     		b	.L29
+ 328              	.L23:
+ 329 0094 142B     		cmp	r3, #20
+ 330 0096 28BF     		it	cs
+ 331 0098 1423     		movcs	r3, #20
+ 332 009a 1A46     		mov	r2, r3
+ 333 009c 1D4B     		ldr	r3, .L31+48
+ 334 009e 1A70     		strb	r2, [r3]
+ 335 00a0 1D48     		ldr	r0, .L31+52
+ 336 00a2 FFF7FEFF 		bl	memcpy
+ 337 00a6 0120     		movs	r0, #1
+ 338 00a8 C7E7     		b	.L29
+ 339              	.L22:
+ 340 00aa 082B     		cmp	r3, #8
+ 341 00ac 28BF     		it	cs
+ 342 00ae 0823     		movcs	r3, #8
+ 343 00b0 1A46     		mov	r2, r3
+ 344 00b2 1A48     		ldr	r0, .L31+56
+ 345 00b4 FFF7FEFF 		bl	memcpy
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 7
+
+
+ 346 00b8 0120     		movs	r0, #1
+ 347 00ba BEE7     		b	.L29
+ 348              	.L21:
+ 349 00bc 1E2B     		cmp	r3, #30
+ 350 00be 28BF     		it	cs
+ 351 00c0 1E23     		movcs	r3, #30
+ 352 00c2 1A46     		mov	r2, r3
+ 353 00c4 164B     		ldr	r3, .L31+60
+ 354 00c6 1A70     		strb	r2, [r3]
+ 355 00c8 1648     		ldr	r0, .L31+64
+ 356 00ca FFF7FEFF 		bl	memcpy
+ 357 00ce 0120     		movs	r0, #1
+ 358 00d0 B3E7     		b	.L29
+ 359              	.L19:
+ 360 00d2 072B     		cmp	r3, #7
+ 361 00d4 28BF     		it	cs
+ 362 00d6 0723     		movcs	r3, #7
+ 363 00d8 1A46     		mov	r2, r3
+ 364 00da 1348     		ldr	r0, .L31+68
+ 365 00dc FFF7FEFF 		bl	memcpy
+ 366 00e0 0120     		movs	r0, #1
+ 367 00e2 AAE7     		b	.L29
+ 368              	.L32:
+ 369              		.align	2
+ 370              	.L31:
+ 371 00e4 84000000 		.word	format.3
+ 372 00e8 00331021 		.word	554709760
+ 373 00ec 00000000 		.word	dis_manufacturer_name_len
+ 374 00f0 00000000 		.word	dis_manufacturer_name
+ 375 00f4 00000000 		.word	dis_model_number_len
+ 376 00f8 00000000 		.word	dis_model_number
+ 377 00fc 00000000 		.word	dis_serial_number_len
+ 378 0100 00000000 		.word	dis_serial_number
+ 379 0104 00000000 		.word	dis_hardware_rev_len
+ 380 0108 00000000 		.word	dis_hardware_rev
+ 381 010c 00000000 		.word	dis_firmware_rev_len
+ 382 0110 00000000 		.word	dis_firmware_rev
+ 383 0114 00000000 		.word	dis_software_rev_len
+ 384 0118 00000000 		.word	dis_software_rev
+ 385 011c 00000000 		.word	dis_system_id
+ 386 0120 00000000 		.word	dis_ieee_data_list_len
+ 387 0124 00000000 		.word	dis_ieee_data_list
+ 388 0128 00000000 		.word	dis_pnp_id
+ 390              		.section	.text.dis_add_service,"ax",%progbits
+ 391              		.align	1
+ 392              		.global	dis_add_service
+ 393              		.syntax unified
+ 394              		.thumb
+ 395              		.thumb_func
+ 397              	dis_add_service:
+ 398              		@ args = 0, pretend = 0, frame = 8
+ 399              		@ frame_needed = 0, uses_anonymous_args = 0
+ 400 0000 10B5     		push	{r4, lr}
+ 401 0002 84B0     		sub	sp, sp, #16
+ 402 0004 0446     		mov	r4, r0
+ 403 0006 104B     		ldr	r3, .L37
+ 404 0008 1A1D     		adds	r2, r3, #4
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 8
+
+
+ 405 000a 92E80300 		ldm	r2, {r0, r1}
+ 406 000e 8DE80300 		stm	sp, {r0, r1}
+ 407 0012 1B68     		ldr	r3, [r3]
+ 408 0014 4FF40572 		mov	r2, #532
+ 409 0018 0C49     		ldr	r1, .L37+4
+ 410 001a 0DF10F00 		add	r0, sp, #15
+ 411 001e FFF7FEFF 		bl	server_add_service
+ 412 0022 28B1     		cbz	r0, .L36
+ 413              	.L34:
+ 414 0024 0A4B     		ldr	r3, .L37+8
+ 415 0026 1C60     		str	r4, [r3]
+ 416 0028 9DF80F00 		ldrb	r0, [sp, #15]	@ zero_extendqisi2
+ 417 002c 04B0     		add	sp, sp, #16
+ 418              		@ sp needed
+ 419 002e 10BD     		pop	{r4, pc}
+ 420              	.L36:
+ 421 0030 9DF80F30 		ldrb	r3, [sp, #15]	@ zero_extendqisi2
+ 422 0034 0122     		movs	r2, #1
+ 423 0036 0749     		ldr	r1, .L37+12
+ 424 0038 0748     		ldr	r0, .L37+16
+ 425 003a FFF7FEFF 		bl	log_buffer
+ 426 003e FF23     		movs	r3, #255
+ 427 0040 8DF80F30 		strb	r3, [sp, #15]
+ 428 0044 EEE7     		b	.L34
+ 429              	.L38:
+ 430 0046 00BF     		.align	2
+ 431              	.L37:
+ 432 0048 00000000 		.word	dis_cbs
+ 433 004c 00000000 		.word	dis_attr_tbl
+ 434 0050 00000000 		.word	pfn_dis_cb
+ 435 0054 00000000 		.word	format.0
+ 436 0058 00331021 		.word	554709760
+ 438              		.section	.TRACE,"a"
+ 439              		.align	2
+ 442              	format.0:
+ 443 0000 21212164 		.ascii	"!!!dis_add_service: service_id %d\000"
+ 443      69735F61 
+ 443      64645F73 
+ 443      65727669 
+ 443      63653A20 
+ 444              		.global	dis_cbs
+ 445              		.section	.rodata.dis_cbs,"a"
+ 446              		.align	2
+ 449              	dis_cbs:
+ 450 0000 00000000 		.word	dis_attr_read_cb
+ 451 0004 00000000 		.word	0
+ 452 0008 00000000 		.word	0
+ 453              		.section	.TRACE
+ 454 0022 0000     		.align	2
+ 457              	format.1:
+ 458 0024 212A2A64 		.ascii	"!**dis_attr_read_cb: attrib_index %d, *length_ptr %"
+ 458      69735F61 
+ 458      7474725F 
+ 458      72656164 
+ 458      5F63623A 
+ 459 0057 6400     		.ascii	"d\000"
+ 460 0059 000000   		.align	2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 9
+
+
+ 463              	format.2:
+ 464 005c 21212164 		.ascii	"!!!dis_attr_read_cb: attrib_index %d\000"
+ 464      69735F61 
+ 464      7474725F 
+ 464      72656164 
+ 464      5F63623A 
+ 465 0081 000000   		.align	2
+ 468              	format.3:
+ 469 0084 21212164 		.ascii	"!!!dis_set_parameter: parameter set failed\000"
+ 469      69735F73 
+ 469      65745F70 
+ 469      6172616D 
+ 469      65746572 
+ 470              		.global	dis_attr_tbl_size
+ 471              		.section	.rodata.dis_attr_tbl_size,"a"
+ 472              		.align	1
+ 475              	dis_attr_tbl_size:
+ 476 0000 1402     		.short	532
+ 477              		.section	.rodata.dis_attr_tbl,"a"
+ 478              		.align	2
+ 481              	dis_attr_tbl:
+ 482 0000 0208     		.short	2050
+ 483 0002 00280A18 		.ascii	"\000(\012\030\000"
+ 483      00
+ 484 0007 00000000 		.space	11
+ 484      00000000 
+ 484      000000
+ 485 0012 0200     		.short	2
+ 486 0014 00000000 		.word	0
+ 487 0018 01000000 		.word	1
+ 488 001c 0200     		.short	2
+ 489 001e 03280200 		.ascii	"\003(\002\000"
+ 490 0022 00000000 		.space	12
+ 490      00000000 
+ 490      00000000 
+ 491 002e 0100     		.short	1
+ 492 0030 00000000 		.word	0
+ 493 0034 01000000 		.word	1
+ 494 0038 0400     		.short	4
+ 495 003a 292A00   		.ascii	")*\000"
+ 496 003d 00000000 		.space	13
+ 496      00000000 
+ 496      00000000 
+ 496      00
+ 497 004a 0000     		.short	0
+ 498 004c 00000000 		.word	0
+ 499 0050 01000000 		.word	1
+ 500 0054 0200     		.short	2
+ 501 0056 03280200 		.ascii	"\003(\002\000"
+ 502 005a 00000000 		.space	12
+ 502      00000000 
+ 502      00000000 
+ 503 0066 0100     		.short	1
+ 504 0068 00000000 		.word	0
+ 505 006c 01000000 		.word	1
+ 506 0070 0400     		.short	4
+ 507 0072 242A00   		.ascii	"$*\000"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 10
+
+
+ 508 0075 00000000 		.space	13
+ 508      00000000 
+ 508      00000000 
+ 508      00
+ 509 0082 0000     		.short	0
+ 510 0084 00000000 		.word	0
+ 511 0088 01000000 		.word	1
+ 512 008c 0200     		.short	2
+ 513 008e 03280200 		.ascii	"\003(\002\000"
+ 514 0092 00000000 		.space	12
+ 514      00000000 
+ 514      00000000 
+ 515 009e 0100     		.short	1
+ 516 00a0 00000000 		.word	0
+ 517 00a4 01000000 		.word	1
+ 518 00a8 0400     		.short	4
+ 519 00aa 252A00   		.ascii	"%*\000"
+ 520 00ad 00000000 		.space	13
+ 520      00000000 
+ 520      00000000 
+ 520      00
+ 521 00ba 0000     		.short	0
+ 522 00bc 00000000 		.word	0
+ 523 00c0 01000000 		.word	1
+ 524 00c4 0200     		.short	2
+ 525 00c6 03280200 		.ascii	"\003(\002\000"
+ 526 00ca 00000000 		.space	12
+ 526      00000000 
+ 526      00000000 
+ 527 00d6 0100     		.short	1
+ 528 00d8 00000000 		.word	0
+ 529 00dc 01000000 		.word	1
+ 530 00e0 0400     		.short	4
+ 531 00e2 272A00   		.ascii	"'*\000"
+ 532 00e5 00000000 		.space	13
+ 532      00000000 
+ 532      00000000 
+ 532      00
+ 533 00f2 0000     		.short	0
+ 534 00f4 00000000 		.word	0
+ 535 00f8 01000000 		.word	1
+ 536 00fc 0200     		.short	2
+ 537 00fe 03280200 		.ascii	"\003(\002\000"
+ 538 0102 00000000 		.space	12
+ 538      00000000 
+ 538      00000000 
+ 539 010e 0100     		.short	1
+ 540 0110 00000000 		.word	0
+ 541 0114 01000000 		.word	1
+ 542 0118 0400     		.short	4
+ 543 011a 262A00   		.ascii	"&*\000"
+ 544 011d 00000000 		.space	13
+ 544      00000000 
+ 544      00000000 
+ 544      00
+ 545 012a 0000     		.short	0
+ 546 012c 00000000 		.word	0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 11
+
+
+ 547 0130 01000000 		.word	1
+ 548 0134 0200     		.short	2
+ 549 0136 03280200 		.ascii	"\003(\002\000"
+ 550 013a 00000000 		.space	12
+ 550      00000000 
+ 550      00000000 
+ 551 0146 0100     		.short	1
+ 552 0148 00000000 		.word	0
+ 553 014c 01000000 		.word	1
+ 554 0150 0400     		.short	4
+ 555 0152 282A00   		.ascii	"(*\000"
+ 556 0155 00000000 		.space	13
+ 556      00000000 
+ 556      00000000 
+ 556      00
+ 557 0162 0000     		.short	0
+ 558 0164 00000000 		.word	0
+ 559 0168 01000000 		.word	1
+ 560 016c 0200     		.short	2
+ 561 016e 03280200 		.ascii	"\003(\002\000"
+ 562 0172 00000000 		.space	12
+ 562      00000000 
+ 562      00000000 
+ 563 017e 0100     		.short	1
+ 564 0180 00000000 		.word	0
+ 565 0184 01000000 		.word	1
+ 566 0188 0400     		.short	4
+ 567 018a 232A00   		.ascii	"#*\000"
+ 568 018d 00000000 		.space	13
+ 568      00000000 
+ 568      00000000 
+ 568      00
+ 569 019a 0000     		.short	0
+ 570 019c 00000000 		.word	0
+ 571 01a0 01000000 		.word	1
+ 572 01a4 0200     		.short	2
+ 573 01a6 03280200 		.ascii	"\003(\002\000"
+ 574 01aa 00000000 		.space	12
+ 574      00000000 
+ 574      00000000 
+ 575 01b6 0100     		.short	1
+ 576 01b8 00000000 		.word	0
+ 577 01bc 01000000 		.word	1
+ 578 01c0 0400     		.short	4
+ 579 01c2 2A2A00   		.ascii	"**\000"
+ 580 01c5 00000000 		.space	13
+ 580      00000000 
+ 580      00000000 
+ 580      00
+ 581 01d2 0000     		.short	0
+ 582 01d4 00000000 		.word	0
+ 583 01d8 01000000 		.word	1
+ 584 01dc 0200     		.short	2
+ 585 01de 03280200 		.ascii	"\003(\002\000"
+ 586 01e2 00000000 		.space	12
+ 586      00000000 
+ 586      00000000 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 12
+
+
+ 587 01ee 0100     		.short	1
+ 588 01f0 00000000 		.word	0
+ 589 01f4 01000000 		.word	1
+ 590 01f8 0400     		.short	4
+ 591 01fa 502A00   		.ascii	"P*\000"
+ 592 01fd 00000000 		.space	13
+ 592      00000000 
+ 592      00000000 
+ 592      00
+ 593 020a 0000     		.short	0
+ 594 020c 00000000 		.word	0
+ 595 0210 01000000 		.word	1
+ 596              		.global	dis_ieee_data_list_len
+ 597              		.section	.data.dis_ieee_data_list_len,"aw"
+ 600              	dis_ieee_data_list_len:
+ 601 0000 0E       		.byte	14
+ 602              		.section	.data.dis_ieee_data_list,"aw"
+ 603              		.align	2
+ 606              	dis_ieee_data_list:
+ 607 0000 FE006578 		.ascii	"\376\000experimental\000"
+ 607      70657269 
+ 607      6D656E74 
+ 607      616C00
+ 608 000f 00000000 		.space	15
+ 608      00000000 
+ 608      00000000 
+ 608      000000
+ 609              		.section	.bss.dis_software_rev_len,"aw",%nobits
+ 612              	dis_software_rev_len:
+ 613 0000 00       		.space	1
+ 614              		.section	.bss.dis_software_rev,"aw",%nobits
+ 615              		.align	2
+ 618              	dis_software_rev:
+ 619 0000 00000000 		.space	20
+ 619      00000000 
+ 619      00000000 
+ 619      00000000 
+ 619      00000000 
+ 620              		.section	.bss.dis_firmware_rev_len,"aw",%nobits
+ 623              	dis_firmware_rev_len:
+ 624 0000 00       		.space	1
+ 625              		.section	.bss.dis_firmware_rev,"aw",%nobits
+ 626              		.align	2
+ 629              	dis_firmware_rev:
+ 630 0000 00000000 		.space	20
+ 630      00000000 
+ 630      00000000 
+ 630      00000000 
+ 630      00000000 
+ 631              		.section	.bss.dis_hardware_rev_len,"aw",%nobits
+ 634              	dis_hardware_rev_len:
+ 635 0000 00       		.space	1
+ 636              		.section	.bss.dis_hardware_rev,"aw",%nobits
+ 637              		.align	2
+ 640              	dis_hardware_rev:
+ 641 0000 00000000 		.space	20
+ 641      00000000 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 13
+
+
+ 641      00000000 
+ 641      00000000 
+ 641      00000000 
+ 642              		.section	.bss.dis_serial_number_len,"aw",%nobits
+ 645              	dis_serial_number_len:
+ 646 0000 00       		.space	1
+ 647              		.section	.bss.dis_serial_number,"aw",%nobits
+ 648              		.align	2
+ 651              	dis_serial_number:
+ 652 0000 00000000 		.space	20
+ 652      00000000 
+ 652      00000000 
+ 652      00000000 
+ 652      00000000 
+ 653              		.section	.bss.dis_model_number_len,"aw",%nobits
+ 656              	dis_model_number_len:
+ 657 0000 00       		.space	1
+ 658              		.section	.bss.dis_model_number,"aw",%nobits
+ 659              		.align	2
+ 662              	dis_model_number:
+ 663 0000 00000000 		.space	20
+ 663      00000000 
+ 663      00000000 
+ 663      00000000 
+ 663      00000000 
+ 664              		.section	.bss.dis_manufacturer_name_len,"aw",%nobits
+ 667              	dis_manufacturer_name_len:
+ 668 0000 00       		.space	1
+ 669              		.section	.bss.dis_manufacturer_name,"aw",%nobits
+ 670              		.align	2
+ 673              	dis_manufacturer_name:
+ 674 0000 00000000 		.space	20
+ 674      00000000 
+ 674      00000000 
+ 674      00000000 
+ 674      00000000 
+ 675              		.section	.data.dis_pnp_id,"aw"
+ 676              		.align	2
+ 679              	dis_pnp_id:
+ 680 0000 015D0000 		.ascii	"\001]\000\000\000\000\001"
+ 680      000001
+ 681              		.section	.data.dis_system_id,"aw"
+ 682              		.align	2
+ 685              	dis_system_id:
+ 686 0000 00010200 		.ascii	"\000\001\002\000\000\003\004\005"
+ 686      00030405 
+ 687              		.section	.bss.pfn_dis_cb,"aw",%nobits
+ 688              		.align	2
+ 691              	pfn_dis_cb:
+ 692 0000 00000000 		.space	4
+ 693              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 14
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 dis.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:18     .text.dis_attr_read_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:24     .text.dis_attr_read_cb:00000000 dis_attr_read_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:43     .text.dis_attr_read_cb:00000024 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:216    .text.dis_attr_read_cb:00000168 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:463    .TRACE:0000005c format.2
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:457    .TRACE:00000024 format.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:691    .bss.pfn_dis_cb:00000000 pfn_dis_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:685    .data.dis_system_id:00000000 dis_system_id
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:673    .bss.dis_manufacturer_name:00000000 dis_manufacturer_name
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:667    .bss.dis_manufacturer_name_len:00000000 dis_manufacturer_name_len
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:651    .bss.dis_serial_number:00000000 dis_serial_number
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:645    .bss.dis_serial_number_len:00000000 dis_serial_number_len
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:629    .bss.dis_firmware_rev:00000000 dis_firmware_rev
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:623    .bss.dis_firmware_rev_len:00000000 dis_firmware_rev_len
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:640    .bss.dis_hardware_rev:00000000 dis_hardware_rev
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:634    .bss.dis_hardware_rev_len:00000000 dis_hardware_rev_len
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:618    .bss.dis_software_rev:00000000 dis_software_rev
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:612    .bss.dis_software_rev_len:00000000 dis_software_rev_len
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:606    .data.dis_ieee_data_list:00000000 dis_ieee_data_list
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:600    .data.dis_ieee_data_list_len:00000000 dis_ieee_data_list_len
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:679    .data.dis_pnp_id:00000000 dis_pnp_id
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:662    .bss.dis_model_number:00000000 dis_model_number
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:656    .bss.dis_model_number_len:00000000 dis_model_number_len
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:239    .text.dis_set_parameter:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:245    .text.dis_set_parameter:00000000 dis_set_parameter
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:255    .text.dis_set_parameter:0000000e $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:371    .text.dis_set_parameter:000000e4 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:468    .TRACE:00000084 format.3
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:391    .text.dis_add_service:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:397    .text.dis_add_service:00000000 dis_add_service
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:432    .text.dis_add_service:00000048 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:449    .rodata.dis_cbs:00000000 dis_cbs
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:481    .rodata.dis_attr_tbl:00000000 dis_attr_tbl
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:442    .TRACE:00000000 format.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:439    .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:446    .rodata.dis_cbs:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:475    .rodata.dis_attr_tbl_size:00000000 dis_attr_tbl_size
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:472    .rodata.dis_attr_tbl_size:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:478    .rodata.dis_attr_tbl:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:603    .data.dis_ieee_data_list:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:613    .bss.dis_software_rev_len:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:615    .bss.dis_software_rev:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:624    .bss.dis_firmware_rev_len:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:626    .bss.dis_firmware_rev:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:635    .bss.dis_hardware_rev_len:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:637    .bss.dis_hardware_rev:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:646    .bss.dis_serial_number_len:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:648    .bss.dis_serial_number:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:657    .bss.dis_model_number_len:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:659    .bss.dis_model_number:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:668    .bss.dis_manufacturer_name_len:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:670    .bss.dis_manufacturer_name:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:676    .data.dis_pnp_id:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:682    .data.dis_system_id:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:688    .bss.pfn_dis_cb:00000000 $d
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s 			page 15
+
+
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:60     .text.dis_attr_read_cb:00000035 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:60     .text.dis_attr_read_cb:00000036 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:264    .text.dis_set_parameter:00000017 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccVcXB7F.s:264    .text.dis_set_parameter:00000018 $t
+
+UNDEFINED SYMBOLS
+log_buffer
+memcpy
+server_add_service

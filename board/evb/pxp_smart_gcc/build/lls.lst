@@ -1,0 +1,354 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"lls.c"
+  16              		.text
+  17              		.section	.text.lls_attr_read_cb,"ax",%progbits
+  18              		.align	1
+  19              		.global	lls_attr_read_cb
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	lls_attr_read_cb:
+  25              		@ args = 8, pretend = 0, frame = 8
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27 0000 70B5     		push	{r4, r5, r6, lr}
+  28 0002 84B0     		sub	sp, sp, #16
+  29 0004 1346     		mov	r3, r2
+  30 0006 089C     		ldr	r4, [sp, #32]
+  31 0008 0022     		movs	r2, #0
+  32 000a 2280     		strh	r2, [r4]	@ movhi
+  33 000c 022B     		cmp	r3, #2
+  34 000e 1BD1     		bne	.L5
+  35 0010 8446     		mov	ip, r0
+  36 0012 0846     		mov	r0, r1
+  37 0014 8DF80CC0 		strb	ip, [sp, #12]
+  38 0018 0225     		movs	r5, #2
+  39 001a 8DF80D50 		strb	r5, [sp, #13]
+  40 001e 0126     		movs	r6, #1
+  41 0020 8DF80E60 		strb	r6, [sp, #14]
+  42 0024 0C4B     		ldr	r3, .L6
+  43 0026 1B68     		ldr	r3, [r3]
+  44 0028 03A9     		add	r1, sp, #12
+  45 002a 9847     		blx	r3
+  46 002c 099B     		ldr	r3, [sp, #36]
+  47 002e 0B4A     		ldr	r2, .L6+4
+  48 0030 1A60     		str	r2, [r3]
+  49 0032 2680     		strh	r6, [r4]	@ movhi
+  50 0034 0096     		str	r6, [sp]
+  51 0036 2B46     		mov	r3, r5
+  52 0038 2A46     		mov	r2, r5
+  53 003a 0949     		ldr	r1, .L6+8
+  54 003c 0948     		ldr	r0, .L6+12
+  55 003e FFF7FEFF 		bl	log_buffer
+  56 0042 0020     		movs	r0, #0
+  57              	.L3:
+  58 0044 04B0     		add	sp, sp, #16
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s 			page 2
+
+
+  59              		@ sp needed
+  60 0046 70BD     		pop	{r4, r5, r6, pc}
+  61              	.L5:
+  62 0048 0122     		movs	r2, #1
+  63 004a 0749     		ldr	r1, .L6+16
+  64 004c 0748     		ldr	r0, .L6+20
+  65 004e FFF7FEFF 		bl	log_buffer
+  66 0052 40F20A40 		movw	r0, #1034
+  67 0056 F5E7     		b	.L3
+  68              	.L7:
+  69              		.align	2
+  70              	.L6:
+  71 0058 00000000 		.word	pfn_lls_cb
+  72 005c 00000000 		.word	lls_alert_level
+  73 0060 54000000 		.word	format.2
+  74 0064 02331021 		.word	554709762
+  75 0068 84000000 		.word	format.3
+  76 006c 00331021 		.word	554709760
+  78              		.section	.text.lls_attr_write_cb,"ax",%progbits
+  79              		.align	1
+  80              		.global	lls_attr_write_cb
+  81              		.syntax unified
+  82              		.thumb
+  83              		.thumb_func
+  85              	lls_attr_write_cb:
+  86              		@ args = 12, pretend = 0, frame = 8
+  87              		@ frame_needed = 0, uses_anonymous_args = 0
+  88 0000 10B5     		push	{r4, lr}
+  89 0002 84B0     		sub	sp, sp, #16
+  90 0004 0346     		mov	r3, r0
+  91 0006 0846     		mov	r0, r1
+  92 0008 BDF81840 		ldrh	r4, [sp, #24]
+  93 000c 0799     		ldr	r1, [sp, #28]
+  94 000e 29B1     		cbz	r1, .L17
+  95 0010 022A     		cmp	r2, #2
+  96 0012 0DD0     		beq	.L18
+  97 0014 40F20A40 		movw	r0, #1034
+  98              	.L15:
+  99 0018 04B0     		add	sp, sp, #16
+ 100              		@ sp needed
+ 101 001a 10BD     		pop	{r4, pc}
+ 102              	.L17:
+ 103 001c 0094     		str	r4, [sp]
+ 104 001e 0023     		movs	r3, #0
+ 105 0020 0222     		movs	r2, #2
+ 106 0022 0E49     		ldr	r1, .L20
+ 107 0024 0E48     		ldr	r0, .L20+4
+ 108 0026 FFF7FEFF 		bl	log_buffer
+ 109 002a 40F20440 		movw	r0, #1028
+ 110 002e F3E7     		b	.L15
+ 111              	.L18:
+ 112 0030 012C     		cmp	r4, #1
+ 113 0032 02D0     		beq	.L19
+ 114 0034 40F20D40 		movw	r0, #1037
+ 115 0038 EEE7     		b	.L15
+ 116              	.L19:
+ 117 003a 8DF80C30 		strb	r3, [sp, #12]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s 			page 3
+
+
+ 118 003e 0323     		movs	r3, #3
+ 119 0040 8DF80D30 		strb	r3, [sp, #13]
+ 120 0044 0B78     		ldrb	r3, [r1]	@ zero_extendqisi2
+ 121 0046 8DF80E30 		strb	r3, [sp, #14]
+ 122 004a 064B     		ldr	r3, .L20+8
+ 123 004c 1B68     		ldr	r3, [r3]
+ 124 004e 1BB1     		cbz	r3, .L14
+ 125 0050 03A9     		add	r1, sp, #12
+ 126 0052 9847     		blx	r3
+ 127 0054 0020     		movs	r0, #0
+ 128 0056 DFE7     		b	.L15
+ 129              	.L14:
+ 130 0058 0020     		movs	r0, #0
+ 131 005a DDE7     		b	.L15
+ 132              	.L21:
+ 133              		.align	2
+ 134              	.L20:
+ 135 005c 24000000 		.word	format.1
+ 136 0060 00331021 		.word	554709760
+ 137 0064 00000000 		.word	pfn_lls_cb
+ 139              		.section	.text.lls_set_parameter,"ax",%progbits
+ 140              		.align	1
+ 141              		.global	lls_set_parameter
+ 142              		.syntax unified
+ 143              		.thumb
+ 144              		.thumb_func
+ 146              	lls_set_parameter:
+ 147              		@ args = 0, pretend = 0, frame = 0
+ 148              		@ frame_needed = 0, uses_anonymous_args = 0
+ 149 0000 08B5     		push	{r3, lr}
+ 150 0002 20B9     		cbnz	r0, .L26
+ 151 0004 1278     		ldrb	r2, [r2]	@ zero_extendqisi2
+ 152 0006 054B     		ldr	r3, .L27
+ 153 0008 1A70     		strb	r2, [r3]
+ 154 000a 0120     		movs	r0, #1
+ 155              	.L24:
+ 156 000c 08BD     		pop	{r3, pc}
+ 157              	.L26:
+ 158 000e 0022     		movs	r2, #0
+ 159 0010 0349     		ldr	r1, .L27+4
+ 160 0012 0448     		ldr	r0, .L27+8
+ 161 0014 FFF7FEFF 		bl	log_buffer
+ 162 0018 0020     		movs	r0, #0
+ 163 001a F7E7     		b	.L24
+ 164              	.L28:
+ 165              		.align	2
+ 166              	.L27:
+ 167 001c 00000000 		.word	lls_alert_level
+ 168 0020 B0000000 		.word	format.4
+ 169 0024 00331021 		.word	554709760
+ 171              		.section	.text.lls_add_service,"ax",%progbits
+ 172              		.align	1
+ 173              		.global	lls_add_service
+ 174              		.syntax unified
+ 175              		.thumb
+ 176              		.thumb_func
+ 178              	lls_add_service:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s 			page 4
+
+
+ 179              		@ args = 0, pretend = 0, frame = 8
+ 180              		@ frame_needed = 0, uses_anonymous_args = 0
+ 181 0000 10B5     		push	{r4, lr}
+ 182 0002 84B0     		sub	sp, sp, #16
+ 183 0004 0446     		mov	r4, r0
+ 184 0006 0F4B     		ldr	r3, .L33
+ 185 0008 1A1D     		adds	r2, r3, #4
+ 186 000a 92E80300 		ldm	r2, {r0, r1}
+ 187 000e 8DE80300 		stm	sp, {r0, r1}
+ 188 0012 1B68     		ldr	r3, [r3]
+ 189 0014 5422     		movs	r2, #84
+ 190 0016 0C49     		ldr	r1, .L33+4
+ 191 0018 0DF10F00 		add	r0, sp, #15
+ 192 001c FFF7FEFF 		bl	server_add_service
+ 193 0020 28B1     		cbz	r0, .L32
+ 194              	.L30:
+ 195 0022 0A4B     		ldr	r3, .L33+8
+ 196 0024 1C60     		str	r4, [r3]
+ 197 0026 9DF80F00 		ldrb	r0, [sp, #15]	@ zero_extendqisi2
+ 198 002a 04B0     		add	sp, sp, #16
+ 199              		@ sp needed
+ 200 002c 10BD     		pop	{r4, pc}
+ 201              	.L32:
+ 202 002e 9DF80F30 		ldrb	r3, [sp, #15]	@ zero_extendqisi2
+ 203 0032 0122     		movs	r2, #1
+ 204 0034 0649     		ldr	r1, .L33+12
+ 205 0036 0748     		ldr	r0, .L33+16
+ 206 0038 FFF7FEFF 		bl	log_buffer
+ 207 003c FF23     		movs	r3, #255
+ 208 003e 8DF80F30 		strb	r3, [sp, #15]
+ 209 0042 EEE7     		b	.L30
+ 210              	.L34:
+ 211              		.align	2
+ 212              	.L33:
+ 213 0044 00000000 		.word	lls_cbs
+ 214 0048 00000000 		.word	lls_attr_tbl
+ 215 004c 00000000 		.word	pfn_lls_cb
+ 216 0050 00000000 		.word	format.0
+ 217 0054 00331021 		.word	554709760
+ 219              		.section	.TRACE,"a"
+ 220              		.align	2
+ 223              	format.0:
+ 224 0000 2121216C 		.ascii	"!!!lls_add_service: service_id %d\000"
+ 224      6C735F61 
+ 224      64645F73 
+ 224      65727669 
+ 224      63653A20 
+ 225              		.global	lls_cbs
+ 226              		.section	.rodata.lls_cbs,"a"
+ 227              		.align	2
+ 230              	lls_cbs:
+ 231 0000 00000000 		.word	lls_attr_read_cb
+ 232 0004 00000000 		.word	lls_attr_write_cb
+ 233 0008 00000000 		.word	0
+ 234              		.section	.TRACE
+ 235 0022 0000     		.align	2
+ 238              	format.1:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s 			page 5
+
+
+ 239 0024 2121216C 		.ascii	"!!!lls_attr_write_cb: p_value %p, length 0x%x\000"
+ 239      6C735F61 
+ 239      7474725F 
+ 239      77726974 
+ 239      655F6362 
+ 240 0052 0000     		.align	2
+ 243              	format.2:
+ 244 0054 212A2A6C 		.ascii	"!**lls_attr_read_cb: attrib_index %d, length %d\000"
+ 244      6C735F61 
+ 244      7474725F 
+ 244      72656164 
+ 244      5F63623A 
+ 245              		.align	2
+ 248              	format.3:
+ 249 0084 2121216C 		.ascii	"!!!lls_attr_read_cb default:attrib_index %d\000"
+ 249      6C735F61 
+ 249      7474725F 
+ 249      72656164 
+ 249      5F636220 
+ 250              		.align	2
+ 253              	format.4:
+ 254 00b0 2121216C 		.ascii	"!!!lls_set_parameter: lls alert level parameter set"
+ 254      6C735F73 
+ 254      65745F70 
+ 254      6172616D 
+ 254      65746572 
+ 255 00e3 20666169 		.ascii	" failed\000"
+ 255      6C656400 
+ 256              		.global	lls_attr_tbl_size
+ 257              		.section	.rodata.lls_attr_tbl_size,"a"
+ 258              		.align	2
+ 261              	lls_attr_tbl_size:
+ 262 0000 54000000 		.word	84
+ 263              		.global	lls_attr_tbl
+ 264              		.section	.rodata.lls_attr_tbl,"a"
+ 265              		.align	2
+ 268              	lls_attr_tbl:
+ 269 0000 0208     		.short	2050
+ 270 0002 00280318 		.ascii	"\000(\003\030\000"
+ 270      00
+ 271 0007 00000000 		.space	11
+ 271      00000000 
+ 271      000000
+ 272 0012 0200     		.short	2
+ 273 0014 00000000 		.word	0
+ 274 0018 01000000 		.word	1
+ 275 001c 0200     		.short	2
+ 276 001e 03280A00 		.ascii	"\003(\012\000"
+ 277 0022 00000000 		.space	12
+ 277      00000000 
+ 277      00000000 
+ 278 002e 0100     		.short	1
+ 279 0030 00000000 		.word	0
+ 280 0034 01000000 		.word	1
+ 281 0038 0400     		.short	4
+ 282 003a 062A00   		.ascii	"\006*\000"
+ 283 003d 00000000 		.space	13
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s 			page 6
+
+
+ 283      00000000 
+ 283      00000000 
+ 283      00
+ 284 004a 0000     		.short	0
+ 285 004c 00000000 		.word	0
+ 286 0050 11000000 		.word	17
+ 287              		.section	.bss.lls_alert_level,"aw",%nobits
+ 290              	lls_alert_level:
+ 291 0000 00       		.space	1
+ 292              		.section	.bss.pfn_lls_cb,"aw",%nobits
+ 293              		.align	2
+ 296              	pfn_lls_cb:
+ 297 0000 00000000 		.space	4
+ 298              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s 			page 7
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 lls.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:18     .text.lls_attr_read_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:24     .text.lls_attr_read_cb:00000000 lls_attr_read_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:71     .text.lls_attr_read_cb:00000058 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:296    .bss.pfn_lls_cb:00000000 pfn_lls_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:290    .bss.lls_alert_level:00000000 lls_alert_level
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:243    .TRACE:00000054 format.2
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:248    .TRACE:00000084 format.3
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:79     .text.lls_attr_write_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:85     .text.lls_attr_write_cb:00000000 lls_attr_write_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:135    .text.lls_attr_write_cb:0000005c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:238    .TRACE:00000024 format.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:140    .text.lls_set_parameter:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:146    .text.lls_set_parameter:00000000 lls_set_parameter
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:167    .text.lls_set_parameter:0000001c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:253    .TRACE:000000b0 format.4
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:172    .text.lls_add_service:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:178    .text.lls_add_service:00000000 lls_add_service
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:213    .text.lls_add_service:00000044 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:230    .rodata.lls_cbs:00000000 lls_cbs
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:268    .rodata.lls_attr_tbl:00000000 lls_attr_tbl
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:223    .TRACE:00000000 format.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:220    .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:227    .rodata.lls_cbs:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:261    .rodata.lls_attr_tbl_size:00000000 lls_attr_tbl_size
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:258    .rodata.lls_attr_tbl_size:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:265    .rodata.lls_attr_tbl:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:291    .bss.lls_alert_level:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccaP5Efd.s:293    .bss.pfn_lls_cb:00000000 $d
+
+UNDEFINED SYMBOLS
+log_buffer
+server_add_service

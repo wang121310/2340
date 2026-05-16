@@ -1,0 +1,22 @@
+--cpu=Cortex-M4.fp.sp
+"..\..\..\bin\ROM.lib"
+"..\..\..\bin\gap_utils.lib"
+"..\..\..\bin\auto_k_rf.a"
+".\objects\startup_rtl8762c.o"
+".\objects\system_rtl8762c.o"
+".\objects\rtl876x_rcc.o"
+".\objects\rtl876x_uart.o"
+".\objects\rtl876x_gpio.o"
+".\objects\rtl876x_tim.o"
+".\objects\ttc_app_task.o"
+".\objects\ttc_cmd.o"
+".\objects\ttc_ptm.o"
+".\objects\ttc_xtal.o"
+".\objects\ttc_io.o"
+".\objects\ttc_conn.o"
+".\objects\ttc_main.o"
+".\objects\overlay_mgr.o"
+--diag_suppress 6312,6314 --strict --scatter ".\app.sct"
+--datacompressor off --diag_suppress=L6242E --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\listings\app.map" -o .\objects\app.axf

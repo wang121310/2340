@@ -1,0 +1,44 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccdzDeCI.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"app_timer.c"
+  16              		.text
+  17              		.section	.text.sw_timer_init,"ax",%progbits
+  18              		.align	1
+  19              		.global	sw_timer_init
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	sw_timer_init:
+  25              		@ args = 0, pretend = 0, frame = 0
+  26              		@ frame_needed = 1, uses_anonymous_args = 0
+  27 0000 80B5     		push	{r7, lr}
+  28 0002 00AF     		add	r7, sp, #0
+  29 0004 FFF7FEFF 		bl	timer_keyscan_init
+  30 0008 00BF     		nop
+  31 000a 80BD     		pop	{r7, pc}
+  33              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccdzDeCI.s 			page 2
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 app_timer.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccdzDeCI.s:18     .text.sw_timer_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccdzDeCI.s:24     .text.sw_timer_init:00000000 sw_timer_init
+
+UNDEFINED SYMBOLS
+timer_keyscan_init

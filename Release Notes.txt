@@ -1,0 +1,155 @@
+﻿v1.3.0 Date: 20251201
+1. Platform:
+   - NEW: Support GCC compile
+   - NEW: Support upgrade multiple temp images at once
+   - NEW: Support user data2 ota
+   - NEW: Add os_mem_max_free_block_peek API
+   - NEW: Add trace debug task hang in WDG ISR
+   - NEW: Support modify otp item timer_task_stack_size
+   - NEW: Support modify otp item to modify BT FTL storage space
+   - CHG: Fix AON WDG timeout bug in dfu checksum
+
+2. IO Driver:
+   - NEW: Add adc key sample
+   - NEW: Add comparator_DLPS sample
+   - NEW: Add I2S Slave receive sample
+   - NEW: Add API of TIM_CmdSafe
+   - NEW: Add SPI loopback sample
+   - NEW: Add I2C sensor sample
+   - CHG: Delete UART modem interrupt status
+
+3. Upperstack:
+   - NEW: Add support for some GATT Profiles/Services
+   - NEW: Add bluetooth LE gcc sample projects
+   - NEW: Add interfaces to access GAP and GATT services
+   - NEW: Add some API(le_gen_bond_dev, le_save_key, le_get_key, le_privacy_check_resolvable_private_address)
+   - CHG: Optimize processing of Identity Address
+   - CHG: Optimize processing of Encryption
+   - CHG: Modify le_bond_handle_auth_key_req_ind
+   - CHG: Modify some API notes
+
+4. Documents
+   - CHG: Fix some documents errors and optimizations
+
+V1.2.0 Date: 20201225
+1. Platform:
+   - NEW: add get_cpu_clock and get_ic_euid
+   - NEW: add log_buffer_retarget with including bee2_sdk.lib and rtl876x_platform_lib.h
+   - NEW: add APIs which update config settings with including bee2_sdk.lib and rtl876x_platform_lib.h
+   - NEW: add FreeRTOS interface with including FreeRTOS_API.h
+   - NEW: restore debug monitor when exit dlps
+   - NEW: add disable ftl feature while demo in silent_ota project
+   - NEW: add debug monitor align usage
+   - NEW: enable write MAC and frequency offset to eFuse
+   - NEW: add Flash OTP and UUID functions (XMC, GD, ZBit)
+   - CHG: modify system_trace.lib to trace timer queue trace and support trace updated timer max number by user
+   - CHG: refine HCI mode check for loading RF Test Image in MP Mode
+   - CHG: update Keil algorithm to support all Flashed supported before December 10, 2020
+   - CHG: refine internal used Flash config compare function
+   - BUG: fix 128M Flash unlock by address issue
+
+2. IO Driver:
+   - NEW: add ADC_PowerCmd；
+   - NEW: add ADC_GetPowerOnStatus；
+   - CHG: modify 2 pinmux define
+          #define PA_TX                  117
+          #define PA_RX                  118
+   - CHG: Update pin defines
+          add P5_0 define
+          modify ADC_0 to ADC_7 defines
+   - CHG: fix a error in I2S parameter configuration
+
+3. Upper Stack:
+   - CHG: ROM.lib,gap_utils.lib and gap_bt5.lib：
+          Handle corner case for initiator role if disconnect response of master is received in the process of initiating.
+
+4. APP
+   1)ble_observer
+   - CHG: Handle wrong corner case for scanner
+   2) Slient OTA
+   - NEW: support 128Mbit ota
+   - NEW: support switch to high performance when ota user data
+   - NEW: add ota char to refine silent ota flow
+   - CHG: fix ota flash erase error
+   - CHG: default disable appdata3-6 ota
+
+
+V1.1.0 Date: 20190304
+1. Platform:
+   - NEW: add app_pre_main_cb
+   - NEW: increase default normal ota timeout
+   - NEW: add reset reason mechanism
+   - NEW: add using 32K wdg and aon wdg demo code
+   - NEW: add get active bank image version API
+   - NEW: support c library function
+   - NEW: add system_trace.lib and use SYSTEM_TRACE_ENABLE macro control debug function
+   - NEW: add SHARE_CACHE_RAM_SECTION section
+   - NEW: Add Flash SFDP read API, Flash OTP read/write/lock API;
+   - NEW: Add Flash quick read api (user mode) based on SPIC split read;
+   - CHG: use os tick as log timestamp instead of TIM7
+   - CHG: fix system hang if app call log_module_trace_set after disable log
+   
+
+2. IO Driver:
+   - NEW: Add PDM clock invertion  and  1.1v power management function in codec driver
+   - NEW: Add SPI bus divider register store and restore in DLPS driver
+   - NEW: Add GDMA+PWM+GPIO project
+   - CHG: Remove GDMA register preservation and recovery function in DLPS driver
+   - CHG: Reorganize the demo project and source code of all peripherals. 
+
+3. Upper Stack:
+   - CHG: gap_utils.lib and gap_bt5.lib：
+        Add BT stack features configuration APIs;
+        Modify API le_gen_rand_addr;
+   - NEW: Add Pulse Oximeter Service;
+
+4. APP
+   1) OTA
+
+   2) Slient OTA
+   - NEW: add flash temp bank size check 
+   - NEW: support ota app data3-6
+   3) MP Support:
+   - NEW: Add MP functions to the APP-k_rf_freq project (APP Data UART Download, Write RF frequency/MAC to config, Swtich to HCI);
+
+
+V1.0.2 Date: 20180921
+1. Platform:
+   - NEW: Add appdata tool;
+   - NEW: Support app image encryption;
+   - CHG: Rename otp_cfg.h with otp.h;
+   - CHG: Rename flash download algorithm RRTL8763Bx_FLASH_8MB.FLM with RTL876x_SPI_FLASH.FLM;
+   - CHG: Update prepend_header and md5 tool;
+   - CHG: Move watch dog enable and SWD control setting from config file to app project;
+   - CHG: Support user defined app callback before calling WDG_SystemReset;
+   - CHG: Change app default download address because of adding secure boot image when not support bank switch;
+   - CHG: Devide mem_config.h into two files consist of mem_config.h and flash_map.h; 
+2. IO Driver:
+  1) ADC
+   - NEW: Add ADC lib：bee2_adc_lib.lib;
+   - CHG: Rename function ADC_HighBypassCmd to ADC_BypassCmd;
+  2) IR
+   - NEW: Added the RC6 infrared protocol;
+   - NEW: Add some infrared protocols to IOSample project;
+3. Upper Stack
+   - NEW: Add three new sample projects:
+		  ble_bt5_central
+		  ble_bt5_peripheral
+		  ble_peripheral_privacy;
+   - NEW: Add gap_bt5.lib used for extend advertising feature;
+   - NEW: Add some APIs to gap_utils.lib：
+		  BT stack features configuration APIs；
+		  API le_bond_get_sec_level to get security level；
+4. APP
+   1) OTA
+   - CHG: Add ota header version report when support bank switch;
+   2) Slient OTA
+   - New:  Add ota header version report when support bank switch;
+   - CHG:  Rename dfu project to silent_ota project;
+   - CHG:  Call API is_ota_support_bank_switch() function to judge whether bank switch is supported;
+   - BUG:  Unlock flash block protect before wdg reset to fix ota copy fail bug when not support bank switch;
+   - BUG:  Replace flash_lock with os_lock to fix ota fail error 261;
+
+   
+V1.0.0 Date: 20180611
+1. Beta common sdk. 

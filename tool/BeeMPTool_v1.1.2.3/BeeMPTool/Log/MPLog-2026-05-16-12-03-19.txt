@@ -1,0 +1,11 @@
+2026-05-16-12:03:19  LOCK
+
+Project Name : 
+IC Type : RTL8762C
+Update Bt address in tool
+Update Bt type:0
+00 00 00 00 00 00 
+Erase type:1
+Not Write Efuse
+
+======================================================

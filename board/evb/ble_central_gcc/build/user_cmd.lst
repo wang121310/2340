@@ -1,0 +1,1833 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"user_cmd.c"
+  16              		.text
+  17              		.section	.rodata.cmd_bashdl.str1.4,"aMS",%progbits,1
+  18              		.align	2
+  19              	.LC0:
+  20 0000 2D2D3E49 		.ascii	"-->Index %d -- Handle 0x%x\015\012\000"
+  20      6E646578 
+  20      20256420 
+  20      2D2D2048 
+  20      616E646C 
+  21              		.section	.text.cmd_bashdl,"ax",%progbits
+  22              		.align	1
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	cmd_bashdl:
+  28              		@ args = 0, pretend = 0, frame = 8
+  29              		@ frame_needed = 0, uses_anonymous_args = 0
+  30 0000 70B5     		push	{r4, r5, r6, lr}
+  31 0002 82B0     		sub	sp, sp, #8
+  32 0004 0822     		movs	r2, #8
+  33 0006 6946     		mov	r1, sp
+  34 0008 007A     		ldrb	r0, [r0, #8]	@ zero_extendqisi2
+  35 000a FFF7FEFF 		bl	bas_get_hdl_cache
+  36 000e 70B1     		cbz	r0, .L4
+  37 0010 6D46     		mov	r5, sp
+  38 0012 0024     		movs	r4, #0
+  39 0014 074E     		ldr	r6, .L7
+  40              	.L3:
+  41 0016 35F8022B 		ldrh	r2, [r5], #2
+  42 001a 2146     		mov	r1, r4
+  43 001c 3046     		mov	r0, r6
+  44 001e FFF7FEFF 		bl	data_uart_print
+  45 0022 0134     		adds	r4, r4, #1
+  46 0024 042C     		cmp	r4, #4
+  47 0026 F6D1     		bne	.L3
+  48 0028 0020     		movs	r0, #0
+  49              	.L2:
+  50 002a 02B0     		add	sp, sp, #8
+  51              		@ sp needed
+  52 002c 70BD     		pop	{r4, r5, r6, pc}
+  53              	.L4:
+  54 002e 2020     		movs	r0, #32
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 2
+
+
+  55 0030 FBE7     		b	.L2
+  56              	.L8:
+  57 0032 00BF     		.align	2
+  58              	.L7:
+  59 0034 00000000 		.word	.LC0
+  61              		.section	.rodata.cmd_showdev.str1.4,"aMS",%progbits,1
+  62              		.align	2
+  63              	.LC1:
+  64 0000 41647665 		.ascii	"Advertising and Scan response: filter uuid = 0xA00A"
+  64      72746973 
+  64      696E6720 
+  64      616E6420 
+  64      5363616E 
+  65 0033 20646576 		.ascii	" dev list\015\012\000"
+  65      206C6973 
+  65      740D0A00 
+  66 003f 00       		.align	2
+  67              	.LC2:
+  68 0040 52656D6F 		.ascii	"RemoteBd[%d] = [%02x:%02x:%02x:%02x:%02x:%02x] type"
+  68      74654264 
+  68      5B25645D 
+  68      203D205B 
+  68      25303278 
+  69 0073 203D2025 		.ascii	" = %d\015\012\000"
+  69      640D0A00 
+  70 007b 00       		.align	2
+  71              	.LC3:
+  72 007c 53746174 		.ascii	"Static Random Addr\015\012\000"
+  72      69632052 
+  72      616E646F 
+  72      6D204164 
+  72      64720D0A 
+  73 0091 000000   		.align	2
+  74              	.LC4:
+  75 0094 5265736F 		.ascii	"Resolv Random Addr\015\012\000"
+  75      6C762052 
+  75      616E646F 
+  75      6D204164 
+  75      64720D0A 
+  76 00a9 000000   		.align	2
+  77              	.LC5:
+  78 00ac 4E6F6E2D 		.ascii	"Non-resolv Random Addr\015\012\000"
+  78      7265736F 
+  78      6C762052 
+  78      616E646F 
+  78      6D204164 
+  79 00c5 000000   		.align	2
+  80              	.LC6:
+  81 00c8 556E6B6E 		.ascii	"Unknown Random Addr\015\012\000"
+  81      6F776E20 
+  81      52616E64 
+  81      6F6D2041 
+  81      6464720D 
+  82              		.section	.text.cmd_showdev,"ax",%progbits
+  83              		.align	1
+  84              		.syntax unified
+  85              		.thumb
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 3
+
+
+  86              		.thumb_func
+  88              	cmd_showdev:
+  89              		@ args = 0, pretend = 0, frame = 0
+  90              		@ frame_needed = 0, uses_anonymous_args = 0
+  91 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+  92 0002 87B0     		sub	sp, sp, #28
+  93 0004 1F48     		ldr	r0, .L20
+  94 0006 FFF7FEFF 		bl	data_uart_print
+  95 000a 1F4B     		ldr	r3, .L20+4
+  96 000c 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+  97 000e 002B     		cmp	r3, #0
+  98 0010 35D0     		beq	.L10
+  99 0012 1E4C     		ldr	r4, .L20+8
+ 100 0014 0025     		movs	r5, #0
+ 101 0016 1E4F     		ldr	r7, .L20+12
+ 102 0018 1B4E     		ldr	r6, .L20+4
+ 103 001a 10E0     		b	.L15
+ 104              	.L18:
+ 105 001c 1D48     		ldr	r0, .L20+16
+ 106 001e FFF7FEFF 		bl	data_uart_print
+ 107 0022 06E0     		b	.L11
+ 108              	.L19:
+ 109 0024 1C48     		ldr	r0, .L20+20
+ 110 0026 FFF7FEFF 		bl	data_uart_print
+ 111 002a 02E0     		b	.L11
+ 112              	.L14:
+ 113 002c 1B48     		ldr	r0, .L20+24
+ 114 002e FFF7FEFF 		bl	data_uart_print
+ 115              	.L11:
+ 116 0032 0135     		adds	r5, r5, #1
+ 117 0034 0734     		adds	r4, r4, #7
+ 118 0036 3278     		ldrb	r2, [r6]	@ zero_extendqisi2
+ 119 0038 EBB2     		uxtb	r3, r5
+ 120 003a 9A42     		cmp	r2, r3
+ 121 003c 1FD9     		bls	.L10
+ 122              	.L15:
+ 123 003e A379     		ldrb	r3, [r4, #6]	@ zero_extendqisi2
+ 124 0040 0493     		str	r3, [sp, #16]
+ 125 0042 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 126 0044 0393     		str	r3, [sp, #12]
+ 127 0046 6378     		ldrb	r3, [r4, #1]	@ zero_extendqisi2
+ 128 0048 0293     		str	r3, [sp, #8]
+ 129 004a A378     		ldrb	r3, [r4, #2]	@ zero_extendqisi2
+ 130 004c 0193     		str	r3, [sp, #4]
+ 131 004e E378     		ldrb	r3, [r4, #3]	@ zero_extendqisi2
+ 132 0050 0093     		str	r3, [sp]
+ 133 0052 2379     		ldrb	r3, [r4, #4]	@ zero_extendqisi2
+ 134 0054 6279     		ldrb	r2, [r4, #5]	@ zero_extendqisi2
+ 135 0056 2946     		mov	r1, r5
+ 136 0058 3846     		mov	r0, r7
+ 137 005a FFF7FEFF 		bl	data_uart_print
+ 138 005e A379     		ldrb	r3, [r4, #6]	@ zero_extendqisi2
+ 139 0060 012B     		cmp	r3, #1
+ 140 0062 E6D1     		bne	.L11
+ 141 0064 6379     		ldrb	r3, [r4, #5]	@ zero_extendqisi2
+ 142 0066 03F0C003 		and	r3, r3, #192
+ 143 006a C02B     		cmp	r3, #192
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 4
+
+
+ 144 006c D6D0     		beq	.L18
+ 145 006e 402B     		cmp	r3, #64
+ 146 0070 D8D0     		beq	.L19
+ 147 0072 002B     		cmp	r3, #0
+ 148 0074 DAD1     		bne	.L14
+ 149 0076 0A48     		ldr	r0, .L20+28
+ 150 0078 FFF7FEFF 		bl	data_uart_print
+ 151 007c D9E7     		b	.L11
+ 152              	.L10:
+ 153 007e 0020     		movs	r0, #0
+ 154 0080 07B0     		add	sp, sp, #28
+ 155              		@ sp needed
+ 156 0082 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 157              	.L21:
+ 158              		.align	2
+ 159              	.L20:
+ 160 0084 00000000 		.word	.LC1
+ 161 0088 00000000 		.word	dev_list_count
+ 162 008c 00000000 		.word	dev_list
+ 163 0090 40000000 		.word	.LC2
+ 164 0094 7C000000 		.word	.LC3
+ 165 0098 94000000 		.word	.LC4
+ 166 009c C8000000 		.word	.LC6
+ 167 00a0 AC000000 		.word	.LC5
+ 169              		.section	.text.cmd_bascccd,"ax",%progbits
+ 170              		.align	1
+ 171              		.syntax unified
+ 172              		.thumb
+ 173              		.thumb_func
+ 175              	cmd_bascccd:
+ 176              		@ args = 0, pretend = 0, frame = 0
+ 177              		@ frame_needed = 0, uses_anonymous_args = 0
+ 178 0000 08B5     		push	{r3, lr}
+ 179 0002 C168     		ldr	r1, [r0, #12]
+ 180 0004 0039     		subs	r1, r1, #0
+ 181 0006 18BF     		it	ne
+ 182 0008 0121     		movne	r1, #1
+ 183 000a 007A     		ldrb	r0, [r0, #8]	@ zero_extendqisi2
+ 184 000c FFF7FEFF 		bl	bas_set_notify
+ 185 0010 80F00100 		eor	r0, r0, #1
+ 186 0014 4001     		lsls	r0, r0, #5
+ 187 0016 00F0E000 		and	r0, r0, #224
+ 188 001a 08BD     		pop	{r3, pc}
+ 190              		.section	.text.cmd_basread,"ax",%progbits
+ 191              		.align	1
+ 192              		.syntax unified
+ 193              		.thumb
+ 194              		.thumb_func
+ 196              	cmd_basread:
+ 197              		@ args = 0, pretend = 0, frame = 0
+ 198              		@ frame_needed = 0, uses_anonymous_args = 0
+ 199 0000 08B5     		push	{r3, lr}
+ 200 0002 0346     		mov	r3, r0
+ 201 0004 007A     		ldrb	r0, [r0, #8]	@ zero_extendqisi2
+ 202 0006 DB68     		ldr	r3, [r3, #12]
+ 203 0008 1BB1     		cbz	r3, .L30
+ 204 000a 012B     		cmp	r3, #1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 5
+
+
+ 205 000c 08D0     		beq	.L31
+ 206 000e 2020     		movs	r0, #32
+ 207 0010 05E0     		b	.L27
+ 208              	.L30:
+ 209 0012 FFF7FEFF 		bl	bas_read_battery_level
+ 210              	.L26:
+ 211 0016 80F00100 		eor	r0, r0, #1
+ 212 001a 4001     		lsls	r0, r0, #5
+ 213 001c C0B2     		uxtb	r0, r0
+ 214              	.L27:
+ 215 001e 08BD     		pop	{r3, pc}
+ 216              	.L31:
+ 217 0020 FFF7FEFF 		bl	bas_read_notify
+ 218 0024 F7E7     		b	.L26
+ 220              		.section	.text.cmd_simphdl,"ax",%progbits
+ 221              		.align	1
+ 222              		.syntax unified
+ 223              		.thumb
+ 224              		.thumb_func
+ 226              	cmd_simphdl:
+ 227              		@ args = 0, pretend = 0, frame = 16
+ 228              		@ frame_needed = 0, uses_anonymous_args = 0
+ 229 0000 70B5     		push	{r4, r5, r6, lr}
+ 230 0002 84B0     		sub	sp, sp, #16
+ 231 0004 1022     		movs	r2, #16
+ 232 0006 6946     		mov	r1, sp
+ 233 0008 007A     		ldrb	r0, [r0, #8]	@ zero_extendqisi2
+ 234 000a FFF7FEFF 		bl	simp_ble_client_get_hdl_cache
+ 235 000e 78B1     		cbz	r0, .L35
+ 236 0010 ADF10205 		sub	r5, sp, #2
+ 237 0014 0024     		movs	r4, #0
+ 238 0016 074E     		ldr	r6, .L38
+ 239              	.L34:
+ 240 0018 35F8022F 		ldrh	r2, [r5, #2]!
+ 241 001c 2146     		mov	r1, r4
+ 242 001e 3046     		mov	r0, r6
+ 243 0020 FFF7FEFF 		bl	data_uart_print
+ 244 0024 0134     		adds	r4, r4, #1
+ 245 0026 082C     		cmp	r4, #8
+ 246 0028 F6D1     		bne	.L34
+ 247 002a 0020     		movs	r0, #0
+ 248              	.L33:
+ 249 002c 04B0     		add	sp, sp, #16
+ 250              		@ sp needed
+ 251 002e 70BD     		pop	{r4, r5, r6, pc}
+ 252              	.L35:
+ 253 0030 2020     		movs	r0, #32
+ 254 0032 FBE7     		b	.L33
+ 255              	.L39:
+ 256              		.align	2
+ 257              	.L38:
+ 258 0034 00000000 		.word	.LC0
+ 260              		.section	.text.cmd_simpwritev2,"ax",%progbits
+ 261              		.align	1
+ 262              		.syntax unified
+ 263              		.thumb
+ 264              		.thumb_func
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 6
+
+
+ 266              	cmd_simpwritev2:
+ 267              		@ args = 0, pretend = 0, frame = 272
+ 268              		@ frame_needed = 0, uses_anonymous_args = 0
+ 269 0000 00B5     		push	{lr}
+ 270 0002 C5B0     		sub	sp, sp, #276
+ 271 0004 8446     		mov	ip, r0
+ 272 0006 007A     		ldrb	r0, [r0, #8]	@ zero_extendqisi2
+ 273 0008 9CF80C30 		ldrb	r3, [ip, #12]	@ zero_extendqisi2
+ 274 000c 0DF1FF31 		add	r1, sp, #-1
+ 275 0010 0022     		movs	r2, #0
+ 276              	.L41:
+ 277 0012 01F8012F 		strb	r2, [r1, #1]!
+ 278 0016 0132     		adds	r2, r2, #1
+ 279 0018 B2F5877F 		cmp	r2, #270
+ 280 001c F9D1     		bne	.L41
+ 281 001e 022B     		cmp	r3, #2
+ 282 0020 17D8     		bhi	.L44
+ 283 0022 DCF80420 		ldr	r2, [ip, #4]
+ 284 0026 022A     		cmp	r2, #2
+ 285 0028 10DD     		ble	.L45
+ 286 002a BCF81010 		ldrh	r1, [ip, #16]
+ 287 002e B1F5877F 		cmp	r1, #270
+ 288 0032 28BF     		it	cs
+ 289 0034 4FF48771 		movcs	r1, #270
+ 290              	.L43:
+ 291 0038 6A46     		mov	r2, sp
+ 292 003a FFF7FEFF 		bl	simp_ble_client_write_v2_char
+ 293 003e 80F00100 		eor	r0, r0, #1
+ 294 0042 4001     		lsls	r0, r0, #5
+ 295 0044 C0B2     		uxtb	r0, r0
+ 296              	.L42:
+ 297 0046 45B0     		add	sp, sp, #276
+ 298              		@ sp needed
+ 299 0048 5DF804FB 		ldr	pc, [sp], #4
+ 300              	.L45:
+ 301 004c 4FF48771 		mov	r1, #270
+ 302 0050 F2E7     		b	.L43
+ 303              	.L44:
+ 304 0052 2020     		movs	r0, #32
+ 305 0054 F7E7     		b	.L42
+ 307              		.section	.text.cmd_simpcccd,"ax",%progbits
+ 308              		.align	1
+ 309              		.syntax unified
+ 310              		.thumb
+ 311              		.thumb_func
+ 313              	cmd_simpcccd:
+ 314              		@ args = 0, pretend = 0, frame = 0
+ 315              		@ frame_needed = 0, uses_anonymous_args = 0
+ 316 0000 08B5     		push	{r3, lr}
+ 317 0002 0346     		mov	r3, r0
+ 318 0004 007A     		ldrb	r0, [r0, #8]	@ zero_extendqisi2
+ 319 0006 1969     		ldr	r1, [r3, #16]
+ 320 0008 0039     		subs	r1, r1, #0
+ 321 000a 18BF     		it	ne
+ 322 000c 0121     		movne	r1, #1
+ 323 000e 1B7B     		ldrb	r3, [r3, #12]	@ zero_extendqisi2
+ 324 0010 1BB1     		cbz	r3, .L49
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 7
+
+
+ 325 0012 012B     		cmp	r3, #1
+ 326 0014 08D0     		beq	.L50
+ 327 0016 2020     		movs	r0, #32
+ 328 0018 05E0     		b	.L51
+ 329              	.L49:
+ 330 001a FFF7FEFF 		bl	simp_ble_client_set_v3_notify
+ 331              	.L52:
+ 332 001e 80F00100 		eor	r0, r0, #1
+ 333 0022 4001     		lsls	r0, r0, #5
+ 334 0024 C0B2     		uxtb	r0, r0
+ 335              	.L51:
+ 336 0026 08BD     		pop	{r3, pc}
+ 337              	.L50:
+ 338 0028 FFF7FEFF 		bl	simp_ble_client_set_v4_ind
+ 339 002c F7E7     		b	.L52
+ 341              		.section	.text.cmd_simpread,"ax",%progbits
+ 342              		.align	1
+ 343              		.syntax unified
+ 344              		.thumb
+ 345              		.thumb_func
+ 347              	cmd_simpread:
+ 348              		@ args = 0, pretend = 0, frame = 0
+ 349              		@ frame_needed = 0, uses_anonymous_args = 0
+ 350 0000 08B5     		push	{r3, lr}
+ 351 0002 0346     		mov	r3, r0
+ 352 0004 007A     		ldrb	r0, [r0, #8]	@ zero_extendqisi2
+ 353 0006 197B     		ldrb	r1, [r3, #12]	@ zero_extendqisi2
+ 354 0008 1B7C     		ldrb	r3, [r3, #16]	@ zero_extendqisi2
+ 355 000a 3BB1     		cbz	r3, .L55
+ 356 000c FFF7FEFF 		bl	simp_ble_client_read_by_uuid
+ 357              	.L56:
+ 358 0010 80F00100 		eor	r0, r0, #1
+ 359 0014 4001     		lsls	r0, r0, #5
+ 360 0016 00F0E000 		and	r0, r0, #224
+ 361 001a 08BD     		pop	{r3, pc}
+ 362              	.L55:
+ 363 001c FFF7FEFF 		bl	simp_ble_client_read_by_handle
+ 364 0020 F6E7     		b	.L56
+ 366              		.section	.text.cmd_gaphdl,"ax",%progbits
+ 367              		.align	1
+ 368              		.syntax unified
+ 369              		.thumb
+ 370              		.thumb_func
+ 372              	cmd_gaphdl:
+ 373              		@ args = 0, pretend = 0, frame = 16
+ 374              		@ frame_needed = 0, uses_anonymous_args = 0
+ 375 0000 70B5     		push	{r4, r5, r6, lr}
+ 376 0002 84B0     		sub	sp, sp, #16
+ 377 0004 0C22     		movs	r2, #12
+ 378 0006 01A9     		add	r1, sp, #4
+ 379 0008 007A     		ldrb	r0, [r0, #8]	@ zero_extendqisi2
+ 380 000a FFF7FEFF 		bl	gaps_get_hdl_cache
+ 381 000e 70B1     		cbz	r0, .L61
+ 382 0010 01AD     		add	r5, sp, #4
+ 383 0012 0024     		movs	r4, #0
+ 384 0014 074E     		ldr	r6, .L64
+ 385              	.L60:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 8
+
+
+ 386 0016 35F8022B 		ldrh	r2, [r5], #2
+ 387 001a 2146     		mov	r1, r4
+ 388 001c 3046     		mov	r0, r6
+ 389 001e FFF7FEFF 		bl	data_uart_print
+ 390 0022 0134     		adds	r4, r4, #1
+ 391 0024 062C     		cmp	r4, #6
+ 392 0026 F6D1     		bne	.L60
+ 393 0028 0020     		movs	r0, #0
+ 394              	.L59:
+ 395 002a 04B0     		add	sp, sp, #16
+ 396              		@ sp needed
+ 397 002c 70BD     		pop	{r4, r5, r6, pc}
+ 398              	.L61:
+ 399 002e 2020     		movs	r0, #32
+ 400 0030 FBE7     		b	.L59
+ 401              	.L65:
+ 402 0032 00BF     		.align	2
+ 403              	.L64:
+ 404 0034 00000000 		.word	.LC0
+ 406              		.section	.text.cmd_gapread,"ax",%progbits
+ 407              		.align	1
+ 408              		.syntax unified
+ 409              		.thumb
+ 410              		.thumb_func
+ 412              	cmd_gapread:
+ 413              		@ args = 0, pretend = 0, frame = 0
+ 414              		@ frame_needed = 0, uses_anonymous_args = 0
+ 415 0000 08B5     		push	{r3, lr}
+ 416 0002 017B     		ldrb	r1, [r0, #12]	@ zero_extendqisi2
+ 417 0004 007A     		ldrb	r0, [r0, #8]	@ zero_extendqisi2
+ 418 0006 FFF7FEFF 		bl	gaps_read
+ 419 000a 80F00100 		eor	r0, r0, #1
+ 420 000e 4001     		lsls	r0, r0, #5
+ 421 0010 00F0E000 		and	r0, r0, #224
+ 422 0014 08BD     		pop	{r3, pc}
+ 424              		.section	.text.cmd_condev,"ax",%progbits
+ 425              		.align	1
+ 426              		.syntax unified
+ 427              		.thumb
+ 428              		.thumb_func
+ 430              	cmd_condev:
+ 431              		@ args = 0, pretend = 0, frame = 16
+ 432              		@ frame_needed = 0, uses_anonymous_args = 0
+ 433 0000 70B5     		push	{r4, r5, r6, lr}
+ 434 0002 86B0     		sub	sp, sp, #24
+ 435 0004 8468     		ldr	r4, [r0, #8]
+ 436 0006 174B     		ldr	r3, .L73
+ 437 0008 1A78     		ldrb	r2, [r3]	@ zero_extendqisi2
+ 438 000a E3B2     		uxtb	r3, r4
+ 439 000c 9A42     		cmp	r2, r3
+ 440 000e 02D8     		bhi	.L72
+ 441 0010 2020     		movs	r0, #32
+ 442              	.L69:
+ 443 0012 06B0     		add	sp, sp, #24
+ 444              		@ sp needed
+ 445 0014 70BD     		pop	{r4, r5, r6, pc}
+ 446              	.L72:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 9
+
+
+ 447 0016 1023     		movs	r3, #16
+ 448 0018 ADF80830 		strh	r3, [sp, #8]	@ movhi
+ 449 001c ADF80A30 		strh	r3, [sp, #10]	@ movhi
+ 450 0020 5023     		movs	r3, #80
+ 451 0022 ADF80C30 		strh	r3, [sp, #12]	@ movhi
+ 452 0026 ADF80E30 		strh	r3, [sp, #14]	@ movhi
+ 453 002a 0025     		movs	r5, #0
+ 454 002c ADF81050 		strh	r5, [sp, #16]	@ movhi
+ 455 0030 4FF47A76 		mov	r6, #1000
+ 456 0034 ADF81260 		strh	r6, [sp, #18]	@ movhi
+ 457 0038 9E23     		movs	r3, #158
+ 458 003a ADF81430 		strh	r3, [sp, #20]	@ movhi
+ 459 003e ADF81630 		strh	r3, [sp, #22]	@ movhi
+ 460 0042 02A9     		add	r1, sp, #8
+ 461 0044 2846     		mov	r0, r5
+ 462 0046 FFF7FEFF 		bl	le_set_conn_param
+ 463 004a E4B2     		uxtb	r4, r4
+ 464 004c C4EBC404 		rsb	r4, r4, r4, lsl #3
+ 465 0050 0549     		ldr	r1, .L73+4
+ 466 0052 2144     		add	r1, r1, r4
+ 467 0054 0096     		str	r6, [sp]
+ 468 0056 2B46     		mov	r3, r5
+ 469 0058 8A79     		ldrb	r2, [r1, #6]	@ zero_extendqisi2
+ 470 005a 0120     		movs	r0, #1
+ 471 005c FFF7FEFF 		bl	le_connect
+ 472 0060 D7E7     		b	.L69
+ 473              	.L74:
+ 474 0062 00BF     		.align	2
+ 475              	.L73:
+ 476 0064 00000000 		.word	dev_list_count
+ 477 0068 00000000 		.word	dev_list
+ 479              		.section	.text.cmd_con,"ax",%progbits
+ 480              		.align	1
+ 481              		.syntax unified
+ 482              		.thumb
+ 483              		.thumb_func
+ 485              	cmd_con:
+ 486              		@ args = 0, pretend = 0, frame = 24
+ 487              		@ frame_needed = 0, uses_anonymous_args = 0
+ 488 0000 10B5     		push	{r4, lr}
+ 489 0002 88B0     		sub	sp, sp, #32
+ 490 0004 0446     		mov	r4, r0
+ 491 0006 0020     		movs	r0, #0
+ 492 0008 0690     		str	r0, [sp, #24]
+ 493 000a ADF81C00 		strh	r0, [sp, #28]	@ movhi
+ 494 000e 1023     		movs	r3, #16
+ 495 0010 ADF80830 		strh	r3, [sp, #8]	@ movhi
+ 496 0014 ADF80A30 		strh	r3, [sp, #10]	@ movhi
+ 497 0018 5023     		movs	r3, #80
+ 498 001a ADF80C30 		strh	r3, [sp, #12]	@ movhi
+ 499 001e ADF80E30 		strh	r3, [sp, #14]	@ movhi
+ 500 0022 ADF81000 		strh	r0, [sp, #16]	@ movhi
+ 501 0026 4FF47A73 		mov	r3, #1000
+ 502 002a ADF81230 		strh	r3, [sp, #18]	@ movhi
+ 503 002e 9E23     		movs	r3, #158
+ 504 0030 ADF81430 		strh	r3, [sp, #20]	@ movhi
+ 505 0034 ADF81630 		strh	r3, [sp, #22]	@ movhi
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 10
+
+
+ 506 0038 02A9     		add	r1, sp, #8
+ 507 003a FFF7FEFF 		bl	le_set_conn_param
+ 508 003e 04F12003 		add	r3, r4, #32
+ 509 0042 06AA     		add	r2, sp, #24
+ 510 0044 04F1080C 		add	ip, r4, #8
+ 511              	.L76:
+ 512 0048 53F8041D 		ldr	r1, [r3, #-4]!
+ 513 004c 02F8011B 		strb	r1, [r2], #1
+ 514 0050 6345     		cmp	r3, ip
+ 515 0052 F9D1     		bne	.L76
+ 516 0054 6368     		ldr	r3, [r4, #4]
+ 517 0056 062B     		cmp	r3, #6
+ 518 0058 CCBF     		ite	gt
+ 519 005a 94F82020 		ldrbgt	r2, [r4, #32]	@ zero_extendqisi2
+ 520 005e 0022     		movle	r2, #0
+ 521 0060 4FF47A73 		mov	r3, #1000
+ 522 0064 0093     		str	r3, [sp]
+ 523 0066 0023     		movs	r3, #0
+ 524 0068 06A9     		add	r1, sp, #24
+ 525 006a 0120     		movs	r0, #1
+ 526 006c FFF7FEFF 		bl	le_connect
+ 527 0070 08B0     		add	sp, sp, #32
+ 528              		@ sp needed
+ 529 0072 10BD     		pop	{r4, pc}
+ 531              		.section	.text.cmd_stopscan,"ax",%progbits
+ 532              		.align	1
+ 533              		.syntax unified
+ 534              		.thumb
+ 535              		.thumb_func
+ 537              	cmd_stopscan:
+ 538              		@ args = 0, pretend = 0, frame = 0
+ 539              		@ frame_needed = 0, uses_anonymous_args = 0
+ 540 0000 08B5     		push	{r3, lr}
+ 541 0002 FFF7FEFF 		bl	le_scan_stop
+ 542 0006 08BD     		pop	{r3, pc}
+ 544              		.section	.text.cmd_scan,"ax",%progbits
+ 545              		.align	1
+ 546              		.syntax unified
+ 547              		.thumb
+ 548              		.thumb_func
+ 550              	cmd_scan:
+ 551              		@ args = 0, pretend = 0, frame = 8
+ 552              		@ frame_needed = 0, uses_anonymous_args = 0
+ 553 0000 00B5     		push	{lr}
+ 554 0002 83B0     		sub	sp, sp, #12
+ 555 0004 0023     		movs	r3, #0
+ 556 0006 8DF80730 		strb	r3, [sp, #7]
+ 557 000a 0123     		movs	r3, #1
+ 558 000c 8DF80630 		strb	r3, [sp, #6]
+ 559 0010 4368     		ldr	r3, [r0, #4]
+ 560 0012 002B     		cmp	r3, #0
+ 561 0014 07DD     		ble	.L84
+ 562 0016 8268     		ldr	r2, [r0, #8]
+ 563 0018 8DF80720 		strb	r2, [sp, #7]
+ 564 001c 012B     		cmp	r3, #1
+ 565 001e C4BF     		itt	gt
+ 566 0020 C368     		ldrgt	r3, [r0, #12]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 11
+
+
+ 567 0022 8DF80630 		strbgt	r3, [sp, #6]
+ 568              	.L84:
+ 569 0026 FFF7FEFF 		bl	link_mgr_clear_device_list
+ 570 002a 0DF10702 		add	r2, sp, #7
+ 571 002e 0121     		movs	r1, #1
+ 572 0030 4FF41170 		mov	r0, #580
+ 573 0034 FFF7FEFF 		bl	le_scan_set_param
+ 574 0038 0DF10602 		add	r2, sp, #6
+ 575 003c 0121     		movs	r1, #1
+ 576 003e 40F24520 		movw	r0, #581
+ 577 0042 FFF7FEFF 		bl	le_scan_set_param
+ 578 0046 FFF7FEFF 		bl	le_scan_start
+ 579 004a 03B0     		add	sp, sp, #12
+ 580              		@ sp needed
+ 581 004c 5DF804FB 		ldr	pc, [sp], #4
+ 583              		.section	.text.cmd_bondclear,"ax",%progbits
+ 584              		.align	1
+ 585              		.syntax unified
+ 586              		.thumb
+ 587              		.thumb_func
+ 589              	cmd_bondclear:
+ 590              		@ args = 0, pretend = 0, frame = 0
+ 591              		@ frame_needed = 0, uses_anonymous_args = 0
+ 592 0000 08B5     		push	{r3, lr}
+ 593 0002 FFF7FEFF 		bl	le_bond_clear_all_keys
+ 594 0006 0020     		movs	r0, #0
+ 595 0008 08BD     		pop	{r3, pc}
+ 597              		.section	.rodata.cmd_bondinfo.str1.4,"aMS",%progbits,1
+ 598              		.align	2
+ 599              	.LC7:
+ 600 0000 626F6E64 		.ascii	"bond_dev[%d]: bd 0x%02x%02x%02x%02x%02x%02x, addr_t"
+ 600      5F646576 
+ 600      5B25645D 
+ 600      3A206264 
+ 600      20307825 
+ 601 0033 79706520 		.ascii	"ype %d, flags 0x%x\015\012\000"
+ 601      25642C20 
+ 601      666C6167 
+ 601      73203078 
+ 601      25780D0A 
+ 602              		.section	.text.cmd_bondinfo,"ax",%progbits
+ 603              		.align	1
+ 604              		.syntax unified
+ 605              		.thumb
+ 606              		.thumb_func
+ 608              	cmd_bondinfo:
+ 609              		@ args = 0, pretend = 0, frame = 0
+ 610              		@ frame_needed = 0, uses_anonymous_args = 0
+ 611 0000 184B     		ldr	r3, .L98
+ 612 0002 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 613 0004 5BB3     		cbz	r3, .L94
+ 614 0006 70B5     		push	{r4, r5, r6, lr}
+ 615 0008 86B0     		sub	sp, sp, #24
+ 616 000a 0024     		movs	r4, #0
+ 617 000c 164E     		ldr	r6, .L98+4
+ 618 000e 154D     		ldr	r5, .L98
+ 619 0010 04E0     		b	.L91
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 12
+
+
+ 620              	.L90:
+ 621 0012 0134     		adds	r4, r4, #1
+ 622 0014 2A78     		ldrb	r2, [r5]	@ zero_extendqisi2
+ 623 0016 E3B2     		uxtb	r3, r4
+ 624 0018 9A42     		cmp	r2, r3
+ 625 001a 1DD9     		bls	.L97
+ 626              	.L91:
+ 627 001c E0B2     		uxtb	r0, r4
+ 628 001e FFF7FEFF 		bl	le_find_key_entry_by_idx
+ 629 0022 8446     		mov	ip, r0
+ 630 0024 0028     		cmp	r0, #0
+ 631 0026 F4D0     		beq	.L90
+ 632 0028 037B     		ldrb	r3, [r0, #12]	@ zero_extendqisi2
+ 633 002a 427B     		ldrb	r2, [r0, #13]	@ zero_extendqisi2
+ 634 002c 4178     		ldrb	r1, [r0, #1]	@ zero_extendqisi2
+ 635 002e 4088     		ldrh	r0, [r0, #2]
+ 636 0030 0590     		str	r0, [sp, #20]
+ 637 0032 9CF80E00 		ldrb	r0, [ip, #14]	@ zero_extendqisi2
+ 638 0036 0490     		str	r0, [sp, #16]
+ 639 0038 9CF80800 		ldrb	r0, [ip, #8]	@ zero_extendqisi2
+ 640 003c 0390     		str	r0, [sp, #12]
+ 641 003e 9CF80900 		ldrb	r0, [ip, #9]	@ zero_extendqisi2
+ 642 0042 0290     		str	r0, [sp, #8]
+ 643 0044 9CF80A00 		ldrb	r0, [ip, #10]	@ zero_extendqisi2
+ 644 0048 0190     		str	r0, [sp, #4]
+ 645 004a 9CF80B00 		ldrb	r0, [ip, #11]	@ zero_extendqisi2
+ 646 004e 0090     		str	r0, [sp]
+ 647 0050 3046     		mov	r0, r6
+ 648 0052 FFF7FEFF 		bl	data_uart_print
+ 649 0056 DCE7     		b	.L90
+ 650              	.L97:
+ 651 0058 0020     		movs	r0, #0
+ 652 005a 06B0     		add	sp, sp, #24
+ 653              		@ sp needed
+ 654 005c 70BD     		pop	{r4, r5, r6, pc}
+ 655              	.L94:
+ 656 005e 0020     		movs	r0, #0
+ 657 0060 7047     		bx	lr
+ 658              	.L99:
+ 659 0062 00BF     		.align	2
+ 660              	.L98:
+ 661 0064 00000000 		.word	bond_storage_num
+ 662 0068 00000000 		.word	.LC7
+ 664              		.section	.text.cmd_authkey,"ax",%progbits
+ 665              		.align	1
+ 666              		.syntax unified
+ 667              		.thumb
+ 668              		.thumb_func
+ 670              	cmd_authkey:
+ 671              		@ args = 0, pretend = 0, frame = 0
+ 672              		@ frame_needed = 0, uses_anonymous_args = 0
+ 673 0000 08B5     		push	{r3, lr}
+ 674 0002 C168     		ldr	r1, [r0, #12]
+ 675 0004 044A     		ldr	r2, .L104
+ 676 0006 9142     		cmp	r1, r2
+ 677 0008 8CBF     		ite	hi
+ 678 000a 0222     		movhi	r2, #2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 13
+
+
+ 679 000c 0122     		movls	r2, #1
+ 680 000e 007A     		ldrb	r0, [r0, #8]	@ zero_extendqisi2
+ 681 0010 FFF7FEFF 		bl	le_bond_passkey_input_confirm
+ 682 0014 08BD     		pop	{r3, pc}
+ 683              	.L105:
+ 684 0016 00BF     		.align	2
+ 685              	.L104:
+ 686 0018 3F420F00 		.word	999999
+ 688              		.section	.text.cmd_userconf,"ax",%progbits
+ 689              		.align	1
+ 690              		.syntax unified
+ 691              		.thumb
+ 692              		.thumb_func
+ 694              	cmd_userconf:
+ 695              		@ args = 0, pretend = 0, frame = 0
+ 696              		@ frame_needed = 0, uses_anonymous_args = 0
+ 697 0000 08B5     		push	{r3, lr}
+ 698 0002 C368     		ldr	r3, [r0, #12]
+ 699 0004 002B     		cmp	r3, #0
+ 700 0006 0CBF     		ite	eq
+ 701 0008 0221     		moveq	r1, #2
+ 702 000a 0121     		movne	r1, #1
+ 703 000c 007A     		ldrb	r0, [r0, #8]	@ zero_extendqisi2
+ 704 000e FFF7FEFF 		bl	le_bond_user_confirm
+ 705 0012 08BD     		pop	{r3, pc}
+ 707              		.section	.text.cmd_sauth,"ax",%progbits
+ 708              		.align	1
+ 709              		.syntax unified
+ 710              		.thumb
+ 711              		.thumb_func
+ 713              	cmd_sauth:
+ 714              		@ args = 0, pretend = 0, frame = 0
+ 715              		@ frame_needed = 0, uses_anonymous_args = 0
+ 716 0000 08B5     		push	{r3, lr}
+ 717 0002 007A     		ldrb	r0, [r0, #8]	@ zero_extendqisi2
+ 718 0004 FFF7FEFF 		bl	le_bond_pair
+ 719 0008 08BD     		pop	{r3, pc}
+ 721              		.section	.text.cmd_authmode,"ax",%progbits
+ 722              		.align	1
+ 723              		.syntax unified
+ 724              		.thumb
+ 725              		.thumb_func
+ 727              	cmd_authmode:
+ 728              		@ args = 0, pretend = 0, frame = 16
+ 729              		@ frame_needed = 0, uses_anonymous_args = 0
+ 730 0000 00B5     		push	{lr}
+ 731 0002 85B0     		sub	sp, sp, #20
+ 732 0004 0123     		movs	r3, #1
+ 733 0006 8DF80F30 		strb	r3, [sp, #15]
+ 734 000a ADF80C30 		strh	r3, [sp, #12]	@ movhi
+ 735 000e 0322     		movs	r2, #3
+ 736 0010 8DF80B20 		strb	r2, [sp, #11]
+ 737 0014 0022     		movs	r2, #0
+ 738 0016 8DF80A20 		strb	r2, [sp, #10]
+ 739 001a 8DF80920 		strb	r2, [sp, #9]
+ 740 001e ADF80630 		strh	r3, [sp, #6]	@ movhi
+ 741 0022 4368     		ldr	r3, [r0, #4]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 14
+
+
+ 742 0024 9342     		cmp	r3, r2
+ 743 0026 13DD     		ble	.L115
+ 744 0028 0289     		ldrh	r2, [r0, #8]
+ 745 002a ADF80C20 		strh	r2, [sp, #12]	@ movhi
+ 746 002e ADF80620 		strh	r2, [sp, #6]	@ movhi
+ 747 0032 012B     		cmp	r3, #1
+ 748 0034 0CDD     		ble	.L115
+ 749 0036 C268     		ldr	r2, [r0, #12]
+ 750 0038 8DF80B20 		strb	r2, [sp, #11]
+ 751 003c 022B     		cmp	r3, #2
+ 752 003e 07DD     		ble	.L115
+ 753 0040 0269     		ldr	r2, [r0, #16]
+ 754 0042 8DF80920 		strb	r2, [sp, #9]
+ 755 0046 032B     		cmp	r3, #3
+ 756 0048 C4BF     		itt	gt
+ 757 004a 4369     		ldrgt	r3, [r0, #20]
+ 758 004c 8DF80A30 		strbgt	r3, [sp, #10]
+ 759              	.L115:
+ 760 0050 0DF10F02 		add	r2, sp, #15
+ 761 0054 0121     		movs	r1, #1
+ 762 0056 40F20220 		movw	r0, #514
+ 763 005a FFF7FEFF 		bl	gap_set_param
+ 764 005e 03AA     		add	r2, sp, #12
+ 765 0060 0221     		movs	r1, #2
+ 766 0062 40F20320 		movw	r0, #515
+ 767 0066 FFF7FEFF 		bl	gap_set_param
+ 768 006a 0DF10B02 		add	r2, sp, #11
+ 769 006e 0121     		movs	r1, #1
+ 770 0070 4FF40170 		mov	r0, #516
+ 771 0074 FFF7FEFF 		bl	gap_set_param
+ 772 0078 0DF10A02 		add	r2, sp, #10
+ 773 007c 0121     		movs	r1, #1
+ 774 007e 40F20520 		movw	r0, #517
+ 775 0082 FFF7FEFF 		bl	gap_set_param
+ 776 0086 0DF10902 		add	r2, sp, #9
+ 777 008a 0121     		movs	r1, #1
+ 778 008c 40F21320 		movw	r0, #531
+ 779 0090 FFF7FEFF 		bl	le_bond_set_param
+ 780 0094 0DF10602 		add	r2, sp, #6
+ 781 0098 0221     		movs	r1, #2
+ 782 009a 4FF40570 		mov	r0, #532
+ 783 009e FFF7FEFF 		bl	le_bond_set_param
+ 784 00a2 FFF7FEFF 		bl	gap_set_pairable_mode
+ 785 00a6 05B0     		add	sp, sp, #20
+ 786              		@ sp needed
+ 787 00a8 5DF804FB 		ldr	pc, [sp], #4
+ 789              		.section	.text.cmd_disc,"ax",%progbits
+ 790              		.align	1
+ 791              		.syntax unified
+ 792              		.thumb
+ 793              		.thumb_func
+ 795              	cmd_disc:
+ 796              		@ args = 0, pretend = 0, frame = 0
+ 797              		@ frame_needed = 0, uses_anonymous_args = 0
+ 798 0000 08B5     		push	{r3, lr}
+ 799 0002 007A     		ldrb	r0, [r0, #8]	@ zero_extendqisi2
+ 800 0004 FFF7FEFF 		bl	le_disconnect
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 15
+
+
+ 801 0008 08BD     		pop	{r3, pc}
+ 803              		.section	.rodata.cmd_showcon.str1.4,"aMS",%progbits,1
+ 804              		.align	2
+ 805              	.LC8:
+ 806 0000 53686F77 		.ascii	"ShowCon conn_id %d state 0x%x role %d\015\012\000"
+ 806      436F6E20 
+ 806      636F6E6E 
+ 806      5F696420 
+ 806      25642073 
+ 807              		.align	2
+ 808              	.LC9:
+ 809 0028 52656D6F 		.ascii	"RemoteBd = [%02x:%02x:%02x:%02x:%02x:%02x] type = %"
+ 809      74654264 
+ 809      203D205B 
+ 809      25303278 
+ 809      3A253032 
+ 810 005b 640D0A00 		.ascii	"d\015\012\000"
+ 811 005f 00       		.align	2
+ 812              	.LC10:
+ 813 0060 61637469 		.ascii	"active link num %d,  idle link num %d\015\012\000"
+ 813      7665206C 
+ 813      696E6B20 
+ 813      6E756D20 
+ 813      25642C20 
+ 814              		.section	.text.cmd_showcon,"ax",%progbits
+ 815              		.align	1
+ 816              		.syntax unified
+ 817              		.thumb
+ 818              		.thumb_func
+ 820              	cmd_showcon:
+ 821              		@ args = 0, pretend = 0, frame = 16
+ 822              		@ frame_needed = 0, uses_anonymous_args = 0
+ 823 0000 10B5     		push	{r4, lr}
+ 824 0002 88B0     		sub	sp, sp, #32
+ 825 0004 0024     		movs	r4, #0
+ 826              	.L121:
+ 827 0006 05A9     		add	r1, sp, #20
+ 828 0008 E0B2     		uxtb	r0, r4
+ 829 000a FFF7FEFF 		bl	le_get_conn_info
+ 830 000e 78B9     		cbnz	r0, .L124
+ 831              	.L120:
+ 832 0010 0134     		adds	r4, r4, #1
+ 833 0012 022C     		cmp	r4, #2
+ 834 0014 F7D1     		bne	.L121
+ 835 0016 FFF7FEFF 		bl	le_get_active_link_num
+ 836 001a 0446     		mov	r4, r0
+ 837 001c FFF7FEFF 		bl	le_get_idle_link_num
+ 838 0020 0246     		mov	r2, r0
+ 839 0022 2146     		mov	r1, r4
+ 840 0024 1148     		ldr	r0, .L125
+ 841 0026 FFF7FEFF 		bl	data_uart_print
+ 842 002a 0020     		movs	r0, #0
+ 843 002c 08B0     		add	sp, sp, #32
+ 844              		@ sp needed
+ 845 002e 10BD     		pop	{r4, pc}
+ 846              	.L124:
+ 847 0030 9DF81530 		ldrb	r3, [sp, #21]	@ zero_extendqisi2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 16
+
+
+ 848 0034 9DF81420 		ldrb	r2, [sp, #20]	@ zero_extendqisi2
+ 849 0038 2146     		mov	r1, r4
+ 850 003a 0D48     		ldr	r0, .L125+4
+ 851 003c FFF7FEFF 		bl	data_uart_print
+ 852 0040 9DF81C30 		ldrb	r3, [sp, #28]	@ zero_extendqisi2
+ 853 0044 0393     		str	r3, [sp, #12]
+ 854 0046 9DF81630 		ldrb	r3, [sp, #22]	@ zero_extendqisi2
+ 855 004a 0293     		str	r3, [sp, #8]
+ 856 004c 9DF81730 		ldrb	r3, [sp, #23]	@ zero_extendqisi2
+ 857 0050 0193     		str	r3, [sp, #4]
+ 858 0052 9DF81830 		ldrb	r3, [sp, #24]	@ zero_extendqisi2
+ 859 0056 0093     		str	r3, [sp]
+ 860 0058 9DF81930 		ldrb	r3, [sp, #25]	@ zero_extendqisi2
+ 861 005c 9DF81A20 		ldrb	r2, [sp, #26]	@ zero_extendqisi2
+ 862 0060 9DF81B10 		ldrb	r1, [sp, #27]	@ zero_extendqisi2
+ 863 0064 0348     		ldr	r0, .L125+8
+ 864 0066 FFF7FEFF 		bl	data_uart_print
+ 865 006a D1E7     		b	.L120
+ 866              	.L126:
+ 867              		.align	2
+ 868              	.L125:
+ 869 006c 60000000 		.word	.LC10
+ 870 0070 00000000 		.word	.LC8
+ 871 0074 28000000 		.word	.LC9
+ 873              		.section	.text.cmd_conupdreq,"ax",%progbits
+ 874              		.align	1
+ 875              		.syntax unified
+ 876              		.thumb
+ 877              		.thumb_func
+ 879              	cmd_conupdreq:
+ 880              		@ args = 0, pretend = 0, frame = 0
+ 881              		@ frame_needed = 0, uses_anonymous_args = 0
+ 882 0000 00B5     		push	{lr}
+ 883 0002 85B0     		sub	sp, sp, #20
+ 884 0004 8189     		ldrh	r1, [r0, #12]
+ 885 0006 028A     		ldrh	r2, [r0, #16]
+ 886 0008 531E     		subs	r3, r2, #1
+ 887 000a 5B00     		lsls	r3, r3, #1
+ 888 000c 9BB2     		uxth	r3, r3
+ 889 000e 0293     		str	r3, [sp, #8]
+ 890 0010 4B1E     		subs	r3, r1, #1
+ 891 0012 5B00     		lsls	r3, r3, #1
+ 892 0014 9BB2     		uxth	r3, r3
+ 893 0016 0193     		str	r3, [sp, #4]
+ 894 0018 038B     		ldrh	r3, [r0, #24]
+ 895 001a 0093     		str	r3, [sp]
+ 896 001c 838A     		ldrh	r3, [r0, #20]
+ 897 001e 007A     		ldrb	r0, [r0, #8]	@ zero_extendqisi2
+ 898 0020 FFF7FEFF 		bl	le_update_conn_param
+ 899 0024 05B0     		add	sp, sp, #20
+ 900              		@ sp needed
+ 901 0026 5DF804FB 		ldr	pc, [sp], #4
+ 903              		.global	user_cmd_table
+ 904              		.section	.rodata.str1.4,"aMS",%progbits,1
+ 905              		.align	2
+ 906              	.LC11:
+ 907 0000 636F6E75 		.ascii	"conupdreq\000"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 17
+
+
+ 907      70647265 
+ 907      7100
+ 908 000a 0000     		.align	2
+ 909              	.LC12:
+ 910 000c 636F6E75 		.ascii	"conupdreq [conn_id] [interval_min] [interval_max] ["
+ 910      70647265 
+ 910      71205B63 
+ 910      6F6E6E5F 
+ 910      69645D20 
+ 911 003f 6C617465 		.ascii	"latency] [supervision_timeout]\012\015\000"
+ 911      6E63795D 
+ 911      205B7375 
+ 911      70657276 
+ 911      6973696F 
+ 912              		.align	2
+ 913              	.LC13:
+ 914 0060 4C452063 		.ascii	"LE connection param update request\015\012        s"
+ 914      6F6E6E65 
+ 914      6374696F 
+ 914      6E207061 
+ 914      72616D20 
+ 915 008d 616D706C 		.ascii	"ample: conupdreq 0 0x30 0x40 0 500\012\015\000"
+ 915      653A2063 
+ 915      6F6E7570 
+ 915      64726571 
+ 915      20302030 
+ 916 00b2 0000     		.align	2
+ 917              	.LC14:
+ 918 00b4 73686F77 		.ascii	"showcon\000"
+ 918      636F6E00 
+ 919              		.align	2
+ 920              	.LC15:
+ 921 00bc 73686F77 		.ascii	"showcon\012\015\000"
+ 921      636F6E0A 
+ 921      0D00
+ 922 00c6 0000     		.align	2
+ 923              	.LC16:
+ 924 00c8 53686F77 		.ascii	"Show all devices connecting status\012\015\000"
+ 924      20616C6C 
+ 924      20646576 
+ 924      69636573 
+ 924      20636F6E 
+ 925 00ed 000000   		.align	2
+ 926              	.LC17:
+ 927 00f0 64697363 		.ascii	"disc\000"
+ 927      00
+ 928 00f5 000000   		.align	2
+ 929              	.LC18:
+ 930 00f8 64697363 		.ascii	"disc [conn_id]\012\015\000"
+ 930      205B636F 
+ 930      6E6E5F69 
+ 930      645D0A0D 
+ 930      00
+ 931 0109 000000   		.align	2
+ 932              	.LC19:
+ 933 010c 44697363 		.ascii	"Disconnect to remote device\012\015\000"
+ 933      6F6E6E65 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 18
+
+
+ 933      63742074 
+ 933      6F207265 
+ 933      6D6F7465 
+ 934 012a 0000     		.align	2
+ 935              	.LC20:
+ 936 012c 61757468 		.ascii	"authmode\000"
+ 936      6D6F6465 
+ 936      00
+ 937 0135 000000   		.align	2
+ 938              	.LC21:
+ 939 0138 61757468 		.ascii	"authmode [auth_flags] [io_cap] [sec_enable] [oob_en"
+ 939      6D6F6465 
+ 939      205B6175 
+ 939      74685F66 
+ 939      6C616773 
+ 940 016b 61626C65 		.ascii	"able]\012\015\000"
+ 940      5D0A0D00 
+ 941 0173 00       		.align	2
+ 942              	.LC22:
+ 943 0174 436F6E66 		.ascii	"Config authentication mode\015\012        [auth_fla"
+ 943      69672061 
+ 943      75746865 
+ 943      6E746963 
+ 943      6174696F 
+ 944 01a1 67735D3A 		.ascii	"gs]:authentication req bit field: bit0-(bonding), b"
+ 944      61757468 
+ 944      656E7469 
+ 944      63617469 
+ 944      6F6E2072 
+ 945 01d4 6974322D 		.ascii	"it2-(MITM), bit3-(SC)\015\012        [io_cap]:set i"
+ 945      284D4954 
+ 945      4D292C20 
+ 945      62697433 
+ 945      2D285343 
+ 946 0201 6F204361 		.ascii	"o Capabilities: 0-(display only), 1-(display yes/no"
+ 946      70616269 
+ 946      6C697469 
+ 946      65733A20 
+ 946      302D2864 
+ 947 0234 292C2032 		.ascii	"), 2-(keyboard noly), 3-(no IO), 4-(keyboard displa"
+ 947      2D286B65 
+ 947      79626F61 
+ 947      7264206E 
+ 947      6F6C7929 
+ 948 0267 79290D0A 		.ascii	"y)\015\012        [sec_enable]:Start smp pairing pr"
+ 948      20202020 
+ 948      20202020 
+ 948      5B736563 
+ 948      5F656E61 
+ 949 0294 6F636564 		.ascii	"ocedure when connected: 0-(disable), 1-(enable)\015"
+ 949      75726520 
+ 949      7768656E 
+ 949      20636F6E 
+ 949      6E656374 
+ 950 02c4 0A202020 		.ascii	"\012        [oob_enable]:Enable oob flag: 0-(disabl"
+ 950      20202020 
+ 950      205B6F6F 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 19
+
+
+ 950      625F656E 
+ 950      61626C65 
+ 951 02f4 65292C20 		.ascii	"e), 1-(enable)\015\012        sample: authmode 0x5 "
+ 951      312D2865 
+ 951      6E61626C 
+ 951      65290D0A 
+ 951      20202020 
+ 952 0321 32203120 		.ascii	"2 1 0\012\015\000"
+ 952      300A0D00 
+ 953 0329 000000   		.align	2
+ 954              	.LC23:
+ 955 032c 73617574 		.ascii	"sauth\000"
+ 955      6800
+ 956 0332 0000     		.align	2
+ 957              	.LC24:
+ 958 0334 73617574 		.ascii	"sauth [conn_id]\012\015\000"
+ 958      68205B63 
+ 958      6F6E6E5F 
+ 958      69645D0A 
+ 958      0D00
+ 959 0346 0000     		.align	2
+ 960              	.LC25:
+ 961 0348 53656E64 		.ascii	"Send authentication request\012\015\000"
+ 961      20617574 
+ 961      68656E74 
+ 961      69636174 
+ 961      696F6E20 
+ 962 0366 0000     		.align	2
+ 963              	.LC26:
+ 964 0368 75736572 		.ascii	"userconf\000"
+ 964      636F6E66 
+ 964      00
+ 965 0371 000000   		.align	2
+ 966              	.LC27:
+ 967 0374 75736572 		.ascii	"userconf [conn_id] [conf]\012\015\000"
+ 967      636F6E66 
+ 967      205B636F 
+ 967      6E6E5F69 
+ 967      645D205B 
+ 968              		.align	2
+ 969              	.LC28:
+ 970 0390 53656E64 		.ascii	"Send user confirmation when show GAP_MSG_LE_BOND_US"
+ 970      20757365 
+ 970      7220636F 
+ 970      6E666972 
+ 970      6D617469 
+ 971 03c3 45525F43 		.ascii	"ER_CONFIRMATION\015\012        [conf]: 0-(Reject), "
+ 971      4F4E4649 
+ 971      524D4154 
+ 971      494F4E0D 
+ 971      0A202020 
+ 972 03f0 312D2841 		.ascii	"1-(Accept)\015\012        sample: userconf 0 1\012\015"
+ 972      63636570 
+ 972      74290D0A 
+ 972      20202020 
+ 972      20202020 
+ 973 041a 00       		.ascii	"\000"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 20
+
+
+ 974 041b 00       		.align	2
+ 975              	.LC29:
+ 976 041c 61757468 		.ascii	"authkey\000"
+ 976      6B657900 
+ 977              		.align	2
+ 978              	.LC30:
+ 979 0424 61757468 		.ascii	"authkey [conn_id] [passkey]\012\015\000"
+ 979      6B657920 
+ 979      5B636F6E 
+ 979      6E5F6964 
+ 979      5D205B70 
+ 980 0442 0000     		.align	2
+ 981              	.LC31:
+ 982 0444 496E7075 		.ascii	"Input passkey when show GAP_MSG_LE_BOND_PASSKEY_INP"
+ 982      74207061 
+ 982      73736B65 
+ 982      79207768 
+ 982      656E2073 
+ 983 0477 55540D0A 		.ascii	"UT\015\012        [passkey]: 0 - 999999\015\012    "
+ 983      20202020 
+ 983      20202020 
+ 983      5B706173 
+ 983      736B6579 
+ 984 049e 20202020 		.ascii	"    sample: authkey 0 123456\012\015\000"
+ 984      73616D70 
+ 984      6C653A20 
+ 984      61757468 
+ 984      6B657920 
+ 985 04bd 000000   		.align	2
+ 986              	.LC32:
+ 987 04c0 626F6E64 		.ascii	"bondinfo\000"
+ 987      696E666F 
+ 987      00
+ 988 04c9 000000   		.align	2
+ 989              	.LC33:
+ 990 04cc 626F6E64 		.ascii	"bondinfo\012\015\000"
+ 990      696E666F 
+ 990      0A0D00
+ 991 04d7 00       		.align	2
+ 992              	.LC34:
+ 993 04d8 47657420 		.ascii	"Get all Bonded devices information\012\015\000"
+ 993      616C6C20 
+ 993      426F6E64 
+ 993      65642064 
+ 993      65766963 
+ 994 04fd 000000   		.align	2
+ 995              	.LC35:
+ 996 0500 626F6E64 		.ascii	"bondclear\000"
+ 996      636C6561 
+ 996      7200
+ 997 050a 0000     		.align	2
+ 998              	.LC36:
+ 999 050c 626F6E64 		.ascii	"bondclear\012\015\000"
+ 999      636C6561 
+ 999      720A0D00 
+ 1000              		.align	2
+ 1001              	.LC37:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 21
+
+
+ 1002 0518 436C6561 		.ascii	"Clear all bonded devices information\012\015\000"
+ 1002      7220616C 
+ 1002      6C20626F 
+ 1002      6E646564 
+ 1002      20646576 
+ 1003 053f 00       		.align	2
+ 1004              	.LC38:
+ 1005 0540 7363616E 		.ascii	"scan\000"
+ 1005      00
+ 1006 0545 000000   		.align	2
+ 1007              	.LC39:
+ 1008 0548 7363616E 		.ascii	"scan [filter_policy] [filter_duplicate]\012\015\000"
+ 1008      205B6669 
+ 1008      6C746572 
+ 1008      5F706F6C 
+ 1008      6963795D 
+ 1009 0572 0000     		.align	2
+ 1010              	.LC40:
+ 1011 0574 53746172 		.ascii	"Start scan\015\012        [filter_policy]: 0-(any),"
+ 1011      74207363 
+ 1011      616E0D0A 
+ 1011      20202020 
+ 1011      20202020 
+ 1012 05a1 20312D28 		.ascii	" 1-(whitelist), 2-(any RPA), 3-(whitelist RPA) \015"
+ 1012      77686974 
+ 1012      656C6973 
+ 1012      74292C20 
+ 1012      322D2861 
+ 1013 05d1 0A202020 		.ascii	"\012        [filter_duplicate]: 0-(disable), 1-(ena"
+ 1013      20202020 
+ 1013      205B6669 
+ 1013      6C746572 
+ 1013      5F647570 
+ 1014 0601 626C6529 		.ascii	"ble) \012\015\000"
+ 1014      200A0D00 
+ 1015 0609 000000   		.align	2
+ 1016              	.LC41:
+ 1017 060c 73746F70 		.ascii	"stopscan\000"
+ 1017      7363616E 
+ 1017      00
+ 1018 0615 000000   		.align	2
+ 1019              	.LC42:
+ 1020 0618 73746F70 		.ascii	"stopscan\012\015\000"
+ 1020      7363616E 
+ 1020      0A0D00
+ 1021 0623 00       		.align	2
+ 1022              	.LC43:
+ 1023 0624 53746F70 		.ascii	"Stop scan\012\015\000"
+ 1023      20736361 
+ 1023      6E0A0D00 
+ 1024              		.align	2
+ 1025              	.LC44:
+ 1026 0630 73686F77 		.ascii	"showdev\000"
+ 1026      64657600 
+ 1027              		.align	2
+ 1028              	.LC45:
+ 1029 0638 73686F77 		.ascii	"showdev\012\015\000"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 22
+
+
+ 1029      6465760A 
+ 1029      0D00
+ 1030 0642 0000     		.align	2
+ 1031              	.LC46:
+ 1032 0644 53686F77 		.ascii	"Show scan dev list: filter simple ble service\012\015"
+ 1032      20736361 
+ 1032      6E206465 
+ 1032      76206C69 
+ 1032      73743A20 
+ 1033 0673 00       		.ascii	"\000"
+ 1034              		.align	2
+ 1035              	.LC47:
+ 1036 0674 636F6E00 		.ascii	"con\000"
+ 1037              		.align	2
+ 1038              	.LC48:
+ 1039 0678 636F6E20 		.ascii	"con [BD0] [BD1] [BD2] [BD3] [BD4] [BD5] [addr_type]"
+ 1039      5B424430 
+ 1039      5D205B42 
+ 1039      44315D20 
+ 1039      5B424432 
+ 1040 06ab 0A0D00   		.ascii	"\012\015\000"
+ 1041 06ae 0000     		.align	2
+ 1042              	.LC49:
+ 1043 06b0 436F6E6E 		.ascii	"Connect to remote device: use address\015\012      "
+ 1043      65637420 
+ 1043      746F2072 
+ 1043      656D6F74 
+ 1043      65206465 
+ 1044 06dd 20205B42 		.ascii	"  [BD0] [BD1] [BD2] [BD3] [BD4] [BD5]: remote devic"
+ 1044      44305D20 
+ 1044      5B424431 
+ 1044      5D205B42 
+ 1044      44325D20 
+ 1045 0710 65206164 		.ascii	"e address\015\012        [addr_type]: 0-(public), 1"
+ 1045      64726573 
+ 1045      730D0A20 
+ 1045      20202020 
+ 1045      2020205B 
+ 1046 073d 2D287261 		.ascii	"-(random)\015\012        sample: con x11 x22 x33 x4"
+ 1046      6E646F6D 
+ 1046      290D0A20 
+ 1046      20202020 
+ 1046      20202073 
+ 1047 076a 34207835 		.ascii	"4 x55 x66 0 \012\015\000"
+ 1047      35207836 
+ 1047      36203020 
+ 1047      0A0D00
+ 1048 0779 000000   		.align	2
+ 1049              	.LC50:
+ 1050 077c 636F6E64 		.ascii	"condev\000"
+ 1050      657600
+ 1051 0783 00       		.align	2
+ 1052              	.LC51:
+ 1053 0784 636F6E64 		.ascii	"condev [idx]\012\015\000"
+ 1053      6576205B 
+ 1053      6964785D 
+ 1053      0A0D00
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 23
+
+
+ 1054 0793 00       		.align	2
+ 1055              	.LC52:
+ 1056 0794 436F6E6E 		.ascii	"Connect to remote device: use showdev to show idx\015"
+ 1056      65637420 
+ 1056      746F2072 
+ 1056      656D6F74 
+ 1056      65206465 
+ 1057 07c6 0A202020 		.ascii	"\012        [idx]: use cmd showdev to show idx befo"
+ 1057      20202020 
+ 1057      205B6964 
+ 1057      785D3A20 
+ 1057      75736520 
+ 1058 07f6 72652075 		.ascii	"re use this cmd\015\012        sample: condev 0\012"
+ 1058      73652074 
+ 1058      68697320 
+ 1058      636D640D 
+ 1058      0A202020 
+ 1059 0820 0D00     		.ascii	"\015\000"
+ 1060 0822 0000     		.align	2
+ 1061              	.LC53:
+ 1062 0824 67617072 		.ascii	"gapread\000"
+ 1062      65616400 
+ 1063              		.align	2
+ 1064              	.LC54:
+ 1065 082c 67617072 		.ascii	"gapread [conn_id] [type]\012\015\000"
+ 1065      65616420 
+ 1065      5B636F6E 
+ 1065      6E5F6964 
+ 1065      5D205B74 
+ 1066 0847 00       		.align	2
+ 1067              	.LC55:
+ 1068 0848 52656164 		.ascii	"Read GAP service characteristic value\015\012      "
+ 1068      20474150 
+ 1068      20736572 
+ 1068      76696365 
+ 1068      20636861 
+ 1069 0875 20205B74 		.ascii	"  [type]: 0-(read device name), 1-(read appearance)"
+ 1069      7970655D 
+ 1069      3A20302D 
+ 1069      28726561 
+ 1069      64206465 
+ 1070 08a8 0D0A2020 		.ascii	"\015\012        simple: gapread 0 0\012\015\000"
+ 1070      20202020 
+ 1070      20207369 
+ 1070      6D706C65 
+ 1070      3A206761 
+ 1071              		.align	2
+ 1072              	.LC56:
+ 1073 08c8 67617068 		.ascii	"gaphdl\000"
+ 1073      646C00
+ 1074 08cf 00       		.align	2
+ 1075              	.LC57:
+ 1076 08d0 67617068 		.ascii	"gaphdl [conn_id]\012\015\000"
+ 1076      646C205B 
+ 1076      636F6E6E 
+ 1076      5F69645D 
+ 1076      0A0D00
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 24
+
+
+ 1077 08e3 00       		.align	2
+ 1078              	.LC58:
+ 1079 08e4 4C697374 		.ascii	"List GAP service handle cache\012\015\000"
+ 1079      20474150 
+ 1079      20736572 
+ 1079      76696365 
+ 1079      2068616E 
+ 1080              		.align	2
+ 1081              	.LC59:
+ 1082 0904 73696D70 		.ascii	"simpread\000"
+ 1082      72656164 
+ 1082      00
+ 1083 090d 000000   		.align	2
+ 1084              	.LC60:
+ 1085 0910 73696D70 		.ascii	"simpread [conn_id] [type] [pattern]\012\015\000"
+ 1085      72656164 
+ 1085      205B636F 
+ 1085      6E6E5F69 
+ 1085      645D205B 
+ 1086 0936 0000     		.align	2
+ 1087              	.LC61:
+ 1088 0938 52656164 		.ascii	"Read simple ble service characteristic and descript"
+ 1088      2073696D 
+ 1088      706C6520 
+ 1088      626C6520 
+ 1088      73657276 
+ 1089 096b 6F722076 		.ascii	"or value\015\012        [type]: 0-(read v1), 1-(v3 "
+ 1089      616C7565 
+ 1089      0D0A2020 
+ 1089      20202020 
+ 1089      20205B74 
+ 1090 0998 63636364 		.ascii	"cccd), 2-(v4 cccd)\015\012        [pattern]: 0-(rea"
+ 1090      292C2032 
+ 1090      2D287634 
+ 1090      20636363 
+ 1090      64290D0A 
+ 1091 09c5 64206279 		.ascii	"d by handle), 1-(read by uuid)\015\012        sampl"
+ 1091      2068616E 
+ 1091      646C6529 
+ 1091      2C20312D 
+ 1091      28726561 
+ 1092 09f2 653A2073 		.ascii	"e: simpread 0 1 0 \012\015\000"
+ 1092      696D7072 
+ 1092      65616420 
+ 1092      30203120 
+ 1092      30200A0D 
+ 1093 0a07 00       		.align	2
+ 1094              	.LC62:
+ 1095 0a08 73696D70 		.ascii	"simpcccd\000"
+ 1095      63636364 
+ 1095      00
+ 1096 0a11 000000   		.align	2
+ 1097              	.LC63:
+ 1098 0a14 73696D70 		.ascii	"simpcccd [conn_id] [type] [enable]\012\015\000"
+ 1098      63636364 
+ 1098      205B636F 
+ 1098      6E6E5F69 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 25
+
+
+ 1098      645D205B 
+ 1099 0a39 000000   		.align	2
+ 1100              	.LC64:
+ 1101 0a3c 436F6E66 		.ascii	"Config simple ble service client characteristic con"
+ 1101      69672073 
+ 1101      696D706C 
+ 1101      6520626C 
+ 1101      65207365 
+ 1102 0a6f 66696775 		.ascii	"figuration descriptor value\015\012        [type]: "
+ 1102      72617469 
+ 1102      6F6E2064 
+ 1102      65736372 
+ 1102      6970746F 
+ 1103 0a9c 302D2876 		.ascii	"0-(v3 notify), 1-(v4 indication)\015\012        [en"
+ 1103      33206E6F 
+ 1103      74696679 
+ 1103      292C2031 
+ 1103      2D287634 
+ 1104 0ac9 61626C65 		.ascii	"able]: 0-(disable), 1-(enable) \015\012        samp"
+ 1104      5D3A2030 
+ 1104      2D286469 
+ 1104      7361626C 
+ 1104      65292C20 
+ 1105 0af6 6C653A20 		.ascii	"le: simpcccd 0 1 1\012\015\000"
+ 1105      73696D70 
+ 1105      63636364 
+ 1105      20302031 
+ 1105      20310A0D 
+ 1106 0b0b 00       		.align	2
+ 1107              	.LC65:
+ 1108 0b0c 73696D70 		.ascii	"simpwritev2\000"
+ 1108      77726974 
+ 1108      65763200 
+ 1109              		.align	2
+ 1110              	.LC66:
+ 1111 0b18 73696D70 		.ascii	"simpwritev2 [conn_id] [type] [len]\012\015\000"
+ 1111      77726974 
+ 1111      65763220 
+ 1111      5B636F6E 
+ 1111      6E5F6964 
+ 1112 0b3d 000000   		.align	2
+ 1113              	.LC67:
+ 1114 0b40 57726974 		.ascii	"Write simple ble service V2 characteristic value\015"
+ 1114      65207369 
+ 1114      6D706C65 
+ 1114      20626C65 
+ 1114      20736572 
+ 1115 0b71 0A202020 		.ascii	"\012        [type]: 1-(write request), 2-(write com"
+ 1115      20202020 
+ 1115      205B7479 
+ 1115      70655D3A 
+ 1115      20312D28 
+ 1116 0ba1 6D616E64 		.ascii	"mand) \015\012        [len]: type=1 len range:0-270"
+ 1116      29200D0A 
+ 1116      20202020 
+ 1116      20202020 
+ 1116      5B6C656E 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 26
+
+
+ 1117 0bce 2C207479 		.ascii	", type=2 len range: 0-(mtu-3)\015\012        sample"
+ 1117      70653D32 
+ 1117      206C656E 
+ 1117      2072616E 
+ 1117      67653A20 
+ 1118 0bfb 3A207369 		.ascii	": simpwritev2 0 1 10\012\015\000"
+ 1118      6D707772 
+ 1118      69746576 
+ 1118      32203020 
+ 1118      31203130 
+ 1119 0c12 0000     		.align	2
+ 1120              	.LC68:
+ 1121 0c14 73696D70 		.ascii	"simphdl\000"
+ 1121      68646C00 
+ 1122              		.align	2
+ 1123              	.LC69:
+ 1124 0c1c 73696D70 		.ascii	"simphdl [conn_id]\012\015\000"
+ 1124      68646C20 
+ 1124      5B636F6E 
+ 1124      6E5F6964 
+ 1124      5D0A0D00 
+ 1125              		.align	2
+ 1126              	.LC70:
+ 1127 0c30 4C697374 		.ascii	"List simple ble service handle cache\012\015\000"
+ 1127      2073696D 
+ 1127      706C6520 
+ 1127      626C6520 
+ 1127      73657276 
+ 1128 0c57 00       		.align	2
+ 1129              	.LC71:
+ 1130 0c58 62617372 		.ascii	"basread\000"
+ 1130      65616400 
+ 1131              		.align	2
+ 1132              	.LC72:
+ 1133 0c60 62617372 		.ascii	"basread [conn_id] [type]\012\015\000"
+ 1133      65616420 
+ 1133      5B636F6E 
+ 1133      6E5F6964 
+ 1133      5D205B74 
+ 1134 0c7b 00       		.align	2
+ 1135              	.LC73:
+ 1136 0c7c 52656164 		.ascii	"Read battery service characteristic and descriptor "
+ 1136      20626174 
+ 1136      74657279 
+ 1136      20736572 
+ 1136      76696365 
+ 1137 0caf 76616C75 		.ascii	"value\015\012        [type]: 0-(battery level value"
+ 1137      650D0A20 
+ 1137      20202020 
+ 1137      2020205B 
+ 1137      74797065 
+ 1138 0cdc 292C2031 		.ascii	"), 1-(battery cccd)\015\012        sample: basread "
+ 1138      2D286261 
+ 1138      74746572 
+ 1138      79206363 
+ 1138      6364290D 
+ 1139 0d09 30203120 		.ascii	"0 1 \012\015\000"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 27
+
+
+ 1139      0A0D00
+ 1140              		.align	2
+ 1141              	.LC74:
+ 1142 0d10 62617363 		.ascii	"bascccd\000"
+ 1142      63636400 
+ 1143              		.align	2
+ 1144              	.LC75:
+ 1145 0d18 62617363 		.ascii	"bascccd [conn_id] [notify]\012\015\000"
+ 1145      63636420 
+ 1145      5B636F6E 
+ 1145      6E5F6964 
+ 1145      5D205B6E 
+ 1146 0d35 000000   		.align	2
+ 1147              	.LC76:
+ 1148 0d38 436F6E66 		.ascii	"Config battery service client characteristic config"
+ 1148      69672062 
+ 1148      61747465 
+ 1148      72792073 
+ 1148      65727669 
+ 1149 0d6b 75726174 		.ascii	"uration descriptor value\015\012        [notify]: 0"
+ 1149      696F6E20 
+ 1149      64657363 
+ 1149      72697074 
+ 1149      6F722076 
+ 1150 0d98 2D286469 		.ascii	"-(disable), 1-(enable)\012\015\000"
+ 1150      7361626C 
+ 1150      65292C20 
+ 1150      312D2865 
+ 1150      6E61626C 
+ 1151 0db1 000000   		.align	2
+ 1152              	.LC77:
+ 1153 0db4 62617368 		.ascii	"bashdl\000"
+ 1153      646C00
+ 1154 0dbb 00       		.align	2
+ 1155              	.LC78:
+ 1156 0dbc 62617368 		.ascii	"bashdl [conn_id]\012\015\000"
+ 1156      646C205B 
+ 1156      636F6E6E 
+ 1156      5F69645D 
+ 1156      0A0D00
+ 1157 0dcf 00       		.align	2
+ 1158              	.LC79:
+ 1159 0dd0 4C697374 		.ascii	"List battery service handle cache\012\015\000"
+ 1159      20626174 
+ 1159      74657279 
+ 1159      20736572 
+ 1159      76696365 
+ 1160              		.section	.rodata.user_cmd_table,"a"
+ 1161              		.align	2
+ 1164              	user_cmd_table:
+ 1165 0000 00000000 		.word	.LC11
+ 1166 0004 0C000000 		.word	.LC12
+ 1167 0008 60000000 		.word	.LC13
+ 1168 000c 00000000 		.word	cmd_conupdreq
+ 1169 0010 B4000000 		.word	.LC14
+ 1170 0014 BC000000 		.word	.LC15
+ 1171 0018 C8000000 		.word	.LC16
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 28
+
+
+ 1172 001c 00000000 		.word	cmd_showcon
+ 1173 0020 F0000000 		.word	.LC17
+ 1174 0024 F8000000 		.word	.LC18
+ 1175 0028 0C010000 		.word	.LC19
+ 1176 002c 00000000 		.word	cmd_disc
+ 1177 0030 2C010000 		.word	.LC20
+ 1178 0034 38010000 		.word	.LC21
+ 1179 0038 74010000 		.word	.LC22
+ 1180 003c 00000000 		.word	cmd_authmode
+ 1181 0040 2C030000 		.word	.LC23
+ 1182 0044 34030000 		.word	.LC24
+ 1183 0048 48030000 		.word	.LC25
+ 1184 004c 00000000 		.word	cmd_sauth
+ 1185 0050 68030000 		.word	.LC26
+ 1186 0054 74030000 		.word	.LC27
+ 1187 0058 90030000 		.word	.LC28
+ 1188 005c 00000000 		.word	cmd_userconf
+ 1189 0060 1C040000 		.word	.LC29
+ 1190 0064 24040000 		.word	.LC30
+ 1191 0068 44040000 		.word	.LC31
+ 1192 006c 00000000 		.word	cmd_authkey
+ 1193 0070 C0040000 		.word	.LC32
+ 1194 0074 CC040000 		.word	.LC33
+ 1195 0078 D8040000 		.word	.LC34
+ 1196 007c 00000000 		.word	cmd_bondinfo
+ 1197 0080 00050000 		.word	.LC35
+ 1198 0084 0C050000 		.word	.LC36
+ 1199 0088 18050000 		.word	.LC37
+ 1200 008c 00000000 		.word	cmd_bondclear
+ 1201 0090 40050000 		.word	.LC38
+ 1202 0094 48050000 		.word	.LC39
+ 1203 0098 74050000 		.word	.LC40
+ 1204 009c 00000000 		.word	cmd_scan
+ 1205 00a0 0C060000 		.word	.LC41
+ 1206 00a4 18060000 		.word	.LC42
+ 1207 00a8 24060000 		.word	.LC43
+ 1208 00ac 00000000 		.word	cmd_stopscan
+ 1209 00b0 30060000 		.word	.LC44
+ 1210 00b4 38060000 		.word	.LC45
+ 1211 00b8 44060000 		.word	.LC46
+ 1212 00bc 00000000 		.word	cmd_showdev
+ 1213 00c0 74060000 		.word	.LC47
+ 1214 00c4 78060000 		.word	.LC48
+ 1215 00c8 B0060000 		.word	.LC49
+ 1216 00cc 00000000 		.word	cmd_con
+ 1217 00d0 7C070000 		.word	.LC50
+ 1218 00d4 84070000 		.word	.LC51
+ 1219 00d8 94070000 		.word	.LC52
+ 1220 00dc 00000000 		.word	cmd_condev
+ 1221 00e0 24080000 		.word	.LC53
+ 1222 00e4 2C080000 		.word	.LC54
+ 1223 00e8 48080000 		.word	.LC55
+ 1224 00ec 00000000 		.word	cmd_gapread
+ 1225 00f0 C8080000 		.word	.LC56
+ 1226 00f4 D0080000 		.word	.LC57
+ 1227 00f8 E4080000 		.word	.LC58
+ 1228 00fc 00000000 		.word	cmd_gaphdl
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 29
+
+
+ 1229 0100 04090000 		.word	.LC59
+ 1230 0104 10090000 		.word	.LC60
+ 1231 0108 38090000 		.word	.LC61
+ 1232 010c 00000000 		.word	cmd_simpread
+ 1233 0110 080A0000 		.word	.LC62
+ 1234 0114 140A0000 		.word	.LC63
+ 1235 0118 3C0A0000 		.word	.LC64
+ 1236 011c 00000000 		.word	cmd_simpcccd
+ 1237 0120 0C0B0000 		.word	.LC65
+ 1238 0124 180B0000 		.word	.LC66
+ 1239 0128 400B0000 		.word	.LC67
+ 1240 012c 00000000 		.word	cmd_simpwritev2
+ 1241 0130 140C0000 		.word	.LC68
+ 1242 0134 1C0C0000 		.word	.LC69
+ 1243 0138 300C0000 		.word	.LC70
+ 1244 013c 00000000 		.word	cmd_simphdl
+ 1245 0140 580C0000 		.word	.LC71
+ 1246 0144 600C0000 		.word	.LC72
+ 1247 0148 7C0C0000 		.word	.LC73
+ 1248 014c 00000000 		.word	cmd_basread
+ 1249 0150 100D0000 		.word	.LC74
+ 1250 0154 180D0000 		.word	.LC75
+ 1251 0158 380D0000 		.word	.LC76
+ 1252 015c 00000000 		.word	cmd_bascccd
+ 1253 0160 B40D0000 		.word	.LC77
+ 1254 0164 BC0D0000 		.word	.LC78
+ 1255 0168 D00D0000 		.word	.LC79
+ 1256 016c 00000000 		.word	cmd_bashdl
+ 1257 0170 00000000 		.word	0
+ 1258 0174 00000000 		.word	0
+ 1259 0178 00000000 		.word	0
+ 1260 017c 00000000 		.word	0
+ 1261              		.global	user_cmd_if
+ 1262              		.section	.bss.user_cmd_if,"aw",%nobits
+ 1263              		.align	2
+ 1266              	user_cmd_if:
+ 1267 0000 00000000 		.space	300
+ 1267      00000000 
+ 1267      00000000 
+ 1267      00000000 
+ 1267      00000000 
+ 1268              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 30
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 user_cmd.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:18     .rodata.cmd_bashdl.str1.4:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:22     .text.cmd_bashdl:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:27     .text.cmd_bashdl:00000000 cmd_bashdl
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:59     .text.cmd_bashdl:00000034 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:62     .rodata.cmd_showdev.str1.4:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:83     .text.cmd_showdev:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:88     .text.cmd_showdev:00000000 cmd_showdev
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:160    .text.cmd_showdev:00000084 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:170    .text.cmd_bascccd:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:175    .text.cmd_bascccd:00000000 cmd_bascccd
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:191    .text.cmd_basread:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:196    .text.cmd_basread:00000000 cmd_basread
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:221    .text.cmd_simphdl:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:226    .text.cmd_simphdl:00000000 cmd_simphdl
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:258    .text.cmd_simphdl:00000034 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:261    .text.cmd_simpwritev2:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:266    .text.cmd_simpwritev2:00000000 cmd_simpwritev2
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:308    .text.cmd_simpcccd:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:313    .text.cmd_simpcccd:00000000 cmd_simpcccd
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:342    .text.cmd_simpread:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:347    .text.cmd_simpread:00000000 cmd_simpread
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:367    .text.cmd_gaphdl:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:372    .text.cmd_gaphdl:00000000 cmd_gaphdl
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:404    .text.cmd_gaphdl:00000034 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:407    .text.cmd_gapread:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:412    .text.cmd_gapread:00000000 cmd_gapread
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:425    .text.cmd_condev:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:430    .text.cmd_condev:00000000 cmd_condev
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:476    .text.cmd_condev:00000064 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:480    .text.cmd_con:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:485    .text.cmd_con:00000000 cmd_con
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:532    .text.cmd_stopscan:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:537    .text.cmd_stopscan:00000000 cmd_stopscan
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:545    .text.cmd_scan:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:550    .text.cmd_scan:00000000 cmd_scan
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:584    .text.cmd_bondclear:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:589    .text.cmd_bondclear:00000000 cmd_bondclear
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:598    .rodata.cmd_bondinfo.str1.4:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:603    .text.cmd_bondinfo:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:608    .text.cmd_bondinfo:00000000 cmd_bondinfo
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:661    .text.cmd_bondinfo:00000064 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:665    .text.cmd_authkey:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:670    .text.cmd_authkey:00000000 cmd_authkey
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:686    .text.cmd_authkey:00000018 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:689    .text.cmd_userconf:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:694    .text.cmd_userconf:00000000 cmd_userconf
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:708    .text.cmd_sauth:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:713    .text.cmd_sauth:00000000 cmd_sauth
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:722    .text.cmd_authmode:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:727    .text.cmd_authmode:00000000 cmd_authmode
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:790    .text.cmd_disc:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:795    .text.cmd_disc:00000000 cmd_disc
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:804    .rodata.cmd_showcon.str1.4:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:815    .text.cmd_showcon:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:820    .text.cmd_showcon:00000000 cmd_showcon
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s 			page 31
+
+
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:869    .text.cmd_showcon:0000006c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:874    .text.cmd_conupdreq:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:879    .text.cmd_conupdreq:00000000 cmd_conupdreq
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:1164   .rodata.user_cmd_table:00000000 user_cmd_table
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:905    .rodata.str1.4:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:1161   .rodata.user_cmd_table:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:1266   .bss.user_cmd_if:00000000 user_cmd_if
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccyT5E0R.s:1263   .bss.user_cmd_if:00000000 $d
+
+UNDEFINED SYMBOLS
+bas_get_hdl_cache
+data_uart_print
+dev_list_count
+dev_list
+bas_set_notify
+bas_read_battery_level
+bas_read_notify
+simp_ble_client_get_hdl_cache
+simp_ble_client_write_v2_char
+simp_ble_client_set_v3_notify
+simp_ble_client_set_v4_ind
+simp_ble_client_read_by_uuid
+simp_ble_client_read_by_handle
+gaps_get_hdl_cache
+gaps_read
+le_set_conn_param
+le_connect
+le_scan_stop
+link_mgr_clear_device_list
+le_scan_set_param
+le_scan_start
+le_bond_clear_all_keys
+le_find_key_entry_by_idx
+bond_storage_num
+le_bond_passkey_input_confirm
+le_bond_user_confirm
+le_bond_pair
+gap_set_param
+le_bond_set_param
+gap_set_pairable_mode
+le_disconnect
+le_get_conn_info
+le_get_active_link_num
+le_get_idle_link_num
+le_update_conn_param

@@ -1,0 +1,421 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"main.c"
+  16              		.text
+  17              		.section	.text.io_dlps_check_cb,"ax",%progbits
+  18              		.align	1
+  19              		.global	io_dlps_check_cb
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	io_dlps_check_cb:
+  25              		@ args = 0, pretend = 0, frame = 0
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27              		@ link register save eliminated.
+  28 0000 014B     		ldr	r3, .L2
+  29 0002 1878     		ldrb	r0, [r3]	@ zero_extendqisi2
+  30 0004 7047     		bx	lr
+  31              	.L3:
+  32 0006 00BF     		.align	2
+  33              	.L2:
+  34 0008 00000000 		.word	dlps_check
+  36              		.section	.text.io_dlps_exit_cb,"ax",%progbits
+  37              		.align	1
+  38              		.global	io_dlps_exit_cb
+  39              		.syntax unified
+  40              		.thumb
+  41              		.thumb_func
+  43              	io_dlps_exit_cb:
+  44              		@ args = 0, pretend = 0, frame = 0
+  45              		@ frame_needed = 0, uses_anonymous_args = 0
+  46              		@ link register save eliminated.
+  47 0000 7047     		bx	lr
+  49              		.section	.text.io_dlps_enter_cb,"ax",%progbits
+  50              		.align	1
+  51              		.global	io_dlps_enter_cb
+  52              		.syntax unified
+  53              		.thumb
+  54              		.thumb_func
+  56              	io_dlps_enter_cb:
+  57              		@ args = 0, pretend = 0, frame = 0
+  58              		@ frame_needed = 0, uses_anonymous_args = 0
+  59 0000 10B5     		push	{r4, lr}
+  60 0002 82B0     		sub	sp, sp, #8
+  61 0004 0123     		movs	r3, #1
+  62 0006 0193     		str	r3, [sp, #4]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s 			page 2
+
+
+  63 0008 0024     		movs	r4, #0
+  64 000a 0094     		str	r4, [sp]
+  65 000c 2346     		mov	r3, r4
+  66 000e 2246     		mov	r2, r4
+  67 0010 2146     		mov	r1, r4
+  68 0012 1820     		movs	r0, #24
+  69 0014 FFF7FEFF 		bl	Pad_Config
+  70 0018 0194     		str	r4, [sp, #4]
+  71 001a 0094     		str	r4, [sp]
+  72 001c 2346     		mov	r3, r4
+  73 001e 2246     		mov	r2, r4
+  74 0020 2146     		mov	r1, r4
+  75 0022 1920     		movs	r0, #25
+  76 0024 FFF7FEFF 		bl	Pad_Config
+  77 0028 02B0     		add	sp, sp, #8
+  78              		@ sp needed
+  79 002a 10BD     		pop	{r4, pc}
+  81              		.section	.app.flash.text,"ax",%progbits
+  82              		.align	1
+  83              		.global	bt_stack_config_init
+  84              		.syntax unified
+  85              		.thumb
+  86              		.thumb_func
+  88              	bt_stack_config_init:
+  89              		@ args = 0, pretend = 0, frame = 0
+  90              		@ frame_needed = 0, uses_anonymous_args = 0
+  91 0000 08B5     		push	{r3, lr}
+  92 0002 0220     		movs	r0, #2
+  93 0004 FFF7FEFF 		bl	gap_config_max_le_paired_device
+  94 0008 08BD     		pop	{r3, pc}
+  96              		.section	.text.app_le_gap_init,"ax",%progbits
+  97              		.align	1
+  98              		.global	app_le_gap_init
+  99              		.syntax unified
+ 100              		.thumb
+ 101              		.thumb_func
+ 103              	app_le_gap_init:
+ 104              		@ args = 0, pretend = 0, frame = 72
+ 105              		@ frame_needed = 0, uses_anonymous_args = 0
+ 106 0000 10B5     		push	{r4, lr}
+ 107 0002 92B0     		sub	sp, sp, #72
+ 108 0004 464B     		ldr	r3, .L11
+ 109 0006 0DF1200C 		add	ip, sp, #32
+ 110 000a 93E80700 		ldm	r3, {r0, r1, r2}
+ 111 000e 8CE80700 		stm	ip, {r0, r1, r2}
+ 112 0012 0023     		movs	r3, #0
+ 113 0014 0B93     		str	r3, [sp, #44]
+ 114 0016 0C93     		str	r3, [sp, #48]
+ 115 0018 0D93     		str	r3, [sp, #52]
+ 116 001a 0E93     		str	r3, [sp, #56]
+ 117 001c 0F93     		str	r3, [sp, #60]
+ 118 001e 1093     		str	r3, [sp, #64]
+ 119 0020 1193     		str	r3, [sp, #68]
+ 120 0022 ADF81E30 		strh	r3, [sp, #30]	@ movhi
+ 121 0026 0124     		movs	r4, #1
+ 122 0028 8DF81D40 		strb	r4, [sp, #29]
+ 123 002c 1022     		movs	r2, #16
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s 			page 3
+
+
+ 124 002e ADF81A20 		strh	r2, [sp, #26]	@ movhi
+ 125 0032 ADF81820 		strh	r2, [sp, #24]	@ movhi
+ 126 0036 8DF81730 		strb	r3, [sp, #23]
+ 127 003a 8DF81640 		strb	r4, [sp, #22]
+ 128 003e 8DF81540 		strb	r4, [sp, #21]
+ 129 0042 ADF81240 		strh	r4, [sp, #18]	@ movhi
+ 130 0046 0322     		movs	r2, #3
+ 131 0048 8DF81120 		strb	r2, [sp, #17]
+ 132 004c 8DF81030 		strb	r3, [sp, #16]
+ 133 0050 8DF80F30 		strb	r3, [sp, #15]
+ 134 0054 0293     		str	r3, [sp, #8]
+ 135 0056 ADF80640 		strh	r4, [sp, #6]	@ movhi
+ 136 005a 6246     		mov	r2, ip
+ 137 005c 2821     		movs	r1, #40
+ 138 005e 40F22220 		movw	r0, #546
+ 139 0062 FFF7FEFF 		bl	le_set_gap_param
+ 140 0066 0DF11E02 		add	r2, sp, #30
+ 141 006a 0221     		movs	r1, #2
+ 142 006c 40F22120 		movw	r0, #545
+ 143 0070 FFF7FEFF 		bl	le_set_gap_param
+ 144 0074 0DF11D02 		add	r2, sp, #29
+ 145 0078 2146     		mov	r1, r4
+ 146 007a 40F24120 		movw	r0, #577
+ 147 007e FFF7FEFF 		bl	le_scan_set_param
+ 148 0082 0DF11A02 		add	r2, sp, #26
+ 149 0086 0221     		movs	r1, #2
+ 150 0088 40F24220 		movw	r0, #578
+ 151 008c FFF7FEFF 		bl	le_scan_set_param
+ 152 0090 06AA     		add	r2, sp, #24
+ 153 0092 0221     		movs	r1, #2
+ 154 0094 40F24320 		movw	r0, #579
+ 155 0098 FFF7FEFF 		bl	le_scan_set_param
+ 156 009c 0DF11702 		add	r2, sp, #23
+ 157 00a0 2146     		mov	r1, r4
+ 158 00a2 4FF41170 		mov	r0, #580
+ 159 00a6 FFF7FEFF 		bl	le_scan_set_param
+ 160 00aa 0DF11602 		add	r2, sp, #22
+ 161 00ae 2146     		mov	r1, r4
+ 162 00b0 40F24520 		movw	r0, #581
+ 163 00b4 FFF7FEFF 		bl	le_scan_set_param
+ 164 00b8 0DF11502 		add	r2, sp, #21
+ 165 00bc 2146     		mov	r1, r4
+ 166 00be 40F20220 		movw	r0, #514
+ 167 00c2 FFF7FEFF 		bl	gap_set_param
+ 168 00c6 0DF11202 		add	r2, sp, #18
+ 169 00ca 0221     		movs	r1, #2
+ 170 00cc 40F20320 		movw	r0, #515
+ 171 00d0 FFF7FEFF 		bl	gap_set_param
+ 172 00d4 0DF11102 		add	r2, sp, #17
+ 173 00d8 2146     		mov	r1, r4
+ 174 00da 4FF40170 		mov	r0, #516
+ 175 00de FFF7FEFF 		bl	gap_set_param
+ 176 00e2 04AA     		add	r2, sp, #16
+ 177 00e4 2146     		mov	r1, r4
+ 178 00e6 40F20520 		movw	r0, #517
+ 179 00ea FFF7FEFF 		bl	gap_set_param
+ 180 00ee 02AA     		add	r2, sp, #8
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s 			page 4
+
+
+ 181 00f0 0421     		movs	r1, #4
+ 182 00f2 40F21120 		movw	r0, #529
+ 183 00f6 FFF7FEFF 		bl	le_bond_set_param
+ 184 00fa 0DF10F02 		add	r2, sp, #15
+ 185 00fe 2146     		mov	r1, r4
+ 186 0100 40F21220 		movw	r0, #530
+ 187 0104 FFF7FEFF 		bl	le_bond_set_param
+ 188 0108 0DF10602 		add	r2, sp, #6
+ 189 010c 0221     		movs	r1, #2
+ 190 010e 4FF40570 		mov	r0, #532
+ 191 0112 FFF7FEFF 		bl	le_bond_set_param
+ 192 0116 0348     		ldr	r0, .L11+4
+ 193 0118 FFF7FEFF 		bl	le_register_app_cb
+ 194 011c 12B0     		add	sp, sp, #72
+ 195              		@ sp needed
+ 196 011e 10BD     		pop	{r4, pc}
+ 197              	.L12:
+ 198              		.align	2
+ 199              	.L11:
+ 200 0120 00000000 		.word	.LANCHOR0
+ 201 0124 00000000 		.word	app_gap_callback
+ 203              		.section	.text.app_le_profile_init,"ax",%progbits
+ 204              		.align	1
+ 205              		.global	app_le_profile_init
+ 206              		.syntax unified
+ 207              		.thumb
+ 208              		.thumb_func
+ 210              	app_le_profile_init:
+ 211              		@ args = 0, pretend = 0, frame = 0
+ 212              		@ frame_needed = 0, uses_anonymous_args = 0
+ 213 0000 10B5     		push	{r4, lr}
+ 214 0002 0320     		movs	r0, #3
+ 215 0004 FFF7FEFF 		bl	client_init
+ 216 0008 094C     		ldr	r4, .L15
+ 217 000a 0221     		movs	r1, #2
+ 218 000c 2046     		mov	r0, r4
+ 219 000e FFF7FEFF 		bl	gaps_add_client
+ 220 0012 084B     		ldr	r3, .L15+4
+ 221 0014 1870     		strb	r0, [r3]
+ 222 0016 0221     		movs	r1, #2
+ 223 0018 2046     		mov	r0, r4
+ 224 001a FFF7FEFF 		bl	simp_ble_add_client
+ 225 001e 064B     		ldr	r3, .L15+8
+ 226 0020 1870     		strb	r0, [r3]
+ 227 0022 0221     		movs	r1, #2
+ 228 0024 2046     		mov	r0, r4
+ 229 0026 FFF7FEFF 		bl	bas_add_client
+ 230 002a 044B     		ldr	r3, .L15+12
+ 231 002c 1870     		strb	r0, [r3]
+ 232 002e 10BD     		pop	{r4, pc}
+ 233              	.L16:
+ 234              		.align	2
+ 235              	.L15:
+ 236 0030 00000000 		.word	app_client_callback
+ 237 0034 00000000 		.word	gaps_client_id
+ 238 0038 00000000 		.word	simple_ble_client_id
+ 239 003c 00000000 		.word	bas_client_id
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s 			page 5
+
+
+ 241              		.section	.text.board_init,"ax",%progbits
+ 242              		.align	1
+ 243              		.global	board_init
+ 244              		.syntax unified
+ 245              		.thumb
+ 246              		.thumb_func
+ 248              	board_init:
+ 249              		@ args = 0, pretend = 0, frame = 0
+ 250              		@ frame_needed = 0, uses_anonymous_args = 0
+ 251              		@ link register save eliminated.
+ 252 0000 7047     		bx	lr
+ 254              		.section	.text.driver_init,"ax",%progbits
+ 255              		.align	1
+ 256              		.global	driver_init
+ 257              		.syntax unified
+ 258              		.thumb
+ 259              		.thumb_func
+ 261              	driver_init:
+ 262              		@ args = 0, pretend = 0, frame = 0
+ 263              		@ frame_needed = 0, uses_anonymous_args = 0
+ 264              		@ link register save eliminated.
+ 265 0000 7047     		bx	lr
+ 267              		.section	.text.pwr_mgr_init,"ax",%progbits
+ 268              		.align	1
+ 269              		.global	pwr_mgr_init
+ 270              		.syntax unified
+ 271              		.thumb
+ 272              		.thumb_func
+ 274              	pwr_mgr_init:
+ 275              		@ args = 0, pretend = 0, frame = 0
+ 276              		@ frame_needed = 0, uses_anonymous_args = 0
+ 277 0000 08B5     		push	{r3, lr}
+ 278 0002 0748     		ldr	r0, .L21
+ 279 0004 FFF7FEFF 		bl	dlps_check_cb_reg
+ 280 0008 064B     		ldr	r3, .L21+4
+ 281 000a 074A     		ldr	r2, .L21+8
+ 282 000c 1A60     		str	r2, [r3]
+ 283 000e 074B     		ldr	r3, .L21+12
+ 284 0010 074A     		ldr	r2, .L21+16
+ 285 0012 1A60     		str	r2, [r3]
+ 286 0014 FFF7FEFF 		bl	DLPS_IORegister
+ 287 0018 0220     		movs	r0, #2
+ 288 001a FFF7FEFF 		bl	lps_mode_set
+ 289 001e 08BD     		pop	{r3, pc}
+ 290              	.L22:
+ 291              		.align	2
+ 292              	.L21:
+ 293 0020 00000000 		.word	io_dlps_check_cb
+ 294 0024 00000000 		.word	User_IO_EnterDlpsCB
+ 295 0028 00000000 		.word	io_dlps_enter_cb
+ 296 002c 00000000 		.word	User_IO_ExitDlpsCB
+ 297 0030 00000000 		.word	io_dlps_exit_cb
+ 299              		.section	.text.task_init,"ax",%progbits
+ 300              		.align	1
+ 301              		.global	task_init
+ 302              		.syntax unified
+ 303              		.thumb
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s 			page 6
+
+
+ 304              		.thumb_func
+ 306              	task_init:
+ 307              		@ args = 0, pretend = 0, frame = 0
+ 308              		@ frame_needed = 0, uses_anonymous_args = 0
+ 309 0000 08B5     		push	{r3, lr}
+ 310 0002 FFF7FEFF 		bl	app_task_init
+ 311 0006 08BD     		pop	{r3, pc}
+ 313              		.section	.text.main,"ax",%progbits
+ 314              		.align	1
+ 315              		.global	main
+ 316              		.syntax unified
+ 317              		.thumb
+ 318              		.thumb_func
+ 320              	main:
+ 321              		@ args = 0, pretend = 0, frame = 0
+ 322              		@ frame_needed = 0, uses_anonymous_args = 0
+ 323 0000 08B5     		push	{r3, lr}
+ 324 0002 0A4B     		ldr	r3, .L27
+ 325 0004 1868     		ldr	r0, [r3]
+ 326 0006 FFF7FEFF 		bl	srand
+ 327 000a 0220     		movs	r0, #2
+ 328 000c FFF7FEFF 		bl	le_gap_init
+ 329 0010 FFF7FEFF 		bl	gap_lib_init
+ 330 0014 FFF7FEFF 		bl	app_le_gap_init
+ 331 0018 FFF7FEFF 		bl	app_le_profile_init
+ 332 001c FFF7FEFF 		bl	pwr_mgr_init
+ 333 0020 FFF7FEFF 		bl	app_task_init
+ 334 0024 FFF7FEFF 		bl	os_sched_start
+ 335 0028 0020     		movs	r0, #0
+ 336 002a 08BD     		pop	{r3, pc}
+ 337              	.L28:
+ 338              		.align	2
+ 339              	.L27:
+ 340 002c 00000000 		.word	random_seed_value
+ 342              		.global	dlps_check
+ 343              		.section	.bss.dlps_check,"aw",%nobits
+ 346              	dlps_check:
+ 347 0000 00       		.space	1
+ 348              		.section	.rodata
+ 349              		.align	2
+ 350              		.set	.LANCHOR0,. + 0
+ 351              	.LC0:
+ 352 0000 424C455F 		.ascii	"BLE_CENTRAL\000"
+ 352      43454E54 
+ 352      52414C00 
+ 353 000c 00000000 		.space	28
+ 353      00000000 
+ 353      00000000 
+ 353      00000000 
+ 353      00000000 
+ 354              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s 			page 7
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 main.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:18     .text.io_dlps_check_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:24     .text.io_dlps_check_cb:00000000 io_dlps_check_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:34     .text.io_dlps_check_cb:00000008 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:346    .bss.dlps_check:00000000 dlps_check
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:37     .text.io_dlps_exit_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:43     .text.io_dlps_exit_cb:00000000 io_dlps_exit_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:50     .text.io_dlps_enter_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:56     .text.io_dlps_enter_cb:00000000 io_dlps_enter_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:82     .app.flash.text:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:88     .app.flash.text:00000000 bt_stack_config_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:97     .text.app_le_gap_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:103    .text.app_le_gap_init:00000000 app_le_gap_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:200    .text.app_le_gap_init:00000120 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:204    .text.app_le_profile_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:210    .text.app_le_profile_init:00000000 app_le_profile_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:236    .text.app_le_profile_init:00000030 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:242    .text.board_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:248    .text.board_init:00000000 board_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:255    .text.driver_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:261    .text.driver_init:00000000 driver_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:268    .text.pwr_mgr_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:274    .text.pwr_mgr_init:00000000 pwr_mgr_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:293    .text.pwr_mgr_init:00000020 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:300    .text.task_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:306    .text.task_init:00000000 task_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:314    .text.main:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:320    .text.main:00000000 main
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:340    .text.main:0000002c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:347    .bss.dlps_check:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s:349    .rodata:00000000 $d
+
+UNDEFINED SYMBOLS
+Pad_Config
+gap_config_max_le_paired_device
+le_set_gap_param
+le_scan_set_param
+gap_set_param
+le_bond_set_param
+le_register_app_cb
+app_gap_callback
+client_init
+gaps_add_client
+simp_ble_add_client
+bas_add_client
+app_client_callback
+gaps_client_id
+simple_ble_client_id
+bas_client_id
+dlps_check_cb_reg
+DLPS_IORegister
+lps_mode_set
+User_IO_EnterDlpsCB
+User_IO_ExitDlpsCB
+app_task_init
+srand
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\cc4MoTxl.s 			page 8
+
+
+le_gap_init
+gap_lib_init
+os_sched_start
+random_seed_value

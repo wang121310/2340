@@ -1,0 +1,143 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"link_mgr.c"
+  16              		.text
+  17              		.section	.text.link_mgr_add_device,"ax",%progbits
+  18              		.align	1
+  19              		.global	link_mgr_add_device
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	link_mgr_add_device:
+  25              		@ args = 0, pretend = 0, frame = 0
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27 0000 2DE9F843 		push	{r3, r4, r5, r6, r7, r8, r9, lr}
+  28 0004 174B     		ldr	r3, .L9
+  29 0006 93F80080 		ldrb	r8, [r3]	@ zero_extendqisi2
+  30 000a B8F1050F 		cmp	r8, #5
+  31 000e 23D8     		bhi	.L5
+  32 0010 0546     		mov	r5, r0
+  33 0012 8946     		mov	r9, r1
+  34 0014 B8F1000F 		cmp	r8, #0
+  35 0018 0DD0     		beq	.L3
+  36 001a 134C     		ldr	r4, .L9+4
+  37 001c C8EBC806 		rsb	r6, r8, r8, lsl #3
+  38 0020 2644     		add	r6, r6, r4
+  39 0022 0627     		movs	r7, #6
+  40              	.L4:
+  41 0024 3A46     		mov	r2, r7
+  42 0026 2146     		mov	r1, r4
+  43 0028 2846     		mov	r0, r5
+  44 002a FFF7FEFF 		bl	memcmp
+  45 002e B0B1     		cbz	r0, .L6
+  46 0030 0734     		adds	r4, r4, #7
+  47 0032 B442     		cmp	r4, r6
+  48 0034 F6D1     		bne	.L4
+  49              	.L3:
+  50 0036 C8EBC802 		rsb	r2, r8, r8, lsl #3
+  51 003a 0B49     		ldr	r1, .L9+4
+  52 003c 5318     		adds	r3, r2, r1
+  53 003e 2868     		ldr	r0, [r5]	@ unaligned
+  54 0040 8850     		str	r0, [r1, r2]	@ unaligned
+  55 0042 AA88     		ldrh	r2, [r5, #4]	@ unaligned
+  56 0044 9A80     		strh	r2, [r3, #4]	@ unaligned
+  57 0046 83F80690 		strb	r9, [r3, #6]
+  58 004a 08F10108 		add	r8, r8, #1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s 			page 2
+
+
+  59 004e 054B     		ldr	r3, .L9
+  60 0050 83F80080 		strb	r8, [r3]
+  61 0054 0120     		movs	r0, #1
+  62 0056 00E0     		b	.L2
+  63              	.L5:
+  64 0058 0020     		movs	r0, #0
+  65              	.L2:
+  66 005a BDE8F883 		pop	{r3, r4, r5, r6, r7, r8, r9, pc}
+  67              	.L6:
+  68 005e 0120     		movs	r0, #1
+  69 0060 FBE7     		b	.L2
+  70              	.L10:
+  71 0062 00BF     		.align	2
+  72              	.L9:
+  73 0064 00000000 		.word	dev_list_count
+  74 0068 00000000 		.word	dev_list
+  76              		.section	.text.link_mgr_clear_device_list,"ax",%progbits
+  77              		.align	1
+  78              		.global	link_mgr_clear_device_list
+  79              		.syntax unified
+  80              		.thumb
+  81              		.thumb_func
+  83              	link_mgr_clear_device_list:
+  84              		@ args = 0, pretend = 0, frame = 0
+  85              		@ frame_needed = 0, uses_anonymous_args = 0
+  86              		@ link register save eliminated.
+  87 0000 014B     		ldr	r3, .L12
+  88 0002 0022     		movs	r2, #0
+  89 0004 1A70     		strb	r2, [r3]
+  90 0006 7047     		bx	lr
+  91              	.L13:
+  92              		.align	2
+  93              	.L12:
+  94 0008 00000000 		.word	dev_list_count
+  96              		.global	dev_list_count
+  97              		.section	.bss.dev_list_count,"aw",%nobits
+ 100              	dev_list_count:
+ 101 0000 00       		.space	1
+ 102              		.global	dev_list
+ 103              		.section	.bss.dev_list,"aw",%nobits
+ 104              		.align	2
+ 107              	dev_list:
+ 108 0000 00000000 		.space	42
+ 108      00000000 
+ 108      00000000 
+ 108      00000000 
+ 108      00000000 
+ 109              		.global	app_link_table
+ 110              		.section	.bss.app_link_table,"aw",%nobits
+ 111              		.align	2
+ 114              	app_link_table:
+ 115 0000 00000000 		.space	20
+ 115      00000000 
+ 115      00000000 
+ 115      00000000 
+ 115      00000000 
+ 116              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s 			page 3
+
+
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 link_mgr.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s:18     .text.link_mgr_add_device:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s:24     .text.link_mgr_add_device:00000000 link_mgr_add_device
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s:73     .text.link_mgr_add_device:00000064 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s:100    .bss.dev_list_count:00000000 dev_list_count
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s:107    .bss.dev_list:00000000 dev_list
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s:77     .text.link_mgr_clear_device_list:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s:83     .text.link_mgr_clear_device_list:00000000 link_mgr_clear_device_list
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s:94     .text.link_mgr_clear_device_list:00000008 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s:101    .bss.dev_list_count:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s:104    .bss.dev_list:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s:114    .bss.app_link_table:00000000 app_link_table
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccY58k4N.s:111    .bss.app_link_table:00000000 $d
+
+UNDEFINED SYMBOLS
+memcmp

@@ -1,0 +1,1582 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"app.c"
+  16              		.text
+  17              		.global	simp_srv_id
+  18              		.section	.bss.simp_srv_id,"aw",%nobits
+  21              	simp_srv_id:
+  22 0000 00       		.space	1
+  23              		.global	bas_srv_id
+  24              		.section	.bss.bas_srv_id,"aw",%nobits
+  27              	bas_srv_id:
+  28 0000 00       		.space	1
+  29              		.global	gap_dev_state
+  30              		.section	.bss.gap_dev_state,"aw",%nobits
+  31              		.align	2
+  34              	gap_dev_state:
+  35 0000 00       		.space	1
+  36              		.global	gap_conn_state
+  37              		.section	.bss.gap_conn_state,"aw",%nobits
+  40              	gap_conn_state:
+  41 0000 00       		.space	1
+  42              		.section	.text.app_handle_io_msg,"ax",%progbits
+  43              		.align	1
+  44              		.global	app_handle_io_msg
+  45              		.syntax unified
+  46              		.thumb
+  47              		.thumb_func
+  49              	app_handle_io_msg:
+  50              		@ args = 0, pretend = 0, frame = 16
+  51              		@ frame_needed = 1, uses_anonymous_args = 0
+  52 0000 80B5     		push	{r7, lr}
+  53 0002 84B0     		sub	sp, sp, #16
+  54 0004 00AF     		add	r7, sp, #0
+  55 0006 3B46     		mov	r3, r7
+  56 0008 83E80300 		stm	r3, {r0, r1}
+  57 000c 3B88     		ldrh	r3, [r7]	@ movhi
+  58 000e FB81     		strh	r3, [r7, #14]	@ movhi
+  59 0010 FB89     		ldrh	r3, [r7, #14]
+  60 0012 002B     		cmp	r3, #0
+  61 0014 02D0     		beq	.L2
+  62 0016 012B     		cmp	r3, #1
+  63 0018 05D0     		beq	.L3
+  64 001a 09E0     		b	.L5
+  65              	.L2:
+  66 001c 3B46     		mov	r3, r7
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 2
+
+
+  67 001e 1846     		mov	r0, r3
+  68 0020 FFF7FEFF 		bl	app_handle_gap_msg
+  69 0024 04E0     		b	.L5
+  70              	.L3:
+  71 0026 3B46     		mov	r3, r7
+  72 0028 1846     		mov	r0, r3
+  73 002a FFF7FEFF 		bl	io_handle_keyscan_msg
+  74 002e 00BF     		nop
+  75              	.L5:
+  76 0030 00BF     		nop
+  77 0032 1037     		adds	r7, r7, #16
+  78 0034 BD46     		mov	sp, r7
+  79              		@ sp needed
+  80 0036 80BD     		pop	{r7, pc}
+  82              		.section	.TRACE,"a"
+  83              		.align	2
+  86              	format.39:
+  87 0000 212A2A61 		.ascii	"!**app_handle_dev_state_evt: init state %d, adv sta"
+  87      70705F68 
+  87      616E646C 
+  87      655F6465 
+  87      765F7374 
+  88 0033 74652025 		.ascii	"te %d, cause 0x%x\000"
+  88      642C2063 
+  88      61757365 
+  88      20307825 
+  88      7800
+  89 0045 000000   		.align	2
+  92              	format.38:
+  93 0048 212A2A47 		.ascii	"!**GAP stack ready\000"
+  93      41502073 
+  93      7461636B 
+  93      20726561 
+  93      647900
+  94 005b 00       		.align	2
+  97              	format.37:
+  98 005c 212A2A47 		.ascii	"!**GAP adv stoped: because connection created\000"
+  98      41502061 
+  98      64762073 
+  98      746F7065 
+  98      643A2062 
+  99 008a 0000     		.align	2
+ 102              	format.36:
+ 103 008c 212A2A47 		.ascii	"!**GAP adv stoped\000"
+ 103      41502061 
+ 103      64762073 
+ 103      746F7065 
+ 103      6400
+ 104 009e 0000     		.align	2
+ 107              	format.35:
+ 108 00a0 212A2A47 		.ascii	"!**GAP adv start\000"
+ 108      41502061 
+ 108      64762073 
+ 108      74617274 
+ 108      00
+ 109              		.section	.text.app_handle_dev_state_evt,"ax",%progbits
+ 110              		.align	1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 3
+
+
+ 111              		.global	app_handle_dev_state_evt
+ 112              		.syntax unified
+ 113              		.thumb
+ 114              		.thumb_func
+ 116              	app_handle_dev_state_evt:
+ 117              		@ args = 0, pretend = 0, frame = 8
+ 118              		@ frame_needed = 1, uses_anonymous_args = 0
+ 119 0000 80B5     		push	{r7, lr}
+ 120 0002 84B0     		sub	sp, sp, #16
+ 121 0004 02AF     		add	r7, sp, #8
+ 122 0006 3871     		strb	r0, [r7, #4]
+ 123 0008 0B46     		mov	r3, r1
+ 124 000a FB80     		strh	r3, [r7, #6]	@ movhi
+ 125 000c 3049     		ldr	r1, .L11
+ 126 000e 3B79     		ldrb	r3, [r7, #4]
+ 127 0010 C3F30003 		ubfx	r3, r3, #0, #1
+ 128 0014 DBB2     		uxtb	r3, r3
+ 129 0016 1846     		mov	r0, r3
+ 130 0018 3B79     		ldrb	r3, [r7, #4]
+ 131 001a C3F38103 		ubfx	r3, r3, #2, #2
+ 132 001e DBB2     		uxtb	r3, r3
+ 133 0020 1A46     		mov	r2, r3
+ 134 0022 FB88     		ldrh	r3, [r7, #6]
+ 135 0024 0193     		str	r3, [sp, #4]
+ 136 0026 0092     		str	r2, [sp]
+ 137 0028 0346     		mov	r3, r0
+ 138 002a 0322     		movs	r2, #3
+ 139 002c 2948     		ldr	r0, .L11+4
+ 140 002e FFF7FEFF 		bl	log_buffer
+ 141 0032 294B     		ldr	r3, .L11+8
+ 142 0034 1B78     		ldrb	r3, [r3]
+ 143 0036 C3F30003 		ubfx	r3, r3, #0, #1
+ 144 003a DAB2     		uxtb	r2, r3
+ 145 003c 3B79     		ldrb	r3, [r7, #4]
+ 146 003e C3F30003 		ubfx	r3, r3, #0, #1
+ 147 0042 DBB2     		uxtb	r3, r3
+ 148 0044 9A42     		cmp	r2, r3
+ 149 0046 0BD0     		beq	.L7
+ 150 0048 3B79     		ldrb	r3, [r7, #4]	@ zero_extendqisi2
+ 151 004a 03F00103 		and	r3, r3, #1
+ 152 004e DBB2     		uxtb	r3, r3
+ 153 0050 002B     		cmp	r3, #0
+ 154 0052 05D0     		beq	.L7
+ 155 0054 214B     		ldr	r3, .L11+12
+ 156 0056 0022     		movs	r2, #0
+ 157 0058 1946     		mov	r1, r3
+ 158 005a 1E48     		ldr	r0, .L11+4
+ 159 005c FFF7FEFF 		bl	log_buffer
+ 160              	.L7:
+ 161 0060 1D4B     		ldr	r3, .L11+8
+ 162 0062 1B78     		ldrb	r3, [r3]
+ 163 0064 C3F38103 		ubfx	r3, r3, #2, #2
+ 164 0068 DAB2     		uxtb	r2, r3
+ 165 006a 3B79     		ldrb	r3, [r7, #4]
+ 166 006c C3F38103 		ubfx	r3, r3, #2, #2
+ 167 0070 DBB2     		uxtb	r3, r3
+ 168 0072 9A42     		cmp	r2, r3
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 4
+
+
+ 169 0074 25D0     		beq	.L8
+ 170 0076 3B79     		ldrb	r3, [r7, #4]	@ zero_extendqisi2
+ 171 0078 03F00C03 		and	r3, r3, #12
+ 172 007c DBB2     		uxtb	r3, r3
+ 173 007e 002B     		cmp	r3, #0
+ 174 0080 13D1     		bne	.L9
+ 175 0082 3B79     		ldrb	r3, [r7, #4]	@ zero_extendqisi2
+ 176 0084 03F00203 		and	r3, r3, #2
+ 177 0088 DBB2     		uxtb	r3, r3
+ 178 008a 002B     		cmp	r3, #0
+ 179 008c 06D0     		beq	.L10
+ 180 008e 144B     		ldr	r3, .L11+16
+ 181 0090 0022     		movs	r2, #0
+ 182 0092 1946     		mov	r1, r3
+ 183 0094 0F48     		ldr	r0, .L11+4
+ 184 0096 FFF7FEFF 		bl	log_buffer
+ 185 009a 12E0     		b	.L8
+ 186              	.L10:
+ 187 009c 114B     		ldr	r3, .L11+20
+ 188 009e 0022     		movs	r2, #0
+ 189 00a0 1946     		mov	r1, r3
+ 190 00a2 0C48     		ldr	r0, .L11+4
+ 191 00a4 FFF7FEFF 		bl	log_buffer
+ 192 00a8 0BE0     		b	.L8
+ 193              	.L9:
+ 194 00aa 3B79     		ldrb	r3, [r7, #4]	@ zero_extendqisi2
+ 195 00ac 03F00C03 		and	r3, r3, #12
+ 196 00b0 DBB2     		uxtb	r3, r3
+ 197 00b2 082B     		cmp	r3, #8
+ 198 00b4 05D1     		bne	.L8
+ 199 00b6 0C4B     		ldr	r3, .L11+24
+ 200 00b8 0022     		movs	r2, #0
+ 201 00ba 1946     		mov	r1, r3
+ 202 00bc 0548     		ldr	r0, .L11+4
+ 203 00be FFF7FEFF 		bl	log_buffer
+ 204              	.L8:
+ 205 00c2 054A     		ldr	r2, .L11+8
+ 206 00c4 3B79     		ldrb	r3, [r7, #4]
+ 207 00c6 1370     		strb	r3, [r2]
+ 208 00c8 00BF     		nop
+ 209 00ca 0837     		adds	r7, r7, #8
+ 210 00cc BD46     		mov	sp, r7
+ 211              		@ sp needed
+ 212 00ce 80BD     		pop	{r7, pc}
+ 213              	.L12:
+ 214              		.align	2
+ 215              	.L11:
+ 216 00d0 00000000 		.word	format.39
+ 217 00d4 02301021 		.word	554708994
+ 218 00d8 00000000 		.word	gap_dev_state
+ 219 00dc 48000000 		.word	format.38
+ 220 00e0 5C000000 		.word	format.37
+ 221 00e4 8C000000 		.word	format.36
+ 222 00e8 A0000000 		.word	format.35
+ 224              		.section	.TRACE
+ 225 00b1 000000   		.align	2
+ 228              	format.34:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 5
+
+
+ 229 00b4 212A2A61 		.ascii	"!**app_handle_conn_state_evt: conn_id %d old_state "
+ 229      70705F68 
+ 229      616E646C 
+ 229      655F636F 
+ 229      6E6E5F73 
+ 230 00e7 2564206E 		.ascii	"%d new_state %d, disc_cause 0x%x\000"
+ 230      65775F73 
+ 230      74617465 
+ 230      2025642C 
+ 230      20646973 
+ 231              		.align	2
+ 234              	format.33:
+ 235 0108 21212161 		.ascii	"!!!app_handle_conn_state_evt: connection lost cause"
+ 235      70705F68 
+ 235      616E646C 
+ 235      655F636F 
+ 235      6E6E5F73 
+ 236 013b 20307825 		.ascii	" 0x%x\000"
+ 236      7800
+ 237 0141 000000   		.align	2
+ 240              	format.32:
+ 241 0144 212A2A47 		.ascii	"!**GAP_CONN_STATE_CONNECTED:remote_bd %s, remote_ad"
+ 241      41505F43 
+ 241      4F4E4E5F 
+ 241      53544154 
+ 241      455F434F 
+ 242 0177 64725F74 		.ascii	"dr_type %d, conn_interval 0x%x, conn_latency 0x%x, "
+ 242      79706520 
+ 242      25642C20 
+ 242      636F6E6E 
+ 242      5F696E74 
+ 243 01aa 636F6E6E 		.ascii	"conn_supervision_timeout 0x%x\000"
+ 243      5F737570 
+ 243      65727669 
+ 243      73696F6E 
+ 243      5F74696D 
+ 244              		.section	.text.app_handle_conn_state_evt,"ax",%progbits
+ 245              		.align	1
+ 246              		.global	app_handle_conn_state_evt
+ 247              		.syntax unified
+ 248              		.thumb
+ 249              		.thumb_func
+ 251              	app_handle_conn_state_evt:
+ 252              		@ args = 0, pretend = 0, frame = 24
+ 253              		@ frame_needed = 1, uses_anonymous_args = 0
+ 254 0000 B0B5     		push	{r4, r5, r7, lr}
+ 255 0002 8AB0     		sub	sp, sp, #40
+ 256 0004 04AF     		add	r7, sp, #16
+ 257 0006 0346     		mov	r3, r0
+ 258 0008 FB71     		strb	r3, [r7, #7]
+ 259 000a 0B46     		mov	r3, r1
+ 260 000c BB71     		strb	r3, [r7, #6]
+ 261 000e 1346     		mov	r3, r2	@ movhi
+ 262 0010 BB80     		strh	r3, [r7, #4]	@ movhi
+ 263 0012 3248     		ldr	r0, .L19
+ 264 0014 F979     		ldrb	r1, [r7, #7]	@ zero_extendqisi2
+ 265 0016 324B     		ldr	r3, .L19+4
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 6
+
+
+ 266 0018 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 267 001a 1C46     		mov	r4, r3
+ 268 001c BB79     		ldrb	r3, [r7, #6]	@ zero_extendqisi2
+ 269 001e BA88     		ldrh	r2, [r7, #4]
+ 270 0020 0292     		str	r2, [sp, #8]
+ 271 0022 0193     		str	r3, [sp, #4]
+ 272 0024 0094     		str	r4, [sp]
+ 273 0026 0B46     		mov	r3, r1
+ 274 0028 0422     		movs	r2, #4
+ 275 002a 0146     		mov	r1, r0
+ 276 002c 2D48     		ldr	r0, .L19+8
+ 277 002e FFF7FEFF 		bl	log_buffer
+ 278 0032 BB79     		ldrb	r3, [r7, #6]	@ zero_extendqisi2
+ 279 0034 002B     		cmp	r3, #0
+ 280 0036 02D0     		beq	.L14
+ 281 0038 022B     		cmp	r3, #2
+ 282 003a 12D0     		beq	.L15
+ 283 003c 47E0     		b	.L18
+ 284              	.L14:
+ 285 003e BB88     		ldrh	r3, [r7, #4]
+ 286 0040 40F21312 		movw	r2, #275
+ 287 0044 9342     		cmp	r3, r2
+ 288 0046 09D0     		beq	.L17
+ 289 0048 BB88     		ldrh	r3, [r7, #4]
+ 290 004a B3F58B7F 		cmp	r3, #278
+ 291 004e 05D0     		beq	.L17
+ 292 0050 2549     		ldr	r1, .L19+12
+ 293 0052 BB88     		ldrh	r3, [r7, #4]
+ 294 0054 0122     		movs	r2, #1
+ 295 0056 2548     		ldr	r0, .L19+16
+ 296 0058 FFF7FEFF 		bl	log_buffer
+ 297              	.L17:
+ 298 005c FFF7FEFF 		bl	le_adv_start
+ 299 0060 35E0     		b	.L18
+ 300              	.L15:
+ 301 0062 FA79     		ldrb	r2, [r7, #7]	@ zero_extendqisi2
+ 302 0064 07F11603 		add	r3, r7, #22
+ 303 0068 1946     		mov	r1, r3
+ 304 006a 40F27220 		movw	r0, #626
+ 305 006e FFF7FEFF 		bl	le_get_conn_param
+ 306 0072 FA79     		ldrb	r2, [r7, #7]	@ zero_extendqisi2
+ 307 0074 07F11403 		add	r3, r7, #20
+ 308 0078 1946     		mov	r1, r3
+ 309 007a 40F27320 		movw	r0, #627
+ 310 007e FFF7FEFF 		bl	le_get_conn_param
+ 311 0082 FA79     		ldrb	r2, [r7, #7]	@ zero_extendqisi2
+ 312 0084 07F11203 		add	r3, r7, #18
+ 313 0088 1946     		mov	r1, r3
+ 314 008a 4FF41D70 		mov	r0, #628
+ 315 008e FFF7FEFF 		bl	le_get_conn_param
+ 316 0092 07F10B02 		add	r2, r7, #11
+ 317 0096 07F10C01 		add	r1, r7, #12
+ 318 009a FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 319 009c 1846     		mov	r0, r3
+ 320 009e FFF7FEFF 		bl	le_get_conn_addr
+ 321 00a2 134C     		ldr	r4, .L19+20
+ 322 00a4 07F10C03 		add	r3, r7, #12
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 7
+
+
+ 323 00a8 1946     		mov	r1, r3
+ 324 00aa 1248     		ldr	r0, .L19+24
+ 325 00ac FFF7FEFF 		bl	trace_bdaddr
+ 326 00b0 0346     		mov	r3, r0
+ 327 00b2 FA7A     		ldrb	r2, [r7, #11]	@ zero_extendqisi2
+ 328 00b4 F98A     		ldrh	r1, [r7, #22]
+ 329 00b6 B88A     		ldrh	r0, [r7, #20]
+ 330 00b8 7D8A     		ldrh	r5, [r7, #18]
+ 331 00ba 0395     		str	r5, [sp, #12]
+ 332 00bc 0290     		str	r0, [sp, #8]
+ 333 00be 0191     		str	r1, [sp, #4]
+ 334 00c0 0092     		str	r2, [sp]
+ 335 00c2 0522     		movs	r2, #5
+ 336 00c4 2146     		mov	r1, r4
+ 337 00c6 0748     		ldr	r0, .L19+8
+ 338 00c8 FFF7FEFF 		bl	log_buffer
+ 339 00cc 00BF     		nop
+ 340              	.L18:
+ 341 00ce 044A     		ldr	r2, .L19+4
+ 342 00d0 BB79     		ldrb	r3, [r7, #6]
+ 343 00d2 1370     		strb	r3, [r2]
+ 344 00d4 00BF     		nop
+ 345 00d6 1837     		adds	r7, r7, #24
+ 346 00d8 BD46     		mov	sp, r7
+ 347              		@ sp needed
+ 348 00da B0BD     		pop	{r4, r5, r7, pc}
+ 349              	.L20:
+ 350              		.align	2
+ 351              	.L19:
+ 352 00dc B4000000 		.word	format.34
+ 353 00e0 00000000 		.word	gap_conn_state
+ 354 00e4 02301021 		.word	554708994
+ 355 00e8 08010000 		.word	format.33
+ 356 00ec 00301021 		.word	554708992
+ 357 00f0 44010000 		.word	format.32
+ 358 00f4 00003021 		.word	556793856
+ 360              		.section	.TRACE
+ 361              		.align	2
+ 364              	format.31:
+ 365 01c8 212A2A61 		.ascii	"!**app_handle_authen_state_evt:conn_id %d, cause 0x"
+ 365      70705F68 
+ 365      616E646C 
+ 365      655F6175 
+ 365      7468656E 
+ 366 01fb 257800   		.ascii	"%x\000"
+ 367 01fe 0000     		.align	2
+ 370              	format.30:
+ 371 0200 212A2A61 		.ascii	"!**app_handle_authen_state_evt: GAP_AUTHEN_STATE_ST"
+ 371      70705F68 
+ 371      616E646C 
+ 371      655F6175 
+ 371      7468656E 
+ 372 0233 41525445 		.ascii	"ARTED\000"
+ 372      4400
+ 373 0239 000000   		.align	2
+ 376              	format.29:
+ 377 023c 212A2A61 		.ascii	"!**app_handle_authen_state_evt: GAP_AUTHEN_STATE_CO"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 8
+
+
+ 377      70705F68 
+ 377      616E646C 
+ 377      655F6175 
+ 377      7468656E 
+ 378 026f 4D504C45 		.ascii	"MPLETE pair success\000"
+ 378      54452070 
+ 378      61697220 
+ 378      73756363 
+ 378      65737300 
+ 379 0283 00       		.align	2
+ 382              	format.28:
+ 383 0284 212A2A61 		.ascii	"!**app_handle_authen_state_evt: GAP_AUTHEN_STATE_CO"
+ 383      70705F68 
+ 383      616E646C 
+ 383      655F6175 
+ 383      7468656E 
+ 384 02b7 4D504C45 		.ascii	"MPLETE pair failed\000"
+ 384      54452070 
+ 384      61697220 
+ 384      6661696C 
+ 384      656400
+ 385 02ca 0000     		.align	2
+ 388              	format.27:
+ 389 02cc 21212161 		.ascii	"!!!app_handle_authen_state_evt: unknown newstate %d"
+ 389      70705F68 
+ 389      616E646C 
+ 389      655F6175 
+ 389      7468656E 
+ 390 02ff 00       		.ascii	"\000"
+ 391              		.section	.text.app_handle_authen_state_evt,"ax",%progbits
+ 392              		.align	1
+ 393              		.global	app_handle_authen_state_evt
+ 394              		.syntax unified
+ 395              		.thumb
+ 396              		.thumb_func
+ 398              	app_handle_authen_state_evt:
+ 399              		@ args = 0, pretend = 0, frame = 8
+ 400              		@ frame_needed = 1, uses_anonymous_args = 0
+ 401 0000 80B5     		push	{r7, lr}
+ 402 0002 84B0     		sub	sp, sp, #16
+ 403 0004 02AF     		add	r7, sp, #8
+ 404 0006 0346     		mov	r3, r0
+ 405 0008 FB71     		strb	r3, [r7, #7]
+ 406 000a 0B46     		mov	r3, r1
+ 407 000c BB71     		strb	r3, [r7, #6]
+ 408 000e 1346     		mov	r3, r2	@ movhi
+ 409 0010 BB80     		strh	r3, [r7, #4]	@ movhi
+ 410 0012 1949     		ldr	r1, .L29
+ 411 0014 FA79     		ldrb	r2, [r7, #7]	@ zero_extendqisi2
+ 412 0016 BB88     		ldrh	r3, [r7, #4]
+ 413 0018 0093     		str	r3, [sp]
+ 414 001a 1346     		mov	r3, r2
+ 415 001c 0222     		movs	r2, #2
+ 416 001e 1748     		ldr	r0, .L29+4
+ 417 0020 FFF7FEFF 		bl	log_buffer
+ 418 0024 BB79     		ldrb	r3, [r7, #6]	@ zero_extendqisi2
+ 419 0026 002B     		cmp	r3, #0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 9
+
+
+ 420 0028 02D0     		beq	.L22
+ 421 002a 012B     		cmp	r3, #1
+ 422 002c 07D0     		beq	.L23
+ 423 002e 17E0     		b	.L28
+ 424              	.L22:
+ 425 0030 134B     		ldr	r3, .L29+8
+ 426 0032 0022     		movs	r2, #0
+ 427 0034 1946     		mov	r1, r3
+ 428 0036 1148     		ldr	r0, .L29+4
+ 429 0038 FFF7FEFF 		bl	log_buffer
+ 430 003c 17E0     		b	.L25
+ 431              	.L23:
+ 432 003e BB88     		ldrh	r3, [r7, #4]
+ 433 0040 002B     		cmp	r3, #0
+ 434 0042 06D1     		bne	.L26
+ 435 0044 0F4B     		ldr	r3, .L29+12
+ 436 0046 0022     		movs	r2, #0
+ 437 0048 1946     		mov	r1, r3
+ 438 004a 0C48     		ldr	r0, .L29+4
+ 439 004c FFF7FEFF 		bl	log_buffer
+ 440 0050 0DE0     		b	.L25
+ 441              	.L26:
+ 442 0052 0D4B     		ldr	r3, .L29+16
+ 443 0054 0022     		movs	r2, #0
+ 444 0056 1946     		mov	r1, r3
+ 445 0058 0848     		ldr	r0, .L29+4
+ 446 005a FFF7FEFF 		bl	log_buffer
+ 447 005e 06E0     		b	.L25
+ 448              	.L28:
+ 449 0060 0A49     		ldr	r1, .L29+20
+ 450 0062 BB79     		ldrb	r3, [r7, #6]	@ zero_extendqisi2
+ 451 0064 0122     		movs	r2, #1
+ 452 0066 0A48     		ldr	r0, .L29+24
+ 453 0068 FFF7FEFF 		bl	log_buffer
+ 454 006c 00BF     		nop
+ 455              	.L25:
+ 456 006e 00BF     		nop
+ 457 0070 0837     		adds	r7, r7, #8
+ 458 0072 BD46     		mov	sp, r7
+ 459              		@ sp needed
+ 460 0074 80BD     		pop	{r7, pc}
+ 461              	.L30:
+ 462 0076 00BF     		.align	2
+ 463              	.L29:
+ 464 0078 C8010000 		.word	format.31
+ 465 007c 02301021 		.word	554708994
+ 466 0080 00020000 		.word	format.30
+ 467 0084 3C020000 		.word	format.29
+ 468 0088 84020000 		.word	format.28
+ 469 008c CC020000 		.word	format.27
+ 470 0090 00301021 		.word	554708992
+ 472              		.section	.TRACE
+ 473              		.align	2
+ 476              	format.26:
+ 477 0300 212A2A61 		.ascii	"!**app_handle_conn_mtu_info_evt: conn_id %d, mtu_si"
+ 477      70705F68 
+ 477      616E646C 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 10
+
+
+ 477      655F636F 
+ 477      6E6E5F6D 
+ 478 0333 7A652025 		.ascii	"ze %d\000"
+ 478      6400
+ 479              		.section	.text.app_handle_conn_mtu_info_evt,"ax",%progbits
+ 480              		.align	1
+ 481              		.global	app_handle_conn_mtu_info_evt
+ 482              		.syntax unified
+ 483              		.thumb
+ 484              		.thumb_func
+ 486              	app_handle_conn_mtu_info_evt:
+ 487              		@ args = 0, pretend = 0, frame = 8
+ 488              		@ frame_needed = 1, uses_anonymous_args = 0
+ 489 0000 80B5     		push	{r7, lr}
+ 490 0002 84B0     		sub	sp, sp, #16
+ 491 0004 02AF     		add	r7, sp, #8
+ 492 0006 0346     		mov	r3, r0
+ 493 0008 0A46     		mov	r2, r1
+ 494 000a FB71     		strb	r3, [r7, #7]
+ 495 000c 1346     		mov	r3, r2	@ movhi
+ 496 000e BB80     		strh	r3, [r7, #4]	@ movhi
+ 497 0010 0649     		ldr	r1, .L32
+ 498 0012 FA79     		ldrb	r2, [r7, #7]	@ zero_extendqisi2
+ 499 0014 BB88     		ldrh	r3, [r7, #4]
+ 500 0016 0093     		str	r3, [sp]
+ 501 0018 1346     		mov	r3, r2
+ 502 001a 0222     		movs	r2, #2
+ 503 001c 0448     		ldr	r0, .L32+4
+ 504 001e FFF7FEFF 		bl	log_buffer
+ 505 0022 00BF     		nop
+ 506 0024 0837     		adds	r7, r7, #8
+ 507 0026 BD46     		mov	sp, r7
+ 508              		@ sp needed
+ 509 0028 80BD     		pop	{r7, pc}
+ 510              	.L33:
+ 511 002a 00BF     		.align	2
+ 512              	.L32:
+ 513 002c 00030000 		.word	format.26
+ 514 0030 02301021 		.word	554708994
+ 516              		.section	.TRACE
+ 517 0339 000000   		.align	2
+ 520              	format.25:
+ 521 033c 212A2A61 		.ascii	"!**app_handle_conn_param_update_evt update success:"
+ 521      70705F68 
+ 521      616E646C 
+ 521      655F636F 
+ 521      6E6E5F70 
+ 522 036f 636F6E6E 		.ascii	"conn_interval 0x%x, conn_slave_latency 0x%x, conn_s"
+ 522      5F696E74 
+ 522      65727661 
+ 522      6C203078 
+ 522      25782C20 
+ 523 03a2 75706572 		.ascii	"upervision_timeout 0x%x\000"
+ 523      76697369 
+ 523      6F6E5F74 
+ 523      696D656F 
+ 523      75742030 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 11
+
+
+ 524 03ba 0000     		.align	2
+ 527              	format.24:
+ 528 03bc 21212161 		.ascii	"!!!app_handle_conn_param_update_evt update failed: "
+ 528      70705F68 
+ 528      616E646C 
+ 528      655F636F 
+ 528      6E6E5F70 
+ 529 03ef 63617573 		.ascii	"cause 0x%x\000"
+ 529      65203078 
+ 529      257800
+ 530 03fa 0000     		.align	2
+ 533              	format.23:
+ 534 03fc 212A2A61 		.ascii	"!**app_handle_conn_param_update_evt update pending."
+ 534      70705F68 
+ 534      616E646C 
+ 534      655F636F 
+ 534      6E6E5F70 
+ 535 042f 00       		.ascii	"\000"
+ 536              		.section	.text.app_handle_conn_param_update_evt,"ax",%progbits
+ 537              		.align	1
+ 538              		.global	app_handle_conn_param_update_evt
+ 539              		.syntax unified
+ 540              		.thumb
+ 541              		.thumb_func
+ 543              	app_handle_conn_param_update_evt:
+ 544              		@ args = 0, pretend = 0, frame = 16
+ 545              		@ frame_needed = 1, uses_anonymous_args = 0
+ 546 0000 80B5     		push	{r7, lr}
+ 547 0002 86B0     		sub	sp, sp, #24
+ 548 0004 02AF     		add	r7, sp, #8
+ 549 0006 0346     		mov	r3, r0
+ 550 0008 FB71     		strb	r3, [r7, #7]
+ 551 000a 0B46     		mov	r3, r1
+ 552 000c BB71     		strb	r3, [r7, #6]
+ 553 000e 1346     		mov	r3, r2	@ movhi
+ 554 0010 BB80     		strh	r3, [r7, #4]	@ movhi
+ 555 0012 BB79     		ldrb	r3, [r7, #6]	@ zero_extendqisi2
+ 556 0014 022B     		cmp	r3, #2
+ 557 0016 32D0     		beq	.L35
+ 558 0018 022B     		cmp	r3, #2
+ 559 001a 37DC     		bgt	.L40
+ 560 001c 002B     		cmp	r3, #0
+ 561 001e 02D0     		beq	.L37
+ 562 0020 012B     		cmp	r3, #1
+ 563 0022 25D0     		beq	.L38
+ 564 0024 32E0     		b	.L40
+ 565              	.L37:
+ 566 0026 FA79     		ldrb	r2, [r7, #7]	@ zero_extendqisi2
+ 567 0028 07F10E03 		add	r3, r7, #14
+ 568 002c 1946     		mov	r1, r3
+ 569 002e 40F27220 		movw	r0, #626
+ 570 0032 FFF7FEFF 		bl	le_get_conn_param
+ 571 0036 FA79     		ldrb	r2, [r7, #7]	@ zero_extendqisi2
+ 572 0038 07F10C03 		add	r3, r7, #12
+ 573 003c 1946     		mov	r1, r3
+ 574 003e 40F27320 		movw	r0, #627
+ 575 0042 FFF7FEFF 		bl	le_get_conn_param
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 12
+
+
+ 576 0046 FA79     		ldrb	r2, [r7, #7]	@ zero_extendqisi2
+ 577 0048 07F10A03 		add	r3, r7, #10
+ 578 004c 1946     		mov	r1, r3
+ 579 004e 4FF41D70 		mov	r0, #628
+ 580 0052 FFF7FEFF 		bl	le_get_conn_param
+ 581 0056 1049     		ldr	r1, .L41
+ 582 0058 FB89     		ldrh	r3, [r7, #14]
+ 583 005a 1846     		mov	r0, r3
+ 584 005c BB89     		ldrh	r3, [r7, #12]
+ 585 005e 7A89     		ldrh	r2, [r7, #10]
+ 586 0060 0192     		str	r2, [sp, #4]
+ 587 0062 0093     		str	r3, [sp]
+ 588 0064 0346     		mov	r3, r0
+ 589 0066 0322     		movs	r2, #3
+ 590 0068 0C48     		ldr	r0, .L41+4
+ 591 006a FFF7FEFF 		bl	log_buffer
+ 592 006e 0EE0     		b	.L39
+ 593              	.L38:
+ 594 0070 0B49     		ldr	r1, .L41+8
+ 595 0072 BB88     		ldrh	r3, [r7, #4]
+ 596 0074 0122     		movs	r2, #1
+ 597 0076 0B48     		ldr	r0, .L41+12
+ 598 0078 FFF7FEFF 		bl	log_buffer
+ 599 007c 07E0     		b	.L39
+ 600              	.L35:
+ 601 007e 0A4B     		ldr	r3, .L41+16
+ 602 0080 0022     		movs	r2, #0
+ 603 0082 1946     		mov	r1, r3
+ 604 0084 0548     		ldr	r0, .L41+4
+ 605 0086 FFF7FEFF 		bl	log_buffer
+ 606 008a 00E0     		b	.L39
+ 607              	.L40:
+ 608 008c 00BF     		nop
+ 609              	.L39:
+ 610 008e 00BF     		nop
+ 611 0090 1037     		adds	r7, r7, #16
+ 612 0092 BD46     		mov	sp, r7
+ 613              		@ sp needed
+ 614 0094 80BD     		pop	{r7, pc}
+ 615              	.L42:
+ 616 0096 00BF     		.align	2
+ 617              	.L41:
+ 618 0098 3C030000 		.word	format.25
+ 619 009c 02301021 		.word	554708994
+ 620 00a0 BC030000 		.word	format.24
+ 621 00a4 00301021 		.word	554708992
+ 622 00a8 FC030000 		.word	format.23
+ 624              		.section	.TRACE
+ 625              		.align	2
+ 628              	format.22:
+ 629 0430 6170705F 		.ascii	"app_handle_gap_msg: subtype %d\000"
+ 629      68616E64 
+ 629      6C655F67 
+ 629      61705F6D 
+ 629      73673A20 
+ 630 044f 00       		.align	2
+ 633              	format.21:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 13
+
+
+ 634 0450 212A2A47 		.ascii	"!**GAP_MSG_LE_BOND_JUST_WORK\000"
+ 634      41505F4D 
+ 634      53475F4C 
+ 634      455F424F 
+ 634      4E445F4A 
+ 635 046d 000000   		.align	2
+ 638              	format.20:
+ 639 0470 212A2A47 		.ascii	"!**GAP_MSG_LE_BOND_PASSKEY_DISPLAY:passkey %d\000"
+ 639      41505F4D 
+ 639      53475F4C 
+ 639      455F424F 
+ 639      4E445F50 
+ 640 049e 0000     		.align	2
+ 643              	format.19:
+ 644 04a0 212A2A47 		.ascii	"!**GAP_MSG_LE_BOND_USER_CONFIRMATION: passkey %d\000"
+ 644      41505F4D 
+ 644      53475F4C 
+ 644      455F424F 
+ 644      4E445F55 
+ 645 04d1 000000   		.align	2
+ 648              	format.18:
+ 649 04d4 212A2A47 		.ascii	"!**GAP_MSG_LE_BOND_PASSKEY_INPUT: conn_id %d\000"
+ 649      41505F4D 
+ 649      53475F4C 
+ 649      455F424F 
+ 649      4E445F50 
+ 650 0501 000000   		.align	2
+ 653              	format.17:
+ 654 0504 212A2A47 		.ascii	"!**GAP_MSG_LE_BOND_OOB_INPUT\000"
+ 654      41505F4D 
+ 654      53475F4C 
+ 654      455F424F 
+ 654      4E445F4F 
+ 655 0521 000000   		.align	2
+ 658              	format.16:
+ 659 0524 21212161 		.ascii	"!!!app_handle_gap_msg: unknown subtype %d\000"
+ 659      70705F68 
+ 659      616E646C 
+ 659      655F6761 
+ 659      705F6D73 
+ 660              		.section	.text.app_handle_gap_msg,"ax",%progbits
+ 661              		.align	1
+ 662              		.global	app_handle_gap_msg
+ 663              		.syntax unified
+ 664              		.thumb
+ 665              		.thumb_func
+ 667              	app_handle_gap_msg:
+ 668              		@ args = 0, pretend = 0, frame = 48
+ 669              		@ frame_needed = 1, uses_anonymous_args = 0
+ 670 0000 80B5     		push	{r7, lr}
+ 671 0002 8CB0     		sub	sp, sp, #48
+ 672 0004 00AF     		add	r7, sp, #0
+ 673 0006 7860     		str	r0, [r7, #4]
+ 674 0008 7B68     		ldr	r3, [r7, #4]
+ 675 000a 0433     		adds	r3, r3, #4
+ 676 000c 1B68     		ldr	r3, [r3]	@ unaligned
+ 677 000e 7B62     		str	r3, [r7, #36]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 14
+
+
+ 678 0010 6A49     		ldr	r1, .L57
+ 679 0012 7B68     		ldr	r3, [r7, #4]
+ 680 0014 5B88     		ldrh	r3, [r3, #2]
+ 681 0016 0122     		movs	r2, #1
+ 682 0018 6948     		ldr	r0, .L57+4
+ 683 001a FFF7FEFF 		bl	log_buffer
+ 684 001e 7B68     		ldr	r3, [r7, #4]
+ 685 0020 5B88     		ldrh	r3, [r3, #2]
+ 686 0022 013B     		subs	r3, r3, #1
+ 687 0024 092B     		cmp	r3, #9
+ 688 0026 00F2BD80 		bhi	.L44
+ 689 002a 01A2     		adr	r2, .L46
+ 690 002c 52F823F0 		ldr	pc, [r2, r3, lsl #2]
+ 691              		.p2align 2
+ 692              	.L46:
+ 693 0030 59000000 		.word	.L55+1
+ 694 0034 67000000 		.word	.L54+1
+ 695 0038 89000000 		.word	.L53+1
+ 696 003c 79000000 		.word	.L52+1
+ 697 0040 9B000000 		.word	.L51+1
+ 698 0044 CF000000 		.word	.L50+1
+ 699 0048 3B010000 		.word	.L49+1
+ 700 004c 65010000 		.word	.L48+1
+ 701 0050 05010000 		.word	.L47+1
+ 702 0054 AD000000 		.word	.L45+1
+ 703              		.p2align 1
+ 704              	.L55:
+ 705 0058 FB8C     		ldrh	r3, [r7, #38]
+ 706 005a 1946     		mov	r1, r3
+ 707 005c 97F82400 		ldrb	r0, [r7, #36]
+ 708 0060 FFF7FEFF 		bl	app_handle_dev_state_evt
+ 709 0064 A6E0     		b	.L56
+ 710              	.L54:
+ 711 0066 97F82430 		ldrb	r3, [r7, #36]	@ zero_extendqisi2
+ 712 006a 97F82510 		ldrb	r1, [r7, #37]	@ zero_extendqisi2
+ 713 006e FA8C     		ldrh	r2, [r7, #38]
+ 714 0070 1846     		mov	r0, r3
+ 715 0072 FFF7FEFF 		bl	app_handle_conn_state_evt
+ 716 0076 9DE0     		b	.L56
+ 717              	.L52:
+ 718 0078 97F82430 		ldrb	r3, [r7, #36]	@ zero_extendqisi2
+ 719 007c FA8C     		ldrh	r2, [r7, #38]
+ 720 007e 1146     		mov	r1, r2
+ 721 0080 1846     		mov	r0, r3
+ 722 0082 FFF7FEFF 		bl	app_handle_conn_mtu_info_evt
+ 723 0086 95E0     		b	.L56
+ 724              	.L53:
+ 725 0088 97F82430 		ldrb	r3, [r7, #36]	@ zero_extendqisi2
+ 726 008c 97F82510 		ldrb	r1, [r7, #37]	@ zero_extendqisi2
+ 727 0090 FA8C     		ldrh	r2, [r7, #38]
+ 728 0092 1846     		mov	r0, r3
+ 729 0094 FFF7FEFF 		bl	app_handle_conn_param_update_evt
+ 730 0098 8CE0     		b	.L56
+ 731              	.L51:
+ 732 009a 97F82430 		ldrb	r3, [r7, #36]	@ zero_extendqisi2
+ 733 009e 97F82510 		ldrb	r1, [r7, #37]	@ zero_extendqisi2
+ 734 00a2 FA8C     		ldrh	r2, [r7, #38]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 15
+
+
+ 735 00a4 1846     		mov	r0, r3
+ 736 00a6 FFF7FEFF 		bl	app_handle_authen_state_evt
+ 737 00aa 83E0     		b	.L56
+ 738              	.L45:
+ 739 00ac 97F82430 		ldrb	r3, [r7, #36]
+ 740 00b0 87F82F30 		strb	r3, [r7, #47]
+ 741 00b4 97F82F30 		ldrb	r3, [r7, #47]	@ zero_extendqisi2
+ 742 00b8 0121     		movs	r1, #1
+ 743 00ba 1846     		mov	r0, r3
+ 744 00bc FFF7FEFF 		bl	le_bond_just_work_confirm
+ 745 00c0 404B     		ldr	r3, .L57+8
+ 746 00c2 0022     		movs	r2, #0
+ 747 00c4 1946     		mov	r1, r3
+ 748 00c6 4048     		ldr	r0, .L57+12
+ 749 00c8 FFF7FEFF 		bl	log_buffer
+ 750 00cc 72E0     		b	.L56
+ 751              	.L50:
+ 752 00ce 0023     		movs	r3, #0
+ 753 00d0 3B62     		str	r3, [r7, #32]
+ 754 00d2 97F82430 		ldrb	r3, [r7, #36]
+ 755 00d6 87F82F30 		strb	r3, [r7, #47]
+ 756 00da 07F12002 		add	r2, r7, #32
+ 757 00de 97F82F30 		ldrb	r3, [r7, #47]	@ zero_extendqisi2
+ 758 00e2 1146     		mov	r1, r2
+ 759 00e4 1846     		mov	r0, r3
+ 760 00e6 FFF7FEFF 		bl	le_bond_get_display_key
+ 761 00ea 3849     		ldr	r1, .L57+16
+ 762 00ec 3B6A     		ldr	r3, [r7, #32]
+ 763 00ee 0122     		movs	r2, #1
+ 764 00f0 3548     		ldr	r0, .L57+12
+ 765 00f2 FFF7FEFF 		bl	log_buffer
+ 766 00f6 97F82F30 		ldrb	r3, [r7, #47]	@ zero_extendqisi2
+ 767 00fa 0121     		movs	r1, #1
+ 768 00fc 1846     		mov	r0, r3
+ 769 00fe FFF7FEFF 		bl	le_bond_passkey_display_confirm
+ 770 0102 57E0     		b	.L56
+ 771              	.L47:
+ 772 0104 0023     		movs	r3, #0
+ 773 0106 FB61     		str	r3, [r7, #28]
+ 774 0108 97F82430 		ldrb	r3, [r7, #36]
+ 775 010c 87F82F30 		strb	r3, [r7, #47]
+ 776 0110 07F11C02 		add	r2, r7, #28
+ 777 0114 97F82F30 		ldrb	r3, [r7, #47]	@ zero_extendqisi2
+ 778 0118 1146     		mov	r1, r2
+ 779 011a 1846     		mov	r0, r3
+ 780 011c FFF7FEFF 		bl	le_bond_get_display_key
+ 781 0120 2B49     		ldr	r1, .L57+20
+ 782 0122 FB69     		ldr	r3, [r7, #28]
+ 783 0124 0122     		movs	r2, #1
+ 784 0126 2848     		ldr	r0, .L57+12
+ 785 0128 FFF7FEFF 		bl	log_buffer
+ 786 012c 97F82F30 		ldrb	r3, [r7, #47]	@ zero_extendqisi2
+ 787 0130 0121     		movs	r1, #1
+ 788 0132 1846     		mov	r0, r3
+ 789 0134 FFF7FEFF 		bl	le_bond_user_confirm
+ 790 0138 3CE0     		b	.L56
+ 791              	.L49:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 16
+
+
+ 792 013a 264B     		ldr	r3, .L57+24
+ 793 013c BB62     		str	r3, [r7, #40]
+ 794 013e 97F82430 		ldrb	r3, [r7, #36]
+ 795 0142 87F82F30 		strb	r3, [r7, #47]
+ 796 0146 2449     		ldr	r1, .L57+28
+ 797 0148 97F82F30 		ldrb	r3, [r7, #47]	@ zero_extendqisi2
+ 798 014c 0122     		movs	r2, #1
+ 799 014e 1E48     		ldr	r0, .L57+12
+ 800 0150 FFF7FEFF 		bl	log_buffer
+ 801 0154 97F82F30 		ldrb	r3, [r7, #47]	@ zero_extendqisi2
+ 802 0158 0122     		movs	r2, #1
+ 803 015a B96A     		ldr	r1, [r7, #40]
+ 804 015c 1846     		mov	r0, r3
+ 805 015e FFF7FEFF 		bl	le_bond_passkey_input_confirm
+ 806 0162 27E0     		b	.L56
+ 807              	.L48:
+ 808 0164 07F10C03 		add	r3, r7, #12
+ 809 0168 0022     		movs	r2, #0
+ 810 016a 1A60     		str	r2, [r3]
+ 811 016c 5A60     		str	r2, [r3, #4]
+ 812 016e 9A60     		str	r2, [r3, #8]
+ 813 0170 DA60     		str	r2, [r3, #12]
+ 814 0172 97F82430 		ldrb	r3, [r7, #36]
+ 815 0176 87F82F30 		strb	r3, [r7, #47]
+ 816 017a 184B     		ldr	r3, .L57+32
+ 817 017c 0022     		movs	r2, #0
+ 818 017e 1946     		mov	r1, r3
+ 819 0180 1148     		ldr	r0, .L57+12
+ 820 0182 FFF7FEFF 		bl	log_buffer
+ 821 0186 07F10C03 		add	r3, r7, #12
+ 822 018a 1A46     		mov	r2, r3
+ 823 018c 1021     		movs	r1, #16
+ 824 018e 4FF40470 		mov	r0, #528
+ 825 0192 FFF7FEFF 		bl	le_bond_set_param
+ 826 0196 97F82F30 		ldrb	r3, [r7, #47]	@ zero_extendqisi2
+ 827 019a 0121     		movs	r1, #1
+ 828 019c 1846     		mov	r0, r3
+ 829 019e FFF7FEFF 		bl	le_bond_oob_input_confirm
+ 830 01a2 07E0     		b	.L56
+ 831              	.L44:
+ 832 01a4 0E49     		ldr	r1, .L57+36
+ 833 01a6 7B68     		ldr	r3, [r7, #4]
+ 834 01a8 5B88     		ldrh	r3, [r3, #2]
+ 835 01aa 0122     		movs	r2, #1
+ 836 01ac 0D48     		ldr	r0, .L57+40
+ 837 01ae FFF7FEFF 		bl	log_buffer
+ 838 01b2 00BF     		nop
+ 839              	.L56:
+ 840 01b4 00BF     		nop
+ 841 01b6 3037     		adds	r7, r7, #48
+ 842 01b8 BD46     		mov	sp, r7
+ 843              		@ sp needed
+ 844 01ba 80BD     		pop	{r7, pc}
+ 845              	.L58:
+ 846              		.align	2
+ 847              	.L57:
+ 848 01bc 30040000 		.word	format.22
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 17
+
+
+ 849 01c0 03301021 		.word	554708995
+ 850 01c4 50040000 		.word	format.21
+ 851 01c8 02301021 		.word	554708994
+ 852 01cc 70040000 		.word	format.20
+ 853 01d0 A0040000 		.word	format.19
+ 854 01d4 38900D00 		.word	888888
+ 855 01d8 D4040000 		.word	format.18
+ 856 01dc 04050000 		.word	format.17
+ 857 01e0 24050000 		.word	format.16
+ 858 01e4 00301021 		.word	554708992
+ 860              		.section	.TRACE
+ 861 054e 0000     		.align	2
+ 864              	format.15:
+ 865 0550 212A2A47 		.ascii	"!**GAP_MSG_LE_DATA_LEN_CHANGE_INFO: conn_id %d, tx "
+ 865      41505F4D 
+ 865      53475F4C 
+ 865      455F4441 
+ 865      54415F4C 
+ 866 0583 6F637465 		.ascii	"octets 0x%x, max_tx_time 0x%x\000"
+ 866      74732030 
+ 866      7825782C 
+ 866      206D6178 
+ 866      5F74785F 
+ 867 05a1 000000   		.align	2
+ 870              	format.14:
+ 871 05a4 212A2A47 		.ascii	"!**GAP_MSG_LE_MODIFY_WHITE_LIST: operation %d, caus"
+ 871      41505F4D 
+ 871      53475F4C 
+ 871      455F4D4F 
+ 871      44494659 
+ 872 05d7 65203078 		.ascii	"e 0x%x\000"
+ 872      257800
+ 873 05de 0000     		.align	2
+ 876              	format.13:
+ 877 05e0 21212161 		.ascii	"!!!app_gap_callback: unhandled cb_type 0x%x\000"
+ 877      70705F67 
+ 877      61705F63 
+ 877      616C6C62 
+ 877      61636B3A 
+ 878              		.section	.text.app_gap_callback,"ax",%progbits
+ 879              		.align	1
+ 880              		.global	app_gap_callback
+ 881              		.syntax unified
+ 882              		.thumb
+ 883              		.thumb_func
+ 885              	app_gap_callback:
+ 886              		@ args = 0, pretend = 0, frame = 16
+ 887              		@ frame_needed = 1, uses_anonymous_args = 0
+ 888 0000 80B5     		push	{r7, lr}
+ 889 0002 86B0     		sub	sp, sp, #24
+ 890 0004 02AF     		add	r7, sp, #8
+ 891 0006 0346     		mov	r3, r0
+ 892 0008 3960     		str	r1, [r7]
+ 893 000a FB71     		strb	r3, [r7, #7]
+ 894 000c 0023     		movs	r3, #0
+ 895 000e FB81     		strh	r3, [r7, #14]	@ movhi
+ 896 0010 3B68     		ldr	r3, [r7]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 18
+
+
+ 897 0012 BB60     		str	r3, [r7, #8]
+ 898 0014 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 899 0016 012B     		cmp	r3, #1
+ 900 0018 15D0     		beq	.L60
+ 901 001a 142B     		cmp	r3, #20
+ 902 001c 22D1     		bne	.L61
+ 903 001e 1749     		ldr	r1, .L64
+ 904 0020 BB68     		ldr	r3, [r7, #8]
+ 905 0022 1B68     		ldr	r3, [r3]
+ 906 0024 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 907 0026 1846     		mov	r0, r3
+ 908 0028 BB68     		ldr	r3, [r7, #8]
+ 909 002a 1B68     		ldr	r3, [r3]
+ 910 002c 5B88     		ldrh	r3, [r3, #2]
+ 911 002e 1A46     		mov	r2, r3
+ 912 0030 BB68     		ldr	r3, [r7, #8]
+ 913 0032 1B68     		ldr	r3, [r3]
+ 914 0034 9B88     		ldrh	r3, [r3, #4]
+ 915 0036 0193     		str	r3, [sp, #4]
+ 916 0038 0092     		str	r2, [sp]
+ 917 003a 0346     		mov	r3, r0
+ 918 003c 0322     		movs	r2, #3
+ 919 003e 1048     		ldr	r0, .L64+4
+ 920 0040 FFF7FEFF 		bl	log_buffer
+ 921 0044 15E0     		b	.L62
+ 922              	.L60:
+ 923 0046 0F49     		ldr	r1, .L64+8
+ 924 0048 BB68     		ldr	r3, [r7, #8]
+ 925 004a 1B68     		ldr	r3, [r3]
+ 926 004c 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 927 004e 1A46     		mov	r2, r3
+ 928 0050 BB68     		ldr	r3, [r7, #8]
+ 929 0052 1B68     		ldr	r3, [r3]
+ 930 0054 5B88     		ldrh	r3, [r3, #2]
+ 931 0056 0093     		str	r3, [sp]
+ 932 0058 1346     		mov	r3, r2
+ 933 005a 0222     		movs	r2, #2
+ 934 005c 0848     		ldr	r0, .L64+4
+ 935 005e FFF7FEFF 		bl	log_buffer
+ 936 0062 06E0     		b	.L62
+ 937              	.L61:
+ 938 0064 0849     		ldr	r1, .L64+12
+ 939 0066 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 940 0068 0122     		movs	r2, #1
+ 941 006a 0848     		ldr	r0, .L64+16
+ 942 006c FFF7FEFF 		bl	log_buffer
+ 943 0070 00BF     		nop
+ 944              	.L62:
+ 945 0072 FB89     		ldrh	r3, [r7, #14]
+ 946 0074 1846     		mov	r0, r3
+ 947 0076 1037     		adds	r7, r7, #16
+ 948 0078 BD46     		mov	sp, r7
+ 949              		@ sp needed
+ 950 007a 80BD     		pop	{r7, pc}
+ 951              	.L65:
+ 952              		.align	2
+ 953              	.L64:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 19
+
+
+ 954 007c 50050000 		.word	format.15
+ 955 0080 02301021 		.word	554708994
+ 956 0084 A4050000 		.word	format.14
+ 957 0088 E0050000 		.word	format.13
+ 958 008c 00301021 		.word	554708992
+ 960              		.section	.TRACE
+ 961              		.align	2
+ 964              	format.12:
+ 965 060c 212A2A50 		.ascii	"!**PROFILE_EVT_SRV_REG_COMPLETE: result %d\000"
+ 965      524F4649 
+ 965      4C455F45 
+ 965      56545F53 
+ 965      52565F52 
+ 966 0637 00       		.align	2
+ 969              	format.11:
+ 970 0638 212A2A50 		.ascii	"!**PROFILE_EVT_SEND_DATA_COMPLETE: conn_id %d, caus"
+ 970      524F4649 
+ 970      4C455F45 
+ 970      56545F53 
+ 970      454E445F 
+ 971 066b 65203078 		.ascii	"e 0x%x, service_id %d, attrib_idx 0x%x, credits %d\000"
+ 971      25782C20 
+ 971      73657276 
+ 971      6963655F 
+ 971      69642025 
+ 972 069e 0000     		.align	2
+ 975              	format.10:
+ 976 06a0 212A2A50 		.ascii	"!**PROFILE_EVT_SEND_DATA_COMPLETE success\000"
+ 976      524F4649 
+ 976      4C455F45 
+ 976      56545F53 
+ 976      454E445F 
+ 977 06ca 0000     		.align	2
+ 980              	format.9:
+ 981 06cc 21212150 		.ascii	"!!!PROFILE_EVT_SEND_DATA_COMPLETE failed\000"
+ 981      524F4649 
+ 981      4C455F45 
+ 981      56545F53 
+ 981      454E445F 
+ 982 06f5 000000   		.align	2
+ 985              	format.8:
+ 986 06f8 212A2A53 		.ascii	"!**SIMP_NOTIFY_INDICATE_V3_ENABLE\000"
+ 986      494D505F 
+ 986      4E4F5449 
+ 986      46595F49 
+ 986      4E444943 
+ 987 071a 0000     		.align	2
+ 990              	format.7:
+ 991 071c 212A2A53 		.ascii	"!**SIMP_NOTIFY_INDICATE_V3_DISABLE\000"
+ 991      494D505F 
+ 991      4E4F5449 
+ 991      46595F49 
+ 991      4E444943 
+ 992 073f 00       		.align	2
+ 995              	format.6:
+ 996 0740 212A2A53 		.ascii	"!**SIMP_NOTIFY_INDICATE_V4_ENABLE\000"
+ 996      494D505F 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 20
+
+
+ 996      4E4F5449 
+ 996      46595F49 
+ 996      4E444943 
+ 997 0762 0000     		.align	2
+ 1000              	format.5:
+ 1001 0764 212A2A53 		.ascii	"!**SIMP_NOTIFY_INDICATE_V4_DISABLE\000"
+ 1001      494D505F 
+ 1001      4E4F5449 
+ 1001      46595F49 
+ 1001      4E444943 
+ 1002 0787 00       		.align	2
+ 1005              	format.4:
+ 1006 0788 212A2A53 		.ascii	"!**SIMP_READ_V1\000"
+ 1006      494D505F 
+ 1006      52454144 
+ 1006      5F563100 
+ 1007              		.align	2
+ 1010              	format.3:
+ 1011 0798 212A2A53 		.ascii	"!**SIMP_WRITE_V2: write type %d, len %d\000"
+ 1011      494D505F 
+ 1011      57524954 
+ 1011      455F5632 
+ 1011      3A207772 
+ 1012              		.align	2
+ 1015              	format.2:
+ 1016 07c0 212A2A42 		.ascii	"!**BAS_NOTIFY_BATTERY_LEVEL_ENABLE\000"
+ 1016      41535F4E 
+ 1016      4F544946 
+ 1016      595F4241 
+ 1016      54544552 
+ 1017 07e3 00       		.align	2
+ 1020              	format.1:
+ 1021 07e4 212A2A42 		.ascii	"!**BAS_NOTIFY_BATTERY_LEVEL_DISABLE\000"
+ 1021      41535F4E 
+ 1021      4F544946 
+ 1021      595F4241 
+ 1021      54544552 
+ 1022              		.align	2
+ 1025              	format.0:
+ 1026 0808 212A2A42 		.ascii	"!**BAS_READ_BATTERY_LEVEL: battery_level %d\000"
+ 1026      41535F52 
+ 1026      4541445F 
+ 1026      42415454 
+ 1026      4552595F 
+ 1027              		.section	.text.app_profile_callback,"ax",%progbits
+ 1028              		.align	1
+ 1029              		.global	app_profile_callback
+ 1030              		.syntax unified
+ 1031              		.thumb
+ 1032              		.thumb_func
+ 1034              	app_profile_callback:
+ 1035              		@ args = 0, pretend = 0, frame = 32
+ 1036              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1037 0000 B0B5     		push	{r4, r5, r7, lr}
+ 1038 0002 8CB0     		sub	sp, sp, #48
+ 1039 0004 04AF     		add	r7, sp, #16
+ 1040 0006 0346     		mov	r3, r0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 21
+
+
+ 1041 0008 3960     		str	r1, [r7]
+ 1042 000a FB71     		strb	r3, [r7, #7]
+ 1043 000c 0023     		movs	r3, #0
+ 1044 000e FB83     		strh	r3, [r7, #30]	@ movhi
+ 1045 0010 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 1046 0012 FF2B     		cmp	r3, #255
+ 1047 0014 3AD1     		bne	.L67
+ 1048 0016 3B68     		ldr	r3, [r7]
+ 1049 0018 3B61     		str	r3, [r7, #16]
+ 1050 001a 3B69     		ldr	r3, [r7, #16]
+ 1051 001c 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1052 001e 002B     		cmp	r3, #0
+ 1053 0020 02D0     		beq	.L68
+ 1054 0022 012B     		cmp	r3, #1
+ 1055 0024 08D0     		beq	.L69
+ 1056 0026 D8E0     		b	.L74
+ 1057              	.L68:
+ 1058 0028 6E49     		ldr	r1, .L105
+ 1059 002a 3B69     		ldr	r3, [r7, #16]
+ 1060 002c 9B78     		ldrb	r3, [r3, #2]	@ zero_extendqisi2
+ 1061 002e 0122     		movs	r2, #1
+ 1062 0030 6D48     		ldr	r0, .L105+4
+ 1063 0032 FFF7FEFF 		bl	log_buffer
+ 1064 0036 D0E0     		b	.L74
+ 1065              	.L69:
+ 1066 0038 6C49     		ldr	r1, .L105+8
+ 1067 003a 3B69     		ldr	r3, [r7, #16]
+ 1068 003c 1B79     		ldrb	r3, [r3, #4]	@ zero_extendqisi2
+ 1069 003e 1D46     		mov	r5, r3
+ 1070 0040 3B69     		ldr	r3, [r7, #16]
+ 1071 0042 1B89     		ldrh	r3, [r3, #8]
+ 1072 0044 1A46     		mov	r2, r3
+ 1073 0046 3B69     		ldr	r3, [r7, #16]
+ 1074 0048 5B79     		ldrb	r3, [r3, #5]	@ zero_extendqisi2
+ 1075 004a 1846     		mov	r0, r3
+ 1076 004c 3B69     		ldr	r3, [r7, #16]
+ 1077 004e DB88     		ldrh	r3, [r3, #6]
+ 1078 0050 1C46     		mov	r4, r3
+ 1079 0052 3B69     		ldr	r3, [r7, #16]
+ 1080 0054 5B88     		ldrh	r3, [r3, #2]
+ 1081 0056 0393     		str	r3, [sp, #12]
+ 1082 0058 0294     		str	r4, [sp, #8]
+ 1083 005a 0190     		str	r0, [sp, #4]
+ 1084 005c 0092     		str	r2, [sp]
+ 1085 005e 2B46     		mov	r3, r5
+ 1086 0060 0522     		movs	r2, #5
+ 1087 0062 6148     		ldr	r0, .L105+4
+ 1088 0064 FFF7FEFF 		bl	log_buffer
+ 1089 0068 3B69     		ldr	r3, [r7, #16]
+ 1090 006a 1B89     		ldrh	r3, [r3, #8]
+ 1091 006c 002B     		cmp	r3, #0
+ 1092 006e 06D1     		bne	.L72
+ 1093 0070 5F4B     		ldr	r3, .L105+12
+ 1094 0072 0022     		movs	r2, #0
+ 1095 0074 1946     		mov	r1, r3
+ 1096 0076 5C48     		ldr	r0, .L105+4
+ 1097 0078 FFF7FEFF 		bl	log_buffer
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 22
+
+
+ 1098 007c ADE0     		b	.L74
+ 1099              	.L72:
+ 1100 007e 5D4B     		ldr	r3, .L105+16
+ 1101 0080 0022     		movs	r2, #0
+ 1102 0082 1946     		mov	r1, r3
+ 1103 0084 5C48     		ldr	r0, .L105+20
+ 1104 0086 FFF7FEFF 		bl	log_buffer
+ 1105 008a A6E0     		b	.L74
+ 1106              	.L67:
+ 1107 008c 5B4B     		ldr	r3, .L105+24
+ 1108 008e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1109 0090 FA79     		ldrb	r2, [r7, #7]	@ zero_extendqisi2
+ 1110 0092 9A42     		cmp	r2, r3
+ 1111 0094 64D1     		bne	.L75
+ 1112 0096 3B68     		ldr	r3, [r7]
+ 1113 0098 7B61     		str	r3, [r7, #20]
+ 1114 009a 7B69     		ldr	r3, [r7, #20]
+ 1115 009c 5B78     		ldrb	r3, [r3, #1]	@ zero_extendqisi2
+ 1116 009e 032B     		cmp	r3, #3
+ 1117 00a0 4BD0     		beq	.L76
+ 1118 00a2 032B     		cmp	r3, #3
+ 1119 00a4 00F39480 		bgt	.L100
+ 1120 00a8 012B     		cmp	r3, #1
+ 1121 00aa 02D0     		beq	.L78
+ 1122 00ac 022B     		cmp	r3, #2
+ 1123 00ae 2FD0     		beq	.L79
+ 1124 00b0 8EE0     		b	.L100
+ 1125              	.L78:
+ 1126 00b2 7B69     		ldr	r3, [r7, #20]
+ 1127 00b4 1B79     		ldrb	r3, [r3, #4]	@ zero_extendqisi2
+ 1128 00b6 013B     		subs	r3, r3, #1
+ 1129 00b8 032B     		cmp	r3, #3
+ 1130 00ba 27D8     		bhi	.L101
+ 1131 00bc 01A2     		adr	r2, .L82
+ 1132 00be 52F823F0 		ldr	pc, [r2, r3, lsl #2]
+ 1133 00c2 00BF     		.p2align 2
+ 1134              	.L82:
+ 1135 00c4 D5000000 		.word	.L85+1
+ 1136 00c8 E3000000 		.word	.L84+1
+ 1137 00cc F1000000 		.word	.L83+1
+ 1138 00d0 FF000000 		.word	.L81+1
+ 1139              		.p2align 1
+ 1140              	.L85:
+ 1141 00d4 4A4B     		ldr	r3, .L105+28
+ 1142 00d6 0022     		movs	r2, #0
+ 1143 00d8 1946     		mov	r1, r3
+ 1144 00da 4348     		ldr	r0, .L105+4
+ 1145 00dc FFF7FEFF 		bl	log_buffer
+ 1146 00e0 15E0     		b	.L86
+ 1147              	.L84:
+ 1148 00e2 484B     		ldr	r3, .L105+32
+ 1149 00e4 0022     		movs	r2, #0
+ 1150 00e6 1946     		mov	r1, r3
+ 1151 00e8 3F48     		ldr	r0, .L105+4
+ 1152 00ea FFF7FEFF 		bl	log_buffer
+ 1153 00ee 0EE0     		b	.L86
+ 1154              	.L83:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 23
+
+
+ 1155 00f0 454B     		ldr	r3, .L105+36
+ 1156 00f2 0022     		movs	r2, #0
+ 1157 00f4 1946     		mov	r1, r3
+ 1158 00f6 3C48     		ldr	r0, .L105+4
+ 1159 00f8 FFF7FEFF 		bl	log_buffer
+ 1160 00fc 07E0     		b	.L86
+ 1161              	.L81:
+ 1162 00fe 434B     		ldr	r3, .L105+40
+ 1163 0100 0022     		movs	r2, #0
+ 1164 0102 1946     		mov	r1, r3
+ 1165 0104 3848     		ldr	r0, .L105+4
+ 1166 0106 FFF7FEFF 		bl	log_buffer
+ 1167 010a 00E0     		b	.L86
+ 1168              	.L101:
+ 1169 010c 00BF     		nop
+ 1170              	.L86:
+ 1171 010e 64E0     		b	.L74
+ 1172              	.L79:
+ 1173 0110 7B69     		ldr	r3, [r7, #20]
+ 1174 0112 1B79     		ldrb	r3, [r3, #4]	@ zero_extendqisi2
+ 1175 0114 012B     		cmp	r3, #1
+ 1176 0116 5DD1     		bne	.L102
+ 1177 0118 40F20123 		movw	r3, #513
+ 1178 011c BB81     		strh	r3, [r7, #12]	@ movhi
+ 1179 011e 3C4B     		ldr	r3, .L105+44
+ 1180 0120 0022     		movs	r2, #0
+ 1181 0122 1946     		mov	r1, r3
+ 1182 0124 3048     		ldr	r0, .L105+4
+ 1183 0126 FFF7FEFF 		bl	log_buffer
+ 1184 012a 07F10C03 		add	r3, r7, #12
+ 1185 012e 1A46     		mov	r2, r3
+ 1186 0130 0221     		movs	r1, #2
+ 1187 0132 0120     		movs	r0, #1
+ 1188 0134 FFF7FEFF 		bl	simp_ble_service_set_parameter
+ 1189 0138 4CE0     		b	.L102
+ 1190              	.L76:
+ 1191 013a 7B69     		ldr	r3, [r7, #20]
+ 1192 013c 1B79     		ldrb	r3, [r3, #4]	@ zero_extendqisi2
+ 1193 013e 012B     		cmp	r3, #1
+ 1194 0140 0CD1     		bne	.L103
+ 1195 0142 3449     		ldr	r1, .L105+48
+ 1196 0144 7B69     		ldr	r3, [r7, #20]
+ 1197 0146 5B79     		ldrb	r3, [r3, #5]	@ zero_extendqisi2
+ 1198 0148 1A46     		mov	r2, r3
+ 1199 014a 7B69     		ldr	r3, [r7, #20]
+ 1200 014c DB88     		ldrh	r3, [r3, #6]
+ 1201 014e 0093     		str	r3, [sp]
+ 1202 0150 1346     		mov	r3, r2
+ 1203 0152 0222     		movs	r2, #2
+ 1204 0154 2448     		ldr	r0, .L105+4
+ 1205 0156 FFF7FEFF 		bl	log_buffer
+ 1206 015a 00E0     		b	.L90
+ 1207              	.L103:
+ 1208 015c 00BF     		nop
+ 1209              	.L90:
+ 1210 015e 3CE0     		b	.L74
+ 1211              	.L75:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 24
+
+
+ 1212 0160 2D4B     		ldr	r3, .L105+52
+ 1213 0162 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 1214 0164 FA79     		ldrb	r2, [r7, #7]	@ zero_extendqisi2
+ 1215 0166 9A42     		cmp	r2, r3
+ 1216 0168 37D1     		bne	.L74
+ 1217 016a 3B68     		ldr	r3, [r7]
+ 1218 016c BB61     		str	r3, [r7, #24]
+ 1219 016e BB69     		ldr	r3, [r7, #24]
+ 1220 0170 5B78     		ldrb	r3, [r3, #1]	@ zero_extendqisi2
+ 1221 0172 012B     		cmp	r3, #1
+ 1222 0174 02D0     		beq	.L91
+ 1223 0176 022B     		cmp	r3, #2
+ 1224 0178 16D0     		beq	.L92
+ 1225 017a 2EE0     		b	.L74
+ 1226              	.L91:
+ 1227 017c BB69     		ldr	r3, [r7, #24]
+ 1228 017e 9B78     		ldrb	r3, [r3, #2]	@ zero_extendqisi2
+ 1229 0180 012B     		cmp	r3, #1
+ 1230 0182 02D0     		beq	.L94
+ 1231 0184 022B     		cmp	r3, #2
+ 1232 0186 07D0     		beq	.L95
+ 1233 0188 0DE0     		b	.L97
+ 1234              	.L94:
+ 1235 018a 244B     		ldr	r3, .L105+56
+ 1236 018c 0022     		movs	r2, #0
+ 1237 018e 1946     		mov	r1, r3
+ 1238 0190 1548     		ldr	r0, .L105+4
+ 1239 0192 FFF7FEFF 		bl	log_buffer
+ 1240 0196 06E0     		b	.L97
+ 1241              	.L95:
+ 1242 0198 214B     		ldr	r3, .L105+60
+ 1243 019a 0022     		movs	r2, #0
+ 1244 019c 1946     		mov	r1, r3
+ 1245 019e 1248     		ldr	r0, .L105+4
+ 1246 01a0 FFF7FEFF 		bl	log_buffer
+ 1247 01a4 00BF     		nop
+ 1248              	.L97:
+ 1249 01a6 18E0     		b	.L74
+ 1250              	.L92:
+ 1251 01a8 BB69     		ldr	r3, [r7, #24]
+ 1252 01aa 9B78     		ldrb	r3, [r3, #2]	@ zero_extendqisi2
+ 1253 01ac 012B     		cmp	r3, #1
+ 1254 01ae 13D1     		bne	.L104
+ 1255 01b0 5A23     		movs	r3, #90
+ 1256 01b2 FB72     		strb	r3, [r7, #11]
+ 1257 01b4 1B49     		ldr	r1, .L105+64
+ 1258 01b6 FB7A     		ldrb	r3, [r7, #11]	@ zero_extendqisi2
+ 1259 01b8 0122     		movs	r2, #1
+ 1260 01ba 0B48     		ldr	r0, .L105+4
+ 1261 01bc FFF7FEFF 		bl	log_buffer
+ 1262 01c0 07F10B03 		add	r3, r7, #11
+ 1263 01c4 1A46     		mov	r2, r3
+ 1264 01c6 0121     		movs	r1, #1
+ 1265 01c8 0120     		movs	r0, #1
+ 1266 01ca FFF7FEFF 		bl	bas_set_parameter
+ 1267 01ce 03E0     		b	.L104
+ 1268              	.L100:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 25
+
+
+ 1269 01d0 00BF     		nop
+ 1270 01d2 02E0     		b	.L74
+ 1271              	.L102:
+ 1272 01d4 00BF     		nop
+ 1273 01d6 00E0     		b	.L74
+ 1274              	.L104:
+ 1275 01d8 00BF     		nop
+ 1276              	.L74:
+ 1277 01da FB8B     		ldrh	r3, [r7, #30]
+ 1278 01dc 1846     		mov	r0, r3
+ 1279 01de 2037     		adds	r7, r7, #32
+ 1280 01e0 BD46     		mov	sp, r7
+ 1281              		@ sp needed
+ 1282 01e2 B0BD     		pop	{r4, r5, r7, pc}
+ 1283              	.L106:
+ 1284              		.align	2
+ 1285              	.L105:
+ 1286 01e4 0C060000 		.word	format.12
+ 1287 01e8 02301021 		.word	554708994
+ 1288 01ec 38060000 		.word	format.11
+ 1289 01f0 A0060000 		.word	format.10
+ 1290 01f4 CC060000 		.word	format.9
+ 1291 01f8 00301021 		.word	554708992
+ 1292 01fc 00000000 		.word	simp_srv_id
+ 1293 0200 F8060000 		.word	format.8
+ 1294 0204 1C070000 		.word	format.7
+ 1295 0208 40070000 		.word	format.6
+ 1296 020c 64070000 		.word	format.5
+ 1297 0210 88070000 		.word	format.4
+ 1298 0214 98070000 		.word	format.3
+ 1299 0218 00000000 		.word	bas_srv_id
+ 1300 021c C0070000 		.word	format.2
+ 1301 0220 E4070000 		.word	format.1
+ 1302 0224 08080000 		.word	format.0
+ 1304              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 26
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 app.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:21     .bss.simp_srv_id:00000000 simp_srv_id
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:22     .bss.simp_srv_id:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:27     .bss.bas_srv_id:00000000 bas_srv_id
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:28     .bss.bas_srv_id:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:34     .bss.gap_dev_state:00000000 gap_dev_state
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:31     .bss.gap_dev_state:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:40     .bss.gap_conn_state:00000000 gap_conn_state
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:41     .bss.gap_conn_state:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:43     .text.app_handle_io_msg:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:49     .text.app_handle_io_msg:00000000 app_handle_io_msg
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:667    .text.app_handle_gap_msg:00000000 app_handle_gap_msg
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:83     .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:86     .TRACE:00000000 format.39
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:92     .TRACE:00000048 format.38
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:97     .TRACE:0000005c format.37
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:102    .TRACE:0000008c format.36
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:107    .TRACE:000000a0 format.35
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:110    .text.app_handle_dev_state_evt:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:116    .text.app_handle_dev_state_evt:00000000 app_handle_dev_state_evt
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:216    .text.app_handle_dev_state_evt:000000d0 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:228    .TRACE:000000b4 format.34
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:234    .TRACE:00000108 format.33
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:240    .TRACE:00000144 format.32
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:245    .text.app_handle_conn_state_evt:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:251    .text.app_handle_conn_state_evt:00000000 app_handle_conn_state_evt
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:352    .text.app_handle_conn_state_evt:000000dc $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:364    .TRACE:000001c8 format.31
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:370    .TRACE:00000200 format.30
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:376    .TRACE:0000023c format.29
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:382    .TRACE:00000284 format.28
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:388    .TRACE:000002cc format.27
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:392    .text.app_handle_authen_state_evt:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:398    .text.app_handle_authen_state_evt:00000000 app_handle_authen_state_evt
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:464    .text.app_handle_authen_state_evt:00000078 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:476    .TRACE:00000300 format.26
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:480    .text.app_handle_conn_mtu_info_evt:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:486    .text.app_handle_conn_mtu_info_evt:00000000 app_handle_conn_mtu_info_evt
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:513    .text.app_handle_conn_mtu_info_evt:0000002c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:520    .TRACE:0000033c format.25
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:527    .TRACE:000003bc format.24
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:533    .TRACE:000003fc format.23
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:537    .text.app_handle_conn_param_update_evt:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:543    .text.app_handle_conn_param_update_evt:00000000 app_handle_conn_param_update_evt
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:618    .text.app_handle_conn_param_update_evt:00000098 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:628    .TRACE:00000430 format.22
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:633    .TRACE:00000450 format.21
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:638    .TRACE:00000470 format.20
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:643    .TRACE:000004a0 format.19
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:648    .TRACE:000004d4 format.18
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:653    .TRACE:00000504 format.17
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:658    .TRACE:00000524 format.16
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:661    .text.app_handle_gap_msg:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:693    .text.app_handle_gap_msg:00000030 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:703    .text.app_handle_gap_msg:00000058 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:848    .text.app_handle_gap_msg:000001bc $d
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s 			page 27
+
+
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:864    .TRACE:00000550 format.15
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:870    .TRACE:000005a4 format.14
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:876    .TRACE:000005e0 format.13
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:879    .text.app_gap_callback:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:885    .text.app_gap_callback:00000000 app_gap_callback
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:954    .text.app_gap_callback:0000007c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:964    .TRACE:0000060c format.12
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:969    .TRACE:00000638 format.11
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:975    .TRACE:000006a0 format.10
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:980    .TRACE:000006cc format.9
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:985    .TRACE:000006f8 format.8
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:990    .TRACE:0000071c format.7
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:995    .TRACE:00000740 format.6
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:1000   .TRACE:00000764 format.5
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:1005   .TRACE:00000788 format.4
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:1010   .TRACE:00000798 format.3
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:1015   .TRACE:000007c0 format.2
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:1020   .TRACE:000007e4 format.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:1025   .TRACE:00000808 format.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:1028   .text.app_profile_callback:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:1034   .text.app_profile_callback:00000000 app_profile_callback
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:1135   .text.app_profile_callback:000000c4 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:1139   .text.app_profile_callback:000000d4 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccgHg8jR.s:1286   .text.app_profile_callback:000001e4 $d
+
+UNDEFINED SYMBOLS
+io_handle_keyscan_msg
+log_buffer
+le_adv_start
+le_get_conn_param
+le_get_conn_addr
+trace_bdaddr
+le_bond_just_work_confirm
+le_bond_get_display_key
+le_bond_passkey_display_confirm
+le_bond_user_confirm
+le_bond_passkey_input_confirm
+le_bond_set_param
+le_bond_oob_input_confirm
+simp_ble_service_set_parameter
+bas_set_parameter

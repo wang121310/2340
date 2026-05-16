@@ -1,0 +1,258 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"main.c"
+  16              		.text
+  17              		.section	.text.io_dlps_enter_cb,"ax",%progbits
+  18              		.align	1
+  19              		.global	io_dlps_enter_cb
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  24              	io_dlps_enter_cb:
+  25              		@ args = 0, pretend = 0, frame = 0
+  26              		@ frame_needed = 0, uses_anonymous_args = 0
+  27              		@ link register save eliminated.
+  28 0000 7047     		bx	lr
+  30              		.section	.text.io_dlps_exit_cb,"ax",%progbits
+  31              		.align	1
+  32              		.global	io_dlps_exit_cb
+  33              		.syntax unified
+  34              		.thumb
+  35              		.thumb_func
+  37              	io_dlps_exit_cb:
+  38              		@ args = 0, pretend = 0, frame = 0
+  39              		@ frame_needed = 0, uses_anonymous_args = 0
+  40              		@ link register save eliminated.
+  41 0000 7047     		bx	lr
+  43              		.section	.text.app_le_gap_init,"ax",%progbits
+  44              		.align	1
+  45              		.global	app_le_gap_init
+  46              		.syntax unified
+  47              		.thumb
+  48              		.thumb_func
+  50              	app_le_gap_init:
+  51              		@ args = 0, pretend = 0, frame = 16
+  52              		@ frame_needed = 0, uses_anonymous_args = 0
+  53 0000 00B5     		push	{lr}
+  54 0002 85B0     		sub	sp, sp, #20
+  55 0004 0323     		movs	r3, #3
+  56 0006 8DF80F30 		strb	r3, [sp, #15]
+  57 000a 0023     		movs	r3, #0
+  58 000c 8DF80E30 		strb	r3, [sp, #14]
+  59 0010 0293     		str	r3, [sp, #8]
+  60 0012 ADF80C30 		strh	r3, [sp, #12]	@ movhi
+  61 0016 0722     		movs	r2, #7
+  62 0018 8DF80720 		strb	r2, [sp, #7]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s 			page 2
+
+
+  63 001c 8DF80630 		strb	r3, [sp, #6]
+  64 0020 4FF4A073 		mov	r3, #320
+  65 0024 ADF80430 		strh	r3, [sp, #4]	@ movhi
+  66 0028 ADF80230 		strh	r3, [sp, #2]	@ movhi
+  67 002c 0DF10F02 		add	r2, sp, #15
+  68 0030 0121     		movs	r1, #1
+  69 0032 40F26320 		movw	r0, #611
+  70 0036 FFF7FEFF 		bl	le_adv_set_param
+  71 003a 0DF10E02 		add	r2, sp, #14
+  72 003e 0121     		movs	r1, #1
+  73 0040 4FF41970 		mov	r0, #612
+  74 0044 FFF7FEFF 		bl	le_adv_set_param
+  75 0048 02AA     		add	r2, sp, #8
+  76 004a 0621     		movs	r1, #6
+  77 004c 40F26520 		movw	r0, #613
+  78 0050 FFF7FEFF 		bl	le_adv_set_param
+  79 0054 0DF10702 		add	r2, sp, #7
+  80 0058 0121     		movs	r1, #1
+  81 005a 40F26620 		movw	r0, #614
+  82 005e FFF7FEFF 		bl	le_adv_set_param
+  83 0062 0DF10602 		add	r2, sp, #6
+  84 0066 0121     		movs	r1, #1
+  85 0068 40F26720 		movw	r0, #615
+  86 006c FFF7FEFF 		bl	le_adv_set_param
+  87 0070 01AA     		add	r2, sp, #4
+  88 0072 0221     		movs	r1, #2
+  89 0074 4FF41A70 		mov	r0, #616
+  90 0078 FFF7FEFF 		bl	le_adv_set_param
+  91 007c 0DF10202 		add	r2, sp, #2
+  92 0080 0221     		movs	r1, #2
+  93 0082 40F26920 		movw	r0, #617
+  94 0086 FFF7FEFF 		bl	le_adv_set_param
+  95 008a 074A     		ldr	r2, .L5
+  96 008c 1421     		movs	r1, #20
+  97 008e 40F26120 		movw	r0, #609
+  98 0092 FFF7FEFF 		bl	le_adv_set_param
+  99 0096 054A     		ldr	r2, .L5+4
+ 100 0098 0421     		movs	r1, #4
+ 101 009a 40F26220 		movw	r0, #610
+ 102 009e FFF7FEFF 		bl	le_adv_set_param
+ 103 00a2 05B0     		add	sp, sp, #20
+ 104              		@ sp needed
+ 105 00a4 5DF804FB 		ldr	pc, [sp], #4
+ 106              	.L6:
+ 107              		.align	2
+ 108              	.L5:
+ 109 00a8 00000000 		.word	adv_data
+ 110 00ac 00000000 		.word	scan_rsp_data
+ 112              		.section	.text.board_init,"ax",%progbits
+ 113              		.align	1
+ 114              		.global	board_init
+ 115              		.syntax unified
+ 116              		.thumb
+ 117              		.thumb_func
+ 119              	board_init:
+ 120              		@ args = 0, pretend = 0, frame = 0
+ 121              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s 			page 3
+
+
+ 122              		@ link register save eliminated.
+ 123 0000 7047     		bx	lr
+ 125              		.section	.text.driver_init,"ax",%progbits
+ 126              		.align	1
+ 127              		.global	driver_init
+ 128              		.syntax unified
+ 129              		.thumb
+ 130              		.thumb_func
+ 132              	driver_init:
+ 133              		@ args = 0, pretend = 0, frame = 0
+ 134              		@ frame_needed = 0, uses_anonymous_args = 0
+ 135              		@ link register save eliminated.
+ 136 0000 7047     		bx	lr
+ 138              		.section	.text.pwr_mgr_init,"ax",%progbits
+ 139              		.align	1
+ 140              		.global	pwr_mgr_init
+ 141              		.syntax unified
+ 142              		.thumb
+ 143              		.thumb_func
+ 145              	pwr_mgr_init:
+ 146              		@ args = 0, pretend = 0, frame = 0
+ 147              		@ frame_needed = 0, uses_anonymous_args = 0
+ 148 0000 08B5     		push	{r3, lr}
+ 149 0002 064B     		ldr	r3, .L11
+ 150 0004 064A     		ldr	r2, .L11+4
+ 151 0006 1A60     		str	r2, [r3]
+ 152 0008 064B     		ldr	r3, .L11+8
+ 153 000a 074A     		ldr	r2, .L11+12
+ 154 000c 1A60     		str	r2, [r3]
+ 155 000e FFF7FEFF 		bl	DLPS_IORegister
+ 156 0012 0220     		movs	r0, #2
+ 157 0014 FFF7FEFF 		bl	lps_mode_set
+ 158 0018 08BD     		pop	{r3, pc}
+ 159              	.L12:
+ 160 001a 00BF     		.align	2
+ 161              	.L11:
+ 162 001c 00000000 		.word	User_IO_EnterDlpsCB
+ 163 0020 00000000 		.word	io_dlps_enter_cb
+ 164 0024 00000000 		.word	User_IO_ExitDlpsCB
+ 165 0028 00000000 		.word	io_dlps_exit_cb
+ 167              		.section	.text.task_init,"ax",%progbits
+ 168              		.align	1
+ 169              		.global	task_init
+ 170              		.syntax unified
+ 171              		.thumb
+ 172              		.thumb_func
+ 174              	task_init:
+ 175              		@ args = 0, pretend = 0, frame = 0
+ 176              		@ frame_needed = 0, uses_anonymous_args = 0
+ 177 0000 08B5     		push	{r3, lr}
+ 178 0002 FFF7FEFF 		bl	app_task_init
+ 179 0006 08BD     		pop	{r3, pc}
+ 181              		.section	.text.main,"ax",%progbits
+ 182              		.align	1
+ 183              		.global	main
+ 184              		.syntax unified
+ 185              		.thumb
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s 			page 4
+
+
+ 186              		.thumb_func
+ 188              	main:
+ 189              		@ args = 0, pretend = 0, frame = 0
+ 190              		@ frame_needed = 0, uses_anonymous_args = 0
+ 191 0000 08B5     		push	{r3, lr}
+ 192 0002 094B     		ldr	r3, .L17
+ 193 0004 1868     		ldr	r0, [r3]
+ 194 0006 FFF7FEFF 		bl	srand
+ 195 000a 0020     		movs	r0, #0
+ 196 000c FFF7FEFF 		bl	le_gap_init
+ 197 0010 FFF7FEFF 		bl	gap_lib_init
+ 198 0014 FFF7FEFF 		bl	app_le_gap_init
+ 199 0018 FFF7FEFF 		bl	pwr_mgr_init
+ 200 001c FFF7FEFF 		bl	app_task_init
+ 201 0020 FFF7FEFF 		bl	os_sched_start
+ 202 0024 0020     		movs	r0, #0
+ 203 0026 08BD     		pop	{r3, pc}
+ 204              	.L18:
+ 205              		.align	2
+ 206              	.L17:
+ 207 0028 00000000 		.word	random_seed_value
+ 209              		.section	.rodata.adv_data,"a"
+ 210              		.align	2
+ 213              	adv_data:
+ 214 0000 02010410 		.ascii	"\002\001\004\020\011BLE_BROADCASTER"
+ 214      09424C45 
+ 214      5F42524F 
+ 214      41444341 
+ 214      53544552 
+ 215              		.section	.rodata.scan_rsp_data,"a"
+ 216              		.align	2
+ 219              	scan_rsp_data:
+ 220 0000 03190000 		.ascii	"\003\031\000\000"
+ 221              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 main.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:18     .text.io_dlps_enter_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:24     .text.io_dlps_enter_cb:00000000 io_dlps_enter_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:31     .text.io_dlps_exit_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:37     .text.io_dlps_exit_cb:00000000 io_dlps_exit_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:44     .text.app_le_gap_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:50     .text.app_le_gap_init:00000000 app_le_gap_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:109    .text.app_le_gap_init:000000a8 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:213    .rodata.adv_data:00000000 adv_data
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:219    .rodata.scan_rsp_data:00000000 scan_rsp_data
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:113    .text.board_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:119    .text.board_init:00000000 board_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:126    .text.driver_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:132    .text.driver_init:00000000 driver_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:139    .text.pwr_mgr_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:145    .text.pwr_mgr_init:00000000 pwr_mgr_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:162    .text.pwr_mgr_init:0000001c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:168    .text.task_init:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:174    .text.task_init:00000000 task_init
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:182    .text.main:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:188    .text.main:00000000 main
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:207    .text.main:00000028 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:210    .rodata.adv_data:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccfnISm6.s:216    .rodata.scan_rsp_data:00000000 $d
+
+UNDEFINED SYMBOLS
+le_adv_set_param
+DLPS_IORegister
+lps_mode_set
+User_IO_EnterDlpsCB
+User_IO_ExitDlpsCB
+app_task_init
+srand
+le_gap_init
+gap_lib_init
+os_sched_start
+random_seed_value

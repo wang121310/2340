@@ -1,0 +1,16 @@
+.\objects\simple_ble_service.o: ..\..\..\src\ble\profile\server\simple_ble_service.c
+.\objects\simple_ble_service.o: ..\..\..\src\sample\ble_peripheral\app_flags.h
+.\objects\simple_ble_service.o: C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\simple_ble_service.o: ..\..\..\inc\platform\trace.h
+.\objects\simple_ble_service.o: C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\simple_ble_service.o: C:\Users\PC\software\keil\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\simple_ble_service.o: ..\..\..\inc\bluetooth\profile\server\simple_ble_service.h
+.\objects\simple_ble_service.o: ..\..\..\inc\bluetooth\profile\profile_server.h
+.\objects\simple_ble_service.o: ..\..\..\inc\bluetooth\gap\bt_types.h
+.\objects\simple_ble_service.o: ..\..\..\inc\bluetooth\profile\gatt.h
+.\objects\simple_ble_service.o: ..\..\..\inc\bluetooth\gap\gap_le.h
+.\objects\simple_ble_service.o: ..\..\..\inc\bluetooth\gap\gap.h
+.\objects\simple_ble_service.o: ..\..\..\inc\bluetooth\gap\gap_callback_le.h
+.\objects\simple_ble_service.o: ..\..\..\inc\bluetooth\gap\gap_storage_le.h
+.\objects\simple_ble_service.o: ..\..\..\inc\bluetooth\gap\gap_le_types.h
+.\objects\simple_ble_service.o: ..\..\..\inc\bluetooth\profile\server\simple_ble_config.h

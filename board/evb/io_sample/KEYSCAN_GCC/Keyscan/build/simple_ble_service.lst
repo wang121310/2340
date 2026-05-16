@@ -1,0 +1,886 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"simple_ble_service.c"
+  16              		.text
+  17              		.global	simp_service_id
+  18              		.section	.bss.simp_service_id,"aw",%nobits
+  21              	simp_service_id:
+  22 0000 00       		.space	1
+  23              		.section	.bss.simple_char_read_value,"aw",%nobits
+  24              		.align	2
+  27              	simple_char_read_value:
+  28 0000 00000000 		.space	300
+  28      00000000 
+  28      00000000 
+  28      00000000 
+  28      00000000 
+  29              		.section	.data.simple_char_read_len,"aw"
+  30              		.align	1
+  33              	simple_char_read_len:
+  34 0000 0100     		.short	1
+  35              		.global	v1_user_descr
+  36              		.section	.data.v1_user_descr,"aw"
+  37              		.align	2
+  40              	v1_user_descr:
+  41 0000 56312072 		.ascii	"V1 read characteristic\000"
+  41      65616420 
+  41      63686172 
+  41      61637465 
+  41      72697374 
+  42              		.section	.bss.pfn_simp_ble_service_cb,"aw",%nobits
+  43              		.align	2
+  46              	pfn_simp_ble_service_cb:
+  47 0000 00000000 		.space	4
+  48              		.global	simple_ble_service_tbl
+  49              		.section	.rodata.simple_ble_service_tbl,"a"
+  50              		.align	2
+  53              	simple_ble_service_tbl:
+  54 0000 0208     		.short	2050
+  55 0002 00280AA0 		.ascii	"\000(\012\240\000"
+  55      00
+  56 0007 00000000 		.space	11
+  56      00000000 
+  56      000000
+  57 0012 0200     		.short	2
+  58 0014 00000000 		.word	0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 2
+
+
+  59 0018 01000000 		.word	1
+  60 001c 0200     		.short	2
+  61 001e 03280200 		.ascii	"\003(\002\000"
+  62 0022 00000000 		.space	12
+  62      00000000 
+  62      00000000 
+  63 002e 0100     		.short	1
+  64 0030 00000000 		.word	0
+  65 0034 01000000 		.word	1
+  66 0038 0400     		.short	4
+  67 003a 01B000   		.ascii	"\001\260\000"
+  68 003d 00000000 		.space	13
+  68      00000000 
+  68      00000000 
+  68      00
+  69 004a 0000     		.short	0
+  70 004c 00000000 		.word	0
+  71 0050 01000000 		.word	1
+  72 0054 0800     		.short	8
+  73 0056 012900   		.ascii	"\001)\000"
+  74 0059 00000000 		.space	13
+  74      00000000 
+  74      00000000 
+  74      00
+  75 0066 1600     		.short	22
+  76 0068 00000000 		.word	v1_user_descr
+  77 006c 01000000 		.word	1
+  78 0070 0200     		.short	2
+  79 0072 03280C00 		.ascii	"\003(\014\000"
+  80 0076 00000000 		.space	12
+  80      00000000 
+  80      00000000 
+  81 0082 0100     		.short	1
+  82 0084 00000000 		.word	0
+  83 0088 01000000 		.word	1
+  84 008c 0400     		.short	4
+  85 008e 02B000   		.ascii	"\002\260\000"
+  86 0091 00000000 		.space	13
+  86      00000000 
+  86      00000000 
+  86      00
+  87 009e 0000     		.short	0
+  88 00a0 00000000 		.word	0
+  89 00a4 10000000 		.word	16
+  90 00a8 0200     		.short	2
+  91 00aa 03281000 		.ascii	"\003(\020\000"
+  92 00ae 00000000 		.space	12
+  92      00000000 
+  92      00000000 
+  93 00ba 0100     		.short	1
+  94 00bc 00000000 		.word	0
+  95 00c0 01000000 		.word	1
+  96 00c4 0400     		.short	4
+  97 00c6 03B000   		.ascii	"\003\260\000"
+  98 00c9 00000000 		.space	13
+  98      00000000 
+  98      00000000 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 3
+
+
+  98      00
+  99 00d6 0000     		.short	0
+ 100 00d8 00000000 		.word	0
+ 101 00dc 00000000 		.word	0
+ 102 00e0 1200     		.short	18
+ 103 00e2 02290000 		.ascii	"\002)\000\000\000"
+ 103      00
+ 104 00e7 00000000 		.space	11
+ 104      00000000 
+ 104      000000
+ 105 00f2 0200     		.short	2
+ 106 00f4 00000000 		.word	0
+ 107 00f8 11000000 		.word	17
+ 108 00fc 0200     		.short	2
+ 109 00fe 03282000 		.ascii	"\003( \000"
+ 110 0102 00000000 		.space	12
+ 110      00000000 
+ 110      00000000 
+ 111 010e 0100     		.short	1
+ 112 0110 00000000 		.word	0
+ 113 0114 01000000 		.word	1
+ 114 0118 0400     		.short	4
+ 115 011a 04B000   		.ascii	"\004\260\000"
+ 116 011d 00000000 		.space	13
+ 116      00000000 
+ 116      00000000 
+ 116      00
+ 117 012a 0000     		.short	0
+ 118 012c 00000000 		.word	0
+ 119 0130 00000000 		.word	0
+ 120 0134 1200     		.short	18
+ 121 0136 02290000 		.ascii	"\002)\000\000\000"
+ 121      00
+ 122 013b 00000000 		.space	11
+ 122      00000000 
+ 122      000000
+ 123 0146 0200     		.short	2
+ 124 0148 00000000 		.word	0
+ 125 014c 11000000 		.word	17
+ 126              		.section	.TRACE,"a"
+ 127              		.align	2
+ 130              	format.8:
+ 131 0000 21212173 		.ascii	"!!!simp_ble_service_set_parameter failed\000"
+ 131      696D705F 
+ 131      626C655F 
+ 131      73657276 
+ 131      6963655F 
+ 132              		.section	.text.simp_ble_service_set_parameter,"ax",%progbits
+ 133              		.align	1
+ 134              		.global	simp_ble_service_set_parameter
+ 135              		.syntax unified
+ 136              		.thumb
+ 137              		.thumb_func
+ 139              	simp_ble_service_set_parameter:
+ 140              		@ args = 0, pretend = 0, frame = 16
+ 141              		@ frame_needed = 1, uses_anonymous_args = 0
+ 142 0000 80B5     		push	{r7, lr}
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 4
+
+
+ 143 0002 84B0     		sub	sp, sp, #16
+ 144 0004 00AF     		add	r7, sp, #0
+ 145 0006 0346     		mov	r3, r0
+ 146 0008 3A60     		str	r2, [r7]
+ 147 000a FB71     		strb	r3, [r7, #7]
+ 148 000c 0B46     		mov	r3, r1	@ movhi
+ 149 000e BB80     		strh	r3, [r7, #4]	@ movhi
+ 150 0010 0123     		movs	r3, #1
+ 151 0012 FB73     		strb	r3, [r7, #15]
+ 152 0014 FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 153 0016 012B     		cmp	r3, #1
+ 154 0018 02D0     		beq	.L2
+ 155 001a 0023     		movs	r3, #0
+ 156 001c FB73     		strb	r3, [r7, #15]
+ 157 001e 10E0     		b	.L3
+ 158              	.L2:
+ 159 0020 BB88     		ldrh	r3, [r7, #4]
+ 160 0022 B3F5967F 		cmp	r3, #300
+ 161 0026 09D8     		bhi	.L4
+ 162 0028 BB88     		ldrh	r3, [r7, #4]
+ 163 002a 1A46     		mov	r2, r3
+ 164 002c 3968     		ldr	r1, [r7]
+ 165 002e 0D48     		ldr	r0, .L9
+ 166 0030 FFF7FEFF 		bl	memcpy
+ 167 0034 0C4A     		ldr	r2, .L9+4
+ 168 0036 BB88     		ldrh	r3, [r7, #4]	@ movhi
+ 169 0038 1380     		strh	r3, [r2]	@ movhi
+ 170 003a 01E0     		b	.L8
+ 171              	.L4:
+ 172 003c 0023     		movs	r3, #0
+ 173 003e FB73     		strb	r3, [r7, #15]
+ 174              	.L8:
+ 175 0040 00BF     		nop
+ 176              	.L3:
+ 177 0042 FB7B     		ldrb	r3, [r7, #15]
+ 178 0044 83F00103 		eor	r3, r3, #1
+ 179 0048 DBB2     		uxtb	r3, r3
+ 180 004a 002B     		cmp	r3, #0
+ 181 004c 05D0     		beq	.L6
+ 182 004e 074B     		ldr	r3, .L9+8
+ 183 0050 0022     		movs	r2, #0
+ 184 0052 1946     		mov	r1, r3
+ 185 0054 0648     		ldr	r0, .L9+12
+ 186 0056 FFF7FEFF 		bl	log_buffer
+ 187              	.L6:
+ 188 005a FB7B     		ldrb	r3, [r7, #15]	@ zero_extendqisi2
+ 189 005c 1846     		mov	r0, r3
+ 190 005e 1037     		adds	r7, r7, #16
+ 191 0060 BD46     		mov	sp, r7
+ 192              		@ sp needed
+ 193 0062 80BD     		pop	{r7, pc}
+ 194              	.L10:
+ 195              		.align	2
+ 196              	.L9:
+ 197 0064 00000000 		.word	simple_char_read_value
+ 198 0068 00000000 		.word	simple_char_read_len
+ 199 006c 00000000 		.word	format.8
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 5
+
+
+ 200 0070 00301021 		.word	554708992
+ 202              		.section	.TRACE
+ 203 0029 000000   		.align	2
+ 206              	format.7:
+ 207 002c 21212173 		.ascii	"!!!simp_ble_service_attr_read_cb, Attr not found, i"
+ 207      696D705F 
+ 207      626C655F 
+ 207      73657276 
+ 207      6963655F 
+ 208 005f 6E646578 		.ascii	"ndex %d\000"
+ 208      20256400 
+ 209              		.section	.text.simp_ble_service_attr_read_cb,"ax",%progbits
+ 210              		.align	1
+ 211              		.global	simp_ble_service_attr_read_cb
+ 212              		.syntax unified
+ 213              		.thumb
+ 214              		.thumb_func
+ 216              	simp_ble_service_attr_read_cb:
+ 217              		@ args = 8, pretend = 0, frame = 24
+ 218              		@ frame_needed = 1, uses_anonymous_args = 0
+ 219 0000 90B5     		push	{r4, r7, lr}
+ 220 0002 87B0     		sub	sp, sp, #28
+ 221 0004 00AF     		add	r7, sp, #0
+ 222 0006 0446     		mov	r4, r0
+ 223 0008 0846     		mov	r0, r1
+ 224 000a 1146     		mov	r1, r2
+ 225 000c 1A46     		mov	r2, r3
+ 226 000e 2346     		mov	r3, r4
+ 227 0010 FB71     		strb	r3, [r7, #7]
+ 228 0012 0346     		mov	r3, r0
+ 229 0014 BB71     		strb	r3, [r7, #6]
+ 230 0016 0B46     		mov	r3, r1	@ movhi
+ 231 0018 BB80     		strh	r3, [r7, #4]	@ movhi
+ 232 001a 1346     		mov	r3, r2	@ movhi
+ 233 001c 7B80     		strh	r3, [r7, #2]	@ movhi
+ 234 001e 0023     		movs	r3, #0
+ 235 0020 FB82     		strh	r3, [r7, #22]	@ movhi
+ 236 0022 BB88     		ldrh	r3, [r7, #4]
+ 237 0024 022B     		cmp	r3, #2
+ 238 0026 09D0     		beq	.L12
+ 239 0028 1349     		ldr	r1, .L16
+ 240 002a BB88     		ldrh	r3, [r7, #4]
+ 241 002c 0122     		movs	r2, #1
+ 242 002e 1348     		ldr	r0, .L16+4
+ 243 0030 FFF7FEFF 		bl	log_buffer
+ 244 0034 40F20A43 		movw	r3, #1034
+ 245 0038 FB82     		strh	r3, [r7, #22]	@ movhi
+ 246 003a 18E0     		b	.L13
+ 247              	.L12:
+ 248 003c 0223     		movs	r3, #2
+ 249 003e 7B72     		strb	r3, [r7, #9]
+ 250 0040 0123     		movs	r3, #1
+ 251 0042 3B73     		strb	r3, [r7, #12]
+ 252 0044 FB79     		ldrb	r3, [r7, #7]
+ 253 0046 3B72     		strb	r3, [r7, #8]
+ 254 0048 0D4B     		ldr	r3, .L16+8
+ 255 004a 1B68     		ldr	r3, [r3]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 6
+
+
+ 256 004c 002B     		cmp	r3, #0
+ 257 004e 06D0     		beq	.L14
+ 258 0050 0B4B     		ldr	r3, .L16+8
+ 259 0052 1B68     		ldr	r3, [r3]
+ 260 0054 07F10801 		add	r1, r7, #8
+ 261 0058 BA79     		ldrb	r2, [r7, #6]	@ zero_extendqisi2
+ 262 005a 1046     		mov	r0, r2
+ 263 005c 9847     		blx	r3
+ 264              	.L14:
+ 265 005e FB6A     		ldr	r3, [r7, #44]
+ 266 0060 084A     		ldr	r2, .L16+12
+ 267 0062 1A60     		str	r2, [r3]
+ 268 0064 084B     		ldr	r3, .L16+16
+ 269 0066 1A88     		ldrh	r2, [r3]
+ 270 0068 BB6A     		ldr	r3, [r7, #40]
+ 271 006a 1A80     		strh	r2, [r3]	@ movhi
+ 272 006c 00BF     		nop
+ 273              	.L13:
+ 274 006e FB8A     		ldrh	r3, [r7, #22]
+ 275 0070 1846     		mov	r0, r3
+ 276 0072 1C37     		adds	r7, r7, #28
+ 277 0074 BD46     		mov	sp, r7
+ 278              		@ sp needed
+ 279 0076 90BD     		pop	{r4, r7, pc}
+ 280              	.L17:
+ 281              		.align	2
+ 282              	.L16:
+ 283 0078 2C000000 		.word	format.7
+ 284 007c 00301021 		.word	554708992
+ 285 0080 00000000 		.word	pfn_simp_ble_service_cb
+ 286 0084 00000000 		.word	simple_char_read_value
+ 287 0088 00000000 		.word	simple_char_read_len
+ 289              		.section	.TRACE
+ 290 0067 00       		.align	2
+ 293              	format.6:
+ 294 0068 212A2A73 		.ascii	"!**simple_write_post_callback: conn_id %d, service_"
+ 294      696D706C 
+ 294      655F7772 
+ 294      6974655F 
+ 294      706F7374 
+ 295 009b 69642025 		.ascii	"id %d, attrib_index 0x%x, length %d\000"
+ 295      642C2061 
+ 295      74747269 
+ 295      625F696E 
+ 295      64657820 
+ 296              		.section	.text.simple_write_post_callback,"ax",%progbits
+ 297              		.align	1
+ 298              		.global	simple_write_post_callback
+ 299              		.syntax unified
+ 300              		.thumb
+ 301              		.thumb_func
+ 303              	simple_write_post_callback:
+ 304              		@ args = 4, pretend = 0, frame = 8
+ 305              		@ frame_needed = 1, uses_anonymous_args = 0
+ 306 0000 90B5     		push	{r4, r7, lr}
+ 307 0002 87B0     		sub	sp, sp, #28
+ 308 0004 04AF     		add	r7, sp, #16
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 7
+
+
+ 309 0006 0446     		mov	r4, r0
+ 310 0008 0846     		mov	r0, r1
+ 311 000a 1146     		mov	r1, r2
+ 312 000c 1A46     		mov	r2, r3
+ 313 000e 2346     		mov	r3, r4
+ 314 0010 FB71     		strb	r3, [r7, #7]
+ 315 0012 0346     		mov	r3, r0
+ 316 0014 BB71     		strb	r3, [r7, #6]
+ 317 0016 0B46     		mov	r3, r1	@ movhi
+ 318 0018 BB80     		strh	r3, [r7, #4]	@ movhi
+ 319 001a 1346     		mov	r3, r2	@ movhi
+ 320 001c 7B80     		strh	r3, [r7, #2]	@ movhi
+ 321 001e 094C     		ldr	r4, .L19
+ 322 0020 F879     		ldrb	r0, [r7, #7]	@ zero_extendqisi2
+ 323 0022 BB79     		ldrb	r3, [r7, #6]	@ zero_extendqisi2
+ 324 0024 BA88     		ldrh	r2, [r7, #4]
+ 325 0026 7988     		ldrh	r1, [r7, #2]
+ 326 0028 0291     		str	r1, [sp, #8]
+ 327 002a 0192     		str	r2, [sp, #4]
+ 328 002c 0093     		str	r3, [sp]
+ 329 002e 0346     		mov	r3, r0
+ 330 0030 0422     		movs	r2, #4
+ 331 0032 2146     		mov	r1, r4
+ 332 0034 0448     		ldr	r0, .L19+4
+ 333 0036 FFF7FEFF 		bl	log_buffer
+ 334 003a 00BF     		nop
+ 335 003c 0C37     		adds	r7, r7, #12
+ 336 003e BD46     		mov	sp, r7
+ 337              		@ sp needed
+ 338 0040 90BD     		pop	{r4, r7, pc}
+ 339              	.L20:
+ 340 0042 00BF     		.align	2
+ 341              	.L19:
+ 342 0044 68000000 		.word	format.6
+ 343 0048 02301021 		.word	554708994
+ 345              		.section	.TRACE
+ 346 00bf 00       		.align	2
+ 349              	format.5:
+ 350 00c0 212A2A73 		.ascii	"!**simp_ble_service_attr_write_cb write_type = 0x%x"
+ 350      696D705F 
+ 350      626C655F 
+ 350      73657276 
+ 350      6963655F 
+ 351 00f3 00       		.ascii	"\000"
+ 352              		.align	2
+ 355              	format.4:
+ 356 00f4 21212173 		.ascii	"!!!simp_ble_service_attr_write_cb Error: attrib_ind"
+ 356      696D705F 
+ 356      626C655F 
+ 356      73657276 
+ 356      6963655F 
+ 357 0127 65782030 		.ascii	"ex 0x%x, length %d\000"
+ 357      7825782C 
+ 357      206C656E 
+ 357      67746820 
+ 357      256400
+ 358              		.section	.text.simp_ble_service_attr_write_cb,"ax",%progbits
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 8
+
+
+ 359              		.align	1
+ 360              		.global	simp_ble_service_attr_write_cb
+ 361              		.syntax unified
+ 362              		.thumb
+ 363              		.thumb_func
+ 365              	simp_ble_service_attr_write_cb:
+ 366              		@ args = 12, pretend = 0, frame = 24
+ 367              		@ frame_needed = 1, uses_anonymous_args = 0
+ 368 0000 90B5     		push	{r4, r7, lr}
+ 369 0002 89B0     		sub	sp, sp, #36
+ 370 0004 02AF     		add	r7, sp, #8
+ 371 0006 0446     		mov	r4, r0
+ 372 0008 0846     		mov	r0, r1
+ 373 000a 1146     		mov	r1, r2
+ 374 000c 1A46     		mov	r2, r3
+ 375 000e 2346     		mov	r3, r4
+ 376 0010 FB71     		strb	r3, [r7, #7]
+ 377 0012 0346     		mov	r3, r0
+ 378 0014 BB71     		strb	r3, [r7, #6]
+ 379 0016 0B46     		mov	r3, r1	@ movhi
+ 380 0018 BB80     		strh	r3, [r7, #4]	@ movhi
+ 381 001a 1346     		mov	r3, r2
+ 382 001c FB70     		strb	r3, [r7, #3]
+ 383 001e 0023     		movs	r3, #0
+ 384 0020 FB82     		strh	r3, [r7, #22]	@ movhi
+ 385 0022 1E49     		ldr	r1, .L26
+ 386 0024 FB78     		ldrb	r3, [r7, #3]	@ zero_extendqisi2
+ 387 0026 0122     		movs	r2, #1
+ 388 0028 1D48     		ldr	r0, .L26+4
+ 389 002a FFF7FEFF 		bl	log_buffer
+ 390 002e 3B6B     		ldr	r3, [r7, #48]
+ 391 0030 1C4A     		ldr	r2, .L26+8
+ 392 0032 1A60     		str	r2, [r3]
+ 393 0034 BB88     		ldrh	r3, [r7, #4]
+ 394 0036 052B     		cmp	r3, #5
+ 395 0038 1ED1     		bne	.L22
+ 396 003a FB6A     		ldr	r3, [r7, #44]
+ 397 003c 002B     		cmp	r3, #0
+ 398 003e 03D1     		bne	.L23
+ 399 0040 40F20D43 		movw	r3, #1037
+ 400 0044 FB82     		strh	r3, [r7, #22]	@ movhi
+ 401 0046 23E0     		b	.L24
+ 402              	.L23:
+ 403 0048 0323     		movs	r3, #3
+ 404 004a 7B72     		strb	r3, [r7, #9]
+ 405 004c FB79     		ldrb	r3, [r7, #7]
+ 406 004e 3B72     		strb	r3, [r7, #8]
+ 407 0050 0123     		movs	r3, #1
+ 408 0052 3B73     		strb	r3, [r7, #12]
+ 409 0054 FB78     		ldrb	r3, [r7, #3]
+ 410 0056 7B73     		strb	r3, [r7, #13]
+ 411 0058 3B8D     		ldrh	r3, [r7, #40]	@ movhi
+ 412 005a FB81     		strh	r3, [r7, #14]	@ movhi
+ 413 005c FB6A     		ldr	r3, [r7, #44]
+ 414 005e 3B61     		str	r3, [r7, #16]
+ 415 0060 114B     		ldr	r3, .L26+12
+ 416 0062 1B68     		ldr	r3, [r3]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 9
+
+
+ 417 0064 002B     		cmp	r3, #0
+ 418 0066 13D0     		beq	.L24
+ 419 0068 0F4B     		ldr	r3, .L26+12
+ 420 006a 1B68     		ldr	r3, [r3]
+ 421 006c 07F10801 		add	r1, r7, #8
+ 422 0070 BA79     		ldrb	r2, [r7, #6]	@ zero_extendqisi2
+ 423 0072 1046     		mov	r0, r2
+ 424 0074 9847     		blx	r3
+ 425 0076 0BE0     		b	.L24
+ 426              	.L22:
+ 427 0078 0C49     		ldr	r1, .L26+16
+ 428 007a BA88     		ldrh	r2, [r7, #4]
+ 429 007c 3B8D     		ldrh	r3, [r7, #40]
+ 430 007e 0093     		str	r3, [sp]
+ 431 0080 1346     		mov	r3, r2
+ 432 0082 0222     		movs	r2, #2
+ 433 0084 0A48     		ldr	r0, .L26+20
+ 434 0086 FFF7FEFF 		bl	log_buffer
+ 435 008a 40F20A43 		movw	r3, #1034
+ 436 008e FB82     		strh	r3, [r7, #22]	@ movhi
+ 437              	.L24:
+ 438 0090 FB8A     		ldrh	r3, [r7, #22]
+ 439 0092 1846     		mov	r0, r3
+ 440 0094 1C37     		adds	r7, r7, #28
+ 441 0096 BD46     		mov	sp, r7
+ 442              		@ sp needed
+ 443 0098 90BD     		pop	{r4, r7, pc}
+ 444              	.L27:
+ 445 009a 00BF     		.align	2
+ 446              	.L26:
+ 447 009c C0000000 		.word	format.5
+ 448 00a0 02301021 		.word	554708994
+ 449 00a4 00000000 		.word	simple_write_post_callback
+ 450 00a8 00000000 		.word	pfn_simp_ble_service_cb
+ 451 00ac F4000000 		.word	format.4
+ 452 00b0 00301021 		.word	554708992
+ 454              		.section	.TRACE
+ 455 013a 0000     		.align	2
+ 458              	format.3:
+ 459 013c 212A2A73 		.ascii	"!**simp_ble_service_send_v3_notify\000"
+ 459      696D705F 
+ 459      626C655F 
+ 459      73657276 
+ 459      6963655F 
+ 460              		.section	.text.simp_ble_service_send_v3_notify,"ax",%progbits
+ 461              		.align	1
+ 462              		.global	simp_ble_service_send_v3_notify
+ 463              		.syntax unified
+ 464              		.thumb
+ 465              		.thumb_func
+ 467              	simp_ble_service_send_v3_notify:
+ 468              		@ args = 0, pretend = 0, frame = 8
+ 469              		@ frame_needed = 1, uses_anonymous_args = 0
+ 470 0000 80B5     		push	{r7, lr}
+ 471 0002 84B0     		sub	sp, sp, #16
+ 472 0004 02AF     		add	r7, sp, #8
+ 473 0006 3A60     		str	r2, [r7]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 10
+
+
+ 474 0008 1A46     		mov	r2, r3
+ 475 000a 0346     		mov	r3, r0
+ 476 000c FB71     		strb	r3, [r7, #7]
+ 477 000e 0B46     		mov	r3, r1
+ 478 0010 BB71     		strb	r3, [r7, #6]
+ 479 0012 1346     		mov	r3, r2	@ movhi
+ 480 0014 BB80     		strh	r3, [r7, #4]	@ movhi
+ 481 0016 0A4B     		ldr	r3, .L30
+ 482 0018 0022     		movs	r2, #0
+ 483 001a 1946     		mov	r1, r3
+ 484 001c 0948     		ldr	r0, .L30+4
+ 485 001e FFF7FEFF 		bl	log_buffer
+ 486 0022 B979     		ldrb	r1, [r7, #6]	@ zero_extendqisi2
+ 487 0024 F879     		ldrb	r0, [r7, #7]	@ zero_extendqisi2
+ 488 0026 0023     		movs	r3, #0
+ 489 0028 0193     		str	r3, [sp, #4]
+ 490 002a BB88     		ldrh	r3, [r7, #4]
+ 491 002c 0093     		str	r3, [sp]
+ 492 002e 3B68     		ldr	r3, [r7]
+ 493 0030 0722     		movs	r2, #7
+ 494 0032 FFF7FEFF 		bl	server_send_data
+ 495 0036 0346     		mov	r3, r0
+ 496 0038 1846     		mov	r0, r3
+ 497 003a 0837     		adds	r7, r7, #8
+ 498 003c BD46     		mov	sp, r7
+ 499              		@ sp needed
+ 500 003e 80BD     		pop	{r7, pc}
+ 501              	.L31:
+ 502              		.align	2
+ 503              	.L30:
+ 504 0040 3C010000 		.word	format.3
+ 505 0044 02301021 		.word	554708994
+ 507              		.section	.TRACE
+ 508 015f 00       		.align	2
+ 511              	format.2:
+ 512 0160 212A2A73 		.ascii	"!**simp_ble_service_send_v4_indicate\000"
+ 512      696D705F 
+ 512      626C655F 
+ 512      73657276 
+ 512      6963655F 
+ 513              		.section	.text.simp_ble_service_send_v4_indicate,"ax",%progbits
+ 514              		.align	1
+ 515              		.global	simp_ble_service_send_v4_indicate
+ 516              		.syntax unified
+ 517              		.thumb
+ 518              		.thumb_func
+ 520              	simp_ble_service_send_v4_indicate:
+ 521              		@ args = 0, pretend = 0, frame = 8
+ 522              		@ frame_needed = 1, uses_anonymous_args = 0
+ 523 0000 80B5     		push	{r7, lr}
+ 524 0002 84B0     		sub	sp, sp, #16
+ 525 0004 02AF     		add	r7, sp, #8
+ 526 0006 3A60     		str	r2, [r7]
+ 527 0008 1A46     		mov	r2, r3
+ 528 000a 0346     		mov	r3, r0
+ 529 000c FB71     		strb	r3, [r7, #7]
+ 530 000e 0B46     		mov	r3, r1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 11
+
+
+ 531 0010 BB71     		strb	r3, [r7, #6]
+ 532 0012 1346     		mov	r3, r2	@ movhi
+ 533 0014 BB80     		strh	r3, [r7, #4]	@ movhi
+ 534 0016 0A4B     		ldr	r3, .L34
+ 535 0018 0022     		movs	r2, #0
+ 536 001a 1946     		mov	r1, r3
+ 537 001c 0948     		ldr	r0, .L34+4
+ 538 001e FFF7FEFF 		bl	log_buffer
+ 539 0022 B979     		ldrb	r1, [r7, #6]	@ zero_extendqisi2
+ 540 0024 F879     		ldrb	r0, [r7, #7]	@ zero_extendqisi2
+ 541 0026 0023     		movs	r3, #0
+ 542 0028 0193     		str	r3, [sp, #4]
+ 543 002a BB88     		ldrh	r3, [r7, #4]
+ 544 002c 0093     		str	r3, [sp]
+ 545 002e 3B68     		ldr	r3, [r7]
+ 546 0030 0A22     		movs	r2, #10
+ 547 0032 FFF7FEFF 		bl	server_send_data
+ 548 0036 0346     		mov	r3, r0
+ 549 0038 1846     		mov	r0, r3
+ 550 003a 0837     		adds	r7, r7, #8
+ 551 003c BD46     		mov	sp, r7
+ 552              		@ sp needed
+ 553 003e 80BD     		pop	{r7, pc}
+ 554              	.L35:
+ 555              		.align	2
+ 556              	.L34:
+ 557 0040 60010000 		.word	format.2
+ 558 0044 02301021 		.word	554708994
+ 560              		.section	.TRACE
+ 561 0185 000000   		.align	2
+ 564              	format.1:
+ 565 0188 212A2A73 		.ascii	"!**simp_ble_service_cccd_update_cb: index = %d, ccc"
+ 565      696D705F 
+ 565      626C655F 
+ 565      73657276 
+ 565      6963655F 
+ 566 01bb 62697473 		.ascii	"bits 0x%x\000"
+ 566      20307825 
+ 566      7800
+ 567              		.section	.text.simp_ble_service_cccd_update_cb,"ax",%progbits
+ 568              		.align	1
+ 569              		.global	simp_ble_service_cccd_update_cb
+ 570              		.syntax unified
+ 571              		.thumb
+ 572              		.thumb_func
+ 574              	simp_ble_service_cccd_update_cb:
+ 575              		@ args = 0, pretend = 0, frame = 24
+ 576              		@ frame_needed = 1, uses_anonymous_args = 0
+ 577 0000 90B5     		push	{r4, r7, lr}
+ 578 0002 89B0     		sub	sp, sp, #36
+ 579 0004 02AF     		add	r7, sp, #8
+ 580 0006 0446     		mov	r4, r0
+ 581 0008 0846     		mov	r0, r1
+ 582 000a 1146     		mov	r1, r2
+ 583 000c 1A46     		mov	r2, r3
+ 584 000e 2346     		mov	r3, r4
+ 585 0010 FB71     		strb	r3, [r7, #7]
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 12
+
+
+ 586 0012 0346     		mov	r3, r0
+ 587 0014 BB71     		strb	r3, [r7, #6]
+ 588 0016 0B46     		mov	r3, r1	@ movhi
+ 589 0018 BB80     		strh	r3, [r7, #4]	@ movhi
+ 590 001a 1346     		mov	r3, r2	@ movhi
+ 591 001c 7B80     		strh	r3, [r7, #2]	@ movhi
+ 592 001e 0023     		movs	r3, #0
+ 593 0020 FB75     		strb	r3, [r7, #23]
+ 594 0022 FB79     		ldrb	r3, [r7, #7]
+ 595 0024 3B72     		strb	r3, [r7, #8]
+ 596 0026 0123     		movs	r3, #1
+ 597 0028 7B72     		strb	r3, [r7, #9]
+ 598 002a 1D49     		ldr	r1, .L47
+ 599 002c BA88     		ldrh	r2, [r7, #4]
+ 600 002e 7B88     		ldrh	r3, [r7, #2]
+ 601 0030 0093     		str	r3, [sp]
+ 602 0032 1346     		mov	r3, r2
+ 603 0034 0222     		movs	r2, #2
+ 604 0036 1B48     		ldr	r0, .L47+4
+ 605 0038 FFF7FEFF 		bl	log_buffer
+ 606 003c BB88     		ldrh	r3, [r7, #4]
+ 607 003e 082B     		cmp	r3, #8
+ 608 0040 02D0     		beq	.L37
+ 609 0042 0B2B     		cmp	r3, #11
+ 610 0044 0DD0     		beq	.L38
+ 611 0046 19E0     		b	.L42
+ 612              	.L37:
+ 613 0048 7B88     		ldrh	r3, [r7, #2]
+ 614 004a 03F00103 		and	r3, r3, #1
+ 615 004e 002B     		cmp	r3, #0
+ 616 0050 02D0     		beq	.L40
+ 617 0052 0123     		movs	r3, #1
+ 618 0054 3B73     		strb	r3, [r7, #12]
+ 619 0056 01E0     		b	.L41
+ 620              	.L40:
+ 621 0058 0223     		movs	r3, #2
+ 622 005a 3B73     		strb	r3, [r7, #12]
+ 623              	.L41:
+ 624 005c 0123     		movs	r3, #1
+ 625 005e FB75     		strb	r3, [r7, #23]
+ 626 0060 0CE0     		b	.L42
+ 627              	.L38:
+ 628 0062 7B88     		ldrh	r3, [r7, #2]
+ 629 0064 03F00203 		and	r3, r3, #2
+ 630 0068 002B     		cmp	r3, #0
+ 631 006a 02D0     		beq	.L43
+ 632 006c 0323     		movs	r3, #3
+ 633 006e 3B73     		strb	r3, [r7, #12]
+ 634 0070 01E0     		b	.L44
+ 635              	.L43:
+ 636 0072 0423     		movs	r3, #4
+ 637 0074 3B73     		strb	r3, [r7, #12]
+ 638              	.L44:
+ 639 0076 0123     		movs	r3, #1
+ 640 0078 FB75     		strb	r3, [r7, #23]
+ 641 007a 00BF     		nop
+ 642              	.L42:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 13
+
+
+ 643 007c 0A4B     		ldr	r3, .L47+8
+ 644 007e 1B68     		ldr	r3, [r3]
+ 645 0080 002B     		cmp	r3, #0
+ 646 0082 09D0     		beq	.L46
+ 647 0084 FB7D     		ldrb	r3, [r7, #23]	@ zero_extendqisi2
+ 648 0086 002B     		cmp	r3, #0
+ 649 0088 06D0     		beq	.L46
+ 650 008a 074B     		ldr	r3, .L47+8
+ 651 008c 1B68     		ldr	r3, [r3]
+ 652 008e 07F10801 		add	r1, r7, #8
+ 653 0092 BA79     		ldrb	r2, [r7, #6]	@ zero_extendqisi2
+ 654 0094 1046     		mov	r0, r2
+ 655 0096 9847     		blx	r3
+ 656              	.L46:
+ 657 0098 00BF     		nop
+ 658 009a 1C37     		adds	r7, r7, #28
+ 659 009c BD46     		mov	sp, r7
+ 660              		@ sp needed
+ 661 009e 90BD     		pop	{r4, r7, pc}
+ 662              	.L48:
+ 663              		.align	2
+ 664              	.L47:
+ 665 00a0 88010000 		.word	format.1
+ 666 00a4 02301021 		.word	554708994
+ 667 00a8 00000000 		.word	pfn_simp_ble_service_cb
+ 669              		.global	simp_ble_service_cbs
+ 670              		.section	.rodata.simp_ble_service_cbs,"a"
+ 671              		.align	2
+ 674              	simp_ble_service_cbs:
+ 675 0000 00000000 		.word	simp_ble_service_attr_read_cb
+ 676 0004 00000000 		.word	simp_ble_service_attr_write_cb
+ 677 0008 00000000 		.word	simp_ble_service_cccd_update_cb
+ 678              		.section	.TRACE
+ 679 01c5 000000   		.align	2
+ 682              	format.0:
+ 683 01c8 21212173 		.ascii	"!!!simp_ble_service_add_service: fail\000"
+ 683      696D705F 
+ 683      626C655F 
+ 683      73657276 
+ 683      6963655F 
+ 684              		.section	.text.simp_ble_service_add_service,"ax",%progbits
+ 685              		.align	1
+ 686              		.global	simp_ble_service_add_service
+ 687              		.syntax unified
+ 688              		.thumb
+ 689              		.thumb_func
+ 691              	simp_ble_service_add_service:
+ 692              		@ args = 0, pretend = 0, frame = 8
+ 693              		@ frame_needed = 1, uses_anonymous_args = 0
+ 694 0000 90B5     		push	{r4, r7, lr}
+ 695 0002 85B0     		sub	sp, sp, #20
+ 696 0004 02AF     		add	r7, sp, #8
+ 697 0006 7860     		str	r0, [r7, #4]
+ 698 0008 144B     		ldr	r3, .L52
+ 699 000a 6C46     		mov	r4, sp
+ 700 000c 1A1D     		adds	r2, r3, #4
+ 701 000e 92E80300 		ldm	r2, {r0, r1}
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 14
+
+
+ 702 0012 84E80300 		stm	r4, {r0, r1}
+ 703 0016 1B68     		ldr	r3, [r3]
+ 704 0018 4FF4A872 		mov	r2, #336
+ 705 001c 1049     		ldr	r1, .L52+4
+ 706 001e 1148     		ldr	r0, .L52+8
+ 707 0020 FFF7FEFF 		bl	server_add_service
+ 708 0024 0346     		mov	r3, r0
+ 709 0026 83F00103 		eor	r3, r3, #1
+ 710 002a DBB2     		uxtb	r3, r3
+ 711 002c 002B     		cmp	r3, #0
+ 712 002e 0BD0     		beq	.L50
+ 713 0030 0D4B     		ldr	r3, .L52+12
+ 714 0032 0022     		movs	r2, #0
+ 715 0034 1946     		mov	r1, r3
+ 716 0036 0D48     		ldr	r0, .L52+16
+ 717 0038 FFF7FEFF 		bl	log_buffer
+ 718 003c 094B     		ldr	r3, .L52+8
+ 719 003e FF22     		movs	r2, #255
+ 720 0040 1A70     		strb	r2, [r3]
+ 721 0042 084B     		ldr	r3, .L52+8
+ 722 0044 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 723 0046 04E0     		b	.L51
+ 724              	.L50:
+ 725 0048 7B68     		ldr	r3, [r7, #4]
+ 726 004a 094A     		ldr	r2, .L52+20
+ 727 004c 1360     		str	r3, [r2]
+ 728 004e 054B     		ldr	r3, .L52+8
+ 729 0050 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 730              	.L51:
+ 731 0052 1846     		mov	r0, r3
+ 732 0054 0C37     		adds	r7, r7, #12
+ 733 0056 BD46     		mov	sp, r7
+ 734              		@ sp needed
+ 735 0058 90BD     		pop	{r4, r7, pc}
+ 736              	.L53:
+ 737 005a 00BF     		.align	2
+ 738              	.L52:
+ 739 005c 00000000 		.word	simp_ble_service_cbs
+ 740 0060 00000000 		.word	simple_ble_service_tbl
+ 741 0064 00000000 		.word	simp_service_id
+ 742 0068 C8010000 		.word	format.0
+ 743 006c 00301021 		.word	554708992
+ 744 0070 00000000 		.word	pfn_simp_ble_service_cb
+ 746              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s 			page 15
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 simple_ble_service.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:21     .bss.simp_service_id:00000000 simp_service_id
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:22     .bss.simp_service_id:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:24     .bss.simple_char_read_value:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:27     .bss.simple_char_read_value:00000000 simple_char_read_value
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:30     .data.simple_char_read_len:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:33     .data.simple_char_read_len:00000000 simple_char_read_len
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:40     .data.v1_user_descr:00000000 v1_user_descr
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:37     .data.v1_user_descr:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:43     .bss.pfn_simp_ble_service_cb:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:46     .bss.pfn_simp_ble_service_cb:00000000 pfn_simp_ble_service_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:53     .rodata.simple_ble_service_tbl:00000000 simple_ble_service_tbl
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:50     .rodata.simple_ble_service_tbl:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:127    .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:130    .TRACE:00000000 format.8
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:133    .text.simp_ble_service_set_parameter:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:139    .text.simp_ble_service_set_parameter:00000000 simp_ble_service_set_parameter
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:197    .text.simp_ble_service_set_parameter:00000064 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:206    .TRACE:0000002c format.7
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:210    .text.simp_ble_service_attr_read_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:216    .text.simp_ble_service_attr_read_cb:00000000 simp_ble_service_attr_read_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:283    .text.simp_ble_service_attr_read_cb:00000078 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:293    .TRACE:00000068 format.6
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:297    .text.simple_write_post_callback:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:303    .text.simple_write_post_callback:00000000 simple_write_post_callback
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:342    .text.simple_write_post_callback:00000044 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:349    .TRACE:000000c0 format.5
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:355    .TRACE:000000f4 format.4
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:359    .text.simp_ble_service_attr_write_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:365    .text.simp_ble_service_attr_write_cb:00000000 simp_ble_service_attr_write_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:447    .text.simp_ble_service_attr_write_cb:0000009c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:458    .TRACE:0000013c format.3
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:461    .text.simp_ble_service_send_v3_notify:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:467    .text.simp_ble_service_send_v3_notify:00000000 simp_ble_service_send_v3_notify
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:504    .text.simp_ble_service_send_v3_notify:00000040 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:511    .TRACE:00000160 format.2
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:514    .text.simp_ble_service_send_v4_indicate:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:520    .text.simp_ble_service_send_v4_indicate:00000000 simp_ble_service_send_v4_indicate
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:557    .text.simp_ble_service_send_v4_indicate:00000040 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:564    .TRACE:00000188 format.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:568    .text.simp_ble_service_cccd_update_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:574    .text.simp_ble_service_cccd_update_cb:00000000 simp_ble_service_cccd_update_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:665    .text.simp_ble_service_cccd_update_cb:000000a0 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:674    .rodata.simp_ble_service_cbs:00000000 simp_ble_service_cbs
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:671    .rodata.simp_ble_service_cbs:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:682    .TRACE:000001c8 format.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:685    .text.simp_ble_service_add_service:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:691    .text.simp_ble_service_add_service:00000000 simp_ble_service_add_service
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccjZphP5.s:739    .text.simp_ble_service_add_service:0000005c $d
+
+UNDEFINED SYMBOLS
+memcpy
+log_buffer
+server_send_data
+server_add_service

@@ -1,0 +1,1445 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"kns_client.c"
+  16              		.text
+  17              		.section	.text.kns_client_notif_ind_result_cb,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  23              	kns_client_notif_ind_result_cb:
+  24              		@ args = 4, pretend = 0, frame = 24
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26 0000 00B5     		push	{lr}
+  27 0002 87B0     		sub	sp, sp, #28
+  28 0004 0146     		mov	r1, r0
+  29 0006 00EB400C 		add	ip, r0, r0, lsl #1
+  30 000a 1048     		ldr	r0, .L6
+  31 000c 0068     		ldr	r0, [r0]
+  32 000e 00EB8C00 		add	r0, r0, ip, lsl #2
+  33 0012 4FF0030C 		mov	ip, #3
+  34 0016 8DF804C0 		strb	ip, [sp, #4]
+  35 001a 0089     		ldrh	r0, [r0, #8]
+  36 001c 9042     		cmp	r0, r2
+  37 001e 0ED1     		bne	.L3
+  38 0020 0022     		movs	r2, #0
+  39 0022 8DF80820 		strb	r2, [sp, #8]
+  40 0026 ADF80C30 		strh	r3, [sp, #12]	@ movhi
+  41 002a 089B     		ldr	r3, [sp, #32]
+  42 002c 0493     		str	r3, [sp, #16]
+  43 002e 084B     		ldr	r3, .L6+4
+  44 0030 1B68     		ldr	r3, [r3]
+  45 0032 43B1     		cbz	r3, .L4
+  46 0034 01AA     		add	r2, sp, #4
+  47 0036 0748     		ldr	r0, .L6+8
+  48 0038 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+  49 003a 9847     		blx	r3
+  50 003c 00E0     		b	.L2
+  51              	.L3:
+  52 003e 0020     		movs	r0, #0
+  53              	.L2:
+  54 0040 07B0     		add	sp, sp, #28
+  55              		@ sp needed
+  56 0042 5DF804FB 		ldr	pc, [sp], #4
+  57              	.L4:
+  58 0046 0020     		movs	r0, #0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 2
+
+
+  59 0048 FAE7     		b	.L2
+  60              	.L7:
+  61 004a 00BF     		.align	2
+  62              	.L6:
+  63 004c 00000000 		.word	kns_table
+  64 0050 00000000 		.word	kns_client_cb
+  65 0054 00000000 		.word	kns_client
+  67              		.section	.text.kns_client_write_result_cb,"ax",%progbits
+  68              		.align	1
+  69              		.syntax unified
+  70              		.thumb
+  71              		.thumb_func
+  73              	kns_client_write_result_cb:
+  74              		@ args = 4, pretend = 0, frame = 24
+  75              		@ frame_needed = 0, uses_anonymous_args = 0
+  76 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+  77 0002 89B0     		sub	sp, sp, #36
+  78 0004 0546     		mov	r5, r0
+  79 0006 1446     		mov	r4, r2
+  80 0008 1E46     		mov	r6, r3
+  81 000a 00EB4003 		add	r3, r0, r0, lsl #1
+  82 000e 124A     		ldr	r2, .L13
+  83 0010 1768     		ldr	r7, [r2]
+  84 0012 07EB8307 		add	r7, r7, r3, lsl #2
+  85 0016 0222     		movs	r2, #2
+  86 0018 8DF80C20 		strb	r2, [sp, #12]
+  87 001c 0096     		str	r6, [sp]
+  88 001e 2346     		mov	r3, r4
+  89 0020 0E49     		ldr	r1, .L13+4
+  90 0022 0F48     		ldr	r0, .L13+8
+  91 0024 FFF7FEFF 		bl	log_buffer
+  92 0028 ADF81260 		strh	r6, [sp, #18]	@ movhi
+  93 002c FB88     		ldrh	r3, [r7, #6]
+  94 002e A342     		cmp	r3, r4
+  95 0030 04D0     		beq	.L11
+  96 0032 7B89     		ldrh	r3, [r7, #10]
+  97 0034 A342     		cmp	r3, r4
+  98 0036 0CD1     		bne	.L8
+  99 0038 0123     		movs	r3, #1
+ 100 003a 00E0     		b	.L9
+ 101              	.L11:
+ 102 003c 0023     		movs	r3, #0
+ 103              	.L9:
+ 104 003e 8DF81030 		strb	r3, [sp, #16]
+ 105 0042 084B     		ldr	r3, .L13+12
+ 106 0044 1B68     		ldr	r3, [r3]
+ 107 0046 23B1     		cbz	r3, .L8
+ 108 0048 03AA     		add	r2, sp, #12
+ 109 004a 2946     		mov	r1, r5
+ 110 004c 0648     		ldr	r0, .L13+16
+ 111 004e 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 112 0050 9847     		blx	r3
+ 113              	.L8:
+ 114 0052 09B0     		add	sp, sp, #36
+ 115              		@ sp needed
+ 116 0054 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 117              	.L14:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 3
+
+
+ 118 0056 00BF     		.align	2
+ 119              	.L13:
+ 120 0058 00000000 		.word	kns_table
+ 121 005c C0000000 		.word	format.6
+ 122 0060 02331021 		.word	554709762
+ 123 0064 00000000 		.word	kns_client_cb
+ 124 0068 00000000 		.word	kns_client
+ 126              		.section	.text.kns_client_read_result_cb,"ax",%progbits
+ 127              		.align	1
+ 128              		.syntax unified
+ 129              		.thumb
+ 130              		.thumb_func
+ 132              	kns_client_read_result_cb:
+ 133              		@ args = 4, pretend = 0, frame = 24
+ 134              		@ frame_needed = 0, uses_anonymous_args = 0
+ 135 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 136 0004 88B0     		sub	sp, sp, #32
+ 137 0006 0646     		mov	r6, r0
+ 138 0008 0C46     		mov	r4, r1
+ 139 000a 1546     		mov	r5, r2
+ 140 000c 9846     		mov	r8, r3
+ 141 000e 00EB4003 		add	r3, r0, r0, lsl #1
+ 142 0012 224A     		ldr	r2, .L25
+ 143 0014 1768     		ldr	r7, [r2]
+ 144 0016 07EB8307 		add	r7, r7, r3, lsl #2
+ 145 001a 0123     		movs	r3, #1
+ 146 001c 8DF80C30 		strb	r3, [sp, #12]
+ 147 0020 0091     		str	r1, [sp]
+ 148 0022 2B46     		mov	r3, r5
+ 149 0024 0222     		movs	r2, #2
+ 150 0026 1E49     		ldr	r1, .L25+4
+ 151 0028 1E48     		ldr	r0, .L25+8
+ 152 002a FFF7FEFF 		bl	log_buffer
+ 153 002e ADF81C40 		strh	r4, [sp, #28]	@ movhi
+ 154 0032 FB88     		ldrh	r3, [r7, #6]
+ 155 0034 AB42     		cmp	r3, r5
+ 156 0036 13D0     		beq	.L23
+ 157 0038 7B89     		ldrh	r3, [r7, #10]
+ 158 003a AB42     		cmp	r3, r5
+ 159 003c 20D1     		bne	.L15
+ 160 003e 0123     		movs	r3, #1
+ 161 0040 8DF81030 		strb	r3, [sp, #16]
+ 162 0044 A4B9     		cbnz	r4, .L18
+ 163 0046 B8F1020F 		cmp	r8, #2
+ 164 004a 20D1     		bne	.L24
+ 165 004c 0E9B     		ldr	r3, [sp, #56]
+ 166 004e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 167 0050 13F0010F 		tst	r3, #1
+ 168 0054 14BF     		ite	ne
+ 169 0056 0123     		movne	r3, #1
+ 170 0058 0023     		moveq	r3, #0
+ 171 005a 8DF81430 		strb	r3, [sp, #20]
+ 172 005e 07E0     		b	.L18
+ 173              	.L23:
+ 174 0060 0023     		movs	r3, #0
+ 175 0062 8DF81030 		strb	r3, [sp, #16]
+ 176 0066 74B9     		cbnz	r4, .L17
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 4
+
+
+ 177 0068 0E9B     		ldr	r3, [sp, #56]
+ 178 006a 0693     		str	r3, [sp, #24]
+ 179 006c ADF81480 		strh	r8, [sp, #20]	@ movhi
+ 180              	.L18:
+ 181 0070 0D4B     		ldr	r3, .L25+12
+ 182 0072 1B68     		ldr	r3, [r3]
+ 183 0074 23B1     		cbz	r3, .L15
+ 184 0076 03AA     		add	r2, sp, #12
+ 185 0078 3146     		mov	r1, r6
+ 186 007a 0C48     		ldr	r0, .L25+16
+ 187 007c 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 188 007e 9847     		blx	r3
+ 189              	.L15:
+ 190 0080 08B0     		add	sp, sp, #32
+ 191              		@ sp needed
+ 192 0082 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 193              	.L17:
+ 194 0086 0023     		movs	r3, #0
+ 195 0088 ADF81430 		strh	r3, [sp, #20]	@ movhi
+ 196 008c F0E7     		b	.L18
+ 197              	.L24:
+ 198 008e 4346     		mov	r3, r8
+ 199 0090 0122     		movs	r2, #1
+ 200 0092 0749     		ldr	r1, .L25+20
+ 201 0094 0748     		ldr	r0, .L25+24
+ 202 0096 FFF7FEFF 		bl	log_buffer
+ 203 009a F1E7     		b	.L15
+ 204              	.L26:
+ 205              		.align	2
+ 206              	.L25:
+ 207 009c 00000000 		.word	kns_table
+ 208 00a0 2C010000 		.word	format.8
+ 209 00a4 02301021 		.word	554708994
+ 210 00a8 00000000 		.word	kns_client_cb
+ 211 00ac 00000000 		.word	kns_client
+ 212 00b0 F8000000 		.word	format.7
+ 213 00b4 00331021 		.word	554709760
+ 215              		.section	.text.kns_client_disconnect_cb,"ax",%progbits
+ 216              		.align	1
+ 217              		.syntax unified
+ 218              		.thumb
+ 219              		.thumb_func
+ 221              	kns_client_disconnect_cb:
+ 222              		@ args = 0, pretend = 0, frame = 0
+ 223              		@ frame_needed = 0, uses_anonymous_args = 0
+ 224 0000 10B5     		push	{r4, lr}
+ 225 0002 0446     		mov	r4, r0
+ 226 0004 0022     		movs	r2, #0
+ 227 0006 0D49     		ldr	r1, .L32
+ 228 0008 0D48     		ldr	r0, .L32+4
+ 229 000a FFF7FEFF 		bl	log_buffer
+ 230 000e 0D4B     		ldr	r3, .L32+8
+ 231 0010 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 232 0012 A342     		cmp	r3, r4
+ 233 0014 0BD9     		bls	.L31
+ 234 0016 04EB4404 		add	r4, r4, r4, lsl #1
+ 235 001a 0B4B     		ldr	r3, .L32+12
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 5
+
+
+ 236 001c 1968     		ldr	r1, [r3]
+ 237 001e 01EB8402 		add	r2, r1, r4, lsl #2
+ 238 0022 0023     		movs	r3, #0
+ 239 0024 41F82430 		str	r3, [r1, r4, lsl #2]	@ unaligned
+ 240 0028 5360     		str	r3, [r2, #4]	@ unaligned
+ 241 002a 9360     		str	r3, [r2, #8]	@ unaligned
+ 242              	.L27:
+ 243 002c 10BD     		pop	{r4, pc}
+ 244              	.L31:
+ 245 002e 2346     		mov	r3, r4
+ 246 0030 0122     		movs	r2, #1
+ 247 0032 0649     		ldr	r1, .L32+16
+ 248 0034 0648     		ldr	r0, .L32+20
+ 249 0036 FFF7FEFF 		bl	log_buffer
+ 250 003a F7E7     		b	.L27
+ 251              	.L33:
+ 252              		.align	2
+ 253              	.L32:
+ 254 003c A0000000 		.word	format.5
+ 255 0040 02301021 		.word	554708994
+ 256 0044 00000000 		.word	kns_link_num
+ 257 0048 00000000 		.word	kns_table
+ 258 004c 68000000 		.word	format.4
+ 259 0050 00331021 		.word	554709760
+ 261              		.section	.text.kns_client_discover_result_cb,"ax",%progbits
+ 262              		.align	1
+ 263              		.syntax unified
+ 264              		.thumb
+ 265              		.thumb_func
+ 267              	kns_client_discover_result_cb:
+ 268              		@ args = 0, pretend = 0, frame = 0
+ 269              		@ frame_needed = 0, uses_anonymous_args = 0
+ 270 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 271 0002 0446     		mov	r4, r0
+ 272 0004 0D46     		mov	r5, r1
+ 273 0006 1646     		mov	r6, r2
+ 274 0008 0B46     		mov	r3, r1
+ 275 000a 0122     		movs	r2, #1
+ 276 000c 2449     		ldr	r1, .L45
+ 277 000e 2548     		ldr	r0, .L45+4
+ 278 0010 FFF7FEFF 		bl	log_buffer
+ 279 0014 04EB4404 		add	r4, r4, r4, lsl #1
+ 280 0018 234B     		ldr	r3, .L45+8
+ 281 001a 1B68     		ldr	r3, [r3]
+ 282 001c 03EB8407 		add	r7, r3, r4, lsl #2
+ 283 0020 13F82430 		ldrb	r3, [r3, r4, lsl #2]	@ zero_extendqisi2
+ 284 0024 012B     		cmp	r3, #1
+ 285 0026 00D0     		beq	.L44
+ 286              	.L34:
+ 287 0028 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 288              	.L44:
+ 289 002a 023D     		subs	r5, r5, #2
+ 290 002c 032D     		cmp	r5, #3
+ 291 002e 31D8     		bhi	.L36
+ 292 0030 01A3     		adr	r3, .L38
+ 293 0032 53F825F0 		ldr	pc, [r3, r5, lsl #2]
+ 294 0036 00BF     		.p2align 2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 6
+
+
+ 295              	.L38:
+ 296 0038 49000000 		.word	.L40+1
+ 297 003c 29000000 		.word	.L34+1
+ 298 0040 53000000 		.word	.L39+1
+ 299 0044 79000000 		.word	.L37+1
+ 300              		.p2align 1
+ 301              	.L40:
+ 302 0048 3388     		ldrh	r3, [r6]
+ 303 004a 7B80     		strh	r3, [r7, #2]	@ movhi
+ 304 004c 7388     		ldrh	r3, [r6, #2]
+ 305 004e BB80     		strh	r3, [r7, #4]	@ movhi
+ 306 0050 EAE7     		b	.L34
+ 307              	.L39:
+ 308 0052 B488     		ldrh	r4, [r6, #4]
+ 309 0054 0636     		adds	r6, r6, #6
+ 310 0056 1022     		movs	r2, #16
+ 311 0058 1449     		ldr	r1, .L45+12
+ 312 005a 3046     		mov	r0, r6
+ 313 005c FFF7FEFF 		bl	memcmp
+ 314 0060 08B9     		cbnz	r0, .L41
+ 315 0062 FC80     		strh	r4, [r7, #6]	@ movhi
+ 316 0064 E0E7     		b	.L34
+ 317              	.L41:
+ 318 0066 1022     		movs	r2, #16
+ 319 0068 1149     		ldr	r1, .L45+16
+ 320 006a 3046     		mov	r0, r6
+ 321 006c FFF7FEFF 		bl	memcmp
+ 322 0070 0028     		cmp	r0, #0
+ 323 0072 D9D1     		bne	.L34
+ 324 0074 3C81     		strh	r4, [r7, #8]	@ movhi
+ 325 0076 D7E7     		b	.L34
+ 326              	.L37:
+ 327 0078 7288     		ldrh	r2, [r6, #2]
+ 328 007a 42F60213 		movw	r3, #10498
+ 329 007e 9A42     		cmp	r2, r3
+ 330 0080 D2D1     		bne	.L34
+ 331 0082 3388     		ldrh	r3, [r6]
+ 332 0084 3A89     		ldrh	r2, [r7, #8]
+ 333 0086 9A42     		cmp	r2, r3
+ 334 0088 CED2     		bcs	.L34
+ 335 008a 7A89     		ldrh	r2, [r7, #10]
+ 336 008c 002A     		cmp	r2, #0
+ 337 008e CBD1     		bne	.L34
+ 338 0090 7B81     		strh	r3, [r7, #10]	@ movhi
+ 339 0092 C9E7     		b	.L34
+ 340              	.L36:
+ 341 0094 0022     		movs	r2, #0
+ 342 0096 0749     		ldr	r1, .L45+20
+ 343 0098 0748     		ldr	r0, .L45+24
+ 344 009a FFF7FEFF 		bl	log_buffer
+ 345 009e C3E7     		b	.L34
+ 346              	.L46:
+ 347              		.align	2
+ 348              	.L45:
+ 349 00a0 A4010000 		.word	format.10
+ 350 00a4 02301021 		.word	554708994
+ 351 00a8 00000000 		.word	kns_table
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 7
+
+
+ 352 00ac 00000000 		.word	GATT_UUID128_PARAM
+ 353 00b0 00000000 		.word	GATT_UUID128_KEY
+ 354 00b4 64010000 		.word	format.9
+ 355 00b8 00301021 		.word	554708992
+ 357              		.section	.text.kns_client_discover_state_cb,"ax",%progbits
+ 358              		.align	1
+ 359              		.syntax unified
+ 360              		.thumb
+ 361              		.thumb_func
+ 363              	kns_client_discover_state_cb:
+ 364              		@ args = 0, pretend = 0, frame = 24
+ 365              		@ frame_needed = 0, uses_anonymous_args = 0
+ 366 0000 70B5     		push	{r4, r5, r6, lr}
+ 367 0002 86B0     		sub	sp, sp, #24
+ 368 0004 0546     		mov	r5, r0
+ 369 0006 0C46     		mov	r4, r1
+ 370 0008 0023     		movs	r3, #0
+ 371 000a 8DF80430 		strb	r3, [sp, #4]
+ 372 000e 0B46     		mov	r3, r1
+ 373 0010 0122     		movs	r2, #1
+ 374 0012 3649     		ldr	r1, .L62
+ 375 0014 3648     		ldr	r0, .L62+4
+ 376 0016 FFF7FEFF 		bl	log_buffer
+ 377 001a 05EB4503 		add	r3, r5, r5, lsl #1
+ 378 001e 9E00     		lsls	r6, r3, #2
+ 379 0020 344A     		ldr	r2, .L62+8
+ 380 0022 1268     		ldr	r2, [r2]
+ 381 0024 02EB8301 		add	r1, r2, r3, lsl #2
+ 382 0028 12F82330 		ldrb	r3, [r2, r3, lsl #2]	@ zero_extendqisi2
+ 383 002c 012B     		cmp	r3, #1
+ 384 002e 01D0     		beq	.L60
+ 385              	.L47:
+ 386 0030 06B0     		add	sp, sp, #24
+ 387              		@ sp needed
+ 388 0032 70BD     		pop	{r4, r5, r6, pc}
+ 389              	.L60:
+ 390 0034 023C     		subs	r4, r4, #2
+ 391 0036 092C     		cmp	r4, #9
+ 392 0038 52D8     		bhi	.L49
+ 393 003a DFE804F0 		tbb	[pc, r4]
+ 394              	.L51:
+ 395 003e 05       		.byte	(.L54-.L51)/2
+ 396 003f 51       		.byte	(.L49-.L51)/2
+ 397 0040 51       		.byte	(.L49-.L51)/2
+ 398 0041 51       		.byte	(.L49-.L51)/2
+ 399 0042 22       		.byte	(.L53-.L51)/2
+ 400 0043 51       		.byte	(.L49-.L51)/2
+ 401 0044 51       		.byte	(.L49-.L51)/2
+ 402 0045 51       		.byte	(.L49-.L51)/2
+ 403 0046 3D       		.byte	(.L52-.L51)/2
+ 404 0047 4E       		.byte	(.L50-.L51)/2
+ 405              		.p2align 1
+ 406              	.L54:
+ 407 0048 4B88     		ldrh	r3, [r1, #2]
+ 408 004a 0BB9     		cbnz	r3, .L55
+ 409 004c 8B88     		ldrh	r3, [r1, #4]
+ 410 004e ABB1     		cbz	r3, .L56
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 8
+
+
+ 411              	.L55:
+ 412 0050 0022     		movs	r2, #0
+ 413 0052 2949     		ldr	r1, .L62+12
+ 414 0054 2648     		ldr	r0, .L62+4
+ 415 0056 FFF7FEFF 		bl	log_buffer
+ 416 005a 264B     		ldr	r3, .L62+8
+ 417 005c 1A68     		ldr	r2, [r3]
+ 418 005e 3244     		add	r2, r2, r6
+ 419 0060 9388     		ldrh	r3, [r2, #4]
+ 420 0062 5288     		ldrh	r2, [r2, #2]
+ 421 0064 2549     		ldr	r1, .L62+16
+ 422 0066 0978     		ldrb	r1, [r1]	@ zero_extendqisi2
+ 423 0068 2846     		mov	r0, r5
+ 424 006a FFF7FEFF 		bl	client_all_char_discovery
+ 425 006e 0028     		cmp	r0, #0
+ 426 0070 DED0     		beq	.L47
+ 427 0072 204B     		ldr	r3, .L62+8
+ 428 0074 1B68     		ldr	r3, [r3]
+ 429 0076 0322     		movs	r2, #3
+ 430 0078 9A55     		strb	r2, [r3, r6]
+ 431 007a 1FE0     		b	.L57
+ 432              	.L56:
+ 433 007c 0323     		movs	r3, #3
+ 434 007e 9355     		strb	r3, [r2, r6]
+ 435 0080 1CE0     		b	.L57
+ 436              	.L53:
+ 437 0082 0B89     		ldrh	r3, [r1, #8]
+ 438 0084 13B9     		cbnz	r3, .L61
+ 439 0086 0323     		movs	r3, #3
+ 440 0088 9355     		strb	r3, [r2, r6]
+ 441 008a 17E0     		b	.L57
+ 442              	.L61:
+ 443 008c 0022     		movs	r2, #0
+ 444 008e 1C49     		ldr	r1, .L62+20
+ 445 0090 1C48     		ldr	r0, .L62+24
+ 446 0092 FFF7FEFF 		bl	log_buffer
+ 447 0096 174B     		ldr	r3, .L62+8
+ 448 0098 1A68     		ldr	r2, [r3]
+ 449 009a 3244     		add	r2, r2, r6
+ 450 009c 9388     		ldrh	r3, [r2, #4]
+ 451 009e 1289     		ldrh	r2, [r2, #8]
+ 452 00a0 1649     		ldr	r1, .L62+16
+ 453 00a2 0978     		ldrb	r1, [r1]	@ zero_extendqisi2
+ 454 00a4 2846     		mov	r0, r5
+ 455 00a6 FFF7FEFF 		bl	client_all_char_descriptor_discovery
+ 456 00aa 0028     		cmp	r0, #0
+ 457 00ac C0D0     		beq	.L47
+ 458 00ae 114B     		ldr	r3, .L62+8
+ 459 00b0 1B68     		ldr	r3, [r3]
+ 460 00b2 0322     		movs	r2, #3
+ 461 00b4 9A55     		strb	r2, [r3, r6]
+ 462 00b6 01E0     		b	.L57
+ 463              	.L52:
+ 464 00b8 0223     		movs	r3, #2
+ 465 00ba 9355     		strb	r3, [r2, r6]
+ 466              	.L57:
+ 467 00bc 124B     		ldr	r3, .L62+28
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 9
+
+
+ 468 00be 1B68     		ldr	r3, [r3]
+ 469 00c0 002B     		cmp	r3, #0
+ 470 00c2 B5D0     		beq	.L47
+ 471 00c4 0B4A     		ldr	r2, .L62+8
+ 472 00c6 1268     		ldr	r2, [r2]
+ 473 00c8 925D     		ldrb	r2, [r2, r6]	@ zero_extendqisi2
+ 474 00ca 8DF80820 		strb	r2, [sp, #8]
+ 475 00ce 01AA     		add	r2, sp, #4
+ 476 00d0 2946     		mov	r1, r5
+ 477 00d2 0A48     		ldr	r0, .L62+16
+ 478 00d4 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 479 00d6 9847     		blx	r3
+ 480 00d8 AAE7     		b	.L47
+ 481              	.L50:
+ 482 00da 0323     		movs	r3, #3
+ 483 00dc 9355     		strb	r3, [r2, r6]
+ 484 00de EDE7     		b	.L57
+ 485              	.L49:
+ 486 00e0 0022     		movs	r2, #0
+ 487 00e2 0A49     		ldr	r1, .L62+32
+ 488 00e4 0A48     		ldr	r0, .L62+36
+ 489 00e6 FFF7FEFF 		bl	log_buffer
+ 490 00ea A1E7     		b	.L47
+ 491              	.L63:
+ 492              		.align	2
+ 493              	.L62:
+ 494 00ec 10020000 		.word	format.12
+ 495 00f0 02301021 		.word	554708994
+ 496 00f4 00000000 		.word	kns_table
+ 497 00f8 74020000 		.word	format.14
+ 498 00fc 00000000 		.word	kns_client
+ 499 0100 44020000 		.word	format.13
+ 500 0104 02331021 		.word	554709762
+ 501 0108 00000000 		.word	kns_client_cb
+ 502 010c D8010000 		.word	format.11
+ 503 0110 00301021 		.word	554708992
+ 505              		.section	.text.kns_client_start_discovery,"ax",%progbits
+ 506              		.align	1
+ 507              		.global	kns_client_start_discovery
+ 508              		.syntax unified
+ 509              		.thumb
+ 510              		.thumb_func
+ 512              	kns_client_start_discovery:
+ 513              		@ args = 0, pretend = 0, frame = 0
+ 514              		@ frame_needed = 0, uses_anonymous_args = 0
+ 515 0000 10B5     		push	{r4, lr}
+ 516 0002 0446     		mov	r4, r0
+ 517 0004 0022     		movs	r2, #0
+ 518 0006 1449     		ldr	r1, .L69
+ 519 0008 1448     		ldr	r0, .L69+4
+ 520 000a FFF7FEFF 		bl	log_buffer
+ 521 000e 144B     		ldr	r3, .L69+8
+ 522 0010 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 523 0012 A342     		cmp	r3, r4
+ 524 0014 18D9     		bls	.L68
+ 525 0016 04EB4400 		add	r0, r4, r4, lsl #1
+ 526 001a 124B     		ldr	r3, .L69+12
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 10
+
+
+ 527 001c 1968     		ldr	r1, [r3]
+ 528 001e 01EB8003 		add	r3, r1, r0, lsl #2
+ 529 0022 0022     		movs	r2, #0
+ 530 0024 C3F80120 		str	r2, [r3, #1]	@ unaligned
+ 531 0028 C3F80520 		str	r2, [r3, #5]	@ unaligned
+ 532 002c 9A60     		str	r2, [r3, #8]	@ unaligned
+ 533 002e 0123     		movs	r3, #1
+ 534 0030 01F82030 		strb	r3, [r1, r0, lsl #2]
+ 535 0034 0C4A     		ldr	r2, .L69+16
+ 536 0036 0D4B     		ldr	r3, .L69+20
+ 537 0038 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 538 003a 2046     		mov	r0, r4
+ 539 003c FFF7FEFF 		bl	client_by_uuid128_srv_discovery
+ 540 0040 B0FA80F0 		clz	r0, r0
+ 541 0044 4009     		lsrs	r0, r0, #5
+ 542              	.L66:
+ 543 0046 10BD     		pop	{r4, pc}
+ 544              	.L68:
+ 545 0048 2346     		mov	r3, r4
+ 546 004a 0122     		movs	r2, #1
+ 547 004c 0849     		ldr	r1, .L69+24
+ 548 004e 0948     		ldr	r0, .L69+28
+ 549 0050 FFF7FEFF 		bl	log_buffer
+ 550 0054 0020     		movs	r0, #0
+ 551 0056 F6E7     		b	.L66
+ 552              	.L70:
+ 553              		.align	2
+ 554              	.L69:
+ 555 0058 B8050000 		.word	format.29
+ 556 005c 02331021 		.word	554709762
+ 557 0060 00000000 		.word	kns_link_num
+ 558 0064 00000000 		.word	kns_table
+ 559 0068 00000000 		.word	GATT_UUID128_KNS_SERVICE
+ 560 006c 00000000 		.word	kns_client
+ 561 0070 7C050000 		.word	format.28
+ 562 0074 00331021 		.word	554709760
+ 564              		.section	.text.kns_client_read_by_handle,"ax",%progbits
+ 565              		.align	1
+ 566              		.global	kns_client_read_by_handle
+ 567              		.syntax unified
+ 568              		.thumb
+ 569              		.thumb_func
+ 571              	kns_client_read_by_handle:
+ 572              		@ args = 0, pretend = 0, frame = 0
+ 573              		@ frame_needed = 0, uses_anonymous_args = 0
+ 574 0000 08B5     		push	{r3, lr}
+ 575 0002 124B     		ldr	r3, .L79
+ 576 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 577 0006 8342     		cmp	r3, r0
+ 578 0008 14D9     		bls	.L78
+ 579 000a D9B9     		cbnz	r1, .L75
+ 580 000c 104B     		ldr	r3, .L79+4
+ 581 000e 1B68     		ldr	r3, [r3]
+ 582 0010 00EB4002 		add	r2, r0, r0, lsl #1
+ 583 0014 03EB8203 		add	r3, r3, r2, lsl #2
+ 584 0018 DA88     		ldrh	r2, [r3, #6]
+ 585 001a 22B1     		cbz	r2, .L74
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 11
+
+
+ 586 001c 0D4B     		ldr	r3, .L79+8
+ 587 001e 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 588 0020 FFF7FEFF 		bl	client_attr_read
+ 589 0024 80B1     		cbz	r0, .L76
+ 590              	.L74:
+ 591 0026 0022     		movs	r2, #0
+ 592 0028 0B49     		ldr	r1, .L79+12
+ 593 002a 0C48     		ldr	r0, .L79+16
+ 594 002c FFF7FEFF 		bl	log_buffer
+ 595 0030 0020     		movs	r0, #0
+ 596 0032 08E0     		b	.L73
+ 597              	.L78:
+ 598 0034 0346     		mov	r3, r0
+ 599 0036 0122     		movs	r2, #1
+ 600 0038 0949     		ldr	r1, .L79+20
+ 601 003a 0A48     		ldr	r0, .L79+24
+ 602 003c FFF7FEFF 		bl	log_buffer
+ 603 0040 0020     		movs	r0, #0
+ 604 0042 00E0     		b	.L73
+ 605              	.L75:
+ 606 0044 0020     		movs	r0, #0
+ 607              	.L73:
+ 608 0046 08BD     		pop	{r3, pc}
+ 609              	.L76:
+ 610 0048 0120     		movs	r0, #1
+ 611 004a FCE7     		b	.L73
+ 612              	.L80:
+ 613              		.align	2
+ 614              	.L79:
+ 615 004c 00000000 		.word	kns_link_num
+ 616 0050 00000000 		.word	kns_table
+ 617 0054 00000000 		.word	kns_client
+ 618 0058 08050000 		.word	format.26
+ 619 005c 01301021 		.word	554708993
+ 620 0060 44050000 		.word	format.27
+ 621 0064 00331021 		.word	554709760
+ 623              		.section	.text.kns_client_read_by_uuid,"ax",%progbits
+ 624              		.align	1
+ 625              		.global	kns_client_read_by_uuid
+ 626              		.syntax unified
+ 627              		.thumb
+ 628              		.thumb_func
+ 630              	kns_client_read_by_uuid:
+ 631              		@ args = 0, pretend = 0, frame = 0
+ 632              		@ frame_needed = 0, uses_anonymous_args = 0
+ 633 0000 00B5     		push	{lr}
+ 634 0002 83B0     		sub	sp, sp, #12
+ 635 0004 124B     		ldr	r3, .L88
+ 636 0006 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 637 0008 8342     		cmp	r3, r0
+ 638 000a 04D9     		bls	.L86
+ 639 000c 59B1     		cbz	r1, .L87
+ 640 000e 0020     		movs	r0, #0
+ 641              	.L83:
+ 642 0010 03B0     		add	sp, sp, #12
+ 643              		@ sp needed
+ 644 0012 5DF804FB 		ldr	pc, [sp], #4
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 12
+
+
+ 645              	.L86:
+ 646 0016 0346     		mov	r3, r0
+ 647 0018 0122     		movs	r2, #1
+ 648 001a 0E49     		ldr	r1, .L88+4
+ 649 001c 0E48     		ldr	r0, .L88+8
+ 650 001e FFF7FEFF 		bl	log_buffer
+ 651 0022 0020     		movs	r0, #0
+ 652 0024 F4E7     		b	.L83
+ 653              	.L87:
+ 654 0026 00EB4003 		add	r3, r0, r0, lsl #1
+ 655 002a 0C4A     		ldr	r2, .L88+12
+ 656 002c 1268     		ldr	r2, [r2]
+ 657 002e 02EB8302 		add	r2, r2, r3, lsl #2
+ 658 0032 9388     		ldrh	r3, [r2, #4]
+ 659 0034 5288     		ldrh	r2, [r2, #2]
+ 660 0036 0A49     		ldr	r1, .L88+16
+ 661 0038 0191     		str	r1, [sp, #4]
+ 662 003a 0021     		movs	r1, #0
+ 663 003c 0091     		str	r1, [sp]
+ 664 003e 0949     		ldr	r1, .L88+20
+ 665 0040 0978     		ldrb	r1, [r1]	@ zero_extendqisi2
+ 666 0042 FFF7FEFF 		bl	client_attr_read_using_uuid
+ 667 0046 B0FA80F0 		clz	r0, r0
+ 668 004a 4009     		lsrs	r0, r0, #5
+ 669 004c E0E7     		b	.L83
+ 670              	.L89:
+ 671 004e 00BF     		.align	2
+ 672              	.L88:
+ 673 0050 00000000 		.word	kns_link_num
+ 674 0054 D0040000 		.word	format.25
+ 675 0058 00331021 		.word	554709760
+ 676 005c 00000000 		.word	kns_table
+ 677 0060 00000000 		.word	GATT_UUID128_PARAM
+ 678 0064 00000000 		.word	kns_client
+ 680              		.section	.text.kns_client_set_v3_notify,"ax",%progbits
+ 681              		.align	1
+ 682              		.global	kns_client_set_v3_notify
+ 683              		.syntax unified
+ 684              		.thumb
+ 685              		.thumb_func
+ 687              	kns_client_set_v3_notify:
+ 688              		@ args = 0, pretend = 0, frame = 8
+ 689              		@ frame_needed = 0, uses_anonymous_args = 0
+ 690 0000 00B5     		push	{lr}
+ 691 0002 85B0     		sub	sp, sp, #20
+ 692 0004 154B     		ldr	r3, .L98
+ 693 0006 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 694 0008 8342     		cmp	r3, r0
+ 695 000a 1DD9     		bls	.L96
+ 696 000c 144B     		ldr	r3, .L98+4
+ 697 000e 1B68     		ldr	r3, [r3]
+ 698 0010 00EB4002 		add	r2, r0, r0, lsl #1
+ 699 0014 03EB8203 		add	r3, r3, r2, lsl #2
+ 700 0018 5B89     		ldrh	r3, [r3, #10]
+ 701 001a 63B1     		cbz	r3, .L93
+ 702 001c ADF80E10 		strh	r1, [sp, #14]	@ movhi
+ 703 0020 0DF10E02 		add	r2, sp, #14
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 13
+
+
+ 704 0024 0192     		str	r2, [sp, #4]
+ 705 0026 0222     		movs	r2, #2
+ 706 0028 0092     		str	r2, [sp]
+ 707 002a 0122     		movs	r2, #1
+ 708 002c 0D49     		ldr	r1, .L98+8
+ 709 002e 0978     		ldrb	r1, [r1]	@ zero_extendqisi2
+ 710 0030 FFF7FEFF 		bl	client_attr_write
+ 711 0034 80B1     		cbz	r0, .L97
+ 712              	.L93:
+ 713 0036 0022     		movs	r2, #0
+ 714 0038 0B49     		ldr	r1, .L98+12
+ 715 003a 0C48     		ldr	r0, .L98+16
+ 716 003c FFF7FEFF 		bl	log_buffer
+ 717 0040 0020     		movs	r0, #0
+ 718              	.L92:
+ 719 0042 05B0     		add	sp, sp, #20
+ 720              		@ sp needed
+ 721 0044 5DF804FB 		ldr	pc, [sp], #4
+ 722              	.L96:
+ 723 0048 0346     		mov	r3, r0
+ 724 004a 0122     		movs	r2, #1
+ 725 004c 0849     		ldr	r1, .L98+20
+ 726 004e 0948     		ldr	r0, .L98+24
+ 727 0050 FFF7FEFF 		bl	log_buffer
+ 728 0054 0020     		movs	r0, #0
+ 729 0056 F4E7     		b	.L92
+ 730              	.L97:
+ 731 0058 0120     		movs	r0, #1
+ 732 005a F2E7     		b	.L92
+ 733              	.L99:
+ 734              		.align	2
+ 735              	.L98:
+ 736 005c 00000000 		.word	kns_link_num
+ 737 0060 00000000 		.word	kns_table
+ 738 0064 00000000 		.word	kns_client
+ 739 0068 5C040000 		.word	format.23
+ 740 006c 01301021 		.word	554708993
+ 741 0070 98040000 		.word	format.24
+ 742 0074 00331021 		.word	554709760
+ 744              		.section	.text.kns_client_write_v2_char,"ax",%progbits
+ 745              		.align	1
+ 746              		.global	kns_client_write_v2_char
+ 747              		.syntax unified
+ 748              		.thumb
+ 749              		.thumb_func
+ 751              	kns_client_write_v2_char:
+ 752              		@ args = 0, pretend = 0, frame = 0
+ 753              		@ frame_needed = 0, uses_anonymous_args = 0
+ 754 0000 10B5     		push	{r4, lr}
+ 755 0002 82B0     		sub	sp, sp, #8
+ 756 0004 1446     		mov	r4, r2
+ 757 0006 1A46     		mov	r2, r3
+ 758 0008 124B     		ldr	r3, .L107
+ 759 000a 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 760 000c 8342     		cmp	r3, r0
+ 761 000e 16D9     		bls	.L106
+ 762 0010 114B     		ldr	r3, .L107+4
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 14
+
+
+ 763 0012 1B68     		ldr	r3, [r3]
+ 764 0014 00EB400C 		add	ip, r0, r0, lsl #1
+ 765 0018 03EB8C03 		add	r3, r3, ip, lsl #2
+ 766 001c DB88     		ldrh	r3, [r3, #6]
+ 767 001e 33B1     		cbz	r3, .L103
+ 768 0020 0194     		str	r4, [sp, #4]
+ 769 0022 0091     		str	r1, [sp]
+ 770 0024 0D49     		ldr	r1, .L107+8
+ 771 0026 0978     		ldrb	r1, [r1]	@ zero_extendqisi2
+ 772 0028 FFF7FEFF 		bl	client_attr_write
+ 773 002c 78B1     		cbz	r0, .L104
+ 774              	.L103:
+ 775 002e 0022     		movs	r2, #0
+ 776 0030 0B49     		ldr	r1, .L107+12
+ 777 0032 0C48     		ldr	r0, .L107+16
+ 778 0034 FFF7FEFF 		bl	log_buffer
+ 779 0038 0020     		movs	r0, #0
+ 780              	.L102:
+ 781 003a 02B0     		add	sp, sp, #8
+ 782              		@ sp needed
+ 783 003c 10BD     		pop	{r4, pc}
+ 784              	.L106:
+ 785 003e 0346     		mov	r3, r0
+ 786 0040 0122     		movs	r2, #1
+ 787 0042 0949     		ldr	r1, .L107+20
+ 788 0044 0948     		ldr	r0, .L107+24
+ 789 0046 FFF7FEFF 		bl	log_buffer
+ 790 004a 0020     		movs	r0, #0
+ 791 004c F5E7     		b	.L102
+ 792              	.L104:
+ 793 004e 0120     		movs	r0, #1
+ 794 0050 F3E7     		b	.L102
+ 795              	.L108:
+ 796 0052 00BF     		.align	2
+ 797              	.L107:
+ 798 0054 00000000 		.word	kns_link_num
+ 799 0058 00000000 		.word	kns_table
+ 800 005c 00000000 		.word	kns_client
+ 801 0060 E4030000 		.word	format.21
+ 802 0064 01301021 		.word	554708993
+ 803 0068 24040000 		.word	format.22
+ 804 006c 00331021 		.word	554709760
+ 806              		.section	.text.kns_client_get_hdl_cache,"ax",%progbits
+ 807              		.align	1
+ 808              		.global	kns_client_get_hdl_cache
+ 809              		.syntax unified
+ 810              		.thumb
+ 811              		.thumb_func
+ 813              	kns_client_get_hdl_cache:
+ 814              		@ args = 0, pretend = 0, frame = 0
+ 815              		@ frame_needed = 0, uses_anonymous_args = 0
+ 816 0000 08B5     		push	{r3, lr}
+ 817 0002 194B     		ldr	r3, .L117
+ 818 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 819 0006 8342     		cmp	r3, r0
+ 820 0008 13D9     		bls	.L115
+ 821 000a 00EB4000 		add	r0, r0, r0, lsl #1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 15
+
+
+ 822 000e 174B     		ldr	r3, .L117+4
+ 823 0010 1B68     		ldr	r3, [r3]
+ 824 0012 03EB800C 		add	ip, r3, r0, lsl #2
+ 825 0016 13F82030 		ldrb	r3, [r3, r0, lsl #2]	@ zero_extendqisi2
+ 826 001a 022B     		cmp	r3, #2
+ 827 001c 11D1     		bne	.L116
+ 828 001e 0A2A     		cmp	r2, #10
+ 829 0020 16D0     		beq	.L113
+ 830 0022 1346     		mov	r3, r2
+ 831 0024 0122     		movs	r2, #1
+ 832 0026 1249     		ldr	r1, .L117+8
+ 833 0028 1248     		ldr	r0, .L117+12
+ 834 002a FFF7FEFF 		bl	log_buffer
+ 835 002e 0020     		movs	r0, #0
+ 836              	.L111:
+ 837 0030 08BD     		pop	{r3, pc}
+ 838              	.L115:
+ 839 0032 0346     		mov	r3, r0
+ 840 0034 0122     		movs	r2, #1
+ 841 0036 1049     		ldr	r1, .L117+16
+ 842 0038 0E48     		ldr	r0, .L117+12
+ 843 003a FFF7FEFF 		bl	log_buffer
+ 844 003e 0020     		movs	r0, #0
+ 845 0040 F6E7     		b	.L111
+ 846              	.L116:
+ 847 0042 0122     		movs	r2, #1
+ 848 0044 0D49     		ldr	r1, .L117+20
+ 849 0046 0B48     		ldr	r0, .L117+12
+ 850 0048 FFF7FEFF 		bl	log_buffer
+ 851 004c 0020     		movs	r0, #0
+ 852 004e EFE7     		b	.L111
+ 853              	.L113:
+ 854 0050 DCF80220 		ldr	r2, [ip, #2]	@ unaligned
+ 855 0054 DCF80630 		ldr	r3, [ip, #6]	@ unaligned
+ 856 0058 0A60     		str	r2, [r1]	@ unaligned
+ 857 005a 4B60     		str	r3, [r1, #4]	@ unaligned
+ 858 005c BCF80A30 		ldrh	r3, [ip, #10]	@ unaligned
+ 859 0060 0B81     		strh	r3, [r1, #8]	@ unaligned
+ 860 0062 0120     		movs	r0, #1
+ 861 0064 E4E7     		b	.L111
+ 862              	.L118:
+ 863 0066 00BF     		.align	2
+ 864              	.L117:
+ 865 0068 00000000 		.word	kns_link_num
+ 866 006c 00000000 		.word	kns_table
+ 867 0070 40030000 		.word	format.18
+ 868 0074 00331021 		.word	554709760
+ 869 0078 AC030000 		.word	format.20
+ 870 007c 74030000 		.word	format.19
+ 872              		.section	.text.kns_client_set_hdl_cache,"ax",%progbits
+ 873              		.align	1
+ 874              		.global	kns_client_set_hdl_cache
+ 875              		.syntax unified
+ 876              		.thumb
+ 877              		.thumb_func
+ 879              	kns_client_set_hdl_cache:
+ 880              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 16
+
+
+ 881              		@ frame_needed = 0, uses_anonymous_args = 0
+ 882 0000 10B5     		push	{r4, lr}
+ 883 0002 1B4B     		ldr	r3, .L127
+ 884 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 885 0006 8342     		cmp	r3, r0
+ 886 0008 14D9     		bls	.L125
+ 887 000a 00EB4000 		add	r0, r0, r0, lsl #1
+ 888 000e 4FEA800E 		lsl	lr, r0, #2
+ 889 0012 184B     		ldr	r3, .L127+4
+ 890 0014 1C68     		ldr	r4, [r3]
+ 891 0016 04EB800C 		add	ip, r4, r0, lsl #2
+ 892 001a 14F82030 		ldrb	r3, [r4, r0, lsl #2]	@ zero_extendqisi2
+ 893 001e 8BB9     		cbnz	r3, .L126
+ 894 0020 0A2A     		cmp	r2, #10
+ 895 0022 16D0     		beq	.L123
+ 896 0024 1346     		mov	r3, r2
+ 897 0026 0122     		movs	r2, #1
+ 898 0028 1349     		ldr	r1, .L127+8
+ 899 002a 1448     		ldr	r0, .L127+12
+ 900 002c FFF7FEFF 		bl	log_buffer
+ 901 0030 0020     		movs	r0, #0
+ 902              	.L121:
+ 903 0032 10BD     		pop	{r4, pc}
+ 904              	.L125:
+ 905 0034 0346     		mov	r3, r0
+ 906 0036 0122     		movs	r2, #1
+ 907 0038 1149     		ldr	r1, .L127+16
+ 908 003a 1048     		ldr	r0, .L127+12
+ 909 003c FFF7FEFF 		bl	log_buffer
+ 910 0040 0020     		movs	r0, #0
+ 911 0042 F6E7     		b	.L121
+ 912              	.L126:
+ 913 0044 0122     		movs	r2, #1
+ 914 0046 0F49     		ldr	r1, .L127+20
+ 915 0048 0C48     		ldr	r0, .L127+12
+ 916 004a FFF7FEFF 		bl	log_buffer
+ 917 004e 0020     		movs	r0, #0
+ 918 0050 EFE7     		b	.L121
+ 919              	.L123:
+ 920 0052 0A68     		ldr	r2, [r1]	@ unaligned
+ 921 0054 4B68     		ldr	r3, [r1, #4]	@ unaligned
+ 922 0056 CCF80220 		str	r2, [ip, #2]	@ unaligned
+ 923 005a CCF80630 		str	r3, [ip, #6]	@ unaligned
+ 924 005e 0B89     		ldrh	r3, [r1, #8]	@ unaligned
+ 925 0060 ACF80A30 		strh	r3, [ip, #10]	@ unaligned
+ 926 0064 0223     		movs	r3, #2
+ 927 0066 04F80E30 		strb	r3, [r4, lr]
+ 928 006a 0120     		movs	r0, #1
+ 929 006c E1E7     		b	.L121
+ 930              	.L128:
+ 931 006e 00BF     		.align	2
+ 932              	.L127:
+ 933 0070 00000000 		.word	kns_link_num
+ 934 0074 00000000 		.word	kns_table
+ 935 0078 9C020000 		.word	format.15
+ 936 007c 00331021 		.word	554709760
+ 937 0080 08030000 		.word	format.17
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 17
+
+
+ 938 0084 D0020000 		.word	format.16
+ 940              		.section	.text.kns_add_client,"ax",%progbits
+ 941              		.align	1
+ 942              		.global	kns_add_client
+ 943              		.syntax unified
+ 944              		.thumb
+ 945              		.thumb_func
+ 947              	kns_add_client:
+ 948              		@ args = 0, pretend = 0, frame = 0
+ 949              		@ frame_needed = 0, uses_anonymous_args = 0
+ 950 0000 70B5     		push	{r4, r5, r6, lr}
+ 951 0002 0C46     		mov	r4, r1
+ 952 0004 0229     		cmp	r1, #2
+ 953 0006 1DD8     		bhi	.L134
+ 954 0008 0546     		mov	r5, r0
+ 955 000a 1749     		ldr	r1, .L136
+ 956 000c 1748     		ldr	r0, .L136+4
+ 957 000e FFF7FEFF 		bl	client_register_spec_client_cb
+ 958 0012 F8B1     		cbz	r0, .L135
+ 959 0014 154E     		ldr	r6, .L136+4
+ 960 0016 3378     		ldrb	r3, [r6]	@ zero_extendqisi2
+ 961 0018 0122     		movs	r2, #1
+ 962 001a 1549     		ldr	r1, .L136+8
+ 963 001c 1548     		ldr	r0, .L136+12
+ 964 001e FFF7FEFF 		bl	log_buffer
+ 965 0022 154B     		ldr	r3, .L136+16
+ 966 0024 1D60     		str	r5, [r3]
+ 967 0026 154B     		ldr	r3, .L136+20
+ 968 0028 1C70     		strb	r4, [r3]
+ 969 002a 04EB4404 		add	r4, r4, r4, lsl #1
+ 970 002e 40F28923 		movw	r3, #649
+ 971 0032 134A     		ldr	r2, .L136+24
+ 972 0034 A100     		lsls	r1, r4, #2
+ 973 0036 0020     		movs	r0, #0
+ 974 0038 FFF7FEFF 		bl	os_mem_zalloc_intern
+ 975 003c 114B     		ldr	r3, .L136+28
+ 976 003e 1860     		str	r0, [r3]
+ 977 0040 3078     		ldrb	r0, [r6]	@ zero_extendqisi2
+ 978              	.L131:
+ 979 0042 70BD     		pop	{r4, r5, r6, pc}
+ 980              	.L134:
+ 981 0044 0B46     		mov	r3, r1
+ 982 0046 0122     		movs	r2, #1
+ 983 0048 0F49     		ldr	r1, .L136+32
+ 984 004a 1048     		ldr	r0, .L136+36
+ 985 004c FFF7FEFF 		bl	log_buffer
+ 986 0050 FF20     		movs	r0, #255
+ 987 0052 F6E7     		b	.L131
+ 988              	.L135:
+ 989 0054 054C     		ldr	r4, .L136+4
+ 990 0056 FF23     		movs	r3, #255
+ 991 0058 2370     		strb	r3, [r4]
+ 992 005a 0022     		movs	r2, #0
+ 993 005c 0C49     		ldr	r1, .L136+40
+ 994 005e 0D48     		ldr	r0, .L136+44
+ 995 0060 FFF7FEFF 		bl	log_buffer
+ 996 0064 2078     		ldrb	r0, [r4]	@ zero_extendqisi2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 18
+
+
+ 997 0066 ECE7     		b	.L131
+ 998              	.L137:
+ 999              		.align	2
+ 1000              	.L136:
+ 1001 0068 00000000 		.word	kns_client_cbs
+ 1002 006c 00000000 		.word	kns_client
+ 1003 0070 00000000 		.word	format.1
+ 1004 0074 02301021 		.word	554708994
+ 1005 0078 00000000 		.word	kns_client_cb
+ 1006 007c 00000000 		.word	kns_link_num
+ 1007 0080 00000000 		.word	__func__.0
+ 1008 0084 00000000 		.word	kns_table
+ 1009 0088 40000000 		.word	format.3
+ 1010 008c 00331021 		.word	554709760
+ 1011 0090 24000000 		.word	format.2
+ 1012 0094 00301021 		.word	554708992
+ 1014              		.section	.rodata.__func__.0,"a"
+ 1015              		.align	2
+ 1018              	__func__.0:
+ 1019 0000 6B6E735F 		.ascii	"kns_add_client\000"
+ 1019      6164645F 
+ 1019      636C6965 
+ 1019      6E7400
+ 1020              		.section	.TRACE,"a"
+ 1021              		.align	2
+ 1024              	format.1:
+ 1025 0000 212A2A6B 		.ascii	"!**kns_add_client: kns_client %d\000"
+ 1025      6E735F61 
+ 1025      64645F63 
+ 1025      6C69656E 
+ 1025      743A206B 
+ 1026 0021 000000   		.align	2
+ 1029              	format.2:
+ 1030 0024 21212169 		.ascii	"!!!ias_add_client failed\000"
+ 1030      61735F61 
+ 1030      64645F63 
+ 1030      6C69656E 
+ 1030      74206661 
+ 1031 003d 000000   		.align	2
+ 1034              	format.3:
+ 1035 0040 2121216B 		.ascii	"!!!kns_add_client: invalid link_num %d\000"
+ 1035      6E735F61 
+ 1035      64645F63 
+ 1035      6C69656E 
+ 1035      743A2069 
+ 1036              		.global	kns_client_cbs
+ 1037              		.section	.rodata.kns_client_cbs,"a"
+ 1038              		.align	2
+ 1041              	kns_client_cbs:
+ 1042 0000 00000000 		.word	kns_client_discover_state_cb
+ 1043 0004 00000000 		.word	kns_client_discover_result_cb
+ 1044 0008 00000000 		.word	kns_client_read_result_cb
+ 1045 000c 00000000 		.word	kns_client_write_result_cb
+ 1046 0010 00000000 		.word	kns_client_notif_ind_result_cb
+ 1047 0014 00000000 		.word	kns_client_disconnect_cb
+ 1048              		.section	.TRACE
+ 1049 0067 00       		.align	2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 19
+
+
+ 1052              	format.4:
+ 1053 0068 2121216B 		.ascii	"!!!kns_client_disconnect_cb: failed invalid conn_id"
+ 1053      6E735F63 
+ 1053      6C69656E 
+ 1053      745F6469 
+ 1053      73636F6E 
+ 1054 009b 20256400 		.ascii	" %d\000"
+ 1055 009f 00       		.align	2
+ 1058              	format.5:
+ 1059 00a0 212A2A6B 		.ascii	"!**kns_client_disconnect_cb.\000"
+ 1059      6E735F63 
+ 1059      6C69656E 
+ 1059      745F6469 
+ 1059      73636F6E 
+ 1060 00bd 000000   		.align	2
+ 1063              	format.6:
+ 1064 00c0 212A2A6B 		.ascii	"!**kns_client_write_result_cb: handle 0x%x, cause 0"
+ 1064      6E735F63 
+ 1064      6C69656E 
+ 1064      745F7772 
+ 1064      6974655F 
+ 1065 00f3 78257800 		.ascii	"x%x\000"
+ 1066 00f7 00       		.align	2
+ 1069              	format.7:
+ 1070 00f8 2121216B 		.ascii	"!!!kns_client_read_result_cb: invalid cccd len %d\000"
+ 1070      6E735F63 
+ 1070      6C69656E 
+ 1070      745F7265 
+ 1070      61645F72 
+ 1071 012a 0000     		.align	2
+ 1074              	format.8:
+ 1075 012c 212A2A6B 		.ascii	"!**kns_client_read_result_cb: handle 0x%x, cause 0x"
+ 1075      6E735F63 
+ 1075      6C69656E 
+ 1075      745F7265 
+ 1075      61645F72 
+ 1076 015f 257800   		.ascii	"%x\000"
+ 1077 0162 0000     		.align	2
+ 1080              	format.9:
+ 1081 0164 2121216B 		.ascii	"!!!kns_handle_discover_result: Invalid Discovery Re"
+ 1081      6E735F68 
+ 1081      616E646C 
+ 1081      655F6469 
+ 1081      73636F76 
+ 1082 0197 73756C74 		.ascii	"sult Type!\000"
+ 1082      20547970 
+ 1082      652100
+ 1083 01a2 0000     		.align	2
+ 1086              	format.10:
+ 1087 01a4 212A2A6B 		.ascii	"!**kns_client_discover_result_cb: result_type %d\000"
+ 1087      6E735F63 
+ 1087      6C69656E 
+ 1087      745F6469 
+ 1087      73636F76 
+ 1088 01d5 000000   		.align	2
+ 1091              	format.11:
+ 1092 01d8 2121216B 		.ascii	"!!!kns_handle_discover_state: Invalid Discovery Sta"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 20
+
+
+ 1092      6E735F68 
+ 1092      616E646C 
+ 1092      655F6469 
+ 1092      73636F76 
+ 1093 020b 74652100 		.ascii	"te!\000"
+ 1094 020f 00       		.align	2
+ 1097              	format.12:
+ 1098 0210 212A2A6B 		.ascii	"!**kns_client_discover_state_cb: discovery_state %d"
+ 1098      6E735F63 
+ 1098      6C69656E 
+ 1098      745F6469 
+ 1098      73636F76 
+ 1099 0243 00       		.ascii	"\000"
+ 1100              		.align	2
+ 1103              	format.13:
+ 1104 0244 212A2A6B 		.ascii	"!**kns_client_start_char_descriptor_discovery\000"
+ 1104      6E735F63 
+ 1104      6C69656E 
+ 1104      745F7374 
+ 1104      6172745F 
+ 1105 0272 0000     		.align	2
+ 1108              	format.14:
+ 1109 0274 212A2A6B 		.ascii	"!**kns_client_start_ias_char_discovery\000"
+ 1109      6E735F63 
+ 1109      6C69656E 
+ 1109      745F7374 
+ 1109      6172745F 
+ 1110 029b 00       		.align	2
+ 1113              	format.15:
+ 1114 029c 2121216B 		.ascii	"!!!kns_client_set_hdl_cache: failed invalid len %d\000"
+ 1114      6E735F63 
+ 1114      6C69656E 
+ 1114      745F7365 
+ 1114      745F6864 
+ 1115 02cf 00       		.align	2
+ 1118              	format.16:
+ 1119 02d0 2121216B 		.ascii	"!!!kns_client_set_hdl_cache: failed invalid state %"
+ 1119      6E735F63 
+ 1119      6C69656E 
+ 1119      745F7365 
+ 1119      745F6864 
+ 1120 0303 6400     		.ascii	"d\000"
+ 1121 0305 000000   		.align	2
+ 1124              	format.17:
+ 1125 0308 2121216B 		.ascii	"!!!kns_client_set_hdl_cache: failed invalid conn_id"
+ 1125      6E735F63 
+ 1125      6C69656E 
+ 1125      745F7365 
+ 1125      745F6864 
+ 1126 033b 20256400 		.ascii	" %d\000"
+ 1127 033f 00       		.align	2
+ 1130              	format.18:
+ 1131 0340 2121216B 		.ascii	"!!!kns_client_get_hdl_cache: failed invalid len %d\000"
+ 1131      6E735F63 
+ 1131      6C69656E 
+ 1131      745F6765 
+ 1131      745F6864 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 21
+
+
+ 1132 0373 00       		.align	2
+ 1135              	format.19:
+ 1136 0374 2121216B 		.ascii	"!!!kns_client_get_hdl_cache: failed invalid state %"
+ 1136      6E735F63 
+ 1136      6C69656E 
+ 1136      745F6765 
+ 1136      745F6864 
+ 1137 03a7 6400     		.ascii	"d\000"
+ 1138 03a9 000000   		.align	2
+ 1141              	format.20:
+ 1142 03ac 2121216B 		.ascii	"!!!kns_client_get_hdl_cache: failed invalid conn_id"
+ 1142      6E735F63 
+ 1142      6C69656E 
+ 1142      745F6765 
+ 1142      745F6864 
+ 1143 03df 20256400 		.ascii	" %d\000"
+ 1144 03e3 00       		.align	2
+ 1147              	format.21:
+ 1148 03e4 21212A6B 		.ascii	"!!*kns_ble_client_write_v2_char: Request fail! Plea"
+ 1148      6E735F62 
+ 1148      6C655F63 
+ 1148      6C69656E 
+ 1148      745F7772 
+ 1149 0417 73652063 		.ascii	"se check!\000"
+ 1149      6865636B 
+ 1149      2100
+ 1150 0421 000000   		.align	2
+ 1153              	format.22:
+ 1154 0424 2121216B 		.ascii	"!!!kns_client_write_v2_char: failed invalid conn_id"
+ 1154      6E735F63 
+ 1154      6C69656E 
+ 1154      745F7772 
+ 1154      6974655F 
+ 1155 0457 20256400 		.ascii	" %d\000"
+ 1156 045b 00       		.align	2
+ 1159              	format.23:
+ 1160 045c 21212A6B 		.ascii	"!!*kns_client_set_v3_notify: Request fail! Please c"
+ 1160      6E735F63 
+ 1160      6C69656E 
+ 1160      745F7365 
+ 1160      745F7633 
+ 1161 048f 6865636B 		.ascii	"heck!\000"
+ 1161      2100
+ 1162 0495 000000   		.align	2
+ 1165              	format.24:
+ 1166 0498 2121216B 		.ascii	"!!!kns_client_set_v3_notify: failed invalid conn_id"
+ 1166      6E735F63 
+ 1166      6C69656E 
+ 1166      745F7365 
+ 1166      745F7633 
+ 1167 04cb 20256400 		.ascii	" %d\000"
+ 1168 04cf 00       		.align	2
+ 1171              	format.25:
+ 1172 04d0 2121216B 		.ascii	"!!!kns_client_read_by_uuid: failed invalid conn_id "
+ 1172      6E735F63 
+ 1172      6C69656E 
+ 1172      745F7265 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 22
+
+
+ 1172      61645F62 
+ 1173 0503 256400   		.ascii	"%d\000"
+ 1174 0506 0000     		.align	2
+ 1177              	format.26:
+ 1178 0508 21212A6B 		.ascii	"!!*kns_client_read_by_handle: Request fail! Please "
+ 1178      6E735F63 
+ 1178      6C69656E 
+ 1178      745F7265 
+ 1178      61645F62 
+ 1179 053b 63686563 		.ascii	"check!\000"
+ 1179      6B2100
+ 1180 0542 0000     		.align	2
+ 1183              	format.27:
+ 1184 0544 2121216B 		.ascii	"!!!kns_client_read_by_handle: failed invalid conn_i"
+ 1184      6E735F63 
+ 1184      6C69656E 
+ 1184      745F7265 
+ 1184      61645F62 
+ 1185 0577 64202564 		.ascii	"d %d\000"
+ 1185      00
+ 1186              		.align	2
+ 1189              	format.28:
+ 1190 057c 2121216B 		.ascii	"!!!kns_client_start_discovery: failed invalid conn_"
+ 1190      6E735F63 
+ 1190      6C69656E 
+ 1190      745F7374 
+ 1190      6172745F 
+ 1191 05af 69642025 		.ascii	"id %d\000"
+ 1191      6400
+ 1192 05b5 000000   		.align	2
+ 1195              	format.29:
+ 1196 05b8 212A2A6B 		.ascii	"!**kns_client_start_discovery\000"
+ 1196      6E735F63 
+ 1196      6C69656E 
+ 1196      745F7374 
+ 1196      6172745F 
+ 1197              		.section	.bss.kns_client_cb,"aw",%nobits
+ 1198              		.align	2
+ 1201              	kns_client_cb:
+ 1202 0000 00000000 		.space	4
+ 1203              		.section	.data.kns_client,"aw"
+ 1206              	kns_client:
+ 1207 0000 FF       		.byte	-1
+ 1208              		.global	GATT_UUID128_KEY
+ 1209              		.section	.rodata.GATT_UUID128_KEY,"a"
+ 1210              		.align	2
+ 1213              	GATT_UUID128_KEY:
+ 1214 0000 A6F6F607 		.ascii	"\246\366\366\007M\304\235\230mE)\273\322\377\000\000"
+ 1214      4DC49D98 
+ 1214      6D4529BB 
+ 1214      D2FF0000 
+ 1215              		.global	GATT_UUID128_PARAM
+ 1216              		.section	.rodata.GATT_UUID128_PARAM,"a"
+ 1217              		.align	2
+ 1220              	GATT_UUID128_PARAM:
+ 1221 0000 A6F6F607 		.ascii	"\246\366\366\007M\304\235\230mE)\273\321\377\000\000"
+ 1221      4DC49D98 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 23
+
+
+ 1221      6D4529BB 
+ 1221      D1FF0000 
+ 1222              		.section	.bss.kns_link_num,"aw",%nobits
+ 1225              	kns_link_num:
+ 1226 0000 00       		.space	1
+ 1227              		.section	.bss.kns_table,"aw",%nobits
+ 1228              		.align	2
+ 1231              	kns_table:
+ 1232 0000 00000000 		.space	4
+ 1233              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 24
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 kns_client.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:18     .text.kns_client_notif_ind_result_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:23     .text.kns_client_notif_ind_result_cb:00000000 kns_client_notif_ind_result_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:63     .text.kns_client_notif_ind_result_cb:0000004c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1231   .bss.kns_table:00000000 kns_table
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1201   .bss.kns_client_cb:00000000 kns_client_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1206   .data.kns_client:00000000 kns_client
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:68     .text.kns_client_write_result_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:73     .text.kns_client_write_result_cb:00000000 kns_client_write_result_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:120    .text.kns_client_write_result_cb:00000058 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1063   .TRACE:000000c0 format.6
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:127    .text.kns_client_read_result_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:132    .text.kns_client_read_result_cb:00000000 kns_client_read_result_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:207    .text.kns_client_read_result_cb:0000009c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1074   .TRACE:0000012c format.8
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1069   .TRACE:000000f8 format.7
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:216    .text.kns_client_disconnect_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:221    .text.kns_client_disconnect_cb:00000000 kns_client_disconnect_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:254    .text.kns_client_disconnect_cb:0000003c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1058   .TRACE:000000a0 format.5
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1225   .bss.kns_link_num:00000000 kns_link_num
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1052   .TRACE:00000068 format.4
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:262    .text.kns_client_discover_result_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:267    .text.kns_client_discover_result_cb:00000000 kns_client_discover_result_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:296    .text.kns_client_discover_result_cb:00000038 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:300    .text.kns_client_discover_result_cb:00000048 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:349    .text.kns_client_discover_result_cb:000000a0 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1086   .TRACE:000001a4 format.10
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1220   .rodata.GATT_UUID128_PARAM:00000000 GATT_UUID128_PARAM
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1213   .rodata.GATT_UUID128_KEY:00000000 GATT_UUID128_KEY
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1080   .TRACE:00000164 format.9
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:358    .text.kns_client_discover_state_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:363    .text.kns_client_discover_state_cb:00000000 kns_client_discover_state_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:395    .text.kns_client_discover_state_cb:0000003e $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:405    .text.kns_client_discover_state_cb:00000048 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:494    .text.kns_client_discover_state_cb:000000ec $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1097   .TRACE:00000210 format.12
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1108   .TRACE:00000274 format.14
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1103   .TRACE:00000244 format.13
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1091   .TRACE:000001d8 format.11
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:506    .text.kns_client_start_discovery:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:512    .text.kns_client_start_discovery:00000000 kns_client_start_discovery
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:555    .text.kns_client_start_discovery:00000058 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1195   .TRACE:000005b8 format.29
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1189   .TRACE:0000057c format.28
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:565    .text.kns_client_read_by_handle:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:571    .text.kns_client_read_by_handle:00000000 kns_client_read_by_handle
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:615    .text.kns_client_read_by_handle:0000004c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1177   .TRACE:00000508 format.26
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1183   .TRACE:00000544 format.27
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:624    .text.kns_client_read_by_uuid:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:630    .text.kns_client_read_by_uuid:00000000 kns_client_read_by_uuid
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:673    .text.kns_client_read_by_uuid:00000050 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1171   .TRACE:000004d0 format.25
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:681    .text.kns_client_set_v3_notify:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:687    .text.kns_client_set_v3_notify:00000000 kns_client_set_v3_notify
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s 			page 25
+
+
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:736    .text.kns_client_set_v3_notify:0000005c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1159   .TRACE:0000045c format.23
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1165   .TRACE:00000498 format.24
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:745    .text.kns_client_write_v2_char:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:751    .text.kns_client_write_v2_char:00000000 kns_client_write_v2_char
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:798    .text.kns_client_write_v2_char:00000054 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1147   .TRACE:000003e4 format.21
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1153   .TRACE:00000424 format.22
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:807    .text.kns_client_get_hdl_cache:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:813    .text.kns_client_get_hdl_cache:00000000 kns_client_get_hdl_cache
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:865    .text.kns_client_get_hdl_cache:00000068 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1130   .TRACE:00000340 format.18
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1141   .TRACE:000003ac format.20
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1135   .TRACE:00000374 format.19
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:873    .text.kns_client_set_hdl_cache:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:879    .text.kns_client_set_hdl_cache:00000000 kns_client_set_hdl_cache
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:933    .text.kns_client_set_hdl_cache:00000070 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1113   .TRACE:0000029c format.15
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1124   .TRACE:00000308 format.17
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1118   .TRACE:000002d0 format.16
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:941    .text.kns_add_client:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:947    .text.kns_add_client:00000000 kns_add_client
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1001   .text.kns_add_client:00000068 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1041   .rodata.kns_client_cbs:00000000 kns_client_cbs
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1024   .TRACE:00000000 format.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1018   .rodata.__func__.0:00000000 __func__.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1034   .TRACE:00000040 format.3
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1029   .TRACE:00000024 format.2
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1015   .rodata.__func__.0:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1021   .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1038   .rodata.kns_client_cbs:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1198   .bss.kns_client_cb:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1210   .rodata.GATT_UUID128_KEY:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1217   .rodata.GATT_UUID128_PARAM:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1226   .bss.kns_link_num:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccHehUqj.s:1228   .bss.kns_table:00000000 $d
+
+UNDEFINED SYMBOLS
+log_buffer
+memcmp
+client_all_char_discovery
+client_all_char_descriptor_discovery
+client_by_uuid128_srv_discovery
+GATT_UUID128_KNS_SERVICE
+client_attr_read
+client_attr_read_using_uuid
+client_attr_write
+client_register_spec_client_cb
+os_mem_zalloc_intern

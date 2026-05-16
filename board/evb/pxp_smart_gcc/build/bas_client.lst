@@ -1,0 +1,1297 @@
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"bas_client.c"
+  16              		.text
+  17              		.section	.text.bas_client_notify_ind_cb,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  23              	bas_client_notify_ind_cb:
+  24              		@ args = 4, pretend = 0, frame = 8
+  25              		@ frame_needed = 0, uses_anonymous_args = 0
+  26 0000 00B5     		push	{lr}
+  27 0002 83B0     		sub	sp, sp, #12
+  28 0004 0146     		mov	r1, r0
+  29 0006 00EB4000 		add	r0, r0, r0, lsl #1
+  30 000a 0E4B     		ldr	r3, .L6
+  31 000c 1B68     		ldr	r3, [r3]
+  32 000e 03EB8003 		add	r3, r3, r0, lsl #2
+  33 0012 0320     		movs	r0, #3
+  34 0014 8DF80000 		strb	r0, [sp]
+  35 0018 1B89     		ldrh	r3, [r3, #8]
+  36 001a 9342     		cmp	r3, r2
+  37 001c 0BD1     		bne	.L3
+  38 001e 049B     		ldr	r3, [sp, #16]
+  39 0020 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+  40 0022 8DF80230 		strb	r3, [sp, #2]
+  41 0026 084B     		ldr	r3, .L6+4
+  42 0028 1B68     		ldr	r3, [r3]
+  43 002a 43B1     		cbz	r3, .L4
+  44 002c 6A46     		mov	r2, sp
+  45 002e 0748     		ldr	r0, .L6+8
+  46 0030 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+  47 0032 9847     		blx	r3
+  48 0034 00E0     		b	.L2
+  49              	.L3:
+  50 0036 0020     		movs	r0, #0
+  51              	.L2:
+  52 0038 03B0     		add	sp, sp, #12
+  53              		@ sp needed
+  54 003a 5DF804FB 		ldr	pc, [sp], #4
+  55              	.L4:
+  56 003e 0020     		movs	r0, #0
+  57 0040 FAE7     		b	.L2
+  58              	.L7:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 2
+
+
+  59 0042 00BF     		.align	2
+  60              	.L6:
+  61 0044 00000000 		.word	bas_table
+  62 0048 00000000 		.word	bas_client_cb
+  63 004c 00000000 		.word	bas_client
+  65              		.section	.text.bas_client_write_result_cb,"ax",%progbits
+  66              		.align	1
+  67              		.syntax unified
+  68              		.thumb
+  69              		.thumb_func
+  71              	bas_client_write_result_cb:
+  72              		@ args = 4, pretend = 0, frame = 8
+  73              		@ frame_needed = 0, uses_anonymous_args = 0
+  74 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+  75 0004 84B0     		sub	sp, sp, #16
+  76 0006 0446     		mov	r4, r0
+  77 0008 1546     		mov	r5, r2
+  78 000a 1E46     		mov	r6, r3
+  79 000c 00EB4003 		add	r3, r0, r0, lsl #1
+  80 0010 4FEA8308 		lsl	r8, r3, #2
+  81 0014 124A     		ldr	r2, .L11
+  82 0016 1768     		ldr	r7, [r2]
+  83 0018 07EB8307 		add	r7, r7, r3, lsl #2
+  84 001c 0222     		movs	r2, #2
+  85 001e 8DF80820 		strb	r2, [sp, #8]
+  86 0022 0096     		str	r6, [sp]
+  87 0024 2B46     		mov	r3, r5
+  88 0026 0F49     		ldr	r1, .L11+4
+  89 0028 0F48     		ldr	r0, .L11+8
+  90 002a FFF7FEFF 		bl	log_buffer
+  91 002e ADF80C60 		strh	r6, [sp, #12]	@ movhi
+  92 0032 7B89     		ldrh	r3, [r7, #10]
+  93 0034 AB42     		cmp	r3, r5
+  94 0036 0FD1     		bne	.L8
+  95 0038 094B     		ldr	r3, .L11
+  96 003a 1B68     		ldr	r3, [r3]
+  97 003c 4344     		add	r3, r3, r8
+  98 003e 5B78     		ldrb	r3, [r3, #1]	@ zero_extendqisi2
+  99 0040 83F00103 		eor	r3, r3, #1
+ 100 0044 8DF80A30 		strb	r3, [sp, #10]
+ 101 0048 084B     		ldr	r3, .L11+12
+ 102 004a 1B68     		ldr	r3, [r3]
+ 103 004c 23B1     		cbz	r3, .L8
+ 104 004e 02AA     		add	r2, sp, #8
+ 105 0050 2146     		mov	r1, r4
+ 106 0052 0748     		ldr	r0, .L11+16
+ 107 0054 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 108 0056 9847     		blx	r3
+ 109              	.L8:
+ 110 0058 04B0     		add	sp, sp, #16
+ 111              		@ sp needed
+ 112 005a BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 113              	.L12:
+ 114 005e 00BF     		.align	2
+ 115              	.L11:
+ 116 0060 00000000 		.word	bas_table
+ 117 0064 5C010000 		.word	format.9
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 3
+
+
+ 118 0068 02331021 		.word	554709762
+ 119 006c 00000000 		.word	bas_client_cb
+ 120 0070 00000000 		.word	bas_client
+ 122              		.section	.text.bas_client_read_result_cb,"ax",%progbits
+ 123              		.align	1
+ 124              		.syntax unified
+ 125              		.thumb
+ 126              		.thumb_func
+ 128              	bas_client_read_result_cb:
+ 129              		@ args = 4, pretend = 0, frame = 8
+ 130              		@ frame_needed = 0, uses_anonymous_args = 0
+ 131 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 132 0004 84B0     		sub	sp, sp, #16
+ 133 0006 0646     		mov	r6, r0
+ 134 0008 0C46     		mov	r4, r1
+ 135 000a 1546     		mov	r5, r2
+ 136 000c 9846     		mov	r8, r3
+ 137 000e 00EB4003 		add	r3, r0, r0, lsl #1
+ 138 0012 254A     		ldr	r2, .L24
+ 139 0014 1768     		ldr	r7, [r2]
+ 140 0016 07EB8307 		add	r7, r7, r3, lsl #2
+ 141 001a 0123     		movs	r3, #1
+ 142 001c 8DF80830 		strb	r3, [sp, #8]
+ 143 0020 0091     		str	r1, [sp]
+ 144 0022 2B46     		mov	r3, r5
+ 145 0024 0222     		movs	r2, #2
+ 146 0026 2149     		ldr	r1, .L24+4
+ 147 0028 2148     		ldr	r0, .L24+8
+ 148 002a FFF7FEFF 		bl	log_buffer
+ 149 002e ADF80C40 		strh	r4, [sp, #12]	@ movhi
+ 150 0032 7B89     		ldrh	r3, [r7, #10]
+ 151 0034 AB42     		cmp	r3, r5
+ 152 0036 0DD0     		beq	.L21
+ 153 0038 3B89     		ldrh	r3, [r7, #8]
+ 154 003a AB42     		cmp	r3, r5
+ 155 003c 22D1     		bne	.L13
+ 156 003e 0123     		movs	r3, #1
+ 157 0040 8DF80A30 		strb	r3, [sp, #10]
+ 158 0044 B4B9     		cbnz	r4, .L15
+ 159 0046 9845     		cmp	r8, r3
+ 160 0048 26D1     		bne	.L22
+ 161 004a 0A9B     		ldr	r3, [sp, #40]
+ 162 004c 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 163 004e 8DF80B30 		strb	r3, [sp, #11]
+ 164 0052 0FE0     		b	.L15
+ 165              	.L21:
+ 166 0054 0023     		movs	r3, #0
+ 167 0056 8DF80A30 		strb	r3, [sp, #10]
+ 168 005a 5CB9     		cbnz	r4, .L15
+ 169 005c B8F1020F 		cmp	r8, #2
+ 170 0060 13D1     		bne	.L23
+ 171 0062 0A9B     		ldr	r3, [sp, #40]
+ 172 0064 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 173 0066 13F0010F 		tst	r3, #1
+ 174 006a 14BF     		ite	ne
+ 175 006c 0123     		movne	r3, #1
+ 176 006e 0023     		moveq	r3, #0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 4
+
+
+ 177 0070 8DF80B30 		strb	r3, [sp, #11]
+ 178              	.L15:
+ 179 0074 0F4B     		ldr	r3, .L24+12
+ 180 0076 1B68     		ldr	r3, [r3]
+ 181 0078 23B1     		cbz	r3, .L13
+ 182 007a 02AA     		add	r2, sp, #8
+ 183 007c 3146     		mov	r1, r6
+ 184 007e 0E48     		ldr	r0, .L24+16
+ 185 0080 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 186 0082 9847     		blx	r3
+ 187              	.L13:
+ 188 0084 04B0     		add	sp, sp, #16
+ 189              		@ sp needed
+ 190 0086 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 191              	.L23:
+ 192 008a 4346     		mov	r3, r8
+ 193 008c 0122     		movs	r2, #1
+ 194 008e 0B49     		ldr	r1, .L24+20
+ 195 0090 0B48     		ldr	r0, .L24+24
+ 196 0092 FFF7FEFF 		bl	log_buffer
+ 197 0096 F5E7     		b	.L13
+ 198              	.L22:
+ 199 0098 4346     		mov	r3, r8
+ 200 009a 0122     		movs	r2, #1
+ 201 009c 0949     		ldr	r1, .L24+28
+ 202 009e 0848     		ldr	r0, .L24+24
+ 203 00a0 FFF7FEFF 		bl	log_buffer
+ 204 00a4 EEE7     		b	.L13
+ 205              	.L25:
+ 206 00a6 00BF     		.align	2
+ 207              	.L24:
+ 208 00a8 00000000 		.word	bas_table
+ 209 00ac 24010000 		.word	format.8
+ 210 00b0 02331021 		.word	554709762
+ 211 00b4 00000000 		.word	bas_client_cb
+ 212 00b8 00000000 		.word	bas_client
+ 213 00bc F0000000 		.word	format.7
+ 214 00c0 00331021 		.word	554709760
+ 215 00c4 B4000000 		.word	format.6
+ 217              		.section	.text.bas_client_discover_result_cb,"ax",%progbits
+ 218              		.align	1
+ 219              		.syntax unified
+ 220              		.thumb
+ 221              		.thumb_func
+ 223              	bas_client_discover_result_cb:
+ 224              		@ args = 0, pretend = 0, frame = 0
+ 225              		@ frame_needed = 0, uses_anonymous_args = 0
+ 226 0000 70B5     		push	{r4, r5, r6, lr}
+ 227 0002 0446     		mov	r4, r0
+ 228 0004 0D46     		mov	r5, r1
+ 229 0006 1646     		mov	r6, r2
+ 230 0008 0B46     		mov	r3, r1
+ 231 000a 0122     		movs	r2, #1
+ 232 000c 1849     		ldr	r1, .L33
+ 233 000e 1948     		ldr	r0, .L33+4
+ 234 0010 FFF7FEFF 		bl	log_buffer
+ 235 0014 04EB4404 		add	r4, r4, r4, lsl #1
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 5
+
+
+ 236 0018 174B     		ldr	r3, .L33+8
+ 237 001a 1B68     		ldr	r3, [r3]
+ 238 001c 03EB8402 		add	r2, r3, r4, lsl #2
+ 239 0020 13F82430 		ldrb	r3, [r3, r4, lsl #2]	@ zero_extendqisi2
+ 240 0024 012B     		cmp	r3, #1
+ 241 0026 00D0     		beq	.L32
+ 242              	.L26:
+ 243 0028 70BD     		pop	{r4, r5, r6, pc}
+ 244              	.L32:
+ 245 002a 032D     		cmp	r5, #3
+ 246 002c 08D0     		beq	.L28
+ 247 002e 052D     		cmp	r5, #5
+ 248 0030 10D0     		beq	.L29
+ 249 0032 022D     		cmp	r5, #2
+ 250 0034 16D1     		bne	.L30
+ 251 0036 3388     		ldrh	r3, [r6]
+ 252 0038 9380     		strh	r3, [r2, #4]	@ movhi
+ 253 003a 7388     		ldrh	r3, [r6, #2]
+ 254 003c D380     		strh	r3, [r2, #6]	@ movhi
+ 255 003e F3E7     		b	.L26
+ 256              	.L28:
+ 257 0040 F188     		ldrh	r1, [r6, #6]
+ 258 0042 42F61923 		movw	r3, #10777
+ 259 0046 9942     		cmp	r1, r3
+ 260 0048 EED1     		bne	.L26
+ 261 004a B388     		ldrh	r3, [r6, #4]
+ 262 004c 1381     		strh	r3, [r2, #8]	@ movhi
+ 263 004e 7388     		ldrh	r3, [r6, #2]
+ 264 0050 5380     		strh	r3, [r2, #2]	@ movhi
+ 265 0052 E9E7     		b	.L26
+ 266              	.L29:
+ 267 0054 7188     		ldrh	r1, [r6, #2]
+ 268 0056 42F60213 		movw	r3, #10498
+ 269 005a 9942     		cmp	r1, r3
+ 270 005c E4D1     		bne	.L26
+ 271 005e 3388     		ldrh	r3, [r6]
+ 272 0060 5381     		strh	r3, [r2, #10]	@ movhi
+ 273 0062 E1E7     		b	.L26
+ 274              	.L30:
+ 275 0064 0022     		movs	r2, #0
+ 276 0066 0549     		ldr	r1, .L33+12
+ 277 0068 0548     		ldr	r0, .L33+16
+ 278 006a FFF7FEFF 		bl	log_buffer
+ 279 006e DBE7     		b	.L26
+ 280              	.L34:
+ 281              		.align	2
+ 282              	.L33:
+ 283 0070 B8010000 		.word	format.11
+ 284 0074 02331021 		.word	554709762
+ 285 0078 00000000 		.word	bas_table
+ 286 007c 94010000 		.word	format.10
+ 287 0080 00331021 		.word	554709760
+ 289              		.section	.text.bas_client_disc_cb,"ax",%progbits
+ 290              		.align	1
+ 291              		.syntax unified
+ 292              		.thumb
+ 293              		.thumb_func
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 6
+
+
+ 295              	bas_client_disc_cb:
+ 296              		@ args = 0, pretend = 0, frame = 0
+ 297              		@ frame_needed = 0, uses_anonymous_args = 0
+ 298 0000 10B5     		push	{r4, lr}
+ 299 0002 0446     		mov	r4, r0
+ 300 0004 0022     		movs	r2, #0
+ 301 0006 0D49     		ldr	r1, .L40
+ 302 0008 0D48     		ldr	r0, .L40+4
+ 303 000a FFF7FEFF 		bl	log_buffer
+ 304 000e 0D4B     		ldr	r3, .L40+8
+ 305 0010 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 306 0012 A342     		cmp	r3, r4
+ 307 0014 0BD9     		bls	.L39
+ 308 0016 04EB4404 		add	r4, r4, r4, lsl #1
+ 309 001a 0B4B     		ldr	r3, .L40+12
+ 310 001c 1968     		ldr	r1, [r3]
+ 311 001e 01EB8402 		add	r2, r1, r4, lsl #2
+ 312 0022 0023     		movs	r3, #0
+ 313 0024 41F82430 		str	r3, [r1, r4, lsl #2]	@ unaligned
+ 314 0028 5360     		str	r3, [r2, #4]	@ unaligned
+ 315 002a 9360     		str	r3, [r2, #8]	@ unaligned
+ 316              	.L35:
+ 317 002c 10BD     		pop	{r4, pc}
+ 318              	.L39:
+ 319 002e 2346     		mov	r3, r4
+ 320 0030 0122     		movs	r2, #1
+ 321 0032 0649     		ldr	r1, .L40+16
+ 322 0034 0648     		ldr	r0, .L40+20
+ 323 0036 FFF7FEFF 		bl	log_buffer
+ 324 003a F7E7     		b	.L35
+ 325              	.L41:
+ 326              		.align	2
+ 327              	.L40:
+ 328 003c 9C000000 		.word	format.5
+ 329 0040 02331021 		.word	554709762
+ 330 0044 00000000 		.word	bas_link_num
+ 331 0048 00000000 		.word	bas_table
+ 332 004c 68000000 		.word	format.4
+ 333 0050 00331021 		.word	554709760
+ 335              		.section	.text.bas_client_discover_state_cb,"ax",%progbits
+ 336              		.align	1
+ 337              		.syntax unified
+ 338              		.thumb
+ 339              		.thumb_func
+ 341              	bas_client_discover_state_cb:
+ 342              		@ args = 0, pretend = 0, frame = 8
+ 343              		@ frame_needed = 0, uses_anonymous_args = 0
+ 344 0000 70B5     		push	{r4, r5, r6, lr}
+ 345 0002 82B0     		sub	sp, sp, #8
+ 346 0004 0546     		mov	r5, r0
+ 347 0006 0C46     		mov	r4, r1
+ 348 0008 0023     		movs	r3, #0
+ 349 000a 8DF80030 		strb	r3, [sp]
+ 350 000e 0B46     		mov	r3, r1
+ 351 0010 0122     		movs	r2, #1
+ 352 0012 3749     		ldr	r1, .L57
+ 353 0014 3748     		ldr	r0, .L57+4
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 7
+
+
+ 354 0016 FFF7FEFF 		bl	log_buffer
+ 355 001a 05EB4503 		add	r3, r5, r5, lsl #1
+ 356 001e 9E00     		lsls	r6, r3, #2
+ 357 0020 354A     		ldr	r2, .L57+8
+ 358 0022 1268     		ldr	r2, [r2]
+ 359 0024 02EB8301 		add	r1, r2, r3, lsl #2
+ 360 0028 12F82330 		ldrb	r3, [r2, r3, lsl #2]	@ zero_extendqisi2
+ 361 002c 012B     		cmp	r3, #1
+ 362 002e 01D0     		beq	.L55
+ 363              	.L42:
+ 364 0030 02B0     		add	sp, sp, #8
+ 365              		@ sp needed
+ 366 0032 70BD     		pop	{r4, r5, r6, pc}
+ 367              	.L55:
+ 368 0034 023C     		subs	r4, r4, #2
+ 369 0036 092C     		cmp	r4, #9
+ 370 0038 54D8     		bhi	.L44
+ 371 003a DFE804F0 		tbb	[pc, r4]
+ 372              	.L46:
+ 373 003e 05       		.byte	(.L49-.L46)/2
+ 374 003f 53       		.byte	(.L44-.L46)/2
+ 375 0040 53       		.byte	(.L44-.L46)/2
+ 376 0041 53       		.byte	(.L44-.L46)/2
+ 377 0042 22       		.byte	(.L48-.L46)/2
+ 378 0043 53       		.byte	(.L44-.L46)/2
+ 379 0044 53       		.byte	(.L44-.L46)/2
+ 380 0045 53       		.byte	(.L44-.L46)/2
+ 381 0046 3F       		.byte	(.L47-.L46)/2
+ 382 0047 50       		.byte	(.L45-.L46)/2
+ 383              		.p2align 1
+ 384              	.L49:
+ 385 0048 8B88     		ldrh	r3, [r1, #4]
+ 386 004a 0BB9     		cbnz	r3, .L50
+ 387 004c CB88     		ldrh	r3, [r1, #6]
+ 388 004e ABB1     		cbz	r3, .L51
+ 389              	.L50:
+ 390 0050 0022     		movs	r2, #0
+ 391 0052 2A49     		ldr	r1, .L57+12
+ 392 0054 2748     		ldr	r0, .L57+4
+ 393 0056 FFF7FEFF 		bl	log_buffer
+ 394 005a 274B     		ldr	r3, .L57+8
+ 395 005c 1A68     		ldr	r2, [r3]
+ 396 005e 3244     		add	r2, r2, r6
+ 397 0060 D388     		ldrh	r3, [r2, #6]
+ 398 0062 9288     		ldrh	r2, [r2, #4]
+ 399 0064 2649     		ldr	r1, .L57+16
+ 400 0066 0978     		ldrb	r1, [r1]	@ zero_extendqisi2
+ 401 0068 2846     		mov	r0, r5
+ 402 006a FFF7FEFF 		bl	client_all_char_discovery
+ 403 006e 0028     		cmp	r0, #0
+ 404 0070 DED0     		beq	.L42
+ 405 0072 214B     		ldr	r3, .L57+8
+ 406 0074 1B68     		ldr	r3, [r3]
+ 407 0076 0322     		movs	r2, #3
+ 408 0078 9A55     		strb	r2, [r3, r6]
+ 409 007a 21E0     		b	.L52
+ 410              	.L51:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 8
+
+
+ 411 007c 0323     		movs	r3, #3
+ 412 007e 9355     		strb	r3, [r2, r6]
+ 413 0080 1EE0     		b	.L52
+ 414              	.L48:
+ 415 0082 4B88     		ldrh	r3, [r1, #2]
+ 416 0084 13F0100F 		tst	r3, #16
+ 417 0088 02D1     		bne	.L56
+ 418 008a 0223     		movs	r3, #2
+ 419 008c 9355     		strb	r3, [r2, r6]
+ 420 008e 17E0     		b	.L52
+ 421              	.L56:
+ 422 0090 0022     		movs	r2, #0
+ 423 0092 1C49     		ldr	r1, .L57+20
+ 424 0094 1748     		ldr	r0, .L57+4
+ 425 0096 FFF7FEFF 		bl	log_buffer
+ 426 009a 174B     		ldr	r3, .L57+8
+ 427 009c 1A68     		ldr	r2, [r3]
+ 428 009e 3244     		add	r2, r2, r6
+ 429 00a0 D388     		ldrh	r3, [r2, #6]
+ 430 00a2 1289     		ldrh	r2, [r2, #8]
+ 431 00a4 1649     		ldr	r1, .L57+16
+ 432 00a6 0978     		ldrb	r1, [r1]	@ zero_extendqisi2
+ 433 00a8 2846     		mov	r0, r5
+ 434 00aa FFF7FEFF 		bl	client_all_char_descriptor_discovery
+ 435 00ae 0028     		cmp	r0, #0
+ 436 00b0 BED0     		beq	.L42
+ 437 00b2 114B     		ldr	r3, .L57+8
+ 438 00b4 1B68     		ldr	r3, [r3]
+ 439 00b6 0322     		movs	r2, #3
+ 440 00b8 9A55     		strb	r2, [r3, r6]
+ 441 00ba 01E0     		b	.L52
+ 442              	.L47:
+ 443 00bc 0223     		movs	r3, #2
+ 444 00be 9355     		strb	r3, [r2, r6]
+ 445              	.L52:
+ 446 00c0 114B     		ldr	r3, .L57+24
+ 447 00c2 1B68     		ldr	r3, [r3]
+ 448 00c4 002B     		cmp	r3, #0
+ 449 00c6 B3D0     		beq	.L42
+ 450 00c8 0B4A     		ldr	r2, .L57+8
+ 451 00ca 1268     		ldr	r2, [r2]
+ 452 00cc 925D     		ldrb	r2, [r2, r6]	@ zero_extendqisi2
+ 453 00ce 8DF80220 		strb	r2, [sp, #2]
+ 454 00d2 6A46     		mov	r2, sp
+ 455 00d4 2946     		mov	r1, r5
+ 456 00d6 0A48     		ldr	r0, .L57+16
+ 457 00d8 0078     		ldrb	r0, [r0]	@ zero_extendqisi2
+ 458 00da 9847     		blx	r3
+ 459 00dc A8E7     		b	.L42
+ 460              	.L45:
+ 461 00de 0323     		movs	r3, #3
+ 462 00e0 9355     		strb	r3, [r2, r6]
+ 463 00e2 EDE7     		b	.L52
+ 464              	.L44:
+ 465 00e4 0022     		movs	r2, #0
+ 466 00e6 0949     		ldr	r1, .L57+28
+ 467 00e8 0948     		ldr	r0, .L57+32
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 9
+
+
+ 468 00ea FFF7FEFF 		bl	log_buffer
+ 469 00ee 9FE7     		b	.L42
+ 470              	.L58:
+ 471              		.align	2
+ 472              	.L57:
+ 473 00f0 08020000 		.word	format.13
+ 474 00f4 02331021 		.word	554709762
+ 475 00f8 00000000 		.word	bas_table
+ 476 00fc 68020000 		.word	format.15
+ 477 0100 00000000 		.word	bas_client
+ 478 0104 40020000 		.word	format.14
+ 479 0108 00000000 		.word	bas_client_cb
+ 480 010c EC010000 		.word	format.12
+ 481 0110 00331021 		.word	554709760
+ 483              		.section	.text.bas_start_discovery,"ax",%progbits
+ 484              		.align	1
+ 485              		.global	bas_start_discovery
+ 486              		.syntax unified
+ 487              		.thumb
+ 488              		.thumb_func
+ 490              	bas_start_discovery:
+ 491              		@ args = 0, pretend = 0, frame = 0
+ 492              		@ frame_needed = 0, uses_anonymous_args = 0
+ 493 0000 10B5     		push	{r4, lr}
+ 494 0002 0446     		mov	r4, r0
+ 495 0004 0022     		movs	r2, #0
+ 496 0006 1549     		ldr	r1, .L64
+ 497 0008 1548     		ldr	r0, .L64+4
+ 498 000a FFF7FEFF 		bl	log_buffer
+ 499 000e 154B     		ldr	r3, .L64+8
+ 500 0010 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 501 0012 A342     		cmp	r3, r4
+ 502 0014 19D9     		bls	.L63
+ 503 0016 04EB4400 		add	r0, r4, r4, lsl #1
+ 504 001a 134B     		ldr	r3, .L64+12
+ 505 001c 1968     		ldr	r1, [r3]
+ 506 001e 01EB8003 		add	r3, r1, r0, lsl #2
+ 507 0022 0022     		movs	r2, #0
+ 508 0024 C3F80120 		str	r2, [r3, #1]	@ unaligned
+ 509 0028 C3F80520 		str	r2, [r3, #5]	@ unaligned
+ 510 002c 9A60     		str	r2, [r3, #8]	@ unaligned
+ 511 002e 0123     		movs	r3, #1
+ 512 0030 01F82030 		strb	r3, [r1, r0, lsl #2]
+ 513 0034 41F60F02 		movw	r2, #6159
+ 514 0038 0C4B     		ldr	r3, .L64+16
+ 515 003a 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 516 003c 2046     		mov	r0, r4
+ 517 003e FFF7FEFF 		bl	client_by_uuid_srv_discovery
+ 518 0042 B0FA80F0 		clz	r0, r0
+ 519 0046 4009     		lsrs	r0, r0, #5
+ 520              	.L61:
+ 521 0048 10BD     		pop	{r4, pc}
+ 522              	.L63:
+ 523 004a 2346     		mov	r3, r4
+ 524 004c 0122     		movs	r2, #1
+ 525 004e 0849     		ldr	r1, .L64+20
+ 526 0050 0848     		ldr	r0, .L64+24
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 10
+
+
+ 527 0052 FFF7FEFF 		bl	log_buffer
+ 528 0056 0020     		movs	r0, #0
+ 529 0058 F6E7     		b	.L61
+ 530              	.L65:
+ 531 005a 00BF     		.align	2
+ 532              	.L64:
+ 533 005c E4040000 		.word	format.29
+ 534 0060 02331021 		.word	554709762
+ 535 0064 00000000 		.word	bas_link_num
+ 536 0068 00000000 		.word	bas_table
+ 537 006c 00000000 		.word	bas_client
+ 538 0070 B0040000 		.word	format.28
+ 539 0074 00331021 		.word	554709760
+ 541              		.section	.text.bas_read_battery_level,"ax",%progbits
+ 542              		.align	1
+ 543              		.global	bas_read_battery_level
+ 544              		.syntax unified
+ 545              		.thumb
+ 546              		.thumb_func
+ 548              	bas_read_battery_level:
+ 549              		@ args = 0, pretend = 0, frame = 0
+ 550              		@ frame_needed = 0, uses_anonymous_args = 0
+ 551 0000 08B5     		push	{r3, lr}
+ 552 0002 114B     		ldr	r3, .L73
+ 553 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 554 0006 8342     		cmp	r3, r0
+ 555 0008 13D9     		bls	.L72
+ 556 000a 104B     		ldr	r3, .L73+4
+ 557 000c 1B68     		ldr	r3, [r3]
+ 558 000e 00EB4002 		add	r2, r0, r0, lsl #1
+ 559 0012 03EB8203 		add	r3, r3, r2, lsl #2
+ 560 0016 1A89     		ldrh	r2, [r3, #8]
+ 561 0018 22B1     		cbz	r2, .L69
+ 562 001a 0D4B     		ldr	r3, .L73+8
+ 563 001c 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 564 001e FFF7FEFF 		bl	client_attr_read
+ 565 0022 70B1     		cbz	r0, .L70
+ 566              	.L69:
+ 567 0024 0022     		movs	r2, #0
+ 568 0026 0B49     		ldr	r1, .L73+12
+ 569 0028 0B48     		ldr	r0, .L73+16
+ 570 002a FFF7FEFF 		bl	log_buffer
+ 571 002e 0020     		movs	r0, #0
+ 572              	.L68:
+ 573 0030 08BD     		pop	{r3, pc}
+ 574              	.L72:
+ 575 0032 0346     		mov	r3, r0
+ 576 0034 0122     		movs	r2, #1
+ 577 0036 0949     		ldr	r1, .L73+20
+ 578 0038 0748     		ldr	r0, .L73+16
+ 579 003a FFF7FEFF 		bl	log_buffer
+ 580 003e 0020     		movs	r0, #0
+ 581 0040 F6E7     		b	.L68
+ 582              	.L70:
+ 583 0042 0120     		movs	r0, #1
+ 584 0044 F4E7     		b	.L68
+ 585              	.L74:
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 11
+
+
+ 586 0046 00BF     		.align	2
+ 587              	.L73:
+ 588 0048 00000000 		.word	bas_link_num
+ 589 004c 00000000 		.word	bas_table
+ 590 0050 00000000 		.word	bas_client
+ 591 0054 4C040000 		.word	format.26
+ 592 0058 00331021 		.word	554709760
+ 593 005c 78040000 		.word	format.27
+ 595              		.section	.text.bas_set_notify,"ax",%progbits
+ 596              		.align	1
+ 597              		.global	bas_set_notify
+ 598              		.syntax unified
+ 599              		.thumb
+ 600              		.thumb_func
+ 602              	bas_set_notify:
+ 603              		@ args = 0, pretend = 0, frame = 8
+ 604              		@ frame_needed = 0, uses_anonymous_args = 0
+ 605 0000 30B5     		push	{r4, r5, lr}
+ 606 0002 85B0     		sub	sp, sp, #20
+ 607 0004 184B     		ldr	r3, .L83
+ 608 0006 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 609 0008 8342     		cmp	r3, r0
+ 610 000a 1ED9     		bls	.L81
+ 611 000c 0C46     		mov	r4, r1
+ 612 000e 00EB4002 		add	r2, r0, r0, lsl #1
+ 613 0012 9500     		lsls	r5, r2, #2
+ 614 0014 154B     		ldr	r3, .L83+4
+ 615 0016 1B68     		ldr	r3, [r3]
+ 616 0018 03EB8203 		add	r3, r3, r2, lsl #2
+ 617 001c 5B89     		ldrh	r3, [r3, #10]
+ 618 001e 63B1     		cbz	r3, .L78
+ 619 0020 ADF80E10 		strh	r1, [sp, #14]	@ movhi
+ 620 0024 0DF10E02 		add	r2, sp, #14
+ 621 0028 0192     		str	r2, [sp, #4]
+ 622 002a 0222     		movs	r2, #2
+ 623 002c 0092     		str	r2, [sp]
+ 624 002e 0122     		movs	r2, #1
+ 625 0030 0F49     		ldr	r1, .L83+8
+ 626 0032 0978     		ldrb	r1, [r1]	@ zero_extendqisi2
+ 627 0034 FFF7FEFF 		bl	client_attr_write
+ 628 0038 78B1     		cbz	r0, .L82
+ 629              	.L78:
+ 630 003a 0022     		movs	r2, #0
+ 631 003c 0D49     		ldr	r1, .L83+12
+ 632 003e 0E48     		ldr	r0, .L83+16
+ 633 0040 FFF7FEFF 		bl	log_buffer
+ 634 0044 0020     		movs	r0, #0
+ 635              	.L77:
+ 636 0046 05B0     		add	sp, sp, #20
+ 637              		@ sp needed
+ 638 0048 30BD     		pop	{r4, r5, pc}
+ 639              	.L81:
+ 640 004a 0346     		mov	r3, r0
+ 641 004c 0122     		movs	r2, #1
+ 642 004e 0B49     		ldr	r1, .L83+20
+ 643 0050 0948     		ldr	r0, .L83+16
+ 644 0052 FFF7FEFF 		bl	log_buffer
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 12
+
+
+ 645 0056 0020     		movs	r0, #0
+ 646 0058 F5E7     		b	.L77
+ 647              	.L82:
+ 648 005a 044B     		ldr	r3, .L83+4
+ 649 005c 1B68     		ldr	r3, [r3]
+ 650 005e 2B44     		add	r3, r3, r5
+ 651 0060 5C70     		strb	r4, [r3, #1]
+ 652 0062 0120     		movs	r0, #1
+ 653 0064 EFE7     		b	.L77
+ 654              	.L84:
+ 655 0066 00BF     		.align	2
+ 656              	.L83:
+ 657 0068 00000000 		.word	bas_link_num
+ 658 006c 00000000 		.word	bas_table
+ 659 0070 00000000 		.word	bas_client
+ 660 0074 F8030000 		.word	format.24
+ 661 0078 00331021 		.word	554709760
+ 662 007c 1C040000 		.word	format.25
+ 664              		.section	.text.bas_read_notify,"ax",%progbits
+ 665              		.align	1
+ 666              		.global	bas_read_notify
+ 667              		.syntax unified
+ 668              		.thumb
+ 669              		.thumb_func
+ 671              	bas_read_notify:
+ 672              		@ args = 0, pretend = 0, frame = 0
+ 673              		@ frame_needed = 0, uses_anonymous_args = 0
+ 674 0000 08B5     		push	{r3, lr}
+ 675 0002 114B     		ldr	r3, .L92
+ 676 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 677 0006 8342     		cmp	r3, r0
+ 678 0008 13D9     		bls	.L91
+ 679 000a 104B     		ldr	r3, .L92+4
+ 680 000c 1B68     		ldr	r3, [r3]
+ 681 000e 00EB4002 		add	r2, r0, r0, lsl #1
+ 682 0012 03EB8203 		add	r3, r3, r2, lsl #2
+ 683 0016 5A89     		ldrh	r2, [r3, #10]
+ 684 0018 22B1     		cbz	r2, .L88
+ 685 001a 0D4B     		ldr	r3, .L92+8
+ 686 001c 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 687 001e FFF7FEFF 		bl	client_attr_read
+ 688 0022 70B1     		cbz	r0, .L89
+ 689              	.L88:
+ 690 0024 0022     		movs	r2, #0
+ 691 0026 0B49     		ldr	r1, .L92+12
+ 692 0028 0B48     		ldr	r0, .L92+16
+ 693 002a FFF7FEFF 		bl	log_buffer
+ 694 002e 0020     		movs	r0, #0
+ 695              	.L87:
+ 696 0030 08BD     		pop	{r3, pc}
+ 697              	.L91:
+ 698 0032 0346     		mov	r3, r0
+ 699 0034 0122     		movs	r2, #1
+ 700 0036 0949     		ldr	r1, .L92+20
+ 701 0038 0748     		ldr	r0, .L92+16
+ 702 003a FFF7FEFF 		bl	log_buffer
+ 703 003e 0020     		movs	r0, #0
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 13
+
+
+ 704 0040 F6E7     		b	.L87
+ 705              	.L89:
+ 706 0042 0120     		movs	r0, #1
+ 707 0044 F4E7     		b	.L87
+ 708              	.L93:
+ 709 0046 00BF     		.align	2
+ 710              	.L92:
+ 711 0048 00000000 		.word	bas_link_num
+ 712 004c 00000000 		.word	bas_table
+ 713 0050 00000000 		.word	bas_client
+ 714 0054 9C030000 		.word	format.22
+ 715 0058 00331021 		.word	554709760
+ 716 005c C8030000 		.word	format.23
+ 718              		.section	.text.bas_get_hdl_cache,"ax",%progbits
+ 719              		.align	1
+ 720              		.global	bas_get_hdl_cache
+ 721              		.syntax unified
+ 722              		.thumb
+ 723              		.thumb_func
+ 725              	bas_get_hdl_cache:
+ 726              		@ args = 0, pretend = 0, frame = 0
+ 727              		@ frame_needed = 0, uses_anonymous_args = 0
+ 728 0000 08B5     		push	{r3, lr}
+ 729 0002 174B     		ldr	r3, .L102
+ 730 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 731 0006 8342     		cmp	r3, r0
+ 732 0008 13D9     		bls	.L100
+ 733 000a 00EB4000 		add	r0, r0, r0, lsl #1
+ 734 000e 154B     		ldr	r3, .L102+4
+ 735 0010 1B68     		ldr	r3, [r3]
+ 736 0012 03EB800C 		add	ip, r3, r0, lsl #2
+ 737 0016 13F82030 		ldrb	r3, [r3, r0, lsl #2]	@ zero_extendqisi2
+ 738 001a 022B     		cmp	r3, #2
+ 739 001c 11D1     		bne	.L101
+ 740 001e 082A     		cmp	r2, #8
+ 741 0020 16D0     		beq	.L98
+ 742 0022 1346     		mov	r3, r2
+ 743 0024 0122     		movs	r2, #1
+ 744 0026 1049     		ldr	r1, .L102+8
+ 745 0028 1048     		ldr	r0, .L102+12
+ 746 002a FFF7FEFF 		bl	log_buffer
+ 747 002e 0020     		movs	r0, #0
+ 748              	.L96:
+ 749 0030 08BD     		pop	{r3, pc}
+ 750              	.L100:
+ 751 0032 0346     		mov	r3, r0
+ 752 0034 0122     		movs	r2, #1
+ 753 0036 0E49     		ldr	r1, .L102+16
+ 754 0038 0C48     		ldr	r0, .L102+12
+ 755 003a FFF7FEFF 		bl	log_buffer
+ 756 003e 0020     		movs	r0, #0
+ 757 0040 F6E7     		b	.L96
+ 758              	.L101:
+ 759 0042 0122     		movs	r2, #1
+ 760 0044 0B49     		ldr	r1, .L102+20
+ 761 0046 0948     		ldr	r0, .L102+12
+ 762 0048 FFF7FEFF 		bl	log_buffer
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 14
+
+
+ 763 004c 0020     		movs	r0, #0
+ 764 004e EFE7     		b	.L96
+ 765              	.L98:
+ 766 0050 DCF80420 		ldr	r2, [ip, #4]	@ unaligned
+ 767 0054 DCF80830 		ldr	r3, [ip, #8]	@ unaligned
+ 768 0058 0A60     		str	r2, [r1]	@ unaligned
+ 769 005a 4B60     		str	r3, [r1, #4]	@ unaligned
+ 770 005c 0120     		movs	r0, #1
+ 771 005e E7E7     		b	.L96
+ 772              	.L103:
+ 773              		.align	2
+ 774              	.L102:
+ 775 0060 00000000 		.word	bas_link_num
+ 776 0064 00000000 		.word	bas_table
+ 777 0068 10030000 		.word	format.19
+ 778 006c 00331021 		.word	554709760
+ 779 0070 6C030000 		.word	format.21
+ 780 0074 3C030000 		.word	format.20
+ 782              		.section	.text.bas_set_hdl_cache,"ax",%progbits
+ 783              		.align	1
+ 784              		.global	bas_set_hdl_cache
+ 785              		.syntax unified
+ 786              		.thumb
+ 787              		.thumb_func
+ 789              	bas_set_hdl_cache:
+ 790              		@ args = 0, pretend = 0, frame = 0
+ 791              		@ frame_needed = 0, uses_anonymous_args = 0
+ 792 0000 10B5     		push	{r4, lr}
+ 793 0002 194B     		ldr	r3, .L112
+ 794 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 795 0006 8342     		cmp	r3, r0
+ 796 0008 14D9     		bls	.L110
+ 797 000a 00EB4000 		add	r0, r0, r0, lsl #1
+ 798 000e 4FEA800E 		lsl	lr, r0, #2
+ 799 0012 164B     		ldr	r3, .L112+4
+ 800 0014 1C68     		ldr	r4, [r3]
+ 801 0016 04EB800C 		add	ip, r4, r0, lsl #2
+ 802 001a 14F82030 		ldrb	r3, [r4, r0, lsl #2]	@ zero_extendqisi2
+ 803 001e 8BB9     		cbnz	r3, .L111
+ 804 0020 082A     		cmp	r2, #8
+ 805 0022 16D0     		beq	.L108
+ 806 0024 1346     		mov	r3, r2
+ 807 0026 0122     		movs	r2, #1
+ 808 0028 1149     		ldr	r1, .L112+8
+ 809 002a 1248     		ldr	r0, .L112+12
+ 810 002c FFF7FEFF 		bl	log_buffer
+ 811 0030 0020     		movs	r0, #0
+ 812              	.L106:
+ 813 0032 10BD     		pop	{r4, pc}
+ 814              	.L110:
+ 815 0034 0346     		mov	r3, r0
+ 816 0036 0122     		movs	r2, #1
+ 817 0038 0F49     		ldr	r1, .L112+16
+ 818 003a 0E48     		ldr	r0, .L112+12
+ 819 003c FFF7FEFF 		bl	log_buffer
+ 820 0040 0020     		movs	r0, #0
+ 821 0042 F6E7     		b	.L106
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 15
+
+
+ 822              	.L111:
+ 823 0044 0122     		movs	r2, #1
+ 824 0046 0D49     		ldr	r1, .L112+20
+ 825 0048 0A48     		ldr	r0, .L112+12
+ 826 004a FFF7FEFF 		bl	log_buffer
+ 827 004e 0020     		movs	r0, #0
+ 828 0050 EFE7     		b	.L106
+ 829              	.L108:
+ 830 0052 0A68     		ldr	r2, [r1]	@ unaligned
+ 831 0054 4B68     		ldr	r3, [r1, #4]	@ unaligned
+ 832 0056 CCF80420 		str	r2, [ip, #4]	@ unaligned
+ 833 005a CCF80830 		str	r3, [ip, #8]	@ unaligned
+ 834 005e 0223     		movs	r3, #2
+ 835 0060 04F80E30 		strb	r3, [r4, lr]
+ 836 0064 0120     		movs	r0, #1
+ 837 0066 E4E7     		b	.L106
+ 838              	.L113:
+ 839              		.align	2
+ 840              	.L112:
+ 841 0068 00000000 		.word	bas_link_num
+ 842 006c 00000000 		.word	bas_table
+ 843 0070 84020000 		.word	format.16
+ 844 0074 00331021 		.word	554709760
+ 845 0078 E0020000 		.word	format.18
+ 846 007c B0020000 		.word	format.17
+ 848              		.section	.text.bas_add_client,"ax",%progbits
+ 849              		.align	1
+ 850              		.global	bas_add_client
+ 851              		.syntax unified
+ 852              		.thumb
+ 853              		.thumb_func
+ 855              	bas_add_client:
+ 856              		@ args = 0, pretend = 0, frame = 0
+ 857              		@ frame_needed = 0, uses_anonymous_args = 0
+ 858 0000 70B5     		push	{r4, r5, r6, lr}
+ 859 0002 0C46     		mov	r4, r1
+ 860 0004 0429     		cmp	r1, #4
+ 861 0006 1DD8     		bhi	.L119
+ 862 0008 0546     		mov	r5, r0
+ 863 000a 1749     		ldr	r1, .L121
+ 864 000c 1748     		ldr	r0, .L121+4
+ 865 000e FFF7FEFF 		bl	client_register_spec_client_cb
+ 866 0012 F8B1     		cbz	r0, .L120
+ 867 0014 154E     		ldr	r6, .L121+4
+ 868 0016 3378     		ldrb	r3, [r6]	@ zero_extendqisi2
+ 869 0018 0122     		movs	r2, #1
+ 870 001a 1549     		ldr	r1, .L121+8
+ 871 001c 1548     		ldr	r0, .L121+12
+ 872 001e FFF7FEFF 		bl	log_buffer
+ 873 0022 154B     		ldr	r3, .L121+16
+ 874 0024 1D60     		str	r5, [r3]
+ 875 0026 154B     		ldr	r3, .L121+20
+ 876 0028 1C70     		strb	r4, [r3]
+ 877 002a 04EB4404 		add	r4, r4, r4, lsl #1
+ 878 002e 40F26123 		movw	r3, #609
+ 879 0032 134A     		ldr	r2, .L121+24
+ 880 0034 A100     		lsls	r1, r4, #2
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 16
+
+
+ 881 0036 0020     		movs	r0, #0
+ 882 0038 FFF7FEFF 		bl	os_mem_zalloc_intern
+ 883 003c 114B     		ldr	r3, .L121+28
+ 884 003e 1860     		str	r0, [r3]
+ 885 0040 3078     		ldrb	r0, [r6]	@ zero_extendqisi2
+ 886              	.L116:
+ 887 0042 70BD     		pop	{r4, r5, r6, pc}
+ 888              	.L119:
+ 889 0044 0B46     		mov	r3, r1
+ 890 0046 0122     		movs	r2, #1
+ 891 0048 0F49     		ldr	r1, .L121+32
+ 892 004a 1048     		ldr	r0, .L121+36
+ 893 004c FFF7FEFF 		bl	log_buffer
+ 894 0050 FF20     		movs	r0, #255
+ 895 0052 F6E7     		b	.L116
+ 896              	.L120:
+ 897 0054 054C     		ldr	r4, .L121+4
+ 898 0056 FF23     		movs	r3, #255
+ 899 0058 2370     		strb	r3, [r4]
+ 900 005a 0022     		movs	r2, #0
+ 901 005c 0C49     		ldr	r1, .L121+40
+ 902 005e 0B48     		ldr	r0, .L121+36
+ 903 0060 FFF7FEFF 		bl	log_buffer
+ 904 0064 2078     		ldrb	r0, [r4]	@ zero_extendqisi2
+ 905 0066 ECE7     		b	.L116
+ 906              	.L122:
+ 907              		.align	2
+ 908              	.L121:
+ 909 0068 00000000 		.word	bas_client_cbs
+ 910 006c 00000000 		.word	bas_client
+ 911 0070 00000000 		.word	format.1
+ 912 0074 02331021 		.word	554709762
+ 913 0078 00000000 		.word	bas_client_cb
+ 914 007c 00000000 		.word	bas_link_num
+ 915 0080 00000000 		.word	__func__.0
+ 916 0084 00000000 		.word	bas_table
+ 917 0088 40000000 		.word	format.3
+ 918 008c 00331021 		.word	554709760
+ 919 0090 20000000 		.word	format.2
+ 921              		.section	.rodata.__func__.0,"a"
+ 922              		.align	2
+ 925              	__func__.0:
+ 926 0000 6261735F 		.ascii	"bas_add_client\000"
+ 926      6164645F 
+ 926      636C6965 
+ 926      6E7400
+ 927              		.section	.TRACE,"a"
+ 928              		.align	2
+ 931              	format.1:
+ 932 0000 212A2A62 		.ascii	"!**bas_add_client: client id %d\000"
+ 932      61735F61 
+ 932      64645F63 
+ 932      6C69656E 
+ 932      743A2063 
+ 933              		.align	2
+ 936              	format.2:
+ 937 0020 21212162 		.ascii	"!!!bas_add_client:register fail\000"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 17
+
+
+ 937      61735F61 
+ 937      64645F63 
+ 937      6C69656E 
+ 937      743A7265 
+ 938              		.align	2
+ 941              	format.3:
+ 942 0040 21212162 		.ascii	"!!!bas_add_client: invalid link_num %d\000"
+ 942      61735F61 
+ 942      64645F63 
+ 942      6C69656E 
+ 942      743A2069 
+ 943              		.global	bas_client_cbs
+ 944              		.section	.rodata.bas_client_cbs,"a"
+ 945              		.align	2
+ 948              	bas_client_cbs:
+ 949 0000 00000000 		.word	bas_client_discover_state_cb
+ 950 0004 00000000 		.word	bas_client_discover_result_cb
+ 951 0008 00000000 		.word	bas_client_read_result_cb
+ 952 000c 00000000 		.word	bas_client_write_result_cb
+ 953 0010 00000000 		.word	bas_client_notify_ind_cb
+ 954 0014 00000000 		.word	bas_client_disc_cb
+ 955              		.section	.TRACE
+ 956 0067 00       		.align	2
+ 959              	format.4:
+ 960 0068 21212162 		.ascii	"!!!bas_client_disc_cb: failed invalid conn_id %d\000"
+ 960      61735F63 
+ 960      6C69656E 
+ 960      745F6469 
+ 960      73635F63 
+ 961 0099 000000   		.align	2
+ 964              	format.5:
+ 965 009c 212A2A62 		.ascii	"!**bas_client_disc_cb.\000"
+ 965      61735F63 
+ 965      6C69656E 
+ 965      745F6469 
+ 965      73635F63 
+ 966 00b3 00       		.align	2
+ 969              	format.6:
+ 970 00b4 21212162 		.ascii	"!!!bas_client_read_result_cb: invalid battery value"
+ 970      61735F63 
+ 970      6C69656E 
+ 970      745F7265 
+ 970      61645F72 
+ 971 00e7 206C656E 		.ascii	" len %d\000"
+ 971      20256400 
+ 972 00ef 00       		.align	2
+ 975              	format.7:
+ 976 00f0 21212162 		.ascii	"!!!bas_client_read_result_cb: invalid cccd len %d\000"
+ 976      61735F63 
+ 976      6C69656E 
+ 976      745F7265 
+ 976      61645F72 
+ 977 0122 0000     		.align	2
+ 980              	format.8:
+ 981 0124 212A2A62 		.ascii	"!**bas_client_read_result_cb: handle 0x%x, cause 0x"
+ 981      61735F63 
+ 981      6C69656E 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 18
+
+
+ 981      745F7265 
+ 981      61645F72 
+ 982 0157 257800   		.ascii	"%x\000"
+ 983 015a 0000     		.align	2
+ 986              	format.9:
+ 987 015c 212A2A62 		.ascii	"!**bas_client_write_result_cb: handle 0x%x, cause 0"
+ 987      61735F63 
+ 987      6C69656E 
+ 987      745F7772 
+ 987      6974655F 
+ 988 018f 78257800 		.ascii	"x%x\000"
+ 989 0193 00       		.align	2
+ 992              	format.10:
+ 993 0194 21212149 		.ascii	"!!!Invalid Discovery Result Type!\000"
+ 993      6E76616C 
+ 993      69642044 
+ 993      6973636F 
+ 993      76657279 
+ 994 01b6 0000     		.align	2
+ 997              	format.11:
+ 998 01b8 212A2A62 		.ascii	"!**bas_client_discover_result_cb: result_type = %d\000"
+ 998      61735F63 
+ 998      6C69656E 
+ 998      745F6469 
+ 998      73636F76 
+ 999 01eb 00       		.align	2
+ 1002              	format.12:
+ 1003 01ec 21212149 		.ascii	"!!!Invalid Discovery State!\000"
+ 1003      6E76616C 
+ 1003      69642044 
+ 1003      6973636F 
+ 1003      76657279 
+ 1004              		.align	2
+ 1007              	format.13:
+ 1008 0208 212A2A62 		.ascii	"!**bas_client_discover_state_cb: discovery_state = "
+ 1008      61735F63 
+ 1008      6C69656E 
+ 1008      745F6469 
+ 1008      73636F76 
+ 1009 023b 256400   		.ascii	"%d\000"
+ 1010 023e 0000     		.align	2
+ 1013              	format.14:
+ 1014 0240 212A2A62 		.ascii	"!**bas_start_char_descriptor_discovery\000"
+ 1014      61735F73 
+ 1014      74617274 
+ 1014      5F636861 
+ 1014      725F6465 
+ 1015 0267 00       		.align	2
+ 1018              	format.15:
+ 1019 0268 212A2A62 		.ascii	"!**bas_start_char_discovery\000"
+ 1019      61735F73 
+ 1019      74617274 
+ 1019      5F636861 
+ 1019      725F6469 
+ 1020              		.align	2
+ 1023              	format.16:
+ 1024 0284 21212162 		.ascii	"!!!bas_set_hdl_cache: failed invalid len %d\000"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 19
+
+
+ 1024      61735F73 
+ 1024      65745F68 
+ 1024      646C5F63 
+ 1024      61636865 
+ 1025              		.align	2
+ 1028              	format.17:
+ 1029 02b0 21212162 		.ascii	"!!!bas_set_hdl_cache: failed invalid state %d\000"
+ 1029      61735F73 
+ 1029      65745F68 
+ 1029      646C5F63 
+ 1029      61636865 
+ 1030 02de 0000     		.align	2
+ 1033              	format.18:
+ 1034 02e0 21212162 		.ascii	"!!!bas_set_hdl_cache: failed invalid conn_id %d\000"
+ 1034      61735F73 
+ 1034      65745F68 
+ 1034      646C5F63 
+ 1034      61636865 
+ 1035              		.align	2
+ 1038              	format.19:
+ 1039 0310 21212162 		.ascii	"!!!bas_get_hdl_cache: failed invalid len %d\000"
+ 1039      61735F67 
+ 1039      65745F68 
+ 1039      646C5F63 
+ 1039      61636865 
+ 1040              		.align	2
+ 1043              	format.20:
+ 1044 033c 21212162 		.ascii	"!!!bas_get_hdl_cache: failed invalid state %d\000"
+ 1044      61735F67 
+ 1044      65745F68 
+ 1044      646C5F63 
+ 1044      61636865 
+ 1045 036a 0000     		.align	2
+ 1048              	format.21:
+ 1049 036c 21212162 		.ascii	"!!!bas_get_hdl_cache: failed invalid conn_id %d\000"
+ 1049      61735F67 
+ 1049      65745F68 
+ 1049      646C5F63 
+ 1049      61636865 
+ 1050              		.align	2
+ 1053              	format.22:
+ 1054 039c 21212162 		.ascii	"!!!bas_read_battery_level: false handle = 0\000"
+ 1054      61735F72 
+ 1054      6561645F 
+ 1054      62617474 
+ 1054      6572795F 
+ 1055              		.align	2
+ 1058              	format.23:
+ 1059 03c8 21212162 		.ascii	"!!!bas_read_notify: failed invalid conn_id %d\000"
+ 1059      61735F72 
+ 1059      6561645F 
+ 1059      6E6F7469 
+ 1059      66793A20 
+ 1060 03f6 0000     		.align	2
+ 1063              	format.24:
+ 1064 03f8 21212162 		.ascii	"!!!bas_set_notify: false handle = 0\000"
+ 1064      61735F73 
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 20
+
+
+ 1064      65745F6E 
+ 1064      6F746966 
+ 1064      793A2066 
+ 1065              		.align	2
+ 1068              	format.25:
+ 1069 041c 21212162 		.ascii	"!!!bas_set_notify: failed invalid conn_id %d\000"
+ 1069      61735F73 
+ 1069      65745F6E 
+ 1069      6F746966 
+ 1069      793A2066 
+ 1070 0449 000000   		.align	2
+ 1073              	format.26:
+ 1074 044c 21212162 		.ascii	"!!!bas_read_battery_level: false handle = 0\000"
+ 1074      61735F72 
+ 1074      6561645F 
+ 1074      62617474 
+ 1074      6572795F 
+ 1075              		.align	2
+ 1078              	format.27:
+ 1079 0478 21212162 		.ascii	"!!!bas_read_battery_level: failed invalid conn_id %"
+ 1079      61735F72 
+ 1079      6561645F 
+ 1079      62617474 
+ 1079      6572795F 
+ 1080 04ab 6400     		.ascii	"d\000"
+ 1081 04ad 000000   		.align	2
+ 1084              	format.28:
+ 1085 04b0 21212162 		.ascii	"!!!bas_start_discovery: failed invalid conn_id %d\000"
+ 1085      61735F73 
+ 1085      74617274 
+ 1085      5F646973 
+ 1085      636F7665 
+ 1086 04e2 0000     		.align	2
+ 1089              	format.29:
+ 1090 04e4 212A2A62 		.ascii	"!**bas_start_discovery\000"
+ 1090      61735F73 
+ 1090      74617274 
+ 1090      5F646973 
+ 1090      636F7665 
+ 1091              		.section	.bss.bas_client_cb,"aw",%nobits
+ 1092              		.align	2
+ 1095              	bas_client_cb:
+ 1096 0000 00000000 		.space	4
+ 1097              		.section	.data.bas_client,"aw"
+ 1100              	bas_client:
+ 1101 0000 FF       		.byte	-1
+ 1102              		.section	.bss.bas_link_num,"aw",%nobits
+ 1105              	bas_link_num:
+ 1106 0000 00       		.space	1
+ 1107              		.section	.bss.bas_table,"aw",%nobits
+ 1108              		.align	2
+ 1111              	bas_table:
+ 1112 0000 00000000 		.space	4
+ 1113              		.ident	"GCC: (Arm GNU Toolchain 13.2.rel1 (Build arm-13.7)) 13.2.1 20231009"
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 21
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 bas_client.c
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:18     .text.bas_client_notify_ind_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:23     .text.bas_client_notify_ind_cb:00000000 bas_client_notify_ind_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:61     .text.bas_client_notify_ind_cb:00000044 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1111   .bss.bas_table:00000000 bas_table
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1095   .bss.bas_client_cb:00000000 bas_client_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1100   .data.bas_client:00000000 bas_client
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:66     .text.bas_client_write_result_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:71     .text.bas_client_write_result_cb:00000000 bas_client_write_result_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:116    .text.bas_client_write_result_cb:00000060 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:986    .TRACE:0000015c format.9
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:123    .text.bas_client_read_result_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:128    .text.bas_client_read_result_cb:00000000 bas_client_read_result_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:208    .text.bas_client_read_result_cb:000000a8 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:980    .TRACE:00000124 format.8
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:975    .TRACE:000000f0 format.7
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:969    .TRACE:000000b4 format.6
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:218    .text.bas_client_discover_result_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:223    .text.bas_client_discover_result_cb:00000000 bas_client_discover_result_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:283    .text.bas_client_discover_result_cb:00000070 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:997    .TRACE:000001b8 format.11
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:992    .TRACE:00000194 format.10
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:290    .text.bas_client_disc_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:295    .text.bas_client_disc_cb:00000000 bas_client_disc_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:328    .text.bas_client_disc_cb:0000003c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:964    .TRACE:0000009c format.5
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1105   .bss.bas_link_num:00000000 bas_link_num
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:959    .TRACE:00000068 format.4
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:336    .text.bas_client_discover_state_cb:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:341    .text.bas_client_discover_state_cb:00000000 bas_client_discover_state_cb
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:373    .text.bas_client_discover_state_cb:0000003e $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:383    .text.bas_client_discover_state_cb:00000048 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:473    .text.bas_client_discover_state_cb:000000f0 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1007   .TRACE:00000208 format.13
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1018   .TRACE:00000268 format.15
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1013   .TRACE:00000240 format.14
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1002   .TRACE:000001ec format.12
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:484    .text.bas_start_discovery:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:490    .text.bas_start_discovery:00000000 bas_start_discovery
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:533    .text.bas_start_discovery:0000005c $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1089   .TRACE:000004e4 format.29
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1084   .TRACE:000004b0 format.28
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:542    .text.bas_read_battery_level:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:548    .text.bas_read_battery_level:00000000 bas_read_battery_level
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:588    .text.bas_read_battery_level:00000048 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1073   .TRACE:0000044c format.26
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1078   .TRACE:00000478 format.27
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:596    .text.bas_set_notify:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:602    .text.bas_set_notify:00000000 bas_set_notify
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:657    .text.bas_set_notify:00000068 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1063   .TRACE:000003f8 format.24
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1068   .TRACE:0000041c format.25
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:665    .text.bas_read_notify:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:671    .text.bas_read_notify:00000000 bas_read_notify
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:711    .text.bas_read_notify:00000048 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1053   .TRACE:0000039c format.22
+ARM GAS  C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s 			page 22
+
+
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1058   .TRACE:000003c8 format.23
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:719    .text.bas_get_hdl_cache:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:725    .text.bas_get_hdl_cache:00000000 bas_get_hdl_cache
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:775    .text.bas_get_hdl_cache:00000060 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1038   .TRACE:00000310 format.19
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1048   .TRACE:0000036c format.21
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1043   .TRACE:0000033c format.20
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:783    .text.bas_set_hdl_cache:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:789    .text.bas_set_hdl_cache:00000000 bas_set_hdl_cache
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:841    .text.bas_set_hdl_cache:00000068 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1023   .TRACE:00000284 format.16
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1033   .TRACE:000002e0 format.18
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1028   .TRACE:000002b0 format.17
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:849    .text.bas_add_client:00000000 $t
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:855    .text.bas_add_client:00000000 bas_add_client
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:909    .text.bas_add_client:00000068 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:948    .rodata.bas_client_cbs:00000000 bas_client_cbs
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:931    .TRACE:00000000 format.1
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:925    .rodata.__func__.0:00000000 __func__.0
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:941    .TRACE:00000040 format.3
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:936    .TRACE:00000020 format.2
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:922    .rodata.__func__.0:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:928    .TRACE:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:945    .rodata.bas_client_cbs:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1092   .bss.bas_client_cb:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1106   .bss.bas_link_num:00000000 $d
+C:\Users\ARTHUR~1\AppData\Local\Temp\ccmtZ6Yv.s:1108   .bss.bas_table:00000000 $d
+
+UNDEFINED SYMBOLS
+log_buffer
+client_all_char_discovery
+client_all_char_descriptor_discovery
+client_by_uuid_srv_discovery
+client_attr_read
+client_attr_write
+client_register_spec_client_cb
+os_mem_zalloc_intern
