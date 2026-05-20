@@ -1,0 +1,31 @@
+# Build artifacts
+bin/
+objects/
+listings/
+*.axf
+*.hex
+*.bin
+*.map
+*.o
+*.d
+*.crf
+*.lnp
+*.htm
+*.uvguix.*
+
+# IDE settings
+.vscode/
+.eide/
+*.uvoptx
+*.uvprojx
+*.code-workspace
+
+# Excluded folders per user request
+tool/
+Tools/
+*CC2340*
+RTL8762_TEST_GUIDE.md
+
+# Others
+error.txt
+Release Notes.txt

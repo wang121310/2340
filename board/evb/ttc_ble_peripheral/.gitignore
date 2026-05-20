@@ -1,0 +1,27 @@
+# dot files
+/.vscode/launch.json
+/.settings
+/.eide/log
+/.eide.usr.ctx.json
+
+# project out
+/build
+/bin
+/obj
+/out
+/objects
+/listings
+/.dbg
+
+# local ide files
+*.uvoptx
+*.uvguix.*
+
+# exclude non-RTL8762 reference content
+/CC2340_Slave_tc
+/Tools
+/RTL8762_TEST_GUIDE.md
+
+# eide template
+*.ept
+*.eide-template
