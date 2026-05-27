@@ -31,18 +31,18 @@ extern "C" {
 
 #define USE_I2C0_DLPS                        0
 #define USE_I2C1_DLPS                        0
-#define USE_TIM_DLPS                         1
+#define USE_TIM_DLPS                         0
 #define USE_QDECODER_DLPS                    0
 #define USE_IR_DLPS                          0
 #define USE_RTC_DLPS                         0
-#define USE_UART_DLPS                        1
+#define USE_UART_DLPS                        0
 #define USE_ADC_DLPS                         0
 #define USE_SPI0_DLPS                        0
 #define USE_SPI1_DLPS                        0
 #define USE_SPI2W_DLPS                       0
 #define USE_KEYSCAN_DLPS                     0
 #define USE_DMIC_DLPS                        0
-#define USE_GPIO_DLPS                        0
+#define USE_GPIO_DLPS                        1
 #define USE_PWM0_DLPS                        0
 #define USE_PWM1_DLPS                        0
 #define USE_PWM2_DLPS                        0

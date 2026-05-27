@@ -39,6 +39,7 @@
 #include "ttc_uart.h"
 #include "ttc_gpio.h"
 #include "ttc_passthru.h"
+#include "ttc_pwr_mgr.h"
 
 /*******************************************************************************
 * GLOBAL VARIABLES
@@ -60,91 +61,10 @@ uint32_t ptm_reset_code __attribute__((section(".noinit")));
 * LOCAL VARIABLES
 */
 static const char *startup_mode_msg = "Mode: Normal\r\n";
-/* #region debug-point uart-wakeup-low */
-static uint32_t ttc_dlps_enter_count = 0;
-static uint32_t ttc_dlps_exit_count = 0;
-static uint32_t ttc_system_wakeup_irq_count = 0;
-/* #endregion debug-point uart-wakeup-low */
 
 /*******************************************************************************
  * FUNCTIONS
  */
-
-static uint8_t ttc_dlps_get_wakeup_active_level(void)
-{
-    return ttcBle.wakeupPinEnableState ? 1U : 0U;
-}
-
-static PAD_WAKEUP_POL_VAL ttc_dlps_get_wakeup_polarity(void)
-{
-    return ttc_dlps_get_wakeup_active_level() ? PAD_WAKEUP_POL_HIGH : PAD_WAKEUP_POL_LOW;
-}
-
-static void ttc_enter_dlps_config(void)
-{
-    /* #region debug-point uart-wakeup-low */
-    ttc_dlps_enter_count++;
-    DBG_DIRECT("[WUDBG] e=DE de=%u dx=%u sys=%u pin=%u", ttc_dlps_enter_count,
-               ttc_dlps_exit_count, ttc_system_wakeup_irq_count, ttc_gpio_read(WAKEUP_PIN));
-    /* #endregion debug-point uart-wakeup-low */
-
-    ttc_uart_enter_dlps();
-
-    /* UART pads follow the SDK DLPS UART sample: switch to software mode before sleep. */
-    Pad_ControlSelectValue(DATA_UART_TX_PIN, PAD_SW_MODE);
-    Pad_ControlSelectValue(DATA_UART_RX_PIN, PAD_SW_MODE);
-    Pad_ControlSelectValue(WAKEUP_PIN, PAD_SW_MODE);
-    System_WakeUpPinEnable(WAKEUP_PIN, ttc_dlps_get_wakeup_polarity(), PAD_WK_DEBOUNCE_ENABLE);
-}
-
-static void ttc_exit_dlps_config(void)
-{
-    Pad_ControlSelectValue(DATA_UART_TX_PIN, PAD_PINMUX_MODE);
-    Pad_ControlSelectValue(DATA_UART_RX_PIN, PAD_PINMUX_MODE);
-    Pad_ControlSelectValue(WAKEUP_PIN, PAD_PINMUX_MODE);
-    ttc_uart_fast_wakeup();
-
-    /* #region debug-point uart-wakeup-low */
-    ttc_dlps_exit_count++;
-    DBG_DIRECT("[WUDBG] e=DX de=%u dx=%u sys=%u pin=%u", ttc_dlps_enter_count,
-               ttc_dlps_exit_count, ttc_system_wakeup_irq_count, ttc_gpio_read(WAKEUP_PIN));
-    /* #endregion debug-point uart-wakeup-low */
-}
-
-static bool ttc_dlps_enter_check(void)
-{
-    /* 1. 只有控制引脚允许时才允许进入 DLPS */
-    if (!ttc_uart_dlps_allowed()) {
-        return false;
-    }
-
-    /* 2. 检查串口是否允许休眠 (硬件空闲且无待处理 RX 数据) */
-    if (!ttc_uart_can_sleep()) {
-        return false;
-    }
-
-    /* 3. 检查透传队列是否有待发送数据 (UART->BLE) */
-    if (ttcPassthru_is_busy()) {
-        return false;
-    }
-
-    /* 4. 检查是否处于产测运行状态 (如 1KHz PWM 输出) */
-    if (ttc_ble_get_fun_state0() != 0 || ttc_ble_get_fun_state1() != 0) {
-        return false;
-    }
-
-    return true;
-}
-
-static void ttc_pwr_mgr_init(void)
-{
-    dlps_check_cb_reg(ttc_dlps_enter_check);
-    DLPS_IORegUserDlpsEnterCb(ttc_enter_dlps_config);
-    DLPS_IORegUserDlpsExitCb(ttc_exit_dlps_config);
-    DLPS_IORegister();
-    lps_mode_set(LPM_DLPS_MODE);
-    System_WakeUpPinEnable(WAKEUP_PIN, ttc_dlps_get_wakeup_polarity(), PAD_WK_DEBOUNCE_ENABLE);
-}
 
 /*******************************************************************************
  * @brief  发送普通启动提示文本
@@ -352,27 +272,4 @@ int main(void)
 #endif
 
     return 0;
-}
-
-void System_Handler(void)
-{
-    if (System_WakeUpInterruptValue(WAKEUP_PIN) == SET) {
-        uint8_t event = EVENT_IO_TO_APP;
-        void *evt_queue = ttc_ble_get_evt_queue();
-
-        /* #region debug-point uart-wakeup-low */
-        ttc_system_wakeup_irq_count++;
-        DBG_DIRECT("[WUDBG] e=SY de=%u dx=%u sys=%u pin=%u", ttc_dlps_enter_count,
-                   ttc_dlps_exit_count, ttc_system_wakeup_irq_count, ttc_gpio_read(WAKEUP_PIN));
-        /* #endregion debug-point uart-wakeup-low */
-
-        System_WakeUpPinDisable(WAKEUP_PIN);
-        Pad_ClearWakeupINTPendingBit(WAKEUP_PIN);
-        ttc_uart_set_dlps_allowed(false);
-
-        /* DLPS 唤醒后唤起主任务，确保 UART 状态机能及时恢复运行。 */
-        if (evt_queue != NULL) {
-            os_msg_send(evt_queue, &event, 0);
-        }
-    }
 }

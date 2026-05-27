@@ -33,6 +33,8 @@
  */
 static ttc_uart_rx_callback_t rx_callback = NULL;
 
+
+
 #define RX_RING_SIZE   1024
 static uint8_t rx_ring[RX_RING_SIZE];
 static uint16_t rx_ring_head = 0;
@@ -40,50 +42,42 @@ static uint16_t rx_ring_tail = 0;
 
 static uint8_t ttc_uart_hw_send(const uint8_t *pData, uint16_t len);
 
-static struct
-{
-    ttcTxQueue_t txQueue;
-    uint8_t      uartEnabled;
-    uint8_t      dlpsAllowed;
-    uint8_t      wakeupStateLast;
-    uint8_t      wakeupCheckPending;
-    uint64_t     intReleaseDeadline;
-    uint64_t     wakeDelayDeadline;
-} ttcUart;
+/*******************************************************************************
+ * GLOBAL VARIABLES
+ */
+ttcUart_t ttcUart;
 
-/* #region debug-point uart-wakeup-low */
-static struct
+/*******************************************************************************
+ * @brief  配置 UART 硬件寄存器和 NVIC 中断
+ * @return none
+ ******************************************************************************/
+static void ttc_uart_hw_config(void)
 {
-    uint32_t gpioIrqCount;
-    uint32_t wakeupHandlerCount;
-    uint32_t sleepHandlerCount;
-    uint32_t processWakeCount;
-    uint32_t processSleepCount;
-    uint32_t fastWakeCount;
-    uint32_t uartIrqCount;
-    uint32_t uartLineStatusCount;
-    uint8_t  lastWakePin;
-    uint8_t  lastUartEnabled;
-    uint32_t lastIid;
-    uint32_t lastLineStatus;
-} ttcUartDbg;
+    UART_InitTypeDef uart_init;
+    NVIC_InitTypeDef nvic_init;
 
-static void ttc_uart_debug_report(const char *tag)
-{
-    DBG_DIRECT("[WUDBG] e=%s gpio=%u fast=%u wh=%u sh=%u pw=%u ps=%u pin=%u ue=%u iid=0x%X lsr=0x%X",
-               tag,
-               ttcUartDbg.gpioIrqCount,
-               ttcUartDbg.fastWakeCount,
-               ttcUartDbg.wakeupHandlerCount,
-               ttcUartDbg.sleepHandlerCount,
-               ttcUartDbg.processWakeCount,
-               ttcUartDbg.processSleepCount,
-               ttcUartDbg.lastWakePin,
-               ttcUartDbg.lastUartEnabled,
-               ttcUartDbg.lastIid,
-               ttcUartDbg.lastLineStatus);
+    UART_StructInit(&uart_init);
+    uart_init.rxTriggerLevel = UART_RX_FIFO_TRIGGER_LEVEL_1BYTE;
+
+    if (ttcUart.baudrate == 256000U) {
+        uart_init.div = 9;
+        uart_init.ovsr = 12;
+        uart_init.ovsr_adj = 0x5AD;
+    } else {
+        uart_init.div = 20;
+        uart_init.ovsr = 12;
+        uart_init.ovsr_adj = 0x292;
+    }
+
+    UART_Init(UART, &uart_init);
+
+    nvic_init.NVIC_IRQChannel = UART0_IRQn;
+    nvic_init.NVIC_IRQChannelCmd = ENABLE;
+    nvic_init.NVIC_IRQChannelPriority = 5;
+    NVIC_Init(&nvic_init);
 }
-/* #endregion debug-point uart-wakeup-low */
+
+
 
 /*******************************************************************************
  * LOCAL FUNCTIONS
@@ -92,7 +86,7 @@ static void ttc_uart_debug_report(const char *tag)
  * @brief  获取 WAKEUP 引脚有效电平
  * @return 0=低电平有效, 1=高电平有效
  ******************************************************************************/
-static uint8_t ttc_uart_get_wakeup_active_level(void)
+uint8_t ttc_uart_get_wakeup_active_level(void)
 {
     return ttcBle.wakeupPinEnableState ? 1U : 0U;
 }
@@ -205,96 +199,23 @@ static void txQueueCbAllSendComplete(void)
 }
 
 /*******************************************************************************
- * @brief  处理 WAKEUP 生效后的 UART 工作态切换
- * @return none
- ******************************************************************************/
-static void ttc_uart_wakeup_handler(void)
-{
-    uint64_t now = os_sys_time_get();
-
-    /* #region debug-point uart-wakeup-low */
-    ttcUartDbg.wakeupHandlerCount++;
-    ttcUartDbg.lastWakePin = ttc_gpio_read(WAKEUP_PIN);
-    /* #endregion debug-point uart-wakeup-low */
-
-    ttcUart.uartEnabled = 1U;
-    ttc_uart_rx_enable(1U);
-
-    ttc_uart_drive_int(1U);
-
-    if (ttcBle.intPinRelease10ms && ttcTxQueue_empty(&ttcUart.txQueue)) {
-        ttcUart.intReleaseDeadline = now + UART_INT_RELEASE_MS;
-    } else {
-        ttcUart.intReleaseDeadline = 0U;
-    }
-
-    if (ttcBle.wakeDelayTx10ms) {
-        ttcUart.wakeDelayDeadline = now + UART_WAKE_DELAY_TX_MS;
-    } else {
-        ttcUart.wakeDelayDeadline = 0U;
-        ttcTxQueue_check(&ttcUart.txQueue);
-    }
-
-    /* #region debug-point uart-wakeup-low */
-    ttcUartDbg.lastUartEnabled = ttcUart.uartEnabled;
-    ttc_uart_debug_report("W");
-    /* #endregion debug-point uart-wakeup-low */
-}
-
-/*******************************************************************************
  * @brief  处理 WAKEUP 无效后的 UART 休眠态切换
  * @return none
  ******************************************************************************/
 static void ttc_uart_sleep_handler(void)
 {
-    /* #region debug-point uart-wakeup-low */
-    ttcUartDbg.sleepHandlerCount++;
-    ttcUartDbg.lastWakePin = ttc_gpio_read(WAKEUP_PIN);
-    /* #endregion debug-point uart-wakeup-low */
-
     if (ttcUart.uartEnabled) {
         ttcUart.uartEnabled = 0U;
         ttc_uart_rx_enable(0U);
-        /* 不再清除 rx_ring_head/tail，确保休眠前已收到的数据能被处理 */
+        /* 清除硬件 FIFO 和软件 Ring Buffer，确保唤醒后不会处理休眠期间残留的无效数据 */
+        UART_ClearRxFifo(UART);
+        rx_ring_head = 0;
+        rx_ring_tail = 0;
     }
 
     ttcUart.intReleaseDeadline = 0U;
     ttcUart.wakeDelayDeadline = 0U;
     ttc_uart_drive_int(0U);
-
-    /* #region debug-point uart-wakeup-low */
-    ttcUartDbg.lastUartEnabled = ttcUart.uartEnabled;
-    ttc_uart_debug_report("S");
-    /* #endregion debug-point uart-wakeup-low */
-}
-
-/*******************************************************************************
- * @brief  轮询 WAKEUP 引脚并触发状态切换
- * @return none
- ******************************************************************************/
-static void ttc_uart_handle_wakeup_pin(void)
-{
-    uint8_t wakeupState = ttc_gpio_read(WAKEUP_PIN);
-
-    if (!ttcUart.wakeupCheckPending && wakeupState == ttcUart.wakeupStateLast) {
-        return;
-    }
-    ttcUart.wakeupCheckPending = 0U;
-    ttcUart.wakeupStateLast = wakeupState;
-
-    if (wakeupState == ttc_uart_get_wakeup_active_level()) {
-        /* #region debug-point uart-wakeup-low */
-        ttcUartDbg.processWakeCount++;
-        ttcUartDbg.lastWakePin = wakeupState;
-        /* #endregion debug-point uart-wakeup-low */
-        ttc_uart_wakeup_handler();
-    } else {
-        /* #region debug-point uart-wakeup-low */
-        ttcUartDbg.processSleepCount++;
-        ttcUartDbg.lastWakePin = wakeupState;
-        /* #endregion debug-point uart-wakeup-low */
-        ttc_uart_sleep_handler();
-    }
 }
 
 /*******************************************************************************
@@ -303,23 +224,37 @@ static void ttc_uart_handle_wakeup_pin(void)
  ******************************************************************************/
 void ttc_uart_fast_wakeup(void)
 {
+    /* 1. 检查 WAKEUP 引脚是否真的处于有效电平 */
     if (ttc_gpio_read(WAKEUP_PIN) != ttc_uart_get_wakeup_active_level()) {
         return;
     }
 
-    /* #region debug-point uart-wakeup-low */
-    ttcUartDbg.fastWakeCount++;
-    ttcUartDbg.lastWakePin = ttc_gpio_read(WAKEUP_PIN);
-    /* #endregion debug-point uart-wakeup-low */
+    /* 2. 避免重复初始化 */
+    if (ttcUart.uartEnabled) {
+        return;
+    }
 
     ttcUart.wakeupCheckPending = 1U;
     ttcUart.uartEnabled = 1U;
-    ttc_uart_rx_enable(1U);
 
-    /* #region debug-point uart-wakeup-low */
-    ttcUartDbg.lastUartEnabled = ttcUart.uartEnabled;
-    ttc_uart_debug_report("F");
-    /* #endregion debug-point uart-wakeup-low */
+    /* 3. 彻底重新配置 UART 硬件 */
+    ttc_uart_hw_config();
+    UART_ClearRxFifo(UART);
+
+    /* 4. 重新配置 GPIO 中断，确保在各种模式切换后依然有效 */
+    {
+        NVIC_InitTypeDef nvic_init;
+        nvic_init.NVIC_IRQChannel = GPIO0_IRQn;
+        nvic_init.NVIC_IRQChannelCmd = ENABLE;
+        nvic_init.NVIC_IRQChannelPriority = 5;
+        NVIC_Init(&nvic_init);
+        
+        GPIO_MaskINTConfig(GPIO_GetPin(WAKEUP_PIN), DISABLE);
+        GPIO_INTConfig(GPIO_GetPin(WAKEUP_PIN), ENABLE);
+        GPIO_ClearINTPendingBit(GPIO_GetPin(WAKEUP_PIN));
+    }
+
+    ttc_uart_rx_enable(1U);
 }
 
 /*******************************************************************************
@@ -403,35 +338,16 @@ void ttc_uart_init(uint32_t baudrate)
 
     RCC_PeriphClockCmd(APBPeriph_UART0, APBPeriph_UART0_CLOCK, ENABLE);
 
-    {
-        UART_InitTypeDef uart_init;
-        NVIC_InitTypeDef nvic_init;
+    memset(&ttcUart, 0, sizeof(ttcUart));
+    ttcUart.baudrate = baudrate;
 
-        UART_StructInit(&uart_init);
-        uart_init.rxTriggerLevel = UART_RX_FIFO_TRIGGER_LEVEL_1BYTE;
+    ttc_uart_init_wakeup_and_int_pin();
 
-        if (baudrate == 256000U) {
-            uart_init.div = 9;
-            uart_init.ovsr = 12;
-            uart_init.ovsr_adj = 0x5AD;
-        } else {
-            uart_init.div = 20;
-            uart_init.ovsr = 12;
-            uart_init.ovsr_adj = 0x292;
-        }
+    ttc_uart_hw_config();
 
-        UART_Init(UART, &uart_init);
-        ttc_uart_rx_enable(0U);
-
-        nvic_init.NVIC_IRQChannel = UART0_IRQn;
-        nvic_init.NVIC_IRQChannelCmd = ENABLE;
-        nvic_init.NVIC_IRQChannelPriority = 5;
-        NVIC_Init(&nvic_init);
-    }
-
+    /* 初始化 ring buffer 和 TX 队列 */
     rx_ring_head = 0;
     rx_ring_tail = 0;
-    memset(&ttcUart, 0, sizeof(ttcUart));
     ttcTxQueue_init(&ttcUart.txQueue);
     ttcUart.txQueue.flag.failedResend = 1U;
     ttcUart.txQueue.flag.sendConfirm = 0U;
@@ -440,12 +356,11 @@ void ttc_uart_init(uint32_t baudrate)
     ttcUart.txQueue.allSendCompleteCb = txQueueCbAllSendComplete;
     ttcUart.wakeupStateLast = ttc_gpio_read(WAKEUP_PIN);
     ttcUart.wakeupCheckPending = 0U;
-    ttcUart.dlpsAllowed = (ttc_gpio_read(WAKEUP_PIN) == ttc_uart_get_wakeup_active_level()) ? 0U : 1U;
 
-    ttc_uart_init_wakeup_and_int_pin();
-    if (ttc_gpio_read(WAKEUP_PIN) == ttc_uart_get_wakeup_active_level()) {
-        ttc_uart_fast_wakeup();
-    }
+    /* 根据上电时 WAKEUP 的实际电平决定 UART 初始状态。
+     * 用 fast_wakeup 统一处理，避免瞬态读错导致 uartEnabled 永久设为 1。 */
+    ttc_uart_fast_wakeup();
+
 }
 
 /*******************************************************************************
@@ -548,11 +463,6 @@ void GPIO0_Handler(void)
     uint8_t wakeupState;
     void *evt_queue;
 
-    /* #region debug-point uart-wakeup-low */
-    ttcUartDbg.gpioIrqCount++;
-    ttcUartDbg.lastWakePin = ttc_gpio_read(WAKEUP_PIN);
-    /* #endregion debug-point uart-wakeup-low */
-
     GPIO_INTConfig(GPIO_GetPin(WAKEUP_PIN), DISABLE);
     GPIO_MaskINTConfig(GPIO_GetPin(WAKEUP_PIN), ENABLE);
     wakeupState = ttc_gpio_read(WAKEUP_PIN);
@@ -561,6 +471,8 @@ void GPIO0_Handler(void)
 
     if (wakeupState == ttc_uart_get_wakeup_active_level()) {
         ttc_uart_fast_wakeup();
+    } else {
+        ttc_uart_sleep_handler();
     }
 
     /* 发送消息通知任务，处理 WAKEUP 状态变化 */
@@ -573,11 +485,6 @@ void GPIO0_Handler(void)
     GPIO_ClearINTPendingBit(GPIO_GetPin(WAKEUP_PIN));
     GPIO_MaskINTConfig(GPIO_GetPin(WAKEUP_PIN), DISABLE);
     GPIO_INTConfig(GPIO_GetPin(WAKEUP_PIN), ENABLE);
-
-    /* #region debug-point uart-wakeup-low */
-    ttcUartDbg.lastUartEnabled = ttcUart.uartEnabled;
-    ttc_uart_debug_report("G");
-    /* #endregion debug-point uart-wakeup-low */
 }
 
 /*******************************************************************************
@@ -590,16 +497,14 @@ void UART0_Handler(void)
     uint8_t ch;
     void *evt_queue;
 
-    /* #region debug-point uart-wakeup-low */
-    ttcUartDbg.uartIrqCount++;
-    ttcUartDbg.lastIid = int_status;
-    ttcUartDbg.lastLineStatus = UART->LSR;
-    /* #endregion debug-point uart-wakeup-low */
+    /* 如果 UART 当前未使能（休眠态），立即清除 FIFO 并返回，防止任何数据进入系统 */
+    if (!ttcUart.uartEnabled) {
+        UART_ClearRxFifo(UART);
+        return;
+    }
 
     if (int_status == UART_INT_ID_RX_LEVEL_REACH ||
         int_status == UART_INT_ID_RX_TMEOUT) {
-        ttc_uart_rx_enable(0U);
-
         while (UART_GetFlagState(UART, UART_FLAG_RX_DATA_RDY) == SET) {
             uint16_t next_head;
 
@@ -612,20 +517,19 @@ void UART0_Handler(void)
         }
 
         /* 发送消息通知任务处理 RX 数据 */
-        uint8_t event = EVENT_IO_TO_APP;
         evt_queue = ttc_ble_get_evt_queue();
         if (evt_queue != NULL) {
-            os_msg_send(evt_queue, &event, 0);
+            uint8_t ev = EVENT_IO_TO_APP;
+            os_msg_send(evt_queue, &ev, 0);
         }
 
         if (ttcUart.uartEnabled) {
             ttc_uart_rx_enable(1U);
         }
     } else if (int_status == UART_INT_ID_LINE_STATUS) {
-        /* #region debug-point uart-wakeup-low */
-        ttcUartDbg.uartLineStatusCount++;
-        ttc_uart_debug_report("L");
-        /* #endregion debug-point uart-wakeup-low */
+        /* 读取 LSR 以清除中断，并清理 RX FIFO 防止卡死 */
+        uint32_t lsr = UART->LSR;
+        UART_ClearRxFifo(UART);
     }
 }
 
@@ -644,7 +548,6 @@ void ttc_uart_process(void)
 
     if (ttcUart.wakeDelayDeadline != 0U && now >= ttcUart.wakeDelayDeadline) {
         ttcUart.wakeDelayDeadline = 0U;
-        ttcTxQueue_check(&ttcUart.txQueue);
     } else if (ttcUart.uartEnabled) {
         ttcTxQueue_check(&ttcUart.txQueue);
     }
@@ -658,14 +561,9 @@ void ttc_uart_process(void)
 
     temp_head = rx_ring_head;
     temp_tail = rx_ring_tail;
-    if (temp_head == temp_tail) {
+    if (temp_head == temp_tail || !ttcUart.uartEnabled) {
         last_rx_tick = 0;
         return;
-    }
-
-    if (!ttcUart.uartEnabled) {
-        /* 如果 UART 未使能（WAKEUP 无效），但 ring buffer 中仍有数据，
-           说明是休眠前残留数据，继续处理，但不允许触发新的发送 */
     }
 
     if (last_rx_tick == 0U) {

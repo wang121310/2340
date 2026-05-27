@@ -46,7 +46,9 @@ volatile uint16_t dtm_packet_count = 0;
 
 /*******************************************************************************
 * SERVICE TABLE (与 CC2340 保持一致)
+* 注：此表仅作参考，实际属性表在 ttc_profile.c 中定义
 */
+#if 0
 static const ttcProfileServTable_t profileServTable[] =
 {
     /* 服务 1: TTC Profile */
@@ -83,6 +85,7 @@ static const ttcProfileServTable_t profileServTable[] =
         }
     }
 };
+#endif
 
 /*******************************************************************************
 * LOCAL VARIABLES
