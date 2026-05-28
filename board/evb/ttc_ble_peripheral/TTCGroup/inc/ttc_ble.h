@@ -29,6 +29,7 @@ extern "C" {
 #include <gap_le.h>
 #include <gap_msg.h>
 #include <app_msg.h>
+#include "ttc_config.h"
 
 /*******************************************************************************
  * CONSTANTS
@@ -275,6 +276,31 @@ uint8_t ttc_ble_get_conn_state(uint8_t connIndex);
 void ttc_ble_on_profile_read(uint8_t conn_id, uint16_t attr_idx, uint8_t **pp_value, uint16_t *p_len);
 void ttc_ble_on_profile_write(uint8_t conn_id, uint16_t attr_idx, uint8_t *pData, uint16_t len);
 void ttc_ble_on_profile_cccd(uint8_t conn_id, uint16_t attr_idx, uint16_t cccbits);
+
+#define TTC_BLE_CFG_SIGN  0x55AA55AA
+
+typedef struct {
+    uint32_t sign;
+    uint32_t crc;
+
+    uint8_t  devName[TTC_BLE_DEVICE_NAME_LEN + 1];
+    uint16_t advInterval;
+    uint16_t conInterval;
+    uint16_t slaveLatency;
+    uint16_t conTimeout;
+    uint8_t  paraTimeout;
+    uint8_t  txPower;
+    uint8_t  pairMode;
+    uint32_t pairCode;
+    uint8_t  advMfrSpc[31];
+    uint8_t  advMfrSpcLen;
+    uint8_t  advFullData[31];
+    uint8_t  advFullDataLen;
+} ttcBleCfgFlash_t;
+
+void ttc_ble_save_config(void);
+bool ttc_ble_load_config(void);
+void ttc_ble_erase_config(void);
 
 #ifdef __cplusplus
 }

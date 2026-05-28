@@ -112,6 +112,8 @@ typedef enum {
     CMD_SRC_APP = 1,
 } cmdSrc_t;
 
+#define CMD_SAVE(val)  .cmdSave = val
+
 typedef enum {
     CMD_RET_NO_RESPOND = 0,
     CMD_RET_RESPOND_OK = 1,
@@ -151,6 +153,7 @@ typedef struct {
     uint8_t cmdSize;
     uint8_t cmdAttr;
     uint8_t cmdFormat;
+    uint8_t cmdSave;
 } ttcCmd_t;
 
 typedef struct {

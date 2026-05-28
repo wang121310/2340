@@ -18,6 +18,8 @@
 #include "rtl876x_rcc.h"
 #include "rtl876x_pinmux.h"
 #include "rtl876x_uart.h"
+#include "platform_utils.h"
+#include "ftl.h"
 #include "board.h"
 #include "os_msg.h"
 #include "os_sched.h"
@@ -32,20 +34,59 @@
  * LOCAL VARIABLES
  */
 static ttc_uart_rx_callback_t rx_callback = NULL;
+static uint8_t ttc_uart_init_done = 0U;
 
-
+static uint8_t ttc_uart_hw_send(const uint8_t *pData, uint16_t len);
 
 #define RX_RING_SIZE   1024
 static uint8_t rx_ring[RX_RING_SIZE];
 static uint16_t rx_ring_head = 0;
 static uint16_t rx_ring_tail = 0;
 
-static uint8_t ttc_uart_hw_send(const uint8_t *pData, uint16_t len);
-
 /*******************************************************************************
  * GLOBAL VARIABLES
  */
 ttcUart_t ttcUart;
+
+/*******************************************************************************
+ * LOCAL CONSTANTS
+ ******************************************************************************/
+typedef struct {
+    uint32_t baudrate;
+    uint16_t div;
+    uint16_t ovsr;
+    uint16_t ovsr_adj;
+} ttc_uart_baud_table_t;
+
+#define UART_BAUD_TABLE_ENTRIES 10
+
+static const ttc_uart_baud_table_t ttc_uart_baud_table[UART_BAUD_TABLE_ENTRIES] = {
+    {   2400, 1295,  7, 0x7F7 },
+    {   4800,  542, 10, 0x24A },
+    {   9600,  271, 10, 0x24A },
+    {  19200,  165,  7, 0x5AD },
+    {  38400,   85,  7, 0x222 },
+    {  57600,   55,  7, 0x5AD },
+    { 115200,   20, 12, 0x252 },
+    { 230400,   10, 12, 0x252 },
+    { 256000,    9, 12, 0x5AD },
+    { 921600,    3,  9, 0x2AA },
+};
+
+static bool ttc_uart_lookup_baudrate(uint32_t baudrate, uint16_t *pDiv,
+                                     uint16_t *pOvsr, uint16_t *pOvsrAdj)
+{
+    uint8_t i;
+    for (i = 0; i < UART_BAUD_TABLE_ENTRIES; i++) {
+        if (ttc_uart_baud_table[i].baudrate == baudrate) {
+            *pDiv = ttc_uart_baud_table[i].div;
+            *pOvsr = ttc_uart_baud_table[i].ovsr;
+            *pOvsrAdj = ttc_uart_baud_table[i].ovsr_adj;
+            return true;
+        }
+    }
+    return false;
+}
 
 /*******************************************************************************
  * @brief  配置 UART 硬件寄存器和 NVIC 中断
@@ -59,14 +100,11 @@ static void ttc_uart_hw_config(void)
     UART_StructInit(&uart_init);
     uart_init.rxTriggerLevel = UART_RX_FIFO_TRIGGER_LEVEL_1BYTE;
 
-    if (ttcUart.baudrate == 256000U) {
-        uart_init.div = 9;
-        uart_init.ovsr = 12;
-        uart_init.ovsr_adj = 0x5AD;
-    } else {
+    if (!ttc_uart_lookup_baudrate(ttcUart.baudrate, &uart_init.div,
+                                  &uart_init.ovsr, &uart_init.ovsr_adj)) {
         uart_init.div = 20;
         uart_init.ovsr = 12;
-        uart_init.ovsr_adj = 0x292;
+        uart_init.ovsr_adj = 0x252;
     }
 
     UART_Init(UART, &uart_init);
@@ -109,6 +147,20 @@ static void ttc_uart_drive_int(uint8_t active)
 {
     ttc_gpio_write(INT_PIN, active ? ttc_uart_get_int_active_level() :
                             (uint8_t)!ttc_uart_get_int_active_level());
+}
+
+static void ttc_uart_release_int(void)
+{
+    if (ttcBle.intPinRelease10ms) {
+        ttcUart.intReleaseDeadline = 0U;
+        platform_delay_ms(UART_INT_RELEASE_MS);
+    } else {
+        ttcUart.intReleaseDeadline = 0U;
+    }
+
+    if (ttcTxQueue_empty(&ttcUart.txQueue)) {
+        ttc_uart_drive_int(0U);
+    }
 }
 
 /*******************************************************************************
@@ -193,9 +245,7 @@ static ttcTxQueueState_t txQueueCbJudgeSentCondition(void)
  ******************************************************************************/
 static void txQueueCbAllSendComplete(void)
 {
-    if (ttcUart.intReleaseDeadline == 0U) {
-        ttc_uart_drive_int(0U);
-    }
+    ttc_uart_release_int();
 }
 
 /*******************************************************************************
@@ -218,6 +268,18 @@ static void ttc_uart_sleep_handler(void)
     ttc_uart_drive_int(0U);
 }
 
+static void ttc_uart_sync_wakeup_state(uint8_t wakeupState)
+{
+    ttcUart.wakeupStateLast = wakeupState;
+    ttcUart.dlpsAllowed = (wakeupState == ttc_uart_get_wakeup_active_level()) ? 0U : 1U;
+
+    if (wakeupState == ttc_uart_get_wakeup_active_level()) {
+        ttc_uart_fast_wakeup();
+    } else {
+        ttc_uart_sleep_handler();
+    }
+}
+
 /*******************************************************************************
  * @brief  从中断上下文快速打开 UART 接收，避免 WAKEUP 拉低后首包丢失
  * @return none
@@ -229,17 +291,16 @@ void ttc_uart_fast_wakeup(void)
         return;
     }
 
-    /* 2. 避免重复初始化 */
-    if (ttcUart.uartEnabled) {
-        return;
-    }
+    /* 2. 避免重复配置：只在新需要时才重新配硬件，已经配好的不重复操作 */
+    bool need_hw_config = !ttcUart.uartEnabled;
 
     ttcUart.wakeupCheckPending = 1U;
     ttcUart.uartEnabled = 1U;
 
-    /* 3. 彻底重新配置 UART 硬件 */
-    ttc_uart_hw_config();
-    UART_ClearRxFifo(UART);
+    if (need_hw_config) {
+        ttc_uart_hw_config();
+        UART_ClearRxFifo(UART);
+    }
 
     /* 4. 重新配置 GPIO 中断，确保在各种模式切换后依然有效 */
     {
@@ -315,6 +376,10 @@ static void ttc_uart_init_wakeup_and_int_pin(void)
     GPIO_MaskINTConfig(GPIO_GetPin(WAKEUP_PIN), DISABLE);
     GPIO_INTConfig(GPIO_GetPin(WAKEUP_PIN), ENABLE);
     GPIO_ClearINTPendingBit(GPIO_GetPin(WAKEUP_PIN));
+
+    if (ttc_gpio_read(WAKEUP_PIN) == ttc_uart_get_wakeup_active_level()) {
+        ttc_uart_fast_wakeup();
+    }
 }
 
 /*******************************************************************************
@@ -340,6 +405,11 @@ void ttc_uart_init(uint32_t baudrate)
 
     memset(&ttcUart, 0, sizeof(ttcUart));
     ttcUart.baudrate = baudrate;
+    ttcUart.wordLen = UART_DEFAULT_DATALEN;
+    ttcUart.stopBits = UART_DEFAULT_STOPBIT;
+    ttcUart.parity = UART_DEFAULT_PARITY;
+
+    ttc_uart_load_config();
 
     ttc_uart_init_wakeup_and_int_pin();
 
@@ -354,12 +424,18 @@ void ttc_uart_init(uint32_t baudrate)
     ttcUart.txQueue.judgeSentConditionCb = txQueueCbJudgeSentCondition;
     ttcUart.txQueue.writeToTargetCb = txQueueCbWriteToTarget;
     ttcUart.txQueue.allSendCompleteCb = txQueueCbAllSendComplete;
-    ttcUart.wakeupStateLast = ttc_gpio_read(WAKEUP_PIN);
     ttcUart.wakeupCheckPending = 0U;
 
-    /* 根据上电时 WAKEUP 的实际电平决定 UART 初始状态。
-     * 用 fast_wakeup 统一处理，避免瞬态读错导致 uartEnabled 永久设为 1。 */
-    ttc_uart_fast_wakeup();
+    /* 初始化尾声再按当前 WAKEUP 电平做一次强制同步，避免上电即有效但无边沿时状态卡死。 */
+    GPIO_INTConfig(GPIO_GetPin(WAKEUP_PIN), DISABLE);
+    GPIO_MaskINTConfig(GPIO_GetPin(WAKEUP_PIN), ENABLE);
+    platform_delay_ms(2U);
+    ttc_uart_sync_wakeup_state(ttc_gpio_read(WAKEUP_PIN));
+    GPIO_ClearINTPendingBit(GPIO_GetPin(WAKEUP_PIN));
+    GPIO_MaskINTConfig(GPIO_GetPin(WAKEUP_PIN), DISABLE);
+    GPIO_INTConfig(GPIO_GetPin(WAKEUP_PIN), ENABLE);
+
+    ttc_uart_init_done = 1U;
 
 }
 
@@ -369,11 +445,111 @@ void ttc_uart_init(uint32_t baudrate)
  ******************************************************************************/
 void ttc_uart_deinit(void)
 {
+    ttc_uart_init_done = 0U;
     ttc_uart_rx_enable(0U);
     GPIO_INTConfig(GPIO_GetPin(WAKEUP_PIN), DISABLE);
     GPIO_MaskINTConfig(GPIO_GetPin(WAKEUP_PIN), ENABLE);
     ttcTxQueue_reset(&ttcUart.txQueue);
     UART_DeInit(UART);
+}
+
+/*******************************************************************************
+ * @brief  动态重配置 UART 参数 (波特率 + 数据位 + 停止位 + 校验)
+ *         AT+UART_CFG 文档格式:
+ *           baudrate: 1200~921600
+ *           dataBits: 0=5bit, 1=6bit, 2=7bit, 3=8bit(RTL8762仅支持2和3)
+ *           stopBits: 0=1bit, 1=2bit
+ *   parity:   0=none, 1=even, 2=odd, 3=fixed0, 4=fixed1
+ * @param  baudrate 新波特率
+ * @param  dataBits 数据位 (文档格式 2=7bit, 3=8bit)
+ * @param  stopBits 停止位 (文档格式 0=1bit, 1=2bit)
+ * @param  parity   校验 (文档格式 0=none, 1=even, 2=odd)
+ * @return true=配置成功, false=不支持的波特率或无效参数
+ ******************************************************************************/
+bool ttc_uart_reconfig(uint32_t baudrate, uint8_t dataBits, uint8_t stopBits, uint8_t parity)
+{
+    uint16_t div, ovsr, ovsr_adj;
+    uint16_t hw_wordLen, hw_stopBits, hw_parity;
+
+    if (!ttc_uart_lookup_baudrate(baudrate, &div, &ovsr, &ovsr_adj)) {
+        return false;
+    }
+
+    if (dataBits != 2U && dataBits != 3U) {
+        return false;
+    }
+
+    if (stopBits > 1U || parity > 4U) {
+        return false;
+    }
+
+    hw_wordLen = (dataBits == 3U) ? UART_WROD_LENGTH_8BIT : UART_WROD_LENGTH_7BIT;
+    hw_stopBits = (stopBits != 0U) ? UART_STOP_BITS_2 : UART_STOP_BITS_1;
+
+    switch (parity) {
+    case 1:
+        hw_parity = UART_PARITY_EVEN;
+        break;
+    case 2:
+        hw_parity = UART_PARITY_ODD;
+        break;
+    default:
+        hw_parity = UART_PARITY_NO_PARTY;
+        break;
+    }
+
+    ttc_uart_rx_enable(0U);
+
+    ttcUart.baudrate = baudrate;
+    ttcUart.wordLen = dataBits;
+    ttcUart.stopBits = stopBits;
+    ttcUart.parity = parity;
+    UART_ChangeBaudRate(UART, div, ovsr, ovsr_adj);
+    UART_ChangeParams(UART, hw_parity, hw_stopBits, hw_wordLen);
+
+    ttc_uart_rx_enable(1U);
+
+    return true;
+}
+
+void ttc_uart_save_config(void)
+{
+    ttcUartCfgFlash_t cfg;
+
+    cfg.sign     = TTC_UART_CFG_SIGN;
+    cfg.baudrate = ttcUart.baudrate;
+    cfg.dataBits = ttcUart.wordLen;
+    cfg.stopBits = ttcUart.stopBits;
+    cfg.parity   = ttcUart.parity;
+
+    ftl_save(&cfg, TTC_FTL_OFFSET_UART_CFG, sizeof(cfg));
+}
+
+bool ttc_uart_load_config(void)
+{
+    ttcUartCfgFlash_t cfg;
+
+    memset(&cfg, 0, sizeof(cfg));
+    if (ftl_load(&cfg, TTC_FTL_OFFSET_UART_CFG, sizeof(cfg)) != 0) {
+        return false;
+    }
+
+    if (cfg.sign != TTC_UART_CFG_SIGN) {
+        return false;
+    }
+
+    if (cfg.baudrate == 0 ||
+        (cfg.dataBits != 2 && cfg.dataBits != 3) ||
+        cfg.stopBits > 1 || cfg.parity > 4) {
+        return false;
+    }
+
+    ttcUart.baudrate = cfg.baudrate;
+    ttcUart.wordLen  = cfg.dataBits;
+    ttcUart.stopBits = cfg.stopBits;
+    ttcUart.parity   = cfg.parity;
+
+    return true;
 }
 
 /*******************************************************************************
@@ -429,6 +605,10 @@ bool ttc_uart_is_sending(void)
  ******************************************************************************/
 bool ttc_uart_can_sleep(void)
 {
+    if (!ttc_uart_init_done) {
+        return false;
+    }
+
     /* 1. 硬件正在发送时不能睡眠 */
     if (UART_GetFlagState(UART, UART_FLAG_THR_EMPTY) != SET) {
         return false;
@@ -466,14 +646,7 @@ void GPIO0_Handler(void)
     GPIO_INTConfig(GPIO_GetPin(WAKEUP_PIN), DISABLE);
     GPIO_MaskINTConfig(GPIO_GetPin(WAKEUP_PIN), ENABLE);
     wakeupState = ttc_gpio_read(WAKEUP_PIN);
-    ttcUart.wakeupStateLast = wakeupState;
-    ttcUart.dlpsAllowed = (wakeupState == ttc_uart_get_wakeup_active_level()) ? 0U : 1U;
-
-    if (wakeupState == ttc_uart_get_wakeup_active_level()) {
-        ttc_uart_fast_wakeup();
-    } else {
-        ttc_uart_sleep_handler();
-    }
+    ttc_uart_sync_wakeup_state(wakeupState);
 
     /* 发送消息通知任务，处理 WAKEUP 状态变化 */
     uint8_t event = EVENT_IO_TO_APP;
@@ -540,11 +713,28 @@ void UART0_Handler(void)
 void ttc_uart_process(void)
 {
     uint16_t data_len;
+    uint16_t deliver_len = 0;
     uint16_t temp_head;
     uint16_t temp_tail;
     bool trigger = false;
     uint64_t now = os_sys_time_get();
     static uint64_t last_rx_tick = 0;
+    uint8_t wakeupState;
+    uint8_t activeLevel;
+
+    wakeupState = ttc_gpio_read(WAKEUP_PIN);
+    activeLevel = ttc_uart_get_wakeup_active_level();
+    ttcUart.wakeupStateLast = wakeupState;
+    ttcUart.dlpsAllowed = (wakeupState == activeLevel) ? 0U : 1U;
+    if (wakeupState == activeLevel) {
+        if (!ttcUart.uartEnabled) {
+            ttc_uart_fast_wakeup();
+        }
+    } else {
+        if (ttcUart.uartEnabled) {
+            ttc_uart_sleep_handler();
+        }
+    }
 
     if (ttcUart.wakeDelayDeadline != 0U && now >= ttcUart.wakeDelayDeadline) {
         ttcUart.wakeDelayDeadline = 0U;
@@ -561,8 +751,12 @@ void ttc_uart_process(void)
 
     temp_head = rx_ring_head;
     temp_tail = rx_ring_tail;
-    if (temp_head == temp_tail || !ttcUart.uartEnabled) {
+    if (temp_head == temp_tail) {
         last_rx_tick = 0;
+        return;
+    }
+
+    if (!ttcUart.uartEnabled) {
         return;
     }
 
@@ -579,24 +773,44 @@ void ttc_uart_process(void)
     {
         uint16_t check_ptr = temp_tail;
         uint16_t i;
+        uint8_t prev = 0U;
+        uint8_t last_val = 0U;
 
         for (i = 0; i < data_len; i++) {
             uint8_t val = rx_ring[check_ptr];
-            if (val == '\r' || val == '\n') {
+            last_val = val;
+            if (prev == '\r' && val == '\n') {
                 trigger = true;
+                deliver_len = (uint16_t)(i + 1U);
                 break;
             }
+            prev = val;
             check_ptr = (uint16_t)((check_ptr + 1U) % RX_RING_SIZE);
+        }
+
+        if (!trigger) {
+            if (data_len > (RX_RING_SIZE / 2U)) {
+                trigger = true;
+                deliver_len = data_len;
+            } else if ((now - last_rx_tick) > 50U) {
+                /* 如果最后一个字节是 '\r'，继续等待 '\n'，避免把 CRLF 拆成两包。 */
+                if (last_val != '\r') {
+                    trigger = true;
+                    deliver_len = data_len;
+                }
+            }
         }
     }
 
-    if (trigger || data_len > (RX_RING_SIZE / 2U) || (now - last_rx_tick) > 50U) {
+    if (trigger && deliver_len > 0U) {
         static uint8_t temp_buf[512];
         uint16_t idx = 0;
+        uint16_t remaining = deliver_len;
 
-        while (rx_ring_tail != temp_head && idx < sizeof(temp_buf)) {
+        while (remaining > 0U && idx < sizeof(temp_buf)) {
             temp_buf[idx++] = rx_ring[rx_ring_tail];
             rx_ring_tail = (uint16_t)((rx_ring_tail + 1U) % RX_RING_SIZE);
+            remaining--;
         }
 
         last_rx_tick = 0;

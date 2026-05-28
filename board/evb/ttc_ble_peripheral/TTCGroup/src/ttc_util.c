@@ -540,7 +540,8 @@ void ttcTxQueue_check(ttcTxQueue_t *handle)
         if (!handle->flag.sendConfirm) {
             free(handle->pSendingData);
             handle->pSendingData = NULL;
-            handle->flag.idleState = 1U;
+            /* Keep non-idle until the follow-up check observes an empty queue,
+             * so allSendCompleteCb can fire for the last packet. */
             ttcTxQueue_check(handle);
         }
     } else {

@@ -97,6 +97,8 @@ extern "C" {
  * SNV 数据基地址 (FTL offset)
  */
 #define TTC_FTL_OFFSET_CMD_DATA           0x0000
+#define TTC_FTL_OFFSET_UART_CFG           0x0010  /* AT+UART_CFG 配置存储 */
+#define TTC_FTL_OFFSET_BLE_CFG            0x0020  /* BLE 参数配置存储 */
 #define TTC_FTL_SIZE                      0x0400  /* 1KB for SNV data */
 
 /*******************************************************************************
@@ -114,9 +116,9 @@ extern "C" {
  * UART 配置默认值
  */
 #define UART_DEFAULT_BAUDRATE             256000  /* 默认波特率 */
-#define UART_DEFAULT_DATALEN              8       /* 8 bits */
-#define UART_DEFAULT_STOPBIT              1       /* 1 stop bit */
-#define UART_DEFAULT_PARITY               0       /* 无校验 */
+#define UART_DEFAULT_DATALEN              3       /* 文档格式: 3=8bits */
+#define UART_DEFAULT_STOPBIT              0       /* 文档格式: 0=1bit */
+#define UART_DEFAULT_PARITY               0       /* 文档格式: 0=无校验 */
 
 /*******************************************************************************
  * UART WAKEUP / INT 行为

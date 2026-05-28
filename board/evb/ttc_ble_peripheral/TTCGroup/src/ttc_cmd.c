@@ -14,6 +14,7 @@
 #include "rtl876x.h"
 #include "rtl876x_wdg.h"
 #include "ttc_ble.h"
+#include "ttc_uart.h"
 #include "ttc_cmd.h"
 #include "ttc_factory.h"
 #include "ttc_gpio.h"
@@ -33,35 +34,37 @@
 ttcCmdObject_t ttcCmd;
 
 const ttcCmd_t ttcCmdTable[] = {
-    { CMD_ID_TEST,         "",               0,  EXECUTE,              DEC   },
-    { CMD_ID_BLE_NAME,     "+NAME",          5,  READ | WRITE,         ASCLL },
-    { CMD_ID_DCH,          "+DCH",           4,  READ | WRITE,         DEC   },
-    { CMD_ID_CON_INTERVAL, "+CON_INTERVAL", 13,  READ | WRITE,         DEC   },
-    { CMD_ID_ADV_INTERVAL, "+ADV_INTERVAL", 13,  READ | WRITE,         DEC   },
-    { CMD_ID_ADV_STATE,    "+ADV",           4,  READ | WRITE,         DEC   },
-    { CMD_ID_CON_STATE,    "+STATE",         6,  READ,                 DEC   },
-    { CMD_ID_CON_NUM,      "+CNNT_NUM",      9,  READ,                 DEC   },
-    { CMD_ID_CON_DIS,      "+DIS",           4,  WRITE,                DEC   },
-    { CMD_ID_CON_DISA,     "+DISA",          5,  EXECUTE,              DEC   },
-    { CMD_ID_DEVID,        "+DEVID",         6,  READ,                 HEX   },
-    { CMD_ID_TX_POWER,     "+TX",            3,  READ | WRITE,         DEC   },
-    { CMD_ID_VERSION,      "+VERION",        7,  READ,                 HEX   },
-    { CMD_ID_SOFT_RST,     "+SOFT_RST",      9,  WRITE | EXECUTE,      DEC   },
-    { CMD_ID_PARA_TIMEOUT, "+PARA_TIMEOUT", 13,  READ | WRITE,         DEC   },
-    { CMD_ID_IO_OUT,       "+IO",            3,  READ | WRITE,         HEX   },
-    { CMD_ID_IO_DIR,       "+DIR",           4,  READ | WRITE,         HEX   },
-    { CMD_ID_FUNSTATE0,    "+FUNSTATE0",    10,  READ | WRITE,         DEC   },
-    { CMD_ID_FUNSTATE1,    "+FUNSTATE1",    10,  READ | WRITE,         DEC   },
-    { CMD_ID_SYS_INFO,     "+SYS_INFO",      9,  READ,                 ASCLL },
-    { CMD_ID_SLAVE_LATENCY,"+SLAVE_LATENCY",14,  READ | WRITE,         DEC   },
-    { CMD_ID_CON_TIMEOUT,  "+CONN_TIMEOUT", 13,  READ | WRITE,         DEC   },
-    { CMD_ID_PAIR_MODE,    "+PAIR_MODE",    10,  READ | WRITE,         DEC   },
-    { CMD_ID_PAIR_CODE,    "+PSWD",          5,  READ | WRITE,         DEC   },
-    { CMD_ID_RESTORE,      "+RESTORE",       8,  EXECUTE,              DEC   },
-    { CMD_ID_ADV_MFR_SPC,  "+ADV_MFR_SPC",  12,  READ | WRITE,         HEX   },
-    { CMD_ID_ADV_DATA,     "+ADV_DATA",      9,  READ | WRITE,         HEX   },
+    { CMD_ID_TEST,         "",               0,  EXECUTE,              DEC,   CMD_SAVE(false) },
+    { CMD_ID_BLE_NAME,     "+NAME",          5,  READ | WRITE,         ASCLL, CMD_SAVE(true) },
+    { CMD_ID_DCH,          "+DCH",           4,  READ | WRITE,         DEC,   CMD_SAVE(false) },
+    { CMD_ID_CON_INTERVAL, "+CON_INTERVAL", 13,  READ | WRITE,         DEC,   CMD_SAVE(true) },
+    { CMD_ID_ADV_INTERVAL, "+ADV_INTERVAL", 13,  READ | WRITE,         DEC,   CMD_SAVE(true) },
+    { CMD_ID_ADV_STATE,    "+ADV",           4,  READ | WRITE,         DEC,   CMD_SAVE(false) },
+    { CMD_ID_CON_STATE,    "+STATE",         6,  READ,                 DEC,   CMD_SAVE(false) },
+    { CMD_ID_CON_NUM,      "+CNNT_NUM",      9,  READ,                 DEC,   CMD_SAVE(false) },
+    { CMD_ID_CON_DIS,      "+DIS",           4,  WRITE,                DEC,   CMD_SAVE(false) },
+    { CMD_ID_CON_DISA,     "+DISA",          5,  EXECUTE,              DEC,   CMD_SAVE(false) },
+    { CMD_ID_DEVID,        "+DEVID",         6,  READ,                 HEX,   CMD_SAVE(false) },
+    { CMD_ID_TX_POWER,     "+TX",            3,  READ | WRITE,         DEC,   CMD_SAVE(true) },
+    { CMD_ID_VERSION,      "+VERION",        7,  READ,                 HEX,   CMD_SAVE(false) },
+    { CMD_ID_SOFT_RST,     "+SOFT_RST",      9,  WRITE | EXECUTE,      DEC,   CMD_SAVE(false) },
+    { CMD_ID_PARA_TIMEOUT, "+PARA_TIMEOUT", 13,  READ | WRITE,         DEC,   CMD_SAVE(true) },
+    { CMD_ID_IO_OUT,       "+IO",            3,  READ | WRITE,         HEX,   CMD_SAVE(false) },
+    { CMD_ID_IO_DIR,       "+DIR",           4,  READ | WRITE,         HEX,   CMD_SAVE(false) },
+    { CMD_ID_FUNSTATE0,    "+FUNSTATE0",    10,  READ | WRITE,         DEC,   CMD_SAVE(false) },
+    { CMD_ID_FUNSTATE1,    "+FUNSTATE1",    10,  READ | WRITE,         DEC,   CMD_SAVE(false) },
+    { CMD_ID_SYS_INFO,     "+SYS_INFO",      9,  READ,                 ASCLL, CMD_SAVE(false) },
+    { CMD_ID_SLAVE_LATENCY,"+SLAVE_LATENCY",14,  READ | WRITE,         DEC,   CMD_SAVE(true) },
+    { CMD_ID_CON_TIMEOUT,  "+CONN_TIMEOUT", 13,  READ | WRITE,         DEC,   CMD_SAVE(true) },
+    { CMD_ID_PAIR_MODE,    "+PAIR_MODE",    10,  READ | WRITE,         DEC,   CMD_SAVE(true) },
+    { CMD_ID_PAIR_CODE,    "+PSWD",          5,  READ | WRITE,         DEC,   CMD_SAVE(true) },
+    { CMD_ID_RESTORE,      "+RESTORE",       8,  EXECUTE,              DEC,   CMD_SAVE(false) },
+    { CMD_ID_ADV_MFR_SPC,  "+ADV_MFR_SPC",  12,  READ | WRITE,         HEX,   CMD_SAVE(true) },
+    { CMD_ID_ADV_DATA,     "+ADV_DATA",      9,  READ | WRITE,         HEX,   CMD_SAVE(true) },
+    { CMD_ID_UART_CFG,     "+UART_CFG",      9,  READ | WRITE,         DEC,   CMD_SAVE(true) },
+    { CMD_ID_USER_SAVE,    "+USER_SAVE",     10,  EXECUTE,              DEC,   CMD_SAVE(false) },
 #if CONFIG_PTM_TEST_AT
-    { CMD_ID_PTM_MODE,     "+PTMTEST",       8,  WRITE,                DEC   },
+    { CMD_ID_PTM_MODE,     "+PTMTEST",       8,  WRITE,                DEC,   CMD_SAVE(false) },
 #endif
 };
 
@@ -114,6 +117,15 @@ static void ttc_cmd_run_pending_reset(void)
 
     reset_pending = false;
     ttc_cmd_system_reset(reset_reason);
+}
+
+static void ttc_cmd_auto_save(uint8_t cmdId)
+{
+    if (cmdId == CMD_ID_UART_CFG) {
+        ttc_uart_save_config();
+    } else {
+        ttc_ble_save_config();
+    }
 }
 
 /*******************************************************************************
@@ -171,9 +183,9 @@ static int8_t ttcCmd_getAtCmdLen(uint8_t *pInData, uint16_t inLen)
         currData = *pInData++;
 
         if (ttcCmd.recData.cmdType == 0U) {
-            if (currData == '\r' || currData == '\n') {
+            if (lastData == '\r' && currData == '\n') {
                 ttcCmd.recData.cmdType = EXECUTE;
-                ttcCmd.recData.nameLen = (int8_t)(totalLen - 3U);
+                ttcCmd.recData.nameLen = (int8_t)(totalLen - 4U);
                 ttcCmd.recData.totalLen = totalLen;
                 ttcCmd.recData.dataLen = 0;
                 return 0;
@@ -183,7 +195,7 @@ static int8_t ttcCmd_getAtCmdLen(uint8_t *pInData, uint16_t inLen)
             }
         }
 
-        if (currData == '\r' || currData == '\n') {
+        if (lastData == '\r' && currData == '\n') {
             ttcCmd.recData.totalLen = totalLen;
 
             if (ttcCmd.recData.cmdType == WRITE) {
@@ -194,24 +206,6 @@ static int8_t ttcCmd_getAtCmdLen(uint8_t *pInData, uint16_t inLen)
 
             return 0;
         }
-    }
-
-    /* 如果遍历完整个缓冲区都没发现换行符，且已经解析出了命令类型，则视末尾为结束 */
-    if (ttcCmd.recData.cmdType != 0U) {
-        ttcCmd.recData.totalLen = totalLen;
-        if (ttcCmd.recData.cmdType == WRITE) {
-            ttcCmd.recData.dataLen = (uint16_t)(totalLen - (uint16_t)ttcCmd.recData.nameLen - 3U);
-        } else {
-            ttcCmd.recData.dataLen = 0;
-        }
-        return 0;
-    } else if (totalLen >= 2) {
-        /* 处理单纯的 AT 指令 (无等号也无换行) */
-        ttcCmd.recData.cmdType = EXECUTE;
-        ttcCmd.recData.nameLen = (int8_t)(totalLen - 2U);
-        ttcCmd.recData.totalLen = totalLen;
-        ttcCmd.recData.dataLen = 0;
-        return 0;
     }
 
     return -3;
@@ -463,6 +457,7 @@ int ttcCmd_CallBack(uint8_t idx, uint8_t cmdType, cmdSrc_t cmdSource,
             ttcBle.txPower = value8;
             ttc_ble_set_tx_power(value8);
             ttc_ble_adv_init();
+            ttc_cmd_auto_save(ttcCmdTable[idx].cmdId);
         } else {
             status = CMD_RET_ERR_NO_ATTR;
         }
@@ -483,6 +478,7 @@ int ttcCmd_CallBack(uint8_t idx, uint8_t cmdType, cmdSrc_t cmdSource,
             memcpy(ttcBle.devName, pInData, inDataLen);
             ttcBle.devName[inDataLen] = '\0';
             ttc_ble_adv_init();
+            ttc_cmd_auto_save(ttcCmdTable[idx].cmdId);
         } else {
             status = CMD_RET_ERR_NO_ATTR;
         }
@@ -546,6 +542,7 @@ int ttcCmd_CallBack(uint8_t idx, uint8_t cmdType, cmdSrc_t cmdSource,
 
             ttcBle.advInterval = value16;
             ttc_ble_adv_init();
+            ttc_cmd_auto_save(ttcCmdTable[idx].cmdId);
         } else {
             status = CMD_RET_ERR_NO_ATTR;
         }
@@ -578,6 +575,7 @@ int ttcCmd_CallBack(uint8_t idx, uint8_t cmdType, cmdSrc_t cmdSource,
 
             ttcBle.conInterval = value16;
             ttc_ble_sync_conn_param();
+            ttc_cmd_auto_save(ttcCmdTable[idx].cmdId);
         } else {
             status = CMD_RET_ERR_NO_ATTR;
         }
@@ -605,6 +603,7 @@ int ttcCmd_CallBack(uint8_t idx, uint8_t cmdType, cmdSrc_t cmdSource,
 
             ttcBle.slaveLatency = value16;
             ttc_ble_sync_conn_param();
+            ttc_cmd_auto_save(ttcCmdTable[idx].cmdId);
         } else {
             status = CMD_RET_ERR_NO_ATTR;
         }
@@ -632,6 +631,7 @@ int ttcCmd_CallBack(uint8_t idx, uint8_t cmdType, cmdSrc_t cmdSource,
 
             ttcBle.conTimeout = value16;
             ttc_ble_sync_conn_param();
+            ttc_cmd_auto_save(ttcCmdTable[idx].cmdId);
         } else {
             status = CMD_RET_ERR_NO_ATTR;
         }
@@ -658,6 +658,7 @@ int ttcCmd_CallBack(uint8_t idx, uint8_t cmdType, cmdSrc_t cmdSource,
             }
 
             ttcBle.paraTimeout = value8;
+            ttc_cmd_auto_save(ttcCmdTable[idx].cmdId);
         } else {
             status = CMD_RET_ERR_NO_ATTR;
         }
@@ -795,6 +796,7 @@ int ttcCmd_CallBack(uint8_t idx, uint8_t cmdType, cmdSrc_t cmdSource,
 
             ttcBle.pairMode = value8;
             ttc_ble_set_pair_mode();
+            ttc_cmd_auto_save(ttcCmdTable[idx].cmdId);
         } else {
             status = CMD_RET_ERR_NO_ATTR;
         }
@@ -826,6 +828,7 @@ int ttcCmd_CallBack(uint8_t idx, uint8_t cmdType, cmdSrc_t cmdSource,
 
             ttcBle.pairCode = value32;
             ttc_ble_set_pair_mode();
+            ttc_cmd_auto_save(ttcCmdTable[idx].cmdId);
         } else {
             status = CMD_RET_ERR_NO_ATTR;
         }
@@ -856,6 +859,7 @@ int ttcCmd_CallBack(uint8_t idx, uint8_t cmdType, cmdSrc_t cmdSource,
 
             ttcBle.advFullDataLen = 0;
             ttc_ble_adv_init();
+            ttc_cmd_auto_save(ttcCmdTable[idx].cmdId);
         } else {
             status = CMD_RET_ERR_NO_ATTR;
         }
@@ -886,6 +890,7 @@ int ttcCmd_CallBack(uint8_t idx, uint8_t cmdType, cmdSrc_t cmdSource,
 
             ttcBle.advMfrSpcLen = 0;
             ttc_ble_adv_init();
+            ttc_cmd_auto_save(ttcCmdTable[idx].cmdId);
         } else {
             status = CMD_RET_ERR_NO_ATTR;
         }
@@ -1013,6 +1018,16 @@ int ttcCmd_CallBack(uint8_t idx, uint8_t cmdType, cmdSrc_t cmdSource,
         ttc_cmd_schedule_reset(RESET_REASON_FACTORY_RESET);
         break;
 
+    case CMD_ID_USER_SAVE:
+        if (cmdType != EXECUTE) {
+            status = CMD_RET_ERR_NO_ATTR;
+            break;
+        }
+
+        ttc_ble_save_config();
+        ttc_uart_save_config();
+        break;
+
     case CMD_ID_SOFT_RST:
         if (cmdType != EXECUTE && cmdType != WRITE) {
             status = CMD_RET_ERR_NO_ATTR;
@@ -1046,6 +1061,72 @@ int ttcCmd_CallBack(uint8_t idx, uint8_t cmdType, cmdSrc_t cmdSource,
         ttc_ptm_handle_at_cmd(value8);
         break;
 #endif
+
+    case CMD_ID_UART_CFG:
+        if (cmdType == READ) {
+            status = TTC_CMD_STATUS_FROM_UTIL(
+                ttc_util_write_ascii(pOutData, pOutDataLen, "%lu,%u,%u,%u",
+                                     (unsigned long)ttcUart.baudrate,
+                                     (unsigned int)ttcUart.wordLen,
+                                     (unsigned int)ttcUart.stopBits,
+                                     (unsigned int)ttcUart.parity));
+        } else if (cmdType == WRITE) {
+            if (cmdSource != CMD_SRC_UART) {
+                status = CMD_RET_ERR_MODE;
+                break;
+            }
+
+            uint32_t params[4];
+            uint8_t param_count = 0;
+            const uint8_t *p = pInData;
+            uint16_t remaining = inDataLen;
+            uint16_t seg_len;
+
+            while (remaining > 0U && param_count < 4U) {
+                seg_len = 0;
+                while (seg_len < remaining && p[seg_len] != ',') {
+                    seg_len++;
+                }
+
+                if (seg_len == 0U || !ttc_util_parse_text_u32(p, seg_len, 10, &params[param_count])) {
+                    break;
+                }
+                param_count++;
+
+                if (seg_len < remaining) {
+                    seg_len++;
+                    p += seg_len;
+                    remaining -= seg_len;
+                } else {
+                    break;
+                }
+            }
+
+            if (param_count != 4U) {
+                status = CMD_RET_ERR_PARA;
+                break;
+            }
+
+            if (params[0] == 0U ||
+                (params[1] != 2U && params[1] != 3U) ||
+                params[2] > 1U || params[3] > 4U) {
+                status = CMD_RET_ERR_PARA_RANGE;
+                break;
+            }
+
+            if (!ttc_uart_reconfig(params[0],
+                                      (uint8_t)params[1],
+                                      (uint8_t)params[2],
+                                      (uint8_t)params[3])) {
+                status = CMD_RET_ERR_PARA_RANGE;
+                break;
+            }
+
+            ttc_cmd_auto_save(ttcCmdTable[idx].cmdId);
+        } else {
+            status = CMD_RET_ERR_NO_ATTR;
+        }
+        break;
 
     default:
         status = CMD_RET_ERR_CMD_UNKNOWN;
@@ -1103,6 +1184,12 @@ int ttcCmd_atDecode(uint8_t *pData, size_t size)
     if (findRet < 0 || ttcCmd.recData.totalLen == 0U ||
         ttcCmd.recData.cmdType == 0U || ttcCmd.recData.nameLen < 0) {
         return -1;
+    }
+
+    if (ttcCmd.recData.dataLen > CMD_MAX_RX_DATA) {
+        ttcCmd.rspData.result = CMD_RET_ERR_LEN_OVER;
+        ttcCmd_atRsp(HEX, ttcCmd.rspData.result);
+        return ttcCmd.recData.totalLen;
     }
 
     cmdIdx = ttcCmd_searchIdxByName(ttcCmd.recData.nameLen, &pData[2]);

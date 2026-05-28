@@ -29,6 +29,8 @@
 #include "app_msg.h"
 #include "profile_server.h"
 #include "ttc_ble.h"
+#include "crc16btx.h"
+#include "ftl.h"
 #include "ttc_cmd.h"
 #include "ttc_gpio.h"
 #include "ttc_passthru.h"
@@ -437,6 +439,106 @@ void ttc_ble_init(void)
 
     ttc_gpio_init_pin(BLE_STATE_PIN, GPIO_MODE_OUTPUT_PP);
     ttc_gpio_write(BLE_STATE_PIN, 0);
+
+    ttc_ble_load_config();
+}
+
+static uint16_t ttc_ble_cfg_crc(const ttcBleCfgFlash_t *p)
+{
+    uint16_t crc = BTXFCS_INIT;
+    crc = btxfcs(crc, (uint8_t *)p->devName, sizeof(p->devName));
+    crc = btxfcs(crc, (uint8_t *)&p->advInterval, sizeof(p->advInterval));
+    crc = btxfcs(crc, (uint8_t *)&p->conInterval, sizeof(p->conInterval));
+    crc = btxfcs(crc, (uint8_t *)&p->slaveLatency, sizeof(p->slaveLatency));
+    crc = btxfcs(crc, (uint8_t *)&p->conTimeout, sizeof(p->conTimeout));
+    crc = btxfcs(crc, (uint8_t *)&p->paraTimeout, sizeof(p->paraTimeout));
+    crc = btxfcs(crc, (uint8_t *)&p->txPower, sizeof(p->txPower));
+    crc = btxfcs(crc, (uint8_t *)&p->pairMode, sizeof(p->pairMode));
+    crc = btxfcs(crc, (uint8_t *)&p->pairCode, sizeof(p->pairCode));
+    crc = btxfcs(crc, (uint8_t *)p->advMfrSpc, p->advMfrSpcLen);
+    crc = btxfcs(crc, (uint8_t *)p->advFullData, p->advFullDataLen);
+    return crc;
+}
+
+void ttc_ble_save_config(void)
+{
+    ttcBleCfgFlash_t cfg;
+    memset(&cfg, 0, sizeof(cfg));
+
+    cfg.sign = TTC_BLE_CFG_SIGN;
+    memcpy(cfg.devName, ttcBle.devName, sizeof(cfg.devName));
+    cfg.advInterval = ttcBle.advInterval;
+    cfg.conInterval = ttcBle.conInterval;
+    cfg.slaveLatency = ttcBle.slaveLatency;
+    cfg.conTimeout = ttcBle.conTimeout;
+    cfg.paraTimeout = ttcBle.paraTimeout;
+    cfg.txPower = ttcBle.txPower;
+    cfg.pairMode = ttcBle.pairMode;
+    cfg.pairCode = ttcBle.pairCode;
+    memcpy(cfg.advMfrSpc, ttcBle.advMfrSpc, ttcBle.advMfrSpcLen);
+    cfg.advMfrSpcLen = ttcBle.advMfrSpcLen;
+    memcpy(cfg.advFullData, ttcBle.advFullData, ttcBle.advFullDataLen);
+    cfg.advFullDataLen = ttcBle.advFullDataLen;
+    cfg.crc = ttc_ble_cfg_crc(&cfg);
+
+    ftl_save(&cfg, TTC_FTL_OFFSET_BLE_CFG, sizeof(cfg));
+}
+
+bool ttc_ble_load_config(void)
+{
+    ttcBleCfgFlash_t cfg;
+    memset(&cfg, 0, sizeof(cfg));
+
+    if (ftl_load(&cfg, TTC_FTL_OFFSET_BLE_CFG, sizeof(cfg)) != 0) {
+        return false;
+    }
+
+    if (cfg.sign != TTC_BLE_CFG_SIGN) {
+        return false;
+    }
+
+    uint16_t calc_crc = ttc_ble_cfg_crc(&cfg);
+    if (calc_crc != cfg.crc) {
+        return false;
+    }
+
+    if (cfg.advInterval < 32 || cfg.advInterval > 16384) {
+        return false;
+    }
+    if (cfg.conInterval < 6 || cfg.conInterval > 3200) {
+        return false;
+    }
+    if (cfg.txPower > 15) {
+        return false;
+    }
+    if (cfg.pairMode > 2) {
+        return false;
+    }
+
+    memcpy(ttcBle.devName, cfg.devName, sizeof(ttcBle.devName));
+    ttcBle.advInterval = cfg.advInterval;
+    ttcBle.conInterval = cfg.conInterval;
+    ttcBle.slaveLatency = cfg.slaveLatency;
+    ttcBle.conTimeout = cfg.conTimeout;
+    ttcBle.paraTimeout = cfg.paraTimeout;
+    ttcBle.txPower = cfg.txPower;
+    ttcBle.pairMode = cfg.pairMode;
+    ttcBle.pairCode = cfg.pairCode;
+    memcpy(ttcBle.advMfrSpc, cfg.advMfrSpc, cfg.advMfrSpcLen);
+    ttcBle.advMfrSpcLen = cfg.advMfrSpcLen;
+    memcpy(ttcBle.advFullData, cfg.advFullData, cfg.advFullDataLen);
+    ttcBle.advFullDataLen = cfg.advFullDataLen;
+
+    return true;
+}
+
+void ttc_ble_erase_config(void)
+{
+    ttcBleCfgFlash_t cfg;
+    memset(&cfg, 0xFF, sizeof(cfg));
+    ftl_save(&cfg, TTC_FTL_OFFSET_BLE_CFG, sizeof(cfg));
+    memset(&cfg, 0xFF, sizeof(cfg));
+    ftl_save(&cfg, TTC_FTL_OFFSET_UART_CFG, sizeof(cfg));
 }
 
 uint8_t ttc_ble_get_fun_state0(void)

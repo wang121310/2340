@@ -33,6 +33,11 @@ static PAD_WAKEUP_POL_VAL ttc_pwr_mgr_get_wakeup_polarity(void)
     return ttc_uart_get_wakeup_active_level() ? PAD_WAKEUP_POL_HIGH : PAD_WAKEUP_POL_LOW;
 }
 
+static PAD_OUTPUT_VAL ttc_pwr_mgr_get_int_inactive_output(void)
+{
+    return UART_INT_ENABLE_LEVEL ? PAD_OUT_LOW : PAD_OUT_HIGH;
+}
+
 /*******************************************************************************
  * @brief  DLPS 进入配置 (IO/时钟收敛，降低漏电，并配置唤醒源)
  * @return none
@@ -53,7 +58,9 @@ static void ttc_enter_dlps_config(void)
     Pad_Config(DATA_UART_RX_PIN, PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_UP,   PAD_OUT_DISABLE, PAD_OUT_LOW);
 
     Pad_Config(BLE_STATE_PIN,    PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    Pad_Config(INT_PIN,          PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
+    /* INT 在休眠时保持无效态，避免 WAKEUP 无效时误向 MCU 输出低有效中断。 */
+    Pad_Config(INT_PIN,          PAD_SW_MODE, PAD_IS_PWRON,  PAD_PULL_NONE, PAD_OUT_ENABLE,
+               ttc_pwr_mgr_get_int_inactive_output());
 
     Pad_Config(PTM_PIN_LOW1, PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
     Pad_Config(PTM_PIN_LOW2, PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
@@ -61,22 +68,6 @@ static void ttc_enter_dlps_config(void)
     Pad_Config(PTM_PIN_HIG2, PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
 
     Pad_Config(BLE_CTRL_PIN,  PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_UP,   PAD_OUT_DISABLE, PAD_OUT_LOW);
-    Pad_Config(XTAL_OUT_PIN,  PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    Pad_Config(PWM_1KHZ_PIN,  PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
-
-    /* SWD + Log 引脚同样 PAD_NOT_PWRON */
-    Pinmux_Config(P0_4, IDLE_MODE);
-    Pinmux_Config(P0_5, IDLE_MODE);
-    Pinmux_Config(P1_0, IDLE_MODE);
-    Pinmux_Config(P1_1, IDLE_MODE);
-    Pad_Config(P0_4, PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    Pad_Config(P0_5, PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    Pad_Config(P1_0, PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    Pad_Config(P1_1, PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
-
-    Pad_Config(P0_1, PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    Pad_Config(P0_2, PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    Pad_Config(P0_3, PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_UP,   PAD_OUT_DISABLE, PAD_OUT_LOW);
 
     /* 3. 关闭外设时钟（GPIO 时钟留给 IO DLPS 驱动管理，不要在这里关，
      *    否则驱动无法正确保存/恢复 GPIO 中断和方向寄存器） */
@@ -118,33 +109,20 @@ static void ttc_exit_dlps_config(void)
     Pad_Config(WAKEUP_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON, 
                ttc_uart_get_wakeup_active_level() ? PAD_PULL_DOWN : PAD_PULL_UP, 
                PAD_OUT_DISABLE, PAD_OUT_LOW);
-    
+
     /* 3. 恢复蓝牙状态灯、中断引脚和控制引脚 */
     Pad_Config(BLE_STATE_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_NONE, PAD_OUT_ENABLE,  PAD_OUT_LOW);
-    Pad_Config(INT_PIN,       PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_NONE, PAD_OUT_ENABLE,  PAD_OUT_LOW);
+    Pad_Config(INT_PIN,       PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_NONE, PAD_OUT_ENABLE,
+               ttc_pwr_mgr_get_int_inactive_output());
     Pad_Config(BLE_CTRL_PIN,  PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_UP,   PAD_OUT_DISABLE, PAD_OUT_LOW);
 
-    /* 4. 恢复 PTM 产测引脚的初始上下拉 (防止唤醒后功能异常) */
+    /* 4. 恢复 PTM 产测引脚的初始上下拉 */
     Pad_Config(PTM_PIN_LOW1, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_UP,   PAD_OUT_DISABLE, PAD_OUT_LOW);
     Pad_Config(PTM_PIN_LOW2, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_UP,   PAD_OUT_DISABLE, PAD_OUT_LOW);
     Pad_Config(PTM_PIN_HIG1, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
     Pad_Config(PTM_PIN_HIG2, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
 
-    /* 5. 恢复 SWD 引脚，便于唤醒后继续调试 */
-    Pinmux_Config(P0_4, SWD_CLK);
-    Pinmux_Config(P0_5, SWD_DIO);
-    Pad_Config(P0_4, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_NONE, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    Pad_Config(P0_5, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_NONE, PAD_OUT_DISABLE, PAD_OUT_LOW);
-
-    /* 6. 恢复其他被进入 DLPS 时关闭的引脚 */
-    Pad_Config(P1_0, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    Pad_Config(P1_1, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    Pad_Config(P0_1, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    Pad_Config(P0_2, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    Pad_Config(P0_3, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_UP,   PAD_OUT_DISABLE, PAD_OUT_LOW);
-    
-    Pad_Config(XTAL_OUT_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    Pad_Config(PWM_1KHZ_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
+    /* 5. 恢复其他被进入 DLPS 时关闭的引脚 */
 
     ttc_uart_fast_wakeup();
 }

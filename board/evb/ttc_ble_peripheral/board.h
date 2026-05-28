@@ -65,11 +65,8 @@ extern "C" {
 #define PTM_PIN_HIG1                      P2_2    /* 需高电平 (接 VDD) */
 #define PTM_PIN_HIG2                      P2_3    /* 需高电平 (接 VDD) */
 
-/* 晶振输出引脚 (AT+FUNSTATE0=1: 32KHz输出) */
-#define XTAL_OUT_PIN                      P1_3
-
-/* PWM 输出引脚 (AT+FUNSTATE0=2: 1KHz PWM输出) */
-#define PWM_1KHZ_PIN                      P1_4
+/* 晶振输出引脚 (AT+FUNSTATE0=1: 32KHz, AT+FUNSTATE0=2: 1KHz PWM) */
+#define XTAL_TEST_PIN                     P2_6
 
 /* 蓝牙状态/控制/唤醒/中断引脚 */
 #define BLE_STATE_PIN                     P2_4    /* 连接状态输出 */

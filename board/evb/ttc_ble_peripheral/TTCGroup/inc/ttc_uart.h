@@ -17,6 +17,16 @@ extern "C" {
 #include <stdbool.h>
 #include "ttc_util.h"
 
+#define TTC_UART_CFG_SIGN  0x55AA55AA
+
+typedef struct {
+    uint32_t sign;
+    uint32_t baudrate;
+    uint8_t  dataBits;
+    uint8_t  stopBits;
+    uint8_t  parity;
+} ttcUartCfgFlash_t;
+
 /*******************************************************************************
  * TYPEDEFS
  ******************************************************************************/
@@ -32,6 +42,9 @@ typedef struct
     uint8_t      wakeupStateLast;   /* 上一次 WAKEUP 引脚电平 */
     uint8_t      wakeupCheckPending;/* 待处理的 WAKEUP 状态检查 */
     uint32_t     baudrate;          /* 当前波特率 */
+    uint8_t      wordLen;           /* 数据位 (文档格式: 2=7bit, 3=8bit) */
+    uint8_t      stopBits;          /* 停止位 (文档格式: 0=1bit, 1=2bit) */
+    uint8_t      parity;            /* 校验 (文档格式: 0=none, 1=even, 2=odd) */
     uint64_t     intReleaseDeadline;/* INT 引脚释放截止时间 */
     uint64_t     wakeDelayDeadline; /* 唤醒后延迟发送截止时间 */
 } ttcUart_t;
@@ -52,6 +65,9 @@ typedef void (*ttc_uart_rx_callback_t)(uint8_t *pData, uint16_t len);
 
 void ttc_uart_init(uint32_t baudrate);
 void ttc_uart_deinit(void);
+bool ttc_uart_reconfig(uint32_t baudrate, uint8_t dataBits, uint8_t stopBits, uint8_t parity);
+void ttc_uart_save_config(void);
+bool ttc_uart_load_config(void);
 void ttc_uart_send(uint8_t *pData, uint16_t len);
 void ttc_uart_send_byte(uint8_t data);
 void ttc_uart_set_rx_callback(ttc_uart_rx_callback_t cb);

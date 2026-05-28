@@ -20,8 +20,12 @@
 #include "rtl876x_pinmux.h"
 #include "rtl876x_tim.h"
 #include "rtl876x_rcc.h"
+#include <string.h>
+#include "ftl.h"
 #include "ttc_config.h"
 #include "ttc_factory.h"
+#include "ttc_ble.h"
+#include "ttc_uart.h"
 
 /*******************************************************************************
 * GLOBAL VARIABLES
@@ -44,19 +48,11 @@ static uint8_t last_mode = 0;
  ******************************************************************************/
 static void ttc_factory_disable(void)
 {
-    if (last_mode == 1) {
-        /* 关闭 32KHz 时钟输出 */
-        Pinmux_Config(XTAL_OUT_PIN, DWGPIO);
-        Pad_Config(XTAL_OUT_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON,
-                   PAD_PULL_NONE, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    } else if (last_mode == 2) {
-        /* 关闭 PWM */
-        TIM_Cmd(TIM0, DISABLE);
+    TIM_Cmd(TIM0, DISABLE);
 
-        Pinmux_Config(PWM_1KHZ_PIN, DWGPIO);
-        Pad_Config(PWM_1KHZ_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON,
-                   PAD_PULL_NONE, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    }
+    Pinmux_Config(XTAL_TEST_PIN, DWGPIO);
+    Pad_Config(XTAL_TEST_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON,
+               PAD_PULL_NONE, PAD_OUT_DISABLE, PAD_OUT_LOW);
 }
 
 /*******************************************************************************
@@ -65,9 +61,8 @@ static void ttc_factory_disable(void)
  ******************************************************************************/
 static void ttc_factory_32k_output(void)
 {
-    /* 配置引脚为 TIM0 PWM 输出 (timer_pwm0) */
-    Pinmux_Config(XTAL_OUT_PIN, timer_pwm0);
-    Pad_Config(XTAL_OUT_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON,
+    Pinmux_Config(XTAL_TEST_PIN, timer_pwm0);
+    Pad_Config(XTAL_TEST_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON,
                PAD_PULL_NONE, PAD_OUT_ENABLE, PAD_OUT_LOW);
 
     /* 使能 TIM 外设时钟 */
@@ -97,9 +92,8 @@ static void ttc_factory_32k_output(void)
  ******************************************************************************/
 static void ttc_factory_1khz_output(void)
 {
-    /* 配置引脚为 TIM0 PWM 输出 (timer_pwm0) */
-    Pinmux_Config(PWM_1KHZ_PIN, timer_pwm0);
-    Pad_Config(PWM_1KHZ_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON,
+    Pinmux_Config(XTAL_TEST_PIN, timer_pwm0);
+    Pad_Config(XTAL_TEST_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON,
                PAD_PULL_NONE, PAD_OUT_ENABLE, PAD_OUT_LOW);
 
     /* 使能 TIM 外设时钟 */
@@ -162,6 +156,9 @@ uint8_t ttc_oscillator_test(uint8_t mode)
  ******************************************************************************/
 void ttc_factory_restore(void)
 {
-    /* TODO: 清除 Flash 中的用户配置和配对信息 */
-    /* RTL8762: 使用 ftl_save/ftl_load 或 flash_erase */
+    ttc_ble_erase_config();
+
+    ttcUartCfgFlash_t ecfg;
+    memset(&ecfg, 0xFF, sizeof(ecfg));
+    ftl_save(&ecfg, TTC_FTL_OFFSET_UART_CFG, sizeof(ecfg));
 }

@@ -37,6 +37,16 @@ static uint32_t gpio_used_mask = 0;
 static uint32_t gpio_dir_mask = 0;
 static uint32_t gpio_level_mask = 0;
 
+/* 按治具图默认纳入 GPIO 测试的引脚，显式排除 RX/TX/WAKEUP。 */
+#define TTC_GPIO_FACTORY_TEST_MASK   ((1UL << P1_0)        | \
+                                      (1UL << P1_1)        | \
+                                      (1UL << P3_2)        | \
+                                      (1UL << P2_6)        | \
+                                      (1UL << P2_5)        | \
+                                      (1UL << P2_4)        | \
+                                      (1UL << P0_3)        | \
+                                      (1UL << P2_2))
+
 /*******************************************************************************
  * FUNCTIONS
  */
@@ -47,7 +57,7 @@ static uint32_t gpio_level_mask = 0;
  ******************************************************************************/
 void ttc_gpio_init(void)
 {
-    gpio_used_mask = 0;
+    gpio_used_mask = TTC_GPIO_FACTORY_TEST_MASK;
     gpio_dir_mask = 0;
     gpio_level_mask = 0;
 }

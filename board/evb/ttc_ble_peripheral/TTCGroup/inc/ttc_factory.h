@@ -4,8 +4,9 @@
  *
  *            与 CC2340 ttc_factory.c 功能一致:
  *            AT+FUNSTATE0=0  关闭输出
- *            AT+FUNSTATE0=1  输出 32KHz 时钟到 XTAL_OUT_PIN
- *            AT+FUNSTATE0=2  输出 1KHz PWM 到 PWM_1KHZ_PIN
+ *            AT+FUNSTATE0=1  输出 32KHz 时钟
+ *            AT+FUNSTATE0=2  输出 1KHz PWM
+ *            输出引脚: XTAL_TEST_PIN (P2_6)
  *
  * @version   1.0.0
  * @date      2026-05-15
