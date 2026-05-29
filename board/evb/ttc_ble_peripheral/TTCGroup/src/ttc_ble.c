@@ -16,6 +16,7 @@
 /*******************************************************************************
  * INCLUDES
  */
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 #include "gap.h"
@@ -101,6 +102,118 @@ static uint8_t app_rsp_buf[AT_CMD_MAX_LEN];
 static uint16_t app_rsp_len = 0;
 static T_APP_RESULT ttc_ble_gap_callback(uint8_t cb_type, void *p_cb_data);
 static void ttc_ble_handle_gap_io_msg(const T_IO_MSG *p_io_msg);
+
+#define TTC_MEMBER_SIZE(type, member)   sizeof(((type *)0)->member)
+
+typedef struct {
+    size_t obj_offset;
+    size_t cfg_offset;
+    size_t size;
+} ttc_ble_cfg_field_map_t;
+
+static const ttcBleCfgFlash_t ttc_ble_cfg_defaults = {
+    .advInterval = 160,
+    .conInterval = 16,
+    .slaveLatency = 0,
+    .conTimeout = 200,
+    .paraTimeout = 2,
+    .txPower = TX_POWER_DEFAULT,
+    .pairMode = 0,
+    .pairCode = 123456,
+    .advMfrSpcLen = 0,
+    .advFullDataLen = 0,
+};
+
+static const ttc_ble_cfg_field_map_t ttc_ble_cfg_field_map[] = {
+    { offsetof(ttc_ble_obj_t, devName),      offsetof(ttcBleCfgFlash_t, devName),
+      TTC_MEMBER_SIZE(ttcBleCfgFlash_t, devName) },
+    { offsetof(ttc_ble_obj_t, advInterval),  offsetof(ttcBleCfgFlash_t, advInterval),
+      TTC_MEMBER_SIZE(ttcBleCfgFlash_t, advInterval) },
+    { offsetof(ttc_ble_obj_t, conInterval),  offsetof(ttcBleCfgFlash_t, conInterval),
+      TTC_MEMBER_SIZE(ttcBleCfgFlash_t, conInterval) },
+    { offsetof(ttc_ble_obj_t, slaveLatency), offsetof(ttcBleCfgFlash_t, slaveLatency),
+      TTC_MEMBER_SIZE(ttcBleCfgFlash_t, slaveLatency) },
+    { offsetof(ttc_ble_obj_t, conTimeout),   offsetof(ttcBleCfgFlash_t, conTimeout),
+      TTC_MEMBER_SIZE(ttcBleCfgFlash_t, conTimeout) },
+    { offsetof(ttc_ble_obj_t, paraTimeout),  offsetof(ttcBleCfgFlash_t, paraTimeout),
+      TTC_MEMBER_SIZE(ttcBleCfgFlash_t, paraTimeout) },
+    { offsetof(ttc_ble_obj_t, txPower),      offsetof(ttcBleCfgFlash_t, txPower),
+      TTC_MEMBER_SIZE(ttcBleCfgFlash_t, txPower) },
+    { offsetof(ttc_ble_obj_t, pairMode),     offsetof(ttcBleCfgFlash_t, pairMode),
+      TTC_MEMBER_SIZE(ttcBleCfgFlash_t, pairMode) },
+    { offsetof(ttc_ble_obj_t, pairCode),     offsetof(ttcBleCfgFlash_t, pairCode),
+      TTC_MEMBER_SIZE(ttcBleCfgFlash_t, pairCode) },
+};
+
+static bool ttc_ble_cfg_lengths_valid(const ttcBleCfgFlash_t *cfg)
+{
+    if (cfg == NULL) {
+        return false;
+    }
+
+    if (cfg->advMfrSpcLen > sizeof(cfg->advMfrSpc)) {
+        return false;
+    }
+
+    if (cfg->advFullDataLen > sizeof(cfg->advFullData)) {
+        return false;
+    }
+
+    return true;
+}
+
+static void ttc_ble_cfg_copy_to_obj(const ttcBleCfgFlash_t *cfg)
+{
+    uint8_t i;
+
+    if (cfg == NULL) {
+        return;
+    }
+
+    for (i = 0; i < (uint8_t)(sizeof(ttc_ble_cfg_field_map) / sizeof(ttc_ble_cfg_field_map[0])); i++) {
+        memcpy(((uint8_t *)&ttcBle) + ttc_ble_cfg_field_map[i].obj_offset,
+               ((const uint8_t *)cfg) + ttc_ble_cfg_field_map[i].cfg_offset,
+               ttc_ble_cfg_field_map[i].size);
+    }
+
+    memcpy(ttcBle.advMfrSpc, cfg->advMfrSpc, cfg->advMfrSpcLen);
+    ttcBle.advMfrSpcLen = cfg->advMfrSpcLen;
+    memset(ttcBle.advMfrSpc + ttcBle.advMfrSpcLen, 0,
+           sizeof(ttcBle.advMfrSpc) - ttcBle.advMfrSpcLen);
+
+    memcpy(ttcBle.advFullData, cfg->advFullData, cfg->advFullDataLen);
+    ttcBle.advFullDataLen = cfg->advFullDataLen;
+    memset(ttcBle.advFullData + ttcBle.advFullDataLen, 0,
+           sizeof(ttcBle.advFullData) - ttcBle.advFullDataLen);
+
+    ttcBle.devName[sizeof(ttcBle.devName) - 1U] = '\0';
+}
+
+static void ttc_ble_cfg_copy_from_obj(ttcBleCfgFlash_t *cfg)
+{
+    uint8_t i;
+
+    if (cfg == NULL) {
+        return;
+    }
+
+    memset(cfg, 0, sizeof(*cfg));
+
+    for (i = 0; i < (uint8_t)(sizeof(ttc_ble_cfg_field_map) / sizeof(ttc_ble_cfg_field_map[0])); i++) {
+        memcpy(((uint8_t *)cfg) + ttc_ble_cfg_field_map[i].cfg_offset,
+               ((const uint8_t *)&ttcBle) + ttc_ble_cfg_field_map[i].obj_offset,
+               ttc_ble_cfg_field_map[i].size);
+    }
+
+    cfg->devName[sizeof(cfg->devName) - 1U] = '\0';
+    cfg->advMfrSpcLen = (ttcBle.advMfrSpcLen <= sizeof(cfg->advMfrSpc)) ?
+                        ttcBle.advMfrSpcLen : (uint8_t)sizeof(cfg->advMfrSpc);
+    memcpy(cfg->advMfrSpc, ttcBle.advMfrSpc, cfg->advMfrSpcLen);
+
+    cfg->advFullDataLen = (ttcBle.advFullDataLen <= sizeof(cfg->advFullData)) ?
+                          ttcBle.advFullDataLen : (uint8_t)sizeof(cfg->advFullData);
+    memcpy(cfg->advFullData, ttcBle.advFullData, cfg->advFullDataLen);
+}
 
 /*******************************************************************************
  * @brief  构造默认设备名
@@ -393,7 +506,9 @@ static T_APP_RESULT ttc_ble_profile_callback(T_SERVER_ID service_id, void *p_dat
  ******************************************************************************/
 void ttc_ble_gap_init(void)
 {
-    ttc_ble_build_default_name();
+    if (ttcBle.devName[0] == '\0') {
+        ttc_ble_build_default_name();
+    }
     ttc_ble_gap_param_init();
     ttc_ble_refresh_adv();
     le_register_app_cb(ttc_ble_gap_callback);
@@ -406,16 +521,9 @@ void ttc_ble_gap_init(void)
 void ttc_ble_init(void)
 {
     memset(&ttcBle, 0, sizeof(ttcBle));
-    ttcBle.advInterval = 160;
+    ttc_ble_cfg_copy_to_obj(&ttc_ble_cfg_defaults);
     ttcBle.advEnable = 1;
-    ttcBle.conInterval = 16;
-    ttcBle.slaveLatency = 0;
-    ttcBle.conTimeout = 200;
-    ttcBle.paraTimeout = 2;
-    ttcBle.txPower = TX_POWER_DEFAULT;
     ttcBle.rxGain = 1;
-    ttcBle.pairMode = 0;
-    ttcBle.pairCode = 123456;
     ttcBle.bleDataTxChan = 0;
     ttcBle.bleDataRxChan = 0;
     ttcBle.funState0 = 0;
@@ -446,6 +554,11 @@ void ttc_ble_init(void)
 static uint16_t ttc_ble_cfg_crc(const ttcBleCfgFlash_t *p)
 {
     uint16_t crc = BTXFCS_INIT;
+
+    if (!ttc_ble_cfg_lengths_valid(p)) {
+        return 0U;
+    }
+
     crc = btxfcs(crc, (uint8_t *)p->devName, sizeof(p->devName));
     crc = btxfcs(crc, (uint8_t *)&p->advInterval, sizeof(p->advInterval));
     crc = btxfcs(crc, (uint8_t *)&p->conInterval, sizeof(p->conInterval));
@@ -463,25 +576,28 @@ static uint16_t ttc_ble_cfg_crc(const ttcBleCfgFlash_t *p)
 void ttc_ble_save_config(void)
 {
     ttcBleCfgFlash_t cfg;
-    memset(&cfg, 0, sizeof(cfg));
-
+    ttc_ble_cfg_copy_from_obj(&cfg);
     cfg.sign = TTC_BLE_CFG_SIGN;
-    memcpy(cfg.devName, ttcBle.devName, sizeof(cfg.devName));
-    cfg.advInterval = ttcBle.advInterval;
-    cfg.conInterval = ttcBle.conInterval;
-    cfg.slaveLatency = ttcBle.slaveLatency;
-    cfg.conTimeout = ttcBle.conTimeout;
-    cfg.paraTimeout = ttcBle.paraTimeout;
-    cfg.txPower = ttcBle.txPower;
-    cfg.pairMode = ttcBle.pairMode;
-    cfg.pairCode = ttcBle.pairCode;
-    memcpy(cfg.advMfrSpc, ttcBle.advMfrSpc, ttcBle.advMfrSpcLen);
-    cfg.advMfrSpcLen = ttcBle.advMfrSpcLen;
-    memcpy(cfg.advFullData, ttcBle.advFullData, ttcBle.advFullDataLen);
-    cfg.advFullDataLen = ttcBle.advFullDataLen;
     cfg.crc = ttc_ble_cfg_crc(&cfg);
 
     ftl_save(&cfg, TTC_FTL_OFFSET_BLE_CFG, sizeof(cfg));
+}
+
+void ttc_ble_restore_factory_config(bool preserve_name)
+{
+    uint8_t dev_name[TTC_BLE_DEVICE_NAME_LEN + 1];
+
+    memcpy(dev_name, ttcBle.devName, sizeof(dev_name));
+    dev_name[sizeof(dev_name) - 1U] = '\0';
+
+    ttc_ble_cfg_copy_to_obj(&ttc_ble_cfg_defaults);
+
+    if (preserve_name) {
+        memcpy(ttcBle.devName, dev_name, sizeof(ttcBle.devName));
+        ttcBle.devName[sizeof(ttcBle.devName) - 1U] = '\0';
+    }
+
+    ttc_ble_save_config();
 }
 
 bool ttc_ble_load_config(void)
@@ -494,6 +610,10 @@ bool ttc_ble_load_config(void)
     }
 
     if (cfg.sign != TTC_BLE_CFG_SIGN) {
+        return false;
+    }
+
+    if (!ttc_ble_cfg_lengths_valid(&cfg)) {
         return false;
     }
 
@@ -515,19 +635,7 @@ bool ttc_ble_load_config(void)
         return false;
     }
 
-    memcpy(ttcBle.devName, cfg.devName, sizeof(ttcBle.devName));
-    ttcBle.advInterval = cfg.advInterval;
-    ttcBle.conInterval = cfg.conInterval;
-    ttcBle.slaveLatency = cfg.slaveLatency;
-    ttcBle.conTimeout = cfg.conTimeout;
-    ttcBle.paraTimeout = cfg.paraTimeout;
-    ttcBle.txPower = cfg.txPower;
-    ttcBle.pairMode = cfg.pairMode;
-    ttcBle.pairCode = cfg.pairCode;
-    memcpy(ttcBle.advMfrSpc, cfg.advMfrSpc, cfg.advMfrSpcLen);
-    ttcBle.advMfrSpcLen = cfg.advMfrSpcLen;
-    memcpy(ttcBle.advFullData, cfg.advFullData, cfg.advFullDataLen);
-    ttcBle.advFullDataLen = cfg.advFullDataLen;
+    ttc_ble_cfg_copy_to_obj(&cfg);
 
     return true;
 }

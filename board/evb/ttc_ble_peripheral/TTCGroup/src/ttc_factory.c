@@ -156,9 +156,6 @@ uint8_t ttc_oscillator_test(uint8_t mode)
  ******************************************************************************/
 void ttc_factory_restore(void)
 {
-    ttc_ble_erase_config();
-
-    ttcUartCfgFlash_t ecfg;
-    memset(&ecfg, 0xFF, sizeof(ecfg));
-    ftl_save(&ecfg, TTC_FTL_OFFSET_UART_CFG, sizeof(ecfg));
+    /* 对齐 CC2340 行为: 恢复 BLE 默认参数，但保留名称和 UART 配置 */
+    ttc_ble_restore_factory_config(true);
 }

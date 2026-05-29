@@ -300,6 +300,7 @@ typedef struct {
 
 void ttc_ble_save_config(void);
 bool ttc_ble_load_config(void);
+void ttc_ble_restore_factory_config(bool preserve_name);
 void ttc_ble_erase_config(void);
 
 #ifdef __cplusplus

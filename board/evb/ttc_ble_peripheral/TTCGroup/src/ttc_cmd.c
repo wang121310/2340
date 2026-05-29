@@ -199,7 +199,7 @@ static int8_t ttcCmd_getAtCmdLen(uint8_t *pInData, uint16_t inLen)
             ttcCmd.recData.totalLen = totalLen;
 
             if (ttcCmd.recData.cmdType == WRITE) {
-                ttcCmd.recData.dataLen = (uint16_t)(totalLen - (uint16_t)ttcCmd.recData.nameLen - 4U);
+                ttcCmd.recData.dataLen = (uint16_t)(totalLen - (uint16_t)ttcCmd.recData.nameLen - 5U);
             } else {
                 ttcCmd.recData.dataLen = 0;
             }
@@ -470,6 +470,11 @@ int ttcCmd_CallBack(uint8_t idx, uint8_t cmdType, cmdSrc_t cmdSource,
                                     (uint16_t)strlen((char *)ttcBle.devName),
                                     pOutData, pOutDataLen));
         } else if (cmdType == WRITE) {
+            while (inDataLen > 0U &&
+                   (pInData[inDataLen - 1U] == '\r' || pInData[inDataLen - 1U] == '\n')) {
+                inDataLen--;
+            }
+
             if (inDataLen == 0U || inDataLen >= sizeof(ttcBle.devName)) {
                 status = CMD_RET_ERR_PARA_RANGE;
                 break;
