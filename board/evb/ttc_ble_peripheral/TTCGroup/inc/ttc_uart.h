@@ -74,6 +74,8 @@ void ttc_uart_set_rx_callback(ttc_uart_rx_callback_t cb);
 void ttc_uart_process(void);
 bool ttc_uart_is_sending(void);
 void ttc_uart_fast_wakeup(void);
+void ttc_uart_handle_wakeup_state(uint8_t wakeupState);
+void ttc_uart_schedule_wakeup_check(void);
 void ttc_uart_enter_dlps(void);
 bool ttc_uart_can_sleep(void);
 bool ttc_uart_dlps_allowed(void);

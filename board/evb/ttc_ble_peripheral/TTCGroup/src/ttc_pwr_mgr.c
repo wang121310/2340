@@ -50,12 +50,11 @@ static void ttc_enter_dlps_config(void)
     /* 按照要求：拉高进入休眠，拉低唤醒。因此空闲电平为高，需配置为 PAD_PULL_UP */
     Pad_Config(WAKEUP_PIN, PAD_SW_MODE, PAD_IS_PWRON, PAD_PULL_UP, PAD_OUT_DISABLE, PAD_OUT_LOW);
 
-    /* 2. 所有其他引脚 — 设为 PAD_NOT_PWRON 并锁定，彻底切断电源域漏电 */
-    /* 注意：UART RX 设为 PULL_UP 以匹配 UART 空闲态(高电平)，并切换 Pinmux 为 IDLE 防止回显 */
-    Pinmux_Config(DATA_UART_TX_PIN, IDLE_MODE);
-    Pinmux_Config(DATA_UART_RX_PIN, IDLE_MODE);
-    Pad_Config(DATA_UART_TX_PIN, PAD_SW_MODE, PAD_IS_PWRON,  PAD_PULL_UP,   PAD_OUT_ENABLE,  PAD_OUT_HIGH);
-    Pad_Config(DATA_UART_RX_PIN, PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_UP,   PAD_OUT_DISABLE, PAD_OUT_LOW);
+    /* 2. UART TX/RX 对齐官方 DLPS UART demo:
+     *    进入/退出 DLPS 时只切 pad control select，不在这里重复改 pinmux/pad 细节。
+     *    这样可以减少 UART 线被重新配置时产生的毛刺和异常 0x00 字符。 */
+    Pad_ControlSelectValue(DATA_UART_TX_PIN, PAD_SW_MODE);
+    Pad_ControlSelectValue(DATA_UART_RX_PIN, PAD_SW_MODE);
 
     Pad_Config(BLE_STATE_PIN,    PAD_SW_MODE, PAD_NOT_PWRON, PAD_PULL_DOWN, PAD_OUT_DISABLE, PAD_OUT_LOW);
     /* INT 在休眠时保持无效态，避免 WAKEUP 无效时误向 MCU 输出低有效中断。 */
@@ -89,23 +88,11 @@ static void ttc_exit_dlps_config(void)
     /* 1. 恢复外设时钟 */
     RCC_PeriphClockCmd(APBPeriph_UART0, APBPeriph_UART0_CLOCK, ENABLE);
     RCC_PeriphClockCmd(APBPeriph_GPIO,  APBPeriph_GPIO_CLOCK,  ENABLE);
-    
-    /* 2. 根据 WAKEUP 状态恢复 UART 引脚：
-     *    WAKEUP=LOW → TX 正常输出，串口工作
-     *    WAKEUP=HIGH → TX 切断 pinmux + 关输出 + 上拉，杜绝任何输出 */
-    if (ttc_gpio_read(WAKEUP_PIN) == ttc_uart_get_wakeup_active_level()) {
-        /* WAKEUP 有效（低）：TX 正常驱动 */
-        Pinmux_Config(DATA_UART_TX_PIN, UART0_TX);
-        Pad_Config(DATA_UART_TX_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON,
-                   PAD_PULL_NONE, PAD_OUT_ENABLE, PAD_OUT_HIGH);
-    } else {
-        /* WAKEUP 无效（高）：TX Pinmux 切断 + Pad 关输出 */
-        Pinmux_Config(DATA_UART_TX_PIN, IDLE_MODE);
-        Pad_Config(DATA_UART_TX_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON,
-                   PAD_PULL_UP, PAD_OUT_DISABLE, PAD_OUT_LOW);
-    }
-    Pinmux_Config(DATA_UART_RX_PIN, UART0_RX);
-    Pad_Config(DATA_UART_RX_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON, PAD_PULL_UP, PAD_OUT_DISABLE, PAD_OUT_LOW);
+
+    /* 2. 退出 DLPS 时只切回 Pinmux mode，具体 UART 是否真正打开
+     *    交给 ttc_uart_fast_wakeup() 根据 WAKEUP 当前电平决定。 */
+    Pad_ControlSelectValue(DATA_UART_TX_PIN, PAD_PINMUX_MODE);
+    Pad_ControlSelectValue(DATA_UART_RX_PIN, PAD_PINMUX_MODE);
     Pad_Config(WAKEUP_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON, 
                ttc_uart_get_wakeup_active_level() ? PAD_PULL_DOWN : PAD_PULL_UP, 
                PAD_OUT_DISABLE, PAD_OUT_LOW);
@@ -164,17 +151,13 @@ void ttc_pwr_mgr_init(void)
 void System_Handler(void)
 {
     if (System_WakeUpInterruptValue(WAKEUP_PIN) == SET) {
-        uint8_t event = EVENT_IO_TO_APP;
-        void *evt_queue = ttc_ble_get_evt_queue();
-
         System_WakeUpPinDisable(WAKEUP_PIN);
         Pad_ClearWakeupINTPendingBit(WAKEUP_PIN);
         ttc_uart_set_dlps_allowed(false);
+        ttc_uart_schedule_wakeup_check();
 
-        /* DLPS 唤醒后唤起主任务，确保 UART 状态机能及时恢复运行。 */
-        if (evt_queue != NULL) {
-            os_msg_send(evt_queue, &event, 0);
-        }
+        /* 这里只清唤醒源并投递消息，真正的 UART 恢复放到 DLPS exit 后执行。 */
+        ttc_ble_post_io_message(IO_MSG_TYPE_OTHERS, TTC_IO_MSG_SUBTYPE_UART_WAKEUP, 0U);
     }
 }
 

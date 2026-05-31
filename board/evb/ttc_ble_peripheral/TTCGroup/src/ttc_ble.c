@@ -724,14 +724,31 @@ static void ttc_ble_handle_gap_io_msg(const T_IO_MSG *p_io_msg)
         return;
     }
 
-    if (p_io_msg->type == IO_MSG_TYPE_OTHERS && p_io_msg->subtype == 1U) {
-        uint8_t i;
-        for (i = 0; i < TTC_BLE_MAX_CONNS; i++) {
-            if (ttcBle.connList[i].connHandle != TTC_BLE_CONNHANDLE_INVALID) {
-                ttc_ble_update_conn_param(ttcBle.connList[i].connHandle);
+    if (p_io_msg->type == IO_MSG_TYPE_OTHERS) {
+        switch (p_io_msg->subtype) {
+        case TTC_IO_MSG_SUBTYPE_SYNC_CONN_PARAM:
+        {
+            uint8_t i;
+            for (i = 0; i < TTC_BLE_MAX_CONNS; i++) {
+                if (ttcBle.connList[i].connHandle != TTC_BLE_CONNHANDLE_INVALID) {
+                    ttc_ble_update_conn_param(ttcBle.connList[i].connHandle);
+                }
             }
+            return;
         }
-        return;
+
+        case TTC_IO_MSG_SUBTYPE_UART_WAKEUP:
+        case TTC_IO_MSG_SUBTYPE_UART_SLEEP:
+            ttc_uart_handle_wakeup_state(ttc_gpio_read(WAKEUP_PIN));
+            return;
+
+        case TTC_IO_MSG_SUBTYPE_UART_RX_DATA:
+            /* UART RX 中断已把数据搬进 ring buffer，这里只负责唤醒任务继续跑 parser。 */
+            return;
+
+        default:
+            return;
+        }
     }
 
     if (p_io_msg->type != IO_MSG_TYPE_BT_STATUS) {
@@ -991,6 +1008,26 @@ void *ttc_ble_get_io_queue(void)
     return io_queue_handle;
 }
 
+bool ttc_ble_post_io_message(uint16_t type, uint16_t subtype, uint32_t param)
+{
+    T_IO_MSG io_msg;
+    uint8_t event = EVENT_IO_TO_APP;
+
+    if (io_queue_handle == NULL || evt_queue_handle == NULL) {
+        return false;
+    }
+
+    io_msg.type = type;
+    io_msg.subtype = subtype;
+    io_msg.u.param = param;
+
+    if (!os_msg_send(io_queue_handle, &io_msg, 0)) {
+        return false;
+    }
+
+    return os_msg_send(evt_queue_handle, &event, 0);
+}
+
 void ttc_ble_handle_io_msg(void *p_io_msg)
 {
     ttc_ble_handle_gap_io_msg((const T_IO_MSG *)p_io_msg);
@@ -1111,7 +1148,7 @@ void ttc_ble_sync_conn_param(void)
 {
     T_IO_MSG io_msg;
     io_msg.type = (uint8_t)IO_MSG_TYPE_OTHERS;
-    io_msg.subtype = 1U;
+    io_msg.subtype = TTC_IO_MSG_SUBTYPE_SYNC_CONN_PARAM;
     os_msg_send(io_queue_handle, &io_msg, 0);
 }
 

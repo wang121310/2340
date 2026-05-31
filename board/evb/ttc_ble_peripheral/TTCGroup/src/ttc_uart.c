@@ -259,12 +259,14 @@ static void ttc_uart_sleep_handler(void)
         ttc_uart_rx_enable(0U);
         /* 清除硬件 FIFO 和软件 Ring Buffer，确保唤醒后不会处理休眠期间残留的无效数据 */
         UART_ClearRxFifo(UART);
+        UART_DeInit(UART);
         rx_ring_head = 0;
         rx_ring_tail = 0;
     }
 
     ttcUart.intReleaseDeadline = 0U;
     ttcUart.wakeDelayDeadline = 0U;
+    ttcUart.wakeupCheckPending = 0U;
     ttc_uart_drive_int(0U);
 }
 
@@ -272,12 +274,46 @@ static void ttc_uart_sync_wakeup_state(uint8_t wakeupState)
 {
     ttcUart.wakeupStateLast = wakeupState;
     ttcUart.dlpsAllowed = (wakeupState == ttc_uart_get_wakeup_active_level()) ? 0U : 1U;
+    ttcUart.wakeupCheckPending = 0U;
 
     if (wakeupState == ttc_uart_get_wakeup_active_level()) {
         ttc_uart_fast_wakeup();
     } else {
         ttc_uart_sleep_handler();
     }
+}
+
+static void ttc_uart_restore_wakeup_gpio(void)
+{
+    GPIO_InitTypeDef gpio_init;
+    NVIC_InitTypeDef nvic_init;
+    ttc_gpio_mode_t wakeupMode = ttc_uart_get_wakeup_active_level() ?
+                                 GPIO_MODE_INPUT_PULLDOWN :
+                                 GPIO_MODE_INPUT_PULLUP;
+
+    ttc_gpio_init_pin(WAKEUP_PIN, wakeupMode);
+
+    GPIO_StructInit(&gpio_init);
+    gpio_init.GPIO_Pin = GPIO_GetPin(WAKEUP_PIN);
+    gpio_init.GPIO_Mode = GPIO_Mode_IN;
+    gpio_init.GPIO_ITCmd = ENABLE;
+    gpio_init.GPIO_ITTrigger = GPIO_INT_BOTH_EDGE;
+    gpio_init.GPIO_ITDebounce = GPIO_INT_DEBOUNCE_ENABLE;
+    GPIO_Init(&gpio_init);
+
+    nvic_init.NVIC_IRQChannel = GPIO0_IRQn;
+    nvic_init.NVIC_IRQChannelCmd = ENABLE;
+    nvic_init.NVIC_IRQChannelPriority = 5;
+    NVIC_Init(&nvic_init);
+
+    GPIO_MaskINTConfig(GPIO_GetPin(WAKEUP_PIN), DISABLE);
+    GPIO_INTConfig(GPIO_GetPin(WAKEUP_PIN), ENABLE);
+    GPIO_ClearINTPendingBit(GPIO_GetPin(WAKEUP_PIN));
+}
+
+void ttc_uart_schedule_wakeup_check(void)
+{
+    ttcUart.wakeupCheckPending = 1U;
 }
 
 static void ttc_uart_restore_active_pins(void)
@@ -297,6 +333,9 @@ static void ttc_uart_restore_active_pins(void)
  ******************************************************************************/
 void ttc_uart_fast_wakeup(void)
 {
+    /* 先把 WAKEUP pin 恢复成 GPIO 输入模式，避免 DLPS 退出后读到错误电平。 */
+    ttc_uart_restore_wakeup_gpio();
+
     /* 1. 检查 WAKEUP 引脚是否真的处于有效电平 */
     if (ttc_gpio_read(WAKEUP_PIN) != ttc_uart_get_wakeup_active_level()) {
         return;
@@ -315,20 +354,12 @@ void ttc_uart_fast_wakeup(void)
 
     ttc_uart_restore_active_pins();
 
-    /* 4. 重新配置 GPIO 中断，确保在各种模式切换后依然有效 */
-    {
-        NVIC_InitTypeDef nvic_init;
-        nvic_init.NVIC_IRQChannel = GPIO0_IRQn;
-        nvic_init.NVIC_IRQChannelCmd = ENABLE;
-        nvic_init.NVIC_IRQChannelPriority = 5;
-        NVIC_Init(&nvic_init);
-        
-        GPIO_MaskINTConfig(GPIO_GetPin(WAKEUP_PIN), DISABLE);
-        GPIO_INTConfig(GPIO_GetPin(WAKEUP_PIN), ENABLE);
-        GPIO_ClearINTPendingBit(GPIO_GetPin(WAKEUP_PIN));
-    }
-
     ttc_uart_rx_enable(1U);
+}
+
+void ttc_uart_handle_wakeup_state(uint8_t wakeupState)
+{
+    ttc_uart_sync_wakeup_state(wakeupState);
 }
 
 /*******************************************************************************
@@ -365,30 +396,9 @@ void ttc_uart_set_dlps_allowed(bool allowed)
  ******************************************************************************/
 static void ttc_uart_init_wakeup_and_int_pin(void)
 {
-    GPIO_InitTypeDef gpio_init;
-    NVIC_InitTypeDef nvic_init;
-    ttc_gpio_mode_t wakeupMode = ttc_uart_get_wakeup_active_level() ?
-                                 GPIO_MODE_INPUT_PULLDOWN :
-                                 GPIO_MODE_INPUT_PULLUP;
-
     ttc_gpio_init_pin(INT_PIN, GPIO_MODE_OUTPUT_PP);
     ttc_uart_drive_int(0U);
-    ttc_gpio_init_pin(WAKEUP_PIN, wakeupMode);
-
-    GPIO_StructInit(&gpio_init);
-    gpio_init.GPIO_Pin = GPIO_GetPin(WAKEUP_PIN);
-    gpio_init.GPIO_Mode = GPIO_Mode_IN;
-    gpio_init.GPIO_ITCmd = ENABLE;
-    gpio_init.GPIO_ITTrigger = GPIO_INT_BOTH_EDGE;
-    gpio_init.GPIO_ITDebounce = GPIO_INT_DEBOUNCE_ENABLE;
-    GPIO_Init(&gpio_init);
-    nvic_init.NVIC_IRQChannel = GPIO0_IRQn;
-    nvic_init.NVIC_IRQChannelPriority = 5;
-    nvic_init.NVIC_IRQChannelCmd = ENABLE;
-    NVIC_Init(&nvic_init);
-    GPIO_MaskINTConfig(GPIO_GetPin(WAKEUP_PIN), DISABLE);
-    GPIO_INTConfig(GPIO_GetPin(WAKEUP_PIN), ENABLE);
-    GPIO_ClearINTPendingBit(GPIO_GetPin(WAKEUP_PIN));
+    ttc_uart_restore_wakeup_gpio();
 
     if (ttc_gpio_read(WAKEUP_PIN) == ttc_uart_get_wakeup_active_level()) {
         ttc_uart_fast_wakeup();
@@ -653,20 +663,20 @@ bool ttc_uart_can_sleep(void)
  ******************************************************************************/
 void GPIO0_Handler(void)
 {
+    uint8_t activeLevel;
     uint8_t wakeupState;
-    void *evt_queue;
 
     GPIO_INTConfig(GPIO_GetPin(WAKEUP_PIN), DISABLE);
     GPIO_MaskINTConfig(GPIO_GetPin(WAKEUP_PIN), ENABLE);
     wakeupState = ttc_gpio_read(WAKEUP_PIN);
+    activeLevel = ttc_uart_get_wakeup_active_level();
     ttc_uart_sync_wakeup_state(wakeupState);
 
-    /* 发送消息通知任务，处理 WAKEUP 状态变化 */
-    uint8_t event = EVENT_IO_TO_APP;
-    evt_queue = ttc_ble_get_evt_queue();
-    if (evt_queue != NULL) {
-        os_msg_send(evt_queue, &event, 0);
-    }
+    /* 任务上下文再收敛一次 UART 状态，确保 DLPS/普通 GPIO 路径行为一致。 */
+    ttc_ble_post_io_message(IO_MSG_TYPE_OTHERS,
+                            (wakeupState == activeLevel) ? TTC_IO_MSG_SUBTYPE_UART_WAKEUP :
+                                                           TTC_IO_MSG_SUBTYPE_UART_SLEEP,
+                            wakeupState);
 
     GPIO_ClearINTPendingBit(GPIO_GetPin(WAKEUP_PIN));
     GPIO_MaskINTConfig(GPIO_GetPin(WAKEUP_PIN), DISABLE);
@@ -681,9 +691,14 @@ void UART0_Handler(void)
 {
     uint32_t int_status = UART_GetIID(UART);
     uint8_t ch;
-    void *evt_queue;
 
-    /* 如果 UART 当前未使能（休眠态），立即清除 FIFO 并返回，防止任何数据进入系统 */
+    /* 如果 WAKEUP 已经有效但 UART 状态还没跟上，先补做一次快速恢复。 */
+    if (!ttcUart.uartEnabled &&
+        ttc_gpio_read(WAKEUP_PIN) == ttc_uart_get_wakeup_active_level()) {
+        ttc_uart_fast_wakeup();
+    }
+
+    /* 如果 UART 当前仍未使能（休眠态），立即清除 FIFO 并返回，防止无效数据进入系统 */
     if (!ttcUart.uartEnabled) {
         UART_ClearRxFifo(UART);
         return;
@@ -702,12 +717,8 @@ void UART0_Handler(void)
             }
         }
 
-        /* 发送消息通知任务处理 RX 数据 */
-        evt_queue = ttc_ble_get_evt_queue();
-        if (evt_queue != NULL) {
-            uint8_t ev = EVENT_IO_TO_APP;
-            os_msg_send(evt_queue, &ev, 0);
-        }
+        /* 投递明确的 UART_RX_DATA 消息，把主任务从阻塞等待中唤醒去跑 parser。 */
+        ttc_ble_post_io_message(IO_MSG_TYPE_OTHERS, TTC_IO_MSG_SUBTYPE_UART_RX_DATA, 0U);
 
         if (ttcUart.uartEnabled) {
             ttc_uart_rx_enable(1U);
@@ -735,10 +746,15 @@ void ttc_uart_process(void)
     uint8_t wakeupState;
     uint8_t activeLevel;
 
+    if (ttcUart.wakeupCheckPending) {
+        ttc_uart_restore_wakeup_gpio();
+    }
+
     wakeupState = ttc_gpio_read(WAKEUP_PIN);
     activeLevel = ttc_uart_get_wakeup_active_level();
     ttcUart.wakeupStateLast = wakeupState;
     ttcUart.dlpsAllowed = (wakeupState == activeLevel) ? 0U : 1U;
+    ttcUart.wakeupCheckPending = 0U;
     if (wakeupState == activeLevel) {
         if (!ttcUart.uartEnabled) {
             ttc_uart_fast_wakeup();

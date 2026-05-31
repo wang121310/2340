@@ -47,6 +47,14 @@
 uint8_t ttc_ptm_mode = 0;   /* 1=产测模式, 0=正常模式 (与 CC2340 一致) */
 
 /*
+ * 临时兜底轮询周期:
+ * 在 ADV=0 且系统进入 DLPS 的场景里，wakeup 恢复链路仍存在遗漏。
+ * 使用较长超时轮询让任务能定期回到 ttc_uart_process() 做自恢复，
+ * 比 1 tick 轮询更省电，也比无限阻塞更稳。
+ */
+#define TTC_APP_EVENT_WAIT_MS  50U
+
+/*
  * PTM 复位码 — 放在 noinit 段以在软件复位后保持
  * 非 static, 供 ttc_ptm.c 中 ttc_ptm_set_reset_code() 访问
  * 0x55AA55AA = 进入 PTM, 0x00000000 = 正常模式
@@ -112,10 +120,12 @@ static void ttc_ptm_task(void *p_param)
 
     /* PTM 模式下的消息循环 (DTM HCI 处理需要消息驱动) */
     while (1) {
-        if (os_msg_recv(ttc_ble_get_evt_queue(), &event, 1)) {
+        if (os_msg_recv(ttc_ble_get_evt_queue(), &event, TTC_APP_EVENT_WAIT_MS)) {
             if (event == EVENT_IO_TO_APP) {
                 T_IO_MSG io_msg;
-                os_msg_recv(ttc_ble_get_io_queue(), &io_msg, 0);
+                if (os_msg_recv(ttc_ble_get_io_queue(), &io_msg, 0)) {
+                    ttc_ble_handle_io_msg(&io_msg);
+                }
             } else {
                 gap_handle_msg(event);
             }
@@ -171,7 +181,7 @@ static void ttc_normal_task(void *p_param)
 
     /* 消息驱动 + 透传主处理循环 */
     while (1) {
-        if (os_msg_recv(ttc_ble_get_evt_queue(), &event, 1)) {
+        if (os_msg_recv(ttc_ble_get_evt_queue(), &event, TTC_APP_EVENT_WAIT_MS)) {
             if (event == EVENT_IO_TO_APP) {
                 T_IO_MSG io_msg;
                 if (os_msg_recv(ttc_ble_get_io_queue(), &io_msg, 0)) {

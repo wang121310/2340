@@ -47,6 +47,12 @@ extern "C" {
 /* 无效连接句柄 */
 #define TTC_BLE_CONNHANDLE_INVALID    0xFFFF
 
+/* TTC 自定义 IO 消息 subtype */
+#define TTC_IO_MSG_SUBTYPE_SYNC_CONN_PARAM  1U
+#define TTC_IO_MSG_SUBTYPE_UART_WAKEUP      2U
+#define TTC_IO_MSG_SUBTYPE_UART_SLEEP       3U
+#define TTC_IO_MSG_SUBTYPE_UART_RX_DATA     4U
+
 /*******************************************************************************
  * TYPEDEFS
  ******************************************************************************/
@@ -228,6 +234,11 @@ void *ttc_ble_get_io_queue(void);
  * @brief  处理 GAP IO 消息
  */
 void ttc_ble_handle_io_msg(void *p_io_msg);
+
+/**
+ * @brief  投递 TTC 自定义 IO 消息，并唤醒应用任务
+ */
+bool ttc_ble_post_io_message(uint16_t type, uint16_t subtype, uint32_t param);
 
 /**
  * @brief  设置发射功率
