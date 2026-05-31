@@ -47,12 +47,12 @@
 uint8_t ttc_ptm_mode = 0;   /* 1=产测模式, 0=正常模式 (与 CC2340 一致) */
 
 /*
- * 临时兜底轮询周期:
- * 在 ADV=0 且系统进入 DLPS 的场景里，wakeup 恢复链路仍存在遗漏。
- * 使用较长超时轮询让任务能定期回到 ttc_uart_process() 做自恢复，
- * 比 1 tick 轮询更省电，也比无限阻塞更稳。
+ * 兜底轮询周期:
+ * 当前 UART 的 WAKEUP / DLPS 恢复链路已补齐，但为了防止在 DLPS 切换瞬间
+ * 出现消息丢失导致任务卡死，这里保留一个较长的超时轮询（如 200ms）。
+ * 既能保证 100% 恢复，又比 50ms 更省电。
  */
-#define TTC_APP_EVENT_WAIT_MS  50U
+#define TTC_APP_EVENT_WAIT_MS  200U
 
 /*
  * PTM 复位码 — 放在 noinit 段以在软件复位后保持

@@ -1021,11 +1021,16 @@ bool ttc_ble_post_io_message(uint16_t type, uint16_t subtype, uint32_t param)
     io_msg.subtype = subtype;
     io_msg.u.param = param;
 
-    if (!os_msg_send(io_queue_handle, &io_msg, 0)) {
-        return false;
+    if (os_msg_send(io_queue_handle, &io_msg, 0)) {
+        /* 只要成功往 IO 队列塞了消息，就必须往事件队列发一个信号唤醒任务。 */
+        if (!os_msg_send(evt_queue_handle, &event, 0)) {
+            /* 如果事件队列满了，说明任务已经有事要做了，其实也没关系，但返回 false 记录状态。 */
+            return false;
+        }
+        return true;
     }
 
-    return os_msg_send(evt_queue_handle, &event, 0);
+    return false;
 }
 
 void ttc_ble_handle_io_msg(void *p_io_msg)
