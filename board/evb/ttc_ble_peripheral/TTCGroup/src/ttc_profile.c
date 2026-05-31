@@ -36,6 +36,12 @@ extern void ttc_ble_on_profile_read(uint8_t conn_id, uint16_t attr_idx, uint8_t 
                                     uint16_t *p_len);
 extern void ttc_ble_on_profile_cccd(uint8_t conn_id, uint16_t attr_idx, uint16_t cccbits);
 
+static uint8_t ttc_desc_app_to_ble[] = "APP->BLE";
+static uint8_t ttc_desc_ble_to_app[] = "BLE->APP";
+static uint8_t ttc_desc_reg_write[] = "REG_WRITE";
+static uint8_t ttc_desc_reg_read[] = "REG_READ";
+static uint8_t ttc_desc_reg_wr[] = "REG";
+
 /* 
  * 属性表定义。
  * 为了与 CC2340 项目结构保持一致，在 ttc_ble.c 中定义了 profileServTable 
@@ -78,6 +84,17 @@ static const T_ATTRIB_APPL ttc_pt_attr_tbl[] =
         NULL,
         GATT_PERM_WRITE
     },
+    /* Characteristic User Description: APP->BLE */
+    {
+        ATTRIB_FLAG_VOID | ATTRIB_FLAG_ASCII_Z,
+        {
+            LO_WORD(GATT_UUID_CHAR_USER_DESCR),
+            HI_WORD(GATT_UUID_CHAR_USER_DESCR)
+        },
+        sizeof(ttc_desc_app_to_ble) - 1U,
+        ttc_desc_app_to_ble,
+        GATT_PERM_READ
+    },
     /* Characteristic: TC Notify (BLE -> APP) */
     {
         ATTRIB_FLAG_VALUE_INCL,
@@ -113,6 +130,17 @@ static const T_ATTRIB_APPL ttc_pt_attr_tbl[] =
         NULL,
         (GATT_PERM_READ | GATT_PERM_WRITE)
     },
+    /* Characteristic User Description: BLE->APP */
+    {
+        ATTRIB_FLAG_VOID | ATTRIB_FLAG_ASCII_Z,
+        {
+            LO_WORD(GATT_UUID_CHAR_USER_DESCR),
+            HI_WORD(GATT_UUID_CHAR_USER_DESCR)
+        },
+        sizeof(ttc_desc_ble_to_app) - 1U,
+        ttc_desc_ble_to_app,
+        GATT_PERM_READ
+    },
     /* Characteristic: REG Write */
     {
         ATTRIB_FLAG_VALUE_INCL,
@@ -134,6 +162,17 @@ static const T_ATTRIB_APPL ttc_pt_attr_tbl[] =
         0,
         NULL,
         GATT_PERM_WRITE
+    },
+    /* Characteristic User Description: REG_WRITE */
+    {
+        ATTRIB_FLAG_VOID | ATTRIB_FLAG_ASCII_Z,
+        {
+            LO_WORD(GATT_UUID_CHAR_USER_DESCR),
+            HI_WORD(GATT_UUID_CHAR_USER_DESCR)
+        },
+        sizeof(ttc_desc_reg_write) - 1U,
+        ttc_desc_reg_write,
+        GATT_PERM_READ
     },
     /* Characteristic: REG Read */
     {
@@ -157,6 +196,17 @@ static const T_ATTRIB_APPL ttc_pt_attr_tbl[] =
         NULL,
         GATT_PERM_READ
     },
+    /* Characteristic User Description: REG_READ */
+    {
+        ATTRIB_FLAG_VOID | ATTRIB_FLAG_ASCII_Z,
+        {
+            LO_WORD(GATT_UUID_CHAR_USER_DESCR),
+            HI_WORD(GATT_UUID_CHAR_USER_DESCR)
+        },
+        sizeof(ttc_desc_reg_read) - 1U,
+        ttc_desc_reg_read,
+        GATT_PERM_READ
+    },
     /* Characteristic: REG Read / Write */
     {
         ATTRIB_FLAG_VALUE_INCL,
@@ -178,6 +228,17 @@ static const T_ATTRIB_APPL ttc_pt_attr_tbl[] =
         0,
         NULL,
         (GATT_PERM_READ | GATT_PERM_WRITE)
+    },
+    /* Characteristic User Description: REG */
+    {
+        ATTRIB_FLAG_VOID | ATTRIB_FLAG_ASCII_Z,
+        {
+            LO_WORD(GATT_UUID_CHAR_USER_DESCR),
+            HI_WORD(GATT_UUID_CHAR_USER_DESCR)
+        },
+        sizeof(ttc_desc_reg_wr) - 1U,
+        ttc_desc_reg_wr,
+        GATT_PERM_READ
     }
 };
 
@@ -275,8 +336,9 @@ T_SERVER_ID ttc_profile_add_service(void)
 {
     T_SERVER_ID srv_id = 0xFF;
 
-    if (false == server_add_service(&srv_id, (uint8_t *)ttc_pt_attr_tbl,
-                                    sizeof(ttc_pt_attr_tbl), ttc_pt_cbs)) {
+    if (false == server_add_service_by_start_handle(&srv_id, (uint8_t *)ttc_pt_attr_tbl,
+                                                    sizeof(ttc_pt_attr_tbl), ttc_pt_cbs,
+                                                    TTC_PT_SERVICE_START_HANDLE)) {
         return 0xFF;
     }
 

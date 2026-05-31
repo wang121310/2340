@@ -280,6 +280,17 @@ static void ttc_uart_sync_wakeup_state(uint8_t wakeupState)
     }
 }
 
+static void ttc_uart_restore_active_pins(void)
+{
+    /* WAKEUP 已有效时，强制恢复 UART pinmux，避免 TX 残留在 IDLE_MODE。 */
+    Pinmux_Config(DATA_UART_TX_PIN, UART0_TX);
+    Pinmux_Config(DATA_UART_RX_PIN, UART0_RX);
+    Pad_Config(DATA_UART_TX_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON,
+               PAD_PULL_NONE, PAD_OUT_ENABLE, PAD_OUT_HIGH);
+    Pad_Config(DATA_UART_RX_PIN, PAD_PINMUX_MODE, PAD_IS_PWRON,
+               PAD_PULL_UP, PAD_OUT_DISABLE, PAD_OUT_LOW);
+}
+
 /*******************************************************************************
  * @brief  从中断上下文快速打开 UART 接收，避免 WAKEUP 拉低后首包丢失
  * @return none
@@ -301,6 +312,8 @@ void ttc_uart_fast_wakeup(void)
         ttc_uart_hw_config();
         UART_ClearRxFifo(UART);
     }
+
+    ttc_uart_restore_active_pins();
 
     /* 4. 重新配置 GPIO 中断，确保在各种模式切换后依然有效 */
     {

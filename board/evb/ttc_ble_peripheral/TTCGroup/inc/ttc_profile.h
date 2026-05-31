@@ -38,12 +38,22 @@ typedef struct
  * CONSTANTS
  */
 
+#define TTC_PT_SERVICE_START_HANDLE    0x0023
+
+/* 与 CC2340 保持一致的实际 GATT handle 布局 */
+#define TTC_PT_HANDLE_TC_WRITE         0x0025
+#define TTC_PT_HANDLE_TC_NOTIFY        0x0028
+#define TTC_PT_HANDLE_REG_WRITE        0x002C
+#define TTC_PT_HANDLE_REG_READ         0x002F
+#define TTC_PT_HANDLE_REG_WR           0x0032
+
+/* RTL8762 profile server 回调里使用的属性索引 */
 #define TTC_PT_IDX_TC_WRITE_CHAR       2
-#define TTC_PT_IDX_TC_NOTIFY_CHAR      4
-#define TTC_PT_IDX_TC_NOTIFY_CCCD      5
-#define TTC_PT_IDX_REG_WRITE_CHAR      7
-#define TTC_PT_IDX_REG_READ_CHAR       9
-#define TTC_PT_IDX_REG_WR_CHAR         11
+#define TTC_PT_IDX_TC_NOTIFY_CHAR      5
+#define TTC_PT_IDX_TC_NOTIFY_CCCD      6
+#define TTC_PT_IDX_REG_WRITE_CHAR      9
+#define TTC_PT_IDX_REG_READ_CHAR       12
+#define TTC_PT_IDX_REG_WR_CHAR         15
 
 /*******************************************************************************
  * FUNCTIONS

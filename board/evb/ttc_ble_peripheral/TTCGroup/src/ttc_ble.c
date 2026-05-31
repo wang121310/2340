@@ -532,11 +532,11 @@ void ttc_ble_init(void)
     ttcBle.intPinEnableState = UART_INT_ENABLE_LEVEL ? 1U : 0U;
     ttcBle.intPinRelease10ms = UART_INT_RELEASE_10MS ? 1U : 0U;
     ttcBle.wakeDelayTx10ms = UART_WAKE_DELAY_TX_10MS ? 1U : 0U;
-    ttcBle.tcHandleWrite = PERI_UUID_TTC_CHAR_TC_WRITE;
-    ttcBle.tcHandleNotify = PERI_UUID_TTC_CHAR_TC_NOTIFY;
-    ttcBle.cmdHandleWrite = PERI_UUID_TTC_CHAR_REG_WRITE;
-    ttcBle.cmdHandleRead = PERI_UUID_TTC_CHAR_REG_READ;
-    ttcBle.cmdHandleWR = PERI_UUID_TTC_CHAR_REG_WR;
+    ttcBle.tcHandleWrite = TTC_PT_HANDLE_TC_WRITE;
+    ttcBle.tcHandleNotify = TTC_PT_HANDLE_TC_NOTIFY;
+    ttcBle.cmdHandleWrite = TTC_PT_HANDLE_REG_WRITE;
+    ttcBle.cmdHandleRead = TTC_PT_HANDLE_REG_READ;
+    ttcBle.cmdHandleWR = TTC_PT_HANDLE_REG_WR;
     app_rw_cmd = CMD_ID_TEST;
     app_rsp_len = 0;
 

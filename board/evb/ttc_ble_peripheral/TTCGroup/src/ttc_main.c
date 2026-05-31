@@ -112,7 +112,7 @@ static void ttc_ptm_task(void *p_param)
 
     /* PTM 模式下的消息循环 (DTM HCI 处理需要消息驱动) */
     while (1) {
-        if (os_msg_recv(ttc_ble_get_evt_queue(), &event, 0xFFFFFFFF)) {
+        if (os_msg_recv(ttc_ble_get_evt_queue(), &event, 1)) {
             if (event == EVENT_IO_TO_APP) {
                 T_IO_MSG io_msg;
                 os_msg_recv(ttc_ble_get_io_queue(), &io_msg, 0);
@@ -171,7 +171,7 @@ static void ttc_normal_task(void *p_param)
 
     /* 消息驱动 + 透传主处理循环 */
     while (1) {
-        if (os_msg_recv(ttc_ble_get_evt_queue(), &event, 0xFFFFFFFF)) {
+        if (os_msg_recv(ttc_ble_get_evt_queue(), &event, 1)) {
             if (event == EVENT_IO_TO_APP) {
                 T_IO_MSG io_msg;
                 if (os_msg_recv(ttc_ble_get_io_queue(), &io_msg, 0)) {
