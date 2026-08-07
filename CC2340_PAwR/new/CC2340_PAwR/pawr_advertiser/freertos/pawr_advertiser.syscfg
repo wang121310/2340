@@ -167,7 +167,7 @@ if (needsDisplay)
 {
     var Display = scripting.addModule("/ti/display/Display");
     var displayUART = Display.addInstance();
-    displayUART.enableANSI = true;
+    displayUART.enableANSI = false;
     displayUART.uartBufferSize = 128;
     displayUART.uart.$name = "CONFIG_UART2_0";
     /* Display 日志口只负责发送日志：绑定 UART0，并使用 TTCGroup 模组的 DIO6 作为 TX。 */

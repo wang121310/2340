@@ -15,15 +15,18 @@
 #include "ti/ble/host/gap/gap.h"
 #include "ti/ble/host/gap/gap_advertiser.h"
 #include <app_main.h>
+#include <FreeRTOS.h>
+#include <task.h>
 
 #define PAWR_ADV_SID                 1
-#define PAWR_PERIODIC_INTERVAL       80      /* PAwR 周期广播间隔：100 ms，单位为 1.25 ms。 */
+#define PAWR_PERIODIC_INTERVAL       800     /* PAwR 周期广播间隔：1000 ms，单位为 1.25 ms。 */
+#define PAWR_EXT_ADV_INTERVAL        8000    /* 扩展广播入口间隔：5000 ms，单位为 0.625 ms，仅用于发现和同步入口。 */
 #define PAWR_NUM_SUBEVENTS           1
 #define PAWR_SUBEVENT_INTERVAL       20
 #define PAWR_RESPONSE_SLOT_DELAY     16
 #define PAWR_RESPONSE_SLOT_SPACING   8
 #define PAWR_RESPONSE_SLOTS          1
-#define PAWR_UART_LOG_ENABLE         0       /* 串口日志开关：1=打开日志，0=关闭 PAwR 高频日志，便于测试功耗。 */
+#define PAWR_UART_LOG_ENABLE         1       /* 串口日志开关：1=打开日志，0=关闭 PAwR 高频日志，便于测试功耗。 */
 
 #if PAWR_UART_LOG_ENABLE
 #define PAWR_LOG(...)                MenuModule_printf(__VA_ARGS__)
@@ -31,10 +34,21 @@
 #define PAWR_LOG(...)                do { } while(0)
 #endif
 
+#define PAWR_POWER_TEST_MODE_PAWR_RESPONSE 1  /* 完整 PAwR 模式：打开 Response Slot，等待 Scanner 回传。 */
+#define PAWR_POWER_TEST_MODE_PERIODIC_ONLY 0  /* 功耗测试模式：只发普通周期广播，不打开 Response Slot。 */
+
+#if ((PAWR_POWER_TEST_MODE_PAWR_RESPONSE + PAWR_POWER_TEST_MODE_PERIODIC_ONLY) != 1)
+#error "PAwR power test mode must select exactly one mode."
+#endif
+
 void Broadcaster_AdvEventHandler(uint32 event, BLEAppUtil_msgHdr_t *pMsgData);
+#if PAWR_POWER_TEST_MODE_PAWR_RESPONSE
 static void Broadcaster_PAwRPeriodicEventHandler(uint32 event, BLEAppUtil_msgHdr_t *pMsgData);
 static bStatus_t Broadcaster_configurePAwR(uint8 advHandle);
 static bStatus_t Broadcaster_setSubeventData(uint8 advHandle, uint8 subeventStart, uint8 subeventCount);
+#else
+static bStatus_t Broadcaster_configurePeriodicOnly(uint8 advHandle);
+#endif
 
 BLEAppUtil_EventHandler_t broadcasterAdvHandler =
 {
@@ -44,6 +58,7 @@ BLEAppUtil_EventHandler_t broadcasterAdvHandler =
                       BLEAPPUTIL_ADV_END_AFTER_DISABLE
 };
 
+#if PAWR_POWER_TEST_MODE_PAWR_RESPONSE
 static BLEAppUtil_EventHandler_t broadcasterPAwRPeriodicHandler =
 {
     .handlerType    = BLEAPPUTIL_GAP_PERIODIC_TYPE,
@@ -51,8 +66,13 @@ static BLEAppUtil_EventHandler_t broadcasterPAwRPeriodicHandler =
     .eventMask      = BLEAPPUTIL_ADV_PERIODIC_ADV_SUBEVENT_DATA_REQ_EVENT |
                       BLEAPPUTIL_ADV_PERIODIC_ADV_RSP_HDR_REPORT_EVENT
 };
+#endif
 
 uint8 broadcasterAdvHandle_1;
+
+/* 周期广播发送统计：每周期广播事件触发一次 subevent 数据请求，1 次 = 1 包发送。 */
+static uint32_t pawrTxCount = 0;
+static uint32_t pawrTxStartTick = 0;
 
 static uint8_t pawrAdvData[] =
 {
@@ -61,11 +81,18 @@ static uint8_t pawrAdvData[] =
     'P', 'A', 'w', 'R', ' ', 'A', 'd', 'v', 'e', 'r', 't', 'i', 's', 'e', 'r'
 };
 
+#if PAWR_POWER_TEST_MODE_PERIODIC_ONLY
+static uint8_t periodicOnlyData[] =
+{
+    'A', 'D', 'V', 0x00
+};
+#endif
+
 static BLEAppUtil_AdvParams_t pawrAdvParams =
 {
     .eventProps = 0,
-    .primIntMin = PAWR_PERIODIC_INTERVAL,
-    .primIntMax = PAWR_PERIODIC_INTERVAL,
+    .primIntMin = PAWR_EXT_ADV_INTERVAL,
+    .primIntMax = PAWR_EXT_ADV_INTERVAL,
     .primChanMap = BLEAPPUTIL_ADV_CHAN_ALL,
     .peerAddrType = BLEAPPUTIL_PEER_ADDRTYPE_PUBLIC_OR_PUBLIC_ID,
     .peerAddr = { 0, 0, 0, 0, 0, 0 },
@@ -115,6 +142,7 @@ void Broadcaster_AdvEventHandler(uint32 event, BLEAppUtil_msgHdr_t *pMsgData)
     }
 }
 
+#if PAWR_POWER_TEST_MODE_PAWR_RESPONSE
 static bStatus_t Broadcaster_configurePAwR(uint8 advHandle)
 {
     GapAdv_periodicAdvParams_t periodicParams =
@@ -136,7 +164,36 @@ static bStatus_t Broadcaster_configurePAwR(uint8 advHandle)
     PAWR_LOG(APP_MENU_ADV_EVENT, 0, "PAwR advertiser params status: %d", status);
     return status;
 }
+#else
+static bStatus_t Broadcaster_configurePeriodicOnly(uint8 advHandle)
+{
+    GapAdv_periodicAdvParams_t periodicParams =
+    {
+        .periodicAdvIntervalMin = PAWR_PERIODIC_INTERVAL,
+        .periodicAdvIntervalMax = PAWR_PERIODIC_INTERVAL,
+        .periodicAdvProp = GAPADV_PERIODIC_ADV_DISABLE_TX_POWER
+    };
+    GapAdv_periodicAdvData_t periodicDataParams =
+    {
+        .operation = GAPADV_PERIODIC_ADV_DATA_COMPLETE,
+        .dataLength = sizeof(periodicOnlyData),
+        .pData = periodicOnlyData
+    };
 
+    bStatus_t status = GapAdv_SetPeriodicAdvParams(advHandle, &periodicParams);
+    if(status != SUCCESS)
+    {
+        PAWR_LOG(APP_MENU_ADV_EVENT, 0, "Periodic advertiser params status: %d", status);
+        return status;
+    }
+
+    status = GapAdv_SetPeriodicAdvData(advHandle, &periodicDataParams);
+    PAWR_LOG(APP_MENU_ADV_EVENT, 0, "Periodic advertiser data status: %d", status);
+    return status;
+}
+#endif
+
+#if PAWR_POWER_TEST_MODE_PAWR_RESPONSE
 static bStatus_t Broadcaster_setSubeventData(uint8 advHandle, uint8 subeventStart, uint8 subeventCount)
 {
     static uint8_t subeventData[16];
@@ -160,7 +217,27 @@ static bStatus_t Broadcaster_setSubeventData(uint8 advHandle, uint8 subeventStar
     };
 
     bStatus_t status = GapAdv_SetPeriodicAdvSubeventData(&params);
-    PAWR_LOG(APP_MENU_ADV_EVENT, 0, "PAwR subevent data: subevent %d status %d", subeventStart, status);
+
+    /* 统计发送次数：该回调每个周期广播事件触发一次，1 事件 = 1 次发送。 */
+    pawrTxCount++;
+    if (pawrTxStartTick == 0)
+    {
+        pawrTxStartTick = xTaskGetTickCount();
+    }
+    uint32_t elapsedSec = (xTaskGetTickCount() - pawrTxStartTick) * portTICK_PERIOD_MS / 1000;
+
+    /* 每 60 个事件（约 60s）打印一次累计发送数。 */
+    if ((pawrTxCount % 60) == 0)
+    {
+        PAWR_LOG(APP_MENU_ADV_EVENT, 0, "[PAwR TX] %lus sent=%lu",
+                 (unsigned long)elapsedSec, (unsigned long)pawrTxCount);
+    }
+
+    /* 逐条日志降频到每 25 次，避免刷屏淹没汇总行。 */
+    if ((pawrTxCount % 25) == 0)
+    {
+        PAWR_LOG(APP_MENU_ADV_EVENT, 0, "PAwR subevent data: subevent %d status %d", subeventStart, status);
+    }
     return status;
 }
 
@@ -178,13 +255,16 @@ static void Broadcaster_PAwRPeriodicEventHandler(uint32 event, BLEAppUtil_msgHdr
         case BLEAPPUTIL_ADV_PERIODIC_ADV_RSP_HDR_REPORT_EVENT:
         {
             GapAdv_PeriodicAdvAResponseReport_t *pRsp = (GapAdv_PeriodicAdvAResponseReport_t *)pMsgData;
-            PAWR_LOG(APP_MENU_ADV_EVENT, 0, "PAwR response report: subevent %d responses %d",
-                     pRsp->subevent, pRsp->numResponses);
-            if ((pRsp->responses != NULL) && (pRsp->numResponses > 0))
+            if ((pawrTxCount % 25) == 0)
             {
-                uint8_t *p = pRsp->responses;
-                PAWR_LOG(APP_MENU_ADV_EVENT, 0, "PAwR response slot %d len %d first 0x%02x",
-                         p[3], p[5], (p[5] > 0) ? p[6] : 0);
+                PAWR_LOG(APP_MENU_ADV_EVENT, 0, "PAwR response report: subevent %d responses %d",
+                         pRsp->subevent, pRsp->numResponses);
+                if ((pRsp->responses != NULL) && (pRsp->numResponses > 0))
+                {
+                    uint8_t *p = pRsp->responses;
+                    PAWR_LOG(APP_MENU_ADV_EVENT, 0, "PAwR response slot %d len %d first 0x%02x",
+                             p[3], p[5], (p[5] > 0) ? p[6] : 0);
+                }
             }
             break;
         }
@@ -193,10 +273,14 @@ static void Broadcaster_PAwRPeriodicEventHandler(uint32 event, BLEAppUtil_msgHdr
             break;
     }
 }
+#endif
 
 bStatus_t Broadcaster_start()
 {
     bStatus_t status = SUCCESS;
+
+    PAWR_LOG(APP_MENU_ADV_EVENT, 0, "[PAwR] Advertiser boot OK, periodic=%dms extAdv=%dms",
+             (int)(PAWR_PERIODIC_INTERVAL * 5 / 4), (int)(PAWR_EXT_ADV_INTERVAL * 5 / 8));
 
     status = BLEAppUtil_registerEventHandler(&broadcasterAdvHandler);
     if(status != SUCCESS)
@@ -204,11 +288,13 @@ bStatus_t Broadcaster_start()
         return(status);
     }
 
+#if PAWR_POWER_TEST_MODE_PAWR_RESPONSE
     status = BLEAppUtil_registerEventHandler(&broadcasterPAwRPeriodicHandler);
     if(status != SUCCESS)
     {
         return(status);
     }
+#endif
 
     status = BLEAppUtil_initAdvSet(&broadcasterAdvHandle_1, &broadcasterInitAdvSet1);
     if(status != SUCCESS)
@@ -216,7 +302,11 @@ bStatus_t Broadcaster_start()
         return(status);
     }
 
+#if PAWR_POWER_TEST_MODE_PAWR_RESPONSE
     status = Broadcaster_configurePAwR(broadcasterAdvHandle_1);
+#else
+    status = Broadcaster_configurePeriodicOnly(broadcasterAdvHandle_1);
+#endif
     if(status != SUCCESS)
     {
         return(status);
