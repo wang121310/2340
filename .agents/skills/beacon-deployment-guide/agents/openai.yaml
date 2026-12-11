@@ -1,0 +1,4 @@
+interface:
+  display_name: "Beacon 标签随箱部署说明"
+  short_description: "制作或修改面向安装工人的 Beacon 标签单页说明和Word文件"
+  default_prompt: "使用 $beacon-deployment-guide，根据我提供的最新手册和照片制作中英文各一页的 A4 标签部署说明。"
