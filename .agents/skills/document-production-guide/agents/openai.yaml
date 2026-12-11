@@ -1,0 +1,4 @@
+interface:
+  display_name: "通用文档制作指南"
+  short_description: "根据读者、用途和资料规划文档内容，统一排版并校验交付成品"
+  default_prompt: "使用 $document-production-guide，根据我上传的资料和目标读者，确定文档应包含的内容，并制作符合交付要求的文档。"
